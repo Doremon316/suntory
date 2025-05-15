@@ -1,0 +1,374 @@
+﻿@{
+    ViewBag.Title = "Receipt List";
+    ViewBag.subTitle = "Receipt";
+    Layout = null;
+}
+
+@Html.Partial("~/Views/Shared/html.cshtml")
+
+<head>
+    @Html.Partial("~/Views/Shared/title-meta.cshtml")
+
+
+
+    <!-- Bootstrap Datepicker css -->
+    <link href="~/assets/vendor/bootstrap-datepicker/css/bootstrap-datepicker.min.css" rel="stylesheet" type="text/css" />
+
+    <!-- Select2 Plugins css -->
+    <link href="~/assets/vendor/select2/css/select2.min.css" rel="stylesheet" type="text/css" />
+
+    <link href="~/assets/vendor/datatables.net-bs5/css/dataTables.bootstrap5.min.css" rel="stylesheet" type="text/css" />
+    <link href="~/assets/vendor/datatables.net-responsive-bs5/css/responsive.bootstrap5.min.css" rel="stylesheet" type="text/css" />
+    <link href="~/assets/vendor/datatables.net-fixedcolumns-bs5/css/fixedColumns.bootstrap5.min.css" rel="stylesheet" type="text/css" />
+    <link href="~/assets/vendor/datatables.net-fixedheader-bs5/css/fixedHeader.bootstrap5.min.css" rel="stylesheet" type="text/css" />
+    <link href="~/assets/vendor/datatables.net-buttons-bs5/css/buttons.bootstrap5.min.css" rel="stylesheet" type="text/css" />
+    <link href="~/assets/vendor/datatables.net-select-bs5/css/select.bootstrap5.min.css" rel="stylesheet" type="text/css" />
+
+    <!-- Daterangepicker css -->
+    <link href="~/assets/vendor/daterangepicker/daterangepicker.css" rel="stylesheet" type="text/css" />
+
+    <!-- Bootstrap Touchspin css -->
+    <link href="~/assets/vendor/bootstrap-touchspin/jquery.bootstrap-touchspin.min.css" rel="stylesheet" type="text/css" />
+
+    <!-- Bootstrap Datepicker css -->
+    <link href="~/assets/vendor/bootstrap-datepicker/css/bootstrap-datepicker.min.css" rel="stylesheet" type="text/css" />
+
+    <!-- Bootstrap Timepicker css -->
+    <link href="~/assets/vendor/bootstrap-timepicker/css/bootstrap-timepicker.min.css" rel="stylesheet" type="text/css" />
+
+    <!-- Flatpickr Timepicker css -->
+    <link href="~/assets/vendor/flatpickr/flatpickr.min.css" rel="stylesheet" type="text/css" />
+
+
+    @Html.Partial("~/Views/Shared/head-css.cshtml")
+</head>
+
+<body>
+    <!-- Begin page -->
+    <div class="wrapper">
+
+        @Html.Partial("~/Views/Shared/uni-menu.cshtml")
+
+        <!-- ============================================================== -->
+        <!-- Start Page Content here -->
+        <!-- ============================================================== -->
+
+        <div class="content-page">
+            <div class="content">
+
+                <!-- Start Content-->
+                <div class="container-fluid">
+
+                    @Html.Partial("~/Views/Shared/page-title.cshtml")
+
+                    <div class="row">
+                        <div class="col-12">
+                            <div class="card">
+                                <div class="card-body">
+                                    <div class="row">
+                                        <div class="col-lg-6">
+                                            <form>
+                                                <div class="form-floating mb-3">
+                                                    <input class="form-control" id="floatingInput" placeholder="ลูกค้า" />
+                                                    <label for="floatingInput">ลูกค้า</label>
+                                                </div>
+                                            </form>
+                                        </div>
+                                        <div class="col-lg-6">
+                                            <form>
+                                                <div class="form-floating mb-3">
+                                                    <select class="form-select" id="floatingSelect" aria-label="สถานะใบเสร็จ">
+                                                        <option selected>ทั้งหมด</option>
+                                                        <option value="2">รับชำระแล้ว</option>
+                                                        <option value="3">ยกเลิก</option>
+                                                    </select>
+                                                    <label for="floatingSelect">สถานะใบเสร็จ</label>
+                                                </div>
+                                            </form>
+                                        </div>
+                                    </div>
+                                    <div class="row d-none" id="advSearchDiv">
+                                        <div class="row">
+                                            <div class="col-lg-6">
+                                                <form>
+                                                    <div class="form-floating mb-3">
+                                                        <input class="form-control" id="floatingInput" placeholder="ลูกค้า" />
+                                                        <label for="floatingInput">เลขที่ใบเสร็จ</label>
+                                                    </div>
+                                                </form>
+                                            </div>
+                                            <div class="col-lg-6">
+                                                <div class="form-floating mb-3 position-relative" id="datepicker2">
+                                                    <input type="text" class="form-control" data-provide="datepicker" data-date-container="#datepicker2" data-date-format="d-M-yyyy" data-date-autoclose="true">
+                                                    <label for="floatingInput">วันที่ออกใบเสร็จ</label>
+                                                </div>
+                                            </div>
+
+                                        </div>
+                                        <div class="row">
+                                            <div class="col-lg-6">
+                                                <form>
+                                                    <div class="form-floating mb-3">
+                                                        <input class="form-control" id="floatingInput" placeholder="ลูกค้า" />
+                                                        <label for="floatingInput">เลขที่ใบวางบิล</label>
+                                                    </div>
+                                                </form>
+                                            </div>
+                                            <div class="col-lg-6">
+                                                <form>
+                                                    <div class="form-floating mb-3">
+                                                        <input class="form-control" id="floatingInput" placeholder="เลขที่ออเดอร์" />
+                                                        <label for="floatingInput">เลขที่ใบกำกับภาษี</label>
+                                                    </div>
+                                                </form>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="row mb-2">
+                                        <div class="col-xl-8">
+                                            <form class="row gy-2 gx-2 align-items-center justify-content-xl-start justify-content-between">
+                                                <div class="col-auto">
+                                                    <button type="button" class="btn btn-primary mb-2 me-2"><i class="mdi mdi-magnify me-1"></i> ค้นหา</button>
+                                                </div>
+                                                <div class="col-auto">
+                                                    <div class="form-check form-switch">
+                                                        <input type="checkbox" class="form-check-input" id="advSearchSwitch" onchange="toggleAdvDiv()">
+                                                        <label class="form-check-label" for="advSearchSwitch">ค้นหาขั้นสูง</label>
+                                                    </div>
+                                                </div>
+                                            </form>
+                                        </div>
+                                        <div class="col-xl-4">
+                                            <div class="text-xl-end mt-xl-0 mt-2">
+                                                <a href="/Bill/Create" class="btn btn-success mb-2 me-2">สร้างใบเสร็จ</a>
+                                                <button type="button" class="btn btn-light mb-2">Export</button>
+                                            </div>
+                                        </div><!-- end col-->
+                                    </div>
+
+                                    <div class="tab-pane show active" id="basic-datatable-preview">
+                                        <table id="basic-datatable" class="table dt-responsive nowrap w-100">
+                                            <thead class="table-light">
+                                                <tr>
+                                                    <th>เลขที่ใบเสร็จ</th>
+                                                    <th>วันที่ใบเสร็จ</th>
+                                                    <th>ลูกค้า</th>
+                                                    <th>จำนวน Bill รวม</th>
+                                                    <th>ยอดรวม</th>
+                                                    <th>สถานะ</th>
+                                                    <th style="width: 125px;">Action</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody>
+                                                <tr>
+                                                    <td><a href="" class="text-body fw-bold">REC-250504-00001</a> </td>
+                                                    <td>04/05/2025</td>
+                                                    <td>Customer name 001</td>
+                                                    <td>2</td>
+                                                    <td>50,000.00</td>
+                                                    <td>
+                                                        <h5 class="my-0"><span class="badge badge-success-lighten">รับชำระแล้ว</span></h5>
+                                                    </td>
+                                                    <td>
+                                                        <a href="javascript:void(0);" class="font-18 text-primary me-2" data-bs-toggle="modal" data-bs-target="#pdfModal" title="Print"><i class="uil uil-print"></i></a>
+                                                        <a href="javascript:void(0);" class="font-18 text-primary me-2" data-bs-toggle="modal" data-bs-target="#pdfModal2" title="Print"><i class="uil uil-print"></i></a>
+                                                        <a href="@Url.Action("Create", "Receipt")" class="font-18 text-primary me-2" data-bs-toggle="tooltip" data-bs-placement="top" title="Edit"><i class="uil uil-pen"></i></a>
+                                                        <a href="javascript:void(0);" class="font-18 text-danger" data-bs-toggle="tooltip" data-bs-placement="top" title="Delete"><i class="uil uil-trash"></i></a>
+                                                    </td>
+                                                </tr>
+                                                <tr>
+                                                    <td><a href="" class="text-body fw-bold">REC-250504-00001</a> </td>
+                                                    <td>04/05/2025</td>
+                                                    <td>Customer name 002</td>
+                                                    <td>1</td>
+                                                    <td>30,000.00</td>
+                                                    <td>
+                                                        <h5 class="my-0"><span class="badge badge-success-lighten">รับชำระแล้ว</span></h5>
+                                                    </td>
+                                                    <td>
+                                                        <a href="javascript:void(0);" class="font-18 text-primary me-2" data-bs-toggle="modal" data-bs-target="#pdfModal" title="Print"><i class="uil uil-print"></i></a>
+                                                        <a href="javascript:void(0);" class="font-18 text-primary me-2" data-bs-toggle="modal" data-bs-target="#pdfModal2" title="Print"><i class="uil uil-print"></i></a>
+                                                        <a href="@Url.Action("Create", "Receipt")" class="font-18 text-primary me-2" data-bs-toggle="tooltip" data-bs-placement="top" title="Edit"><i class="uil uil-pen"></i></a>
+                                                        <a href="javascript:void(0);" class="font-18 text-danger" data-bs-toggle="tooltip" data-bs-placement="top" title="Delete"><i class="uil uil-trash"></i></a>
+                                                    </td>
+                                                </tr>
+                                                <tr>
+                                                    <td><a href="" class="text-body fw-bold">REC-250504-00001</a> </td>
+                                                    <td>04/05/2025</td>
+                                                    <td>Customer name 003</td>
+                                                    <td>3</td>
+                                                    <td>70,000.00</td>
+                                                    <td>
+                                                        <h5 class="my-0"><span class="badge badge-danger-lighten">ยกเลิก</span></h5>
+                                                    </td>
+                                                    <td>
+                                                        <a href="javascript:void(0);" class="font-18 text-primary me-2" data-bs-toggle="modal" data-bs-target="#pdfModal" title="Print"><i class="uil uil-print"></i></a>
+                                                        <a href="javascript:void(0);" class="font-18 text-primary me-2" data-bs-toggle="modal" data-bs-target="#pdfModal2" title="Print"><i class="uil uil-print"></i></a>
+                                                        <a href="@Url.Action("Create", "Receipt")" class="font-18 text-primary me-2" data-bs-toggle="tooltip" data-bs-placement="top" title="Edit"><i class="uil uil-pen"></i></a>
+                                                        <a href="javascript:void(0);" class="font-18 text-danger" data-bs-toggle="tooltip" data-bs-placement="top" title="Delete"><i class="uil uil-trash"></i></a>
+                                                    </td>
+                                                </tr>
+                                                
+                                                
+                                            </tbody>
+                                        </table>
+
+
+                                        
+                                    </div>
+
+                                    <!-- Danger Header Modal -->
+                                    <div id="danger-header-modal" class="modal fade" tabindex="-1" role="dialog" aria-labelledby="danger-header-modalLabel" aria-hidden="true">
+                                        <div class="modal-dialog">
+                                            <div class="modal-content">
+                                                <div class="modal-header text-bg-danger border-0">
+                                                    <h4 class="modal-title" id="danger-header-modalLabel">ยืนยันลบออเดอร์</h4>
+                                                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+                                                </div>
+                                                <div class="modal-footer">
+                                                    <button type="button" class="btn btn-light" data-bs-dismiss="modal">Close</button>
+                                                    <button type="button" class="btn btn-danger" data-bs-toggle="modal" data-bs-target="#success-alert-modal">ยืนยัน</button>
+                                                </div>
+                                            </div><!-- /.modal-content -->
+                                        </div><!-- /.modal-dialog -->
+                                    </div><!-- /.modal -->
+                                    <!-- Success Alert Modal -->
+                                    <div id="success-alert-modal" class="modal fade" tabindex="-1" role="dialog" aria-hidden="true">
+                                        <div class="modal-dialog modal-sm">
+                                            <div class="modal-content modal-filled bg-success">
+                                                <div class="modal-body p-4">
+                                                    <div class="text-center">
+                                                        <i class="ri-check-line h1"></i>
+                                                        <h4 class="mt-2">สำเร็จ!</h4>
+                                                        <button type="button" class="btn btn-light my-2" data-bs-dismiss="modal">ปิด</button>
+                                                    </div>
+                                                </div>
+                                            </div><!-- /.modal-content -->
+                                        </div><!-- /.modal-dialog -->
+                                    </div><!-- /.modal -->
+
+                                    <div class="modal fade" id="pdfModal" tabindex="-1" aria-labelledby="pdfModalLabel" aria-hidden="true">
+                                        <div class="modal-dialog modal-xl">
+                                            <!-- modal-xl = ใหญ่ -->
+                                            <div class="modal-content">
+                                                <div class="modal-header">
+                                                    <h5 class="modal-title" id="pdfModalLabel">Preview PDF</h5>
+                                                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="ปิด"></button>
+                                                </div>
+                                                <div class="modal-body" style="height:80vh;">
+                                                    <iframe src="/pdf/uniway-Reciept-ใบเสร็จ.pdf" width="100%" height="100%" frameborder="0"></iframe>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <div class="modal fade" id="pdfModal2" tabindex="-1" aria-labelledby="pdfModal2Label" aria-hidden="true">
+                                        <div class="modal-dialog modal-xl">
+                                            <!-- modal-xl = ใหญ่ -->
+                                            <div class="modal-content">
+                                                <div class="modal-header">
+                                                    <h5 class="modal-title" id="pdfModal2Label">Preview PDF</h5>
+                                                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="ปิด"></button>
+                                                </div>
+                                                <div class="modal-body" style="height:80vh;">
+                                                    <iframe src="/pdf/uniway-Reciept-เอกสารแนบ.pdf" width="100%" height="100%" frameborder="0"></iframe>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+
+
+                                </div> <!-- end card-body-->
+                            </div> <!-- end card-->
+                        </div> <!-- end col -->
+                    </div> <!-- end row -->
+                </div> <!-- container -->
+            </div> <!-- content -->
+            @Html.Partial("~/Views/Shared/footer.cshtml")
+
+        </div>
+
+        <!-- ============================================================== -->
+        <!-- End Page content -->
+        <!-- ============================================================== -->
+
+    </div>
+    <!-- END wrapper -->
+    @Html.Partial("~/Views/Shared/right-sidebar.cshtml")
+
+    @Html.Partial("~/Views/Shared/footer-scripts.cshtml")
+
+    <!-- Bootstrap Datepicker Plugin js -->
+    <script src="~/assets/vendor/bootstrap-datepicker/js/bootstrap-datepicker.min.js"></script>
+
+    <!-- Select2 js  -->
+    <script src="~/assets/vendor/select2/js/select2.min.js"></script>
+
+    <!-- Dropzone File Upload js -->
+    <script src="~/assets/vendor/dropzone/dropzone-min.js"></script>
+
+    <!-- init js -->
+    <script src="~/assets/js/ui/component.fileupload.js"></script>
+
+    <!-- Datatables js -->
+    <script src="~/assets/vendor/datatables.net/js/jquery.dataTables.min.js"></script>
+    <script src="~/assets/vendor/datatables.net-bs5/js/dataTables.bootstrap5.min.js"></script>
+    <script src="~/assets/vendor/datatables.net-responsive/js/dataTables.responsive.min.js"></script>
+    <script src="~/assets/vendor/datatables.net-responsive-bs5/js/responsive.bootstrap5.min.js"></script>
+    <script src="~/assets/vendor/datatables.net-fixedcolumns-bs5/js/fixedColumns.bootstrap5.min.js"></script>
+    <script src="~/assets/vendor/datatables.net-fixedheader/js/dataTables.fixedHeader.min.js"></script>
+    <script src="~/assets/vendor/datatables.net-buttons/js/dataTables.buttons.min.js"></script>
+    <script src="~/assets/vendor/datatables.net-buttons-bs5/js/buttons.bootstrap5.min.js"></script>
+    <script src="~/assets/vendor/datatables.net-buttons/js/buttons.html5.min.js"></script>
+    <script src="~/assets/vendor/datatables.net-buttons/js/buttons.flash.min.js"></script>
+    <script src="~/assets/vendor/datatables.net-buttons/js/buttons.print.min.js"></script>
+    <script src="~/assets/vendor/datatables.net-keytable/js/dataTables.keyTable.min.js"></script>
+    <script src="~/assets/vendor/datatables.net-select/js/dataTables.select.min.js"></script>
+
+
+
+    <!-- Daterangepicker Plugin js -->
+    <script src="~/assets/vendor/daterangepicker/moment.min.js"></script>
+    <script src="~/assets/vendor/daterangepicker/daterangepicker.js"></script>
+
+    <!-- Bootstrap Timepicker Plugin js -->
+    <script src="~/assets/vendor/bootstrap-timepicker/js/bootstrap-timepicker.min.js"></script>
+
+    <!-- Input Mask Plugin js -->
+    <script src="~/assets/vendor/jquery-mask-plugin/jquery.mask.min.js"></script>
+
+    <!-- Bootstrap Touchspin Plugin js -->
+    <script src="~/assets/vendor/bootstrap-touchspin/jquery.bootstrap-touchspin.min.js"></script>
+
+    <!-- Bootstrap Maxlength Plugin js -->
+    <script src="~/assets/vendor/bootstrap-maxlength/bootstrap-maxlength.min.js"></script>
+
+    <!-- Typehead Plugin js -->
+    <script src="~/assets/vendor/handlebars/handlebars.min.js"></script>
+    <script src="~/assets/vendor/typeahead.js/typeahead.bundle.min.js"></script>
+
+    <!-- Flatpickr Timepicker Plugin js -->
+    <script src="~/assets/vendor/flatpickr/flatpickr.min.js"></script>
+
+    <!-- Typehead Demo js -->
+    <script src="~/assets/js/pages/demo.typehead.js"></script>
+
+    <!-- Timepicker Demo js -->
+    <script src="~/assets/js/pages/demo.timepicker.js"></script>
+
+    <!-- Datatable Demo Aapp js -->
+    <script src="~/assets/js/pages/demo.datatable-init.js"></script>
+
+    <!-- App js -->
+    <script src="~/assets/js/app.min.js"></script>
+    <!-- Daterangepicker js -->
+
+    <script>
+        function toggleAdvDiv() {
+          document.getElementById("advSearchDiv").classList.toggle("d-none");
+        }
+    </script>
+
+</body>
+
+</html>

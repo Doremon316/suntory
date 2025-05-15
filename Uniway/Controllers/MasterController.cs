@@ -1,0 +1,73 @@
+﻿using Microsoft.AspNetCore.Mvc;
+
+namespace Hyper.Controllers
+{
+    public class MasterController : Controller
+    {
+        public IActionResult Products()
+        {
+            return View();
+        }
+
+        [Route("Master/Products-Details")]
+        public IActionResult Products_Details()
+        {
+            return View();
+        }  
+        public IActionResult Orders()
+        {
+            return View();
+        }    
+        public IActionResult Customers()
+        {
+            return View();
+        }
+
+        public IActionResult User()
+        {
+            return View();
+        }
+
+        public IActionResult Driver()
+        {
+            return View();
+        }
+
+        public IActionResult Cars()
+        {
+            return View();
+        }
+
+        public IActionResult Yard()
+        {
+            return View();
+        }
+
+        public IActionResult Unit()
+        {
+            return View();
+        }
+
+        public IActionResult Checkout()
+        {
+            return View();
+        }  
+
+        public IActionResult Sellers()
+        {
+            return View();
+        }
+
+        [Route("Master/Order-Details")]
+        public IActionResult Order_Details()
+        {
+            return View();
+        }
+        [Route("Master/Shopping-Cart")]
+        public IActionResult Shopping_Cart()
+        {
+            return View();
+        }
+
+    }
+}

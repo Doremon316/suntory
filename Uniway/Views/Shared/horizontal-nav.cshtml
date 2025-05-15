@@ -1,0 +1,266 @@
+﻿<!-- ========== Horizontal Menu Start ========== -->
+<div class="topnav">
+    <div class="container-fluid">
+        <nav class="navbar navbar-expand-lg">
+            <div class="collapse navbar-collapse" id="topnav-menu-content">
+                <ul class="navbar-nav">
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle arrow-none" href="#" id="topnav-dashboards" role="button" data-bs-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                            <i class="uil-dashboard"></i>Dashboards <div class="arrow-down"></div>
+                        </a>
+                        <div class="dropdown-menu" aria-labelledby="topnav-dashboards">
+                            <a href="@Url.Action("Analytics", "Dashboards")" class="dropdown-item">Analytics</a>
+                            <a href="@Url.Action("Index", "Dashboards")" class="dropdown-item">Master</a>
+                            <a href="@Url.Action("Projects", "Dashboards")" class="dropdown-item">Projects</a>
+                            <a href="@Url.Action("CRM", "Dashboards")" class="dropdown-item">CRM</a>
+                            <a href="@Url.Action("E-Wallet", "Dashboards")" class="dropdown-item">E-Wallet</a>
+                        </div>
+                    </li>
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle arrow-none" href="#" id="topnav-apps" role="button" data-bs-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                            <i class="uil-apps"></i>Apps <div class="arrow-down"></div>
+                        </a>
+                        <div class="dropdown-menu" aria-labelledby="topnav-apps">
+                            <a href="@Url.Action("Index", "Calendar")" class="dropdown-item">Calendar</a>
+                            <a href="@Url.Action("Index", "Chat")" class="dropdown-item">Chat</a>
+                            <div class="dropdown">
+                                <a class="dropdown-item dropdown-toggle arrow-none" href="#" id="topnav-crm" role="button" data-bs-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                                    CRM <div class="arrow-down"></div>
+                                </a>
+                                <div class="dropdown-menu" aria-labelledby="topnav-crm">
+                                    <a href="@Url.Action("Projects", "CRM")" class="dropdown-item">Project</a>
+                                    <a href="@Url.Action("Orders-List", "CRM")" class="dropdown-item">Orders List</a>
+                                    <a href="@Url.Action("Clients", "CRM")" class="dropdown-item">Clients</a>
+                                    <a href="@Url.Action("Management", "CRM")" class="dropdown-item">Management</a>
+                                </div>
+                            </div>
+                            <div class="dropdown">
+                                <a class="dropdown-item dropdown-toggle arrow-none" href="#" id="topnav-Master" role="button" data-bs-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                                    Master <div class="arrow-down"></div>
+                                </a>
+                                <div class="dropdown-menu" aria-labelledby="topnav-Master">
+                                    <a href="@Url.Action("Products", "Master")" class="dropdown-item">Products</a>
+                                    <a href="@Url.Action("Products-Details", "Master")" class="dropdown-item">Products Details</a>
+                                    <a href="@Url.Action("Orders", "Master")" class="dropdown-item">Orders</a>
+                                    <a href="@Url.Action("Order-Details", "Master")" class="dropdown-item">Order Details</a>
+                                    <a href="@Url.Action("Customers", "Master")" class="dropdown-item">Customers</a>
+                                    <a href="@Url.Action("Shopping-Cart", "Master")" class="dropdown-item">Shopping Cart</a>
+                                    <a href="@Url.Action("Checkout", "Master")" class="dropdown-item">Checkout</a>
+                                    <a href="@Url.Action("Sellers", "Master")" class="dropdown-item">Sellers</a>
+                                </div>
+                            </div>
+                            <div class="dropdown">
+                                <a class="dropdown-item dropdown-toggle arrow-none" href="#" id="topnav-email" role="button" data-bs-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                                    Email <div class="arrow-down"></div>
+                                </a>
+                                <div class="dropdown-menu" aria-labelledby="topnav-email">
+                                    <a href="@Url.Action("Inbox", "Email")" class="dropdown-item">Inbox</a>
+                                    <a href="@Url.Action("Read-Email", "Email")" class="dropdown-item">Read Email</a>
+                                </div>
+                            </div>
+                            <div class="dropdown">
+                                <a class="dropdown-item dropdown-toggle arrow-none" href="#" id="topnav-project" role="button" data-bs-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                                    Projects <div class="arrow-down"></div>
+                                </a>
+                                <div class="dropdown-menu" aria-labelledby="topnav-project">
+                                    <a href="@Url.Action("List", "Projects")" class="dropdown-item">List</a>
+                                    <a href="@Url.Action("Details", "Projects")" class="dropdown-item">Details</a>
+                                    <a href="@Url.Action("Gantt", "Projects")" class="dropdown-item">Gantt</a>
+                                    <a href="@Url.Action("Create-Project", "Projects")" class="dropdown-item">Create Project</a>
+                                </div>
+                            </div>
+                            <a href="@Url.Action("Index", "SocialFeed")" class="dropdown-item">Social Feed</a>
+                            <div class="dropdown">
+                                <a class="dropdown-item dropdown-toggle arrow-none" href="#" id="topnav-tasks" role="button" data-bs-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                                    Tasks <div class="arrow-down"></div>
+                                </a>
+                                <div class="dropdown-menu" aria-labelledby="topnav-tasks">
+                                    <a href="@Url.Action("List", "Tasks")" class="dropdown-item">List</a>
+                                    <a href="@Url.Action("Details", "Tasks")" class="dropdown-item">Details</a>
+                                    <a href="@Url.Action("Kanban-Board", "Tasks")" class="dropdown-item">Kanban Board</a>
+                                </div>
+                            </div>
+                            <a href="@Url.Action("Index", "FileManager")" class="dropdown-item">File Manager</a>
+                        </div>
+                    </li>
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle arrow-none" href="#" id="topnav-pages" role="button" data-bs-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                            <i class="uil-copy-alt"></i>Pages <div class="arrow-down"></div>
+                        </a>
+                        <div class="dropdown-menu" aria-labelledby="topnav-pages">
+                            <div class="dropdown">
+                                <a class="dropdown-item dropdown-toggle arrow-none" href="#" id="topnav-auth" role="button" data-bs-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                                    Authenitication <div class="arrow-down"></div>
+                                </a>
+                                <div class="dropdown-menu" aria-labelledby="topnav-auth">
+                                    <a href="@Url.Action("Login", "Authentication")" class="dropdown-item">Login</a>
+                                    <a href="@Url.Action("Login-2", "Authentication")" class="dropdown-item">Login 2</a>
+                                    <a href="@Url.Action("Register", "Authentication")" class="dropdown-item">Register</a>
+                                    <a href="@Url.Action("Register-2", "Authentication")" class="dropdown-item">Register 2</a>
+                                    <a href="@Url.Action("Logout", "Authentication")" class="dropdown-item">Logout</a>
+                                    <a href="@Url.Action("Logout-2", "Authentication")" class="dropdown-item">Logout 2</a>
+                                    <a href="@Url.Action("Recover-Password", "Authentication")" class="dropdown-item">Recover Password</a>
+                                    <a href="@Url.Action("Recover-Password-2", "Authentication")" class="dropdown-item">Recover Password 2</a>
+                                    <a href="@Url.Action("Lock-Screen", "Authentication")" class="dropdown-item">Lock Screen</a>
+                                    <a href="@Url.Action("Lock-Screen-2", "Authentication")" class="dropdown-item">Lock Screen 2</a>
+                                    <a href="@Url.Action("Confirm-Mail", "Authentication")" class="dropdown-item">Confirm Mail</a>
+                                    <a href="@Url.Action("Confirm-Mail-2", "Authentication")" class="dropdown-item">Confirm Mail 2</a>
+                                </div>
+                            </div>
+                            <div class="dropdown">
+                                <a class="dropdown-item dropdown-toggle arrow-none" href="#" id="topnav-error" role="button" data-bs-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                                    Error <div class="arrow-down"></div>
+                                </a>
+                                <div class="dropdown-menu" aria-labelledby="topnav-error">
+                                    <a href="@Url.Action("Error-404", "Error")" class="dropdown-item">Error 404</a>
+                                    <a href="@Url.Action("Error-404-alt", "Error")" class="dropdown-item">Error 404-alt</a>
+                                    <a href="@Url.Action("Error-500", "Error")" class="dropdown-item">Error 500</a>
+                                </div>
+                            </div>
+                            <a href="@Url.Action("Index", "StarterPage")" class="dropdown-item">Starter Page</a>
+                            <a href="@Url.Action("Index", "WithPreloader")" class="dropdown-item">With Preloader</a>
+                            <a href="@Url.Action("Index", "Profile")" class="dropdown-item">Profile</a>
+                            <a href="@Url.Action("Index", "Profile2")" class="dropdown-item">Profile 2</a>
+                            <a href="@Url.Action("Index", "Invoice")" class="dropdown-item">Invoice</a>
+                            <a href="@Url.Action("Index", "FAQ")" class="dropdown-item">FAQ</a>
+                            <a href="@Url.Action("Index", "Pricing")" class="dropdown-item">Pricing</a>
+                            <a href="@Url.Action("Index", "Maintenance")" class="dropdown-item">Maintenance</a>
+                            <a href="@Url.Action("Index", "Timeline")" class="dropdown-item">Timeline</a>
+                            <a href="@Url.Action("Index", "Landing")" class="dropdown-item">Landing</a>
+                        </div>
+                    </li>
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle arrow-none" href="#" id="topnav-components" role="button" data-bs-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                            <i class="uil-package"></i>Components <div class="arrow-down"></div>
+                        </a>
+                        <div class="dropdown-menu" aria-labelledby="topnav-components">
+                            <a href="@Url.Action("Index", "Widgets")" class="dropdown-item">Widgets</a>
+                            <div class="dropdown">
+                                <a class="dropdown-item dropdown-toggle arrow-none" href="#" id="topnav-ui-kit" role="button" data-bs-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                                    Base UI 1 <div class="arrow-down"></div>
+                                </a>
+                                <div class="dropdown-menu" aria-labelledby="topnav-ui-kit">
+                                    <a href="@Url.Action("Accordions-Collapse", "BaseUI")" class="dropdown-item">Accordions</a>
+                                    <a href="@Url.Action("Alerts", "BaseUI")" class="dropdown-item">Alerts</a>
+                                    <a href="@Url.Action("Avatars", "BaseUI")" class="dropdown-item">Avatars</a>
+                                    <a href="@Url.Action("Badges", "BaseUI")" class="dropdown-item">Badges</a>
+                                    <a href="@Url.Action("Breadcrumb", "BaseUI")" class="dropdown-item">Breadcrumb</a>
+                                    <a href="@Url.Action("Buttons", "BaseUI")" class="dropdown-item">Buttons</a>
+                                    <a href="@Url.Action("Cards", "BaseUI")" class="dropdown-item">Cards</a>
+                                    <a href="@Url.Action("Carousel", "BaseUI")" class="dropdown-item">Carousel</a>
+                                    <a href="@Url.Action("Dropdowns", "BaseUI")" class="dropdown-item">Dropdowns</a>
+                                    <a href="@Url.Action("Embed-video", "BaseUI")" class="dropdown-item">Embed Video</a>
+                                    <a href="@Url.Action("Grid", "BaseUI")" class="dropdown-item">Grid</a>
+                                    <a href="@Url.Action("List-Group", "BaseUI")" class="dropdown-item">List Group</a>
+                                </div>
+                            </div>
+                            <div class="dropdown">
+                                <a class="dropdown-item dropdown-toggle arrow-none" href="#" id="topnav-ui-kit2" role="button" data-bs-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                                    Base UI 2 <div class="arrow-down"></div>
+                                </a>
+                                <div class="dropdown-menu" aria-labelledby="topnav-ui-kit2">
+                                    <a href="@Url.Action("Modals", "BaseUI")" class="dropdown-item">Modals</a>
+                                    <a href="@Url.Action("Notifications", "BaseUI")" class="dropdown-item">Notifications</a>
+                                    <a href="@Url.Action("Offcanvas", "BaseUI")" class="dropdown-item">Offcanvas</a>
+                                    <a href="@Url.Action("Placeholders", "BaseUI")" class="dropdown-item">Placeholders</a>
+                                    <a href="@Url.Action("Pagination", "BaseUI")" class="dropdown-item">Pagination</a>
+                                    <a href="@Url.Action("Popovers", "BaseUI")" class="dropdown-item">Popovers</a>
+                                    <a href="@Url.Action("Progress", "BaseUI")" class="dropdown-item">Progress</a>
+                                    <a href="@Url.Action("Ribbons", "BaseUI")" class="dropdown-item">Ribbons</a>
+                                    <a href="@Url.Action("Spinners", "BaseUI")" class="dropdown-item">Spinners</a>
+                                    <a href="@Url.Action("Tabs", "BaseUI")" class="dropdown-item">Tabs</a>
+                                    <a href="@Url.Action("Tooltips", "BaseUI")" class="dropdown-item">Tooltips</a>
+                                    <a href="@Url.Action("Links", "BaseUI")" class="dropdown-item">Links</a>
+                                    <a href="@Url.Action("Typography", "BaseUI")" class="dropdown-item">Typography</a>
+                                    <a href="@Url.Action("Utilities", "BaseUI")" class="dropdown-item">Utilities</a>
+                                </div>
+                            </div>
+                            <div class="dropdown">
+                                <a class="dropdown-item dropdown-toggle arrow-none" href="#" id="topnav-extended-ui" role="button" data-bs-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                                    Extended UI <div class="arrow-down"></div>
+                                </a>
+                                <div class="dropdown-menu" aria-labelledby="topnav-extended-ui">
+                                    <a href="@Url.Action("Dragula", "ExtendedUI")" class="dropdown-item">Dragula</a>
+                                    <a href="@Url.Action("Range-Slider", "ExtendedUI")" class="dropdown-item">Range Slider</a>
+                                    <a href="@Url.Action("Ratings", "ExtendedUI")" class="dropdown-item">Ratings</a>
+                                    <a href="@Url.Action("Scrollbar", "ExtendedUI")" class="dropdown-item">Scrollbar</a>
+                                    <a href="@Url.Action("Scrollspy", "ExtendedUI")" class="dropdown-item">Scrollspy</a>
+                                    <a href="@Url.Action("Treeview", "ExtendedUI")" class="dropdown-item">Treeview</a>
+                                </div>
+                            </div>
+                            <div class="dropdown">
+                                <a class="dropdown-item dropdown-toggle arrow-none" href="#" id="topnav-forms" role="button" data-bs-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                                    Forms <div class="arrow-down"></div>
+                                </a>
+                                <div class="dropdown-menu" aria-labelledby="topnav-forms">
+                                    <a href="@Url.Action("Basic-Elements", "Forms")" class="dropdown-item">Basic Elements</a>
+                                    <a href="@Url.Action("Form-Advanced", "Forms")" class="dropdown-item">Form Advanced</a>
+                                    <a href="@Url.Action("Validation", "Forms")" class="dropdown-item">Validation</a>
+                                    <a href="@Url.Action("Wizard", "Forms")" class="dropdown-item">Wizard</a>
+                                    <a href="@Url.Action("File-Uploads", "Forms")" class="dropdown-item">File Uploads</a>
+                                    <a href="@Url.Action("Editors", "Forms")" class="dropdown-item">Editors</a>
+                                </div>
+                            </div>
+                            <div class="dropdown">
+                                <a class="dropdown-item dropdown-toggle arrow-none" href="#" id="topnav-charts" role="button" data-bs-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                                    Charts <div class="arrow-down"></div>
+                                </a>
+                                <div class="dropdown-menu" aria-labelledby="topnav-charts">
+                                    <a href="@Url.Action("Area", "ChartJS")" class="dropdown-item">Chartjs</a>
+                                    <a href="@Url.Action("Index", "Britecharts")" class="dropdown-item">Britecharts</a>
+                                    <a href="@Url.Action("Apex-Line", "ApexCharts")" class="dropdown-item">Apex Charts</a>
+                                    <a href="@Url.Action("Index", "Sparklines")" class="dropdown-item">Sparklines</a>
+                                </div>
+                            </div>
+                            <div class="dropdown">
+                                <a class="dropdown-item dropdown-toggle arrow-none" href="#" id="topnav-tables" role="button" data-bs-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                                    Tables <div class="arrow-down"></div>
+                                </a>
+                                <div class="dropdown-menu" aria-labelledby="topnav-tables">
+                                    <a href="@Url.Action("Basic-Tables", "Tables")" class="dropdown-item">Basic Tables</a>
+                                    <a href="@Url.Action("Data-Tables", "Tables")" class="dropdown-item">Data Tables</a>
+                                </div>
+                            </div>
+                            <div class="dropdown">
+                                <a class="dropdown-item dropdown-toggle arrow-none" href="#" id="topnav-icons" role="button" data-bs-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                                    Icons <div class="arrow-down"></div>
+                                </a>
+                                <div class="dropdown-menu" aria-labelledby="topnav-icons">
+                                    <a href="@Url.Action("Remix-Icons", "Icons")" class="dropdown-item">Remix Icons</a>
+                                    <a href="@Url.Action("Material-Design", "Icons")" class="dropdown-item">Material Design</a>
+                                    <a href="@Url.Action("Unicons", "Icons")" class="dropdown-item">Unicons</a>
+                                    <a href="@Url.Action("Lucide", "Icons")" class="dropdown-item">Lucide</a>
+                                </div>
+                            </div>
+                            <div class="dropdown">
+                                <a class="dropdown-item dropdown-toggle arrow-none" href="#" id="topnav-maps" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                                    Maps <div class="arrow-down"></div>
+                                </a>
+                                <div class="dropdown-menu" aria-labelledby="topnav-maps">
+                                    <a href="@Url.Action("Google-Maps", "Maps")" class="dropdown-item">Google Maps</a>
+                                    <a href="@Url.Action("Vector-Maps", "Maps")" class="dropdown-item">Vector Maps</a>
+                                </div>
+                            </div>
+                        </div>
+                    </li>
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle arrow-none" href="#" id="topnav-layouts" role="button" data-bs-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                            <i class="uil-window"></i>Layouts <div class="arrow-down"></div>
+                        </a>
+                        <div class="dropdown-menu" aria-labelledby="topnav-layouts">
+                            <a href="@Url.Action("Index", "Dashboards")" class="dropdown-item" target="_blank">Vertical</a>
+                            <a href="@Url.Action("Horizontal", "Layouts")" class="dropdown-item" target="_blank">Horizontal</a>
+                            <a href="@Url.Action("Detached", "Layouts")" class="dropdown-item" target="_blank">Detached</a>
+                            <a href="@Url.Action("Full-View", "Layouts")" class="dropdown-item" target="_blank">Full</a>
+                            <a href="@Url.Action("Fullscreen-View", "Layouts")" class="dropdown-item" target="_blank">Fullscreen</a>
+                            <a href="@Url.Action("Hover-Menu", "Layouts")" class="dropdown-item" target="_blank">Hover Menu</a>
+                            <a href="@Url.Action("Compact", "Layouts")" class="dropdown-item" target="_blank">Compact Menu</a>
+                            <a href="@Url.Action("Icon-View", "Layouts")" class="dropdown-item" target="_blank">Icon View</a>
+                        </div>
+                    </li>
+                </ul>
+            </div>
+        </nav>
+    </div>
+</div>
+<!-- ========== Horizontal Menu End ========== -->

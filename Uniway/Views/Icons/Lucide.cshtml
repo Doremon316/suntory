@@ -1,0 +1,76 @@
+﻿@{
+    ViewBag.Title = "Unicons";
+    ViewBag.subTitle = "Icons";
+    Layout = null;
+}
+
+@Html.Partial("~/Views/Shared/html.cshtml")
+
+<head>
+    @Html.Partial("~/Views/Shared/title-meta.cshtml")
+
+    @Html.Partial("~/Views/Shared/head-css.cshtml")
+</head>
+
+<body>
+    <!-- Begin page -->
+    <div class="wrapper">
+
+        @Html.Partial("~/Views/Shared/menu.cshtml")
+
+        <!-- ============================================================== -->
+        <!-- Start Page Content here -->
+        <!-- ============================================================== -->
+
+        <div class="content-page">
+            <div class="content">
+
+                <!-- Start Content-->
+                <div class="container-fluid">
+
+                    @Html.Partial("~/Views/Shared/page-title.cshtml")
+
+                    <div class="row">
+                        <div class="col-12">
+                            <div class="card">
+                                <div class="card-body">
+                                    <h4 class="header-title mb-2">
+                                        Lucide Icons
+                                        <a href="https://lucide.dev/" target="_blank" class="ms-2 d-inline-flex align-items-center">
+                                            <span class="badge bg-primary align-middle">Docs <i class="mdi mdi-link font-12"></i></span>
+                                        </a>
+                                    </h4>
+
+                                    <p class="card-title-desc mb-2">Use <code>&lt;i data-lucide="accessibility"&gt;&lt;/i&gt;</code></p>
+
+                                    <div class="row row-cols-lg-5 row-cols-md-3 row-cols-1 g-2 font-15 icons-list-demo" id="icons"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div> <!-- container -->
+
+            </div> <!-- content -->
+            @Html.Partial("~/Views/Shared/footer.cshtml")
+
+        </div>
+
+        <!-- ============================================================== -->
+        <!-- End Page content -->
+        <!-- ============================================================== -->
+
+    </div>
+    <!-- END wrapper -->
+    @Html.Partial("~/Views/Shared/right-sidebar.cshtml")
+
+    @Html.Partial("~/Views/Shared/footer-scripts.cshtml")
+
+    <!-- Lucide Icons Demo js -->
+    <script src="~/assets/js/pages/demo.lucideicons.js"></script>
+
+    <!-- App js -->
+    <script src="~/assets/js/app.min.js"></script>
+
+</body>
+
+</html>
