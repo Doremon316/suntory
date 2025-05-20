@@ -152,8 +152,12 @@
                                         </div>
                                         <div class="col-xl-4">
                                             <div class="text-xl-end mt-xl-0 mt-2">
-                                                <a href="/Invoice/Create" class="btn btn-success mb-2 me-2">สร้างใบกำกับภาษี</a>
-                                                <button type="button" class="btn btn-light mb-2">Export</button>
+                                                @* <a href="/Invoice/Create" class="btn btn-success mb-2 me-2">สร้างใบกำกับภาษี</a> *@
+                                               
+                                                <a href=" @Url.Action("Create", "Invoice")" target="_blank" class="btn btn-success mb-2 me-2">
+                                                    <i class=""></i> สร้างใบกำกับภาษี
+                                                </a>
+
                                             </div>
                                         </div><!-- end col-->
                                     </div>

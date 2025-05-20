@@ -1,5 +1,5 @@
 ﻿@{
-    ViewBag.Title = "Report 001";
+    ViewBag.Title = "สรุปยอดคำสั่งซื้อรายเดือน";
     ViewBag.subTitle = "Report";
     Layout = null;
 }
@@ -65,77 +65,26 @@
                         <div class="col-12">
                             <div class="card">
                                 <div class="card-body">
-                                    <div class="row">
-                                        <div class="col-lg-6">
-                                            <form >
-                                                <div class="form-floating mb-3">
-                                                    <input class="form-control" id="floatingInput" placeholder="เลขที่ออเดอร์" />
-                                                    <label for="floatingInput">เลขที่ออเดอร์</label>
-                                                </div>
-                                            </form>
-                                        </div>
+                                    
+                                    <div class="row  mb-2">
                                         <div class="col-lg-6">
                                             <form>
-                                                <div class="form-floating mb-3">
-                                                    <select class="form-select" id="floatingSelect" aria-label="สถานะใบกำกับภาษี">
-                                                        <option selected>ทั้งหมด</option>
-                                                        <option value="2">เสร็จ</option>
-                                                        <option value="3">ยกเลิก</option>
+                                                <div class="form-floating position-relative" id="datepicker2">
+                                                    <select id="yearSelect" name="year" class="form-select">
+                                                        <option value="">-- เลือกปี --</option>
+                                                        <option value="2020">2020</option>
+                                                        <option value="2021">2021</option>
+                                                        <option value="2022">2022</option>
+                                                        <option value="2023">2023</option>
+                                                        <option selected value="2024">2024</option>
+                                                        <option value="2025">2025</option>
                                                     </select>
-                                                    <label for="floatingSelect">สถานะใบกำกับภาษี</label>
+                                                    <label for="yearSelect">ประจำปี</label>
                                                 </div>
                                             </form>
                                         </div>
                                     </div>
-                                    <div class="row d-none" id="advSearchDiv">
-                                        <div class="row">
-                                            <div class="col-lg-6">
-                                                <form>
-                                                    <div class="form-floating mb-3">
-                                                        <input class="form-control" id="floatingInput" placeholder="ลูกค้า" />
-                                                        <label for="floatingInput">เลขที่ใบกำกับภาษี</label>
-                                                    </div>
-                                                </form>
-                                            </div>
-                                            <div class="col-lg-6">
-                                                <div class="form-floating mb-3 position-relative" id="datepicker2">
-                                                    <input type="text" class="form-control" data-provide="datepicker" data-date-container="#datepicker2" data-date-format="d-M-yyyy" data-date-autoclose="true">
-                                                    <label for="floatingInput">วันที่ออกใบกำกับภาษี</label>
-                                                </div>
-                                            </div>
 
-                                        </div>
-                                        <div class="row">
-                                            <div class="col-lg-6">
-                                                <form>
-                                                    <div class="form-floating mb-3">
-                                                        <input class="form-control" id="floatingInput" placeholder="ลูกค้า" />
-                                                        <label for="floatingInput">ลูกค้า</label>
-                                                    </div>
-                                                </form>
-                                            </div>
-                                            <div class="col-lg-6">
-                                                <form>
-                                                    <div class="form-floating mb-3">
-                                                        <input class="form-control" id="floatingInput" placeholder="เบอร์บุ้คกิ้ง" />
-                                                        <label for="floatingInput">เบอร์บุ้คกิ้ง</label>
-                                                    </div>
-                                                </form>
-                                            </div>
-                                        </div>
-                                        <div class="row">
-                                            <div class="row">
-                                                <div class="col-lg-6">
-                                                    <form>
-                                                        <div class="form-floating mb-3">
-                                                            <input class="form-control" id="floatingInput" placeholder="เบอร์ตู้" />
-                                                            <label for="floatingInput">เบอร์ตู้</label>
-                                                        </div>
-                                                    </form>
-                                                </div>
-                                            </div>
-                                        </div>
-                                    </div>
                                     <div class="row mb-2">
                                         <div class="col-xl-8">
                                             <form class="row gy-2 gx-2 align-items-center justify-content-xl-start justify-content-between">
@@ -144,140 +93,151 @@
                                                 </div>
                                                 <div class="col-auto">
                                                     <div class="form-check form-switch">
-                                                        <input type="checkbox" class="form-check-input" id="advSearchSwitch" onchange="toggleAdvDiv()">
-                                                        <label class="form-check-label" for="advSearchSwitch">ค้นหาขั้นสูง</label>
+                                                        <button type="button" class="btn btn-primary mb-2 me-2"><i class="mdi mdi-magnify me-1"></i> Print</button>
                                                     </div>
                                                 </div>
                                             </form>
                                         </div>
-                                        <div class="col-xl-4">
-                                            <div class="text-xl-end mt-xl-0 mt-2">
-                                                <a href="/Invoice/Create" class="btn btn-success mb-2 me-2">สร้างใบกำกับภาษี</a>
-                                                <button type="button" class="btn btn-light mb-2">Export</button>
-                                            </div>
-                                        </div><!-- end col-->
                                     </div>
-
                                     <div class="tab-pane show active" id="basic-datatable-preview">
-                                        <table id="basic-datatable" class="table dt-responsive nowrap w-100">
+                                        <table id="" class="table table-bordered table-centered mb-0">
                                             <thead class="table-light">
                                                 <tr>
-                                                    <th>เลขที่ใบกำกับภาษี</th>
-                                                    <th>วันที่ใบกำกับภาษี</th>
-                                                    <th>ลูกค้า</th>
-                                                    <th>เลขที่ออเดอร์</th>
-                                                    <th>ยอดเงินสุทธิ</th>
-                                                    <th>เบอร์บุคกิ้ง</th>
-                                                    <th>เบอร์ตู้</th>
-                                                    <th>สถานะ</th>
-                                                    <th style="width: 125px;">Action</th>
+                                                    <th>ปี</th>
+                                                    <th>เดือน</th>
+                                                    <th>Order ทั้งหมด</th>
+                                                    <th>จำนวนตู้ทั้งหมด</th>
+                                                    <th>ค่าขนส่งรวม</th>
+                                                    <th>ค่าผ่านท่าและอื่นๆ</th>
+                                                    <th>รวมทั้งหมด</th>
                                                 </tr>
                                             </thead>
 
 
                                             <tbody>
                                                 <tr>
-                                                    <td><a href="" class="text-body fw-bold">INV-250503-00001</a> </td>
-                                                    <td>03/05/2025</td>
-                                                    <td>SWIRE</td>
-                                                    <td>550699</td>
-                                                    <td>20,000.00</td>
-                                                    <td>
-                                                        <p class="mb-0 txt-muted">#booking no1</p>
-                                                        <p class="mb-0 txt-muted">#booking no2</p>
-                                                    </td>
-                                                    <td>
-                                                        <p class="mb-0 txt-muted">GHGHG-000001</p>
-                                                        <p class="mb-0 txt-muted">GHGHG-000002</p>
-                                                    </td>
-                                                    <td>
-                                                        <h5 class="my-0"><span class="badge badge-success-lighten">เสร็จ</span></h5>
-                                                    </td>
-                                                    <td>
-                                                        <a href="javascript:void(0);" class="font-18 text-primary me-2" data-bs-toggle="modal" data-bs-target="#pdfModal" title="Print"><i class="uil uil-print"></i></a>
-                                                        <a href="javascript:void(0);" class="font-18 text-primary me-2" data-bs-toggle="modal" data-bs-target="#pdfModal2" title="Print"><i class="uil uil-print"></i></a>
-                                                        <a href="@Url.Action("", "")" class="font-18 text-primary me-2" data-bs-toggle="tooltip" data-bs-placement="top" title="Edit"><i class="uil uil-pen"></i></a>
-                                                        <a href="javascript:void(0);" class="font-18 text-danger" data-bs-toggle="tooltip" data-bs-placement="top" title="Delete"><i class="uil uil-trash"></i></a>
-                                                    </td>
+                                                    <td>2024</td>
+                                                    <td>01</td>
+                                                    <td>1,000</td>
+                                                    <td>30,000</td>
+                                                    <td>10,000,000.00</td>
+                                                    <td>2,000,000.00</td>
+                                                    <td>12,000,000.00</td>
                                                 </tr>
                                                 <tr>
-                                                    <td><a href="" class="text-body fw-bold">INV-250503-00002</a> </td>
-                                                    <td>03/05/2025</td>
-                                                    <td>SWIRE</td>
-                                                    <td>550699</td>
-                                                    <td>20,000.00</td>
-                                                    <td>
-                                                        <p class="mb-0 txt-muted">#booking no1</p>
-                                                        <p class="mb-0 txt-muted">#booking no2</p>
-                                                    </td>
-                                                    <td>
-                                                        <p class="mb-0 txt-muted">GHGHG-000001</p>
-                                                        <p class="mb-0 txt-muted">GHGHG-000002</p>
-                                                    </td>
-                                                    <td>
-                                                        <h5 class="my-0"><span class="badge badge-success-lighten">เสร็จ</span></h5>
-                                                    </td>
-                                                    <td>
-                                                        <a href="javascript:void(0);" class="font-18 text-primary me-2" data-bs-toggle="modal" data-bs-target="#pdfModal" title="Print"><i class="uil uil-print"></i></a>
-                                                        <a href="javascript:void(0);" class="font-18 text-primary me-2" data-bs-toggle="modal" data-bs-target="#pdfModal2" title="Print"><i class="uil uil-print"></i></a>
-                                                        <a href="@Url.Action("", "")" class="font-18 text-primary me-2" data-bs-toggle="tooltip" data-bs-placement="top" title="Edit"><i class="uil uil-pen"></i></a>
-                                                        <a href="javascript:void(0);" class="font-18 text-danger" data-bs-toggle="tooltip" data-bs-placement="top" title="Delete"><i class="uil uil-trash"></i></a>
-                                                    </td>
+                                                    <td>2024</td>
+                                                    <td>02</td>
+                                                    <td>1,000</td>
+                                                    <td>30,000</td>
+                                                    <td>10,000,000.00</td>
+                                                    <td>2,000,000.00</td>
+                                                    <td>12,000,000.00</td>
                                                 </tr>
                                                 <tr>
-                                                    <td><a href="" class="text-body fw-bold">INV-250503-00003</a> </td>
-                                                    <td>03/05/2025</td>
-                                                    <td>SWIRE</td>
-                                                    <td>550699</td>
-                                                    <td>20,000.00</td>
-                                                    <td>
-                                                        <p class="mb-0 txt-muted">#booking no1</p>
-                                                        <p class="mb-0 txt-muted">#booking no2</p>
-                                                    </td>
-                                                    <td>
-                                                        <p class="mb-0 txt-muted">GHGHG-000001</p>
-                                                        <p class="mb-0 txt-muted">GHGHG-000002</p>
-                                                    </td>
-                                                    <td>
-                                                        <h5 class="my-0"><span class="badge badge-success-lighten">เสร็จ</span></h5>
-                                                    </td>
-                                                    <td>
-                                                        <a href="javascript:void(0);" class="font-18 text-primary me-2" data-bs-toggle="modal" data-bs-target="#pdfModal" title="Print"><i class="uil uil-print"></i></a>
-                                                        <a href="javascript:void(0);" class="font-18 text-primary me-2" data-bs-toggle="modal" data-bs-target="#pdfModal2" title="Print"><i class="uil uil-print"></i></a>
-                                                        <a href="@Url.Action("", "")" class="font-18 text-primary me-2" data-bs-toggle="tooltip" data-bs-placement="top" title="Edit"><i class="uil uil-pen"></i></a>
-                                                        <a href="javascript:void(0);" class="font-18 text-danger" data-bs-toggle="tooltip" data-bs-placement="top" title="Delete"><i class="uil uil-trash"></i></a>
-                                                    </td>
+                                                    <td>2024</td>
+                                                    <td>03</td>
+                                                    <td>1,000</td>
+                                                    <td>30,000</td>
+                                                    <td>10,000,000.00</td>
+                                                    <td>2,000,000.00</td>
+                                                    <td>12,000,000.00</td>
                                                 </tr>
                                                 <tr>
-                                                    <td><a href="" class="text-body fw-bold">INV-250503-00004</a> </td>
-                                                    <td>03/05/2025</td>
-                                                    <td>SWIRE</td>
-                                                    <td>550699</td>
-                                                    <td>20,000.00</td>
-                                                    <td>
-                                                        <p class="mb-0 txt-muted">#booking no1</p>
-                                                        <p class="mb-0 txt-muted">#booking no2</p>
-                                                    </td>
-                                                    <td>
-                                                        <p class="mb-0 txt-muted">GHGHG-000001</p>
-                                                        <p class="mb-0 txt-muted">GHGHG-000002</p>
-                                                    </td>
-                                                    <td>
-                                                        <h5 class="my-0"><span class="badge badge-danger-lighten">ยกเลิก</span></h5>
-                                                    </td>
-                                                    <td>
-                                                        <a href="javascript:void(0);" class="font-18 text-primary me-2" data-bs-toggle="modal" data-bs-target="#pdfModal" title="Print"><i class="uil uil-print"></i></a>
-                                                        <a href="javascript:void(0);" class="font-18 text-primary me-2" data-bs-toggle="modal" data-bs-target="#pdfModal2" title="Print"><i class="uil uil-print"></i></a>
-                                                        <a href="@Url.Action("", "")" class="font-18 text-primary me-2" data-bs-toggle="tooltip" data-bs-placement="top" title="Edit"><i class="uil uil-pen"></i></a>
-                                                        <a href="javascript:void(0);" class="font-18 text-danger" data-bs-toggle="tooltip" data-bs-placement="top" title="Delete"><i class="uil uil-trash"></i></a>
-                                                    </td>
+                                                    <td>2024</td>
+                                                    <td>04</td>
+                                                    <td>1,000</td>
+                                                    <td>30,000</td>
+                                                    <td>10,000,000.00</td>
+                                                    <td>2,000,000.00</td>
+                                                    <td>12,000,000.00</td>
                                                 </tr>
-                                                
+                                                <tr>
+                                                    <td>2024</td>
+                                                    <td>05</td>
+                                                    <td>1,000</td>
+                                                    <td>30,000</td>
+                                                    <td>10,000,000.00</td>
+                                                    <td>2,000,000.00</td>
+                                                    <td>12,000,000.00</td>
+                                                </tr>
+                                                <tr>
+                                                    <td>2024</td>
+                                                    <td>06</td>
+                                                    <td>1,000</td>
+                                                    <td>30,000</td>
+                                                    <td>10,000,000.00</td>
+                                                    <td>2,000,000.00</td>
+                                                    <td>12,000,000.00</td>
+                                                </tr>
+                                                <tr>
+                                                    <td>2024</td>
+                                                    <td>07</td>
+                                                    <td>1,000</td>
+                                                    <td>30,000</td>
+                                                    <td>10,000,000.00</td>
+                                                    <td>2,000,000.00</td>
+                                                    <td>12,000,000.00</td>
+                                                </tr>
+                                                <tr>
+                                                    <td>2024</td>
+                                                    <td>08</td>
+                                                    <td>1,000</td>
+                                                    <td>30,000</td>
+                                                    <td>10,000,000.00</td>
+                                                    <td>2,000,000.00</td>
+                                                    <td>12,000,000.00</td>
+                                                </tr>
+                                                <tr>
+                                                    <td>2024</td>
+                                                    <td>09</td>
+                                                    <td>1,000</td>
+                                                    <td>30,000</td>
+                                                    <td>10,000,000.00</td>
+                                                    <td>2,000,000.00</td>
+                                                    <td>12,000,000.00</td>
+                                                </tr>
+                                                  <tr>
+                                                    <td>2024</td>
+                                                    <td>10</td>
+                                                    <td>1,000</td>
+                                                    <td>30,000</td>
+                                                    <td>10,000,000.00</td>
+                                                    <td>2,000,000.00</td>
+                                                    <td>12,000,000.00</td>
+                                                </tr>
+                                                  <tr>
+                                                    <td>2024</td>
+                                                    <td>11</td>
+                                                    <td>1,000</td>
+                                                    <td>30,000</td>
+                                                    <td>10,000,000.00</td>
+                                                    <td>2,000,000.00</td>
+                                                    <td>12,000,000.00</td>
+                                                </tr>
+                                                <tr>
+                                                    <td>2024</td>
+                                                    <td>12</td>
+                                                    <td>1,000</td>
+                                                    <td>30,000</td>
+                                                    <td>10,000,000.00</td>
+                                                    <td>2,000,000.00</td>
+                                                    <td>12,000,000.00</td>
+                                                </tr>
+                                                <tr class="">
+                                                    <td></td>
+                                                    <td><b>ยอดรวม</b></td>
+                                                    <td><b>12,000</b></td>
+                                                    <td><b>360,000</b></td>
+                                                    <td><b>120,000,000.00</b></td>
+                                                    <td><b>24,000,000.00</b></td>
+                                                    <td><b>144,000,000.00</b></td>
+                                                </tr>
+
                                             </tbody>
                                         </table>
 
 
-                                        
+
                                     </div>
 
                                     <!-- Danger Header Modal -->

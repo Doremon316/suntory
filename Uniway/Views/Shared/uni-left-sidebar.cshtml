@@ -2,9 +2,9 @@
 <div class="leftside-menu">
 
     <!-- Brand Logo Light -->
-    <a href="@Url.Action("Index", "Dashboards")" class="logo logo-light">
+    <a href="@Url.Action("Index", "Uniboards")" class="logo logo-light">
         <span class="logo-lg">
-            <img src="~/assets/images/logo.png" alt="logo">
+            <img src="~/assets/images/logo-sm.png" alt="logo">
         </span>
         <span class="logo-sm">
             <img src="~/assets/images/logo-sm.png" alt="small logo">
@@ -12,9 +12,9 @@
     </a>
 
     <!-- Brand Logo Dark -->
-    <a href="@Url.Action("Index", "Dashboards")" class="logo logo-dark">
+    <a href="@Url.Action("Index", "Uniboards")" class="logo logo-dark">
         <span class="logo-lg">
-            <img src="~/assets/images/logo-dark.png" alt="dark logo">
+            <img src="~/assets/images/logo-dark-sm.png" alt="dark logo">
         </span>
         <span class="logo-sm">
             <img src="~/assets/images/logo-dark-sm.png" alt="small logo">
@@ -50,7 +50,7 @@
 
             <li class="side-nav-item">
                 <a data-bs-toggle="collapse" href="#sidebarOrder" aria-expanded="false" aria-controls="sidebarOrder" class="side-nav-link">
-                    <i class="uil-store"></i>
+                    <i class="uil-plus"></i>
                     <span> ออเดอร์ </span>
                     <span class="menu-arrow"></span>
                 </a>
@@ -68,7 +68,7 @@
             </li>
             <li class="side-nav-item">
                 <a data-bs-toggle="collapse" href="#sidebarJob" aria-expanded="false" aria-controls="sidebarJob" class="side-nav-link">
-                    <i class="uil-store"></i>
+                    <i class="uil-truck"></i>
                     <span> ใบสั่งงาน </span>
                     <span class="menu-arrow"></span>
                 </a>
@@ -91,7 +91,7 @@
 
             <li class="side-nav-item">
                 <a data-bs-toggle="collapse" href="#sidebarInv" aria-expanded="false" aria-controls="sidebarInv" class="side-nav-link">
-                    <i class="uil-store"></i>
+                    <i class="uil-invoice"></i>
                     <span> ใบกำกับภาษี </span>
                     <span class="menu-arrow"></span>
                 </a>
@@ -108,7 +108,7 @@
             </li>
             <li class="side-nav-item">
                 <a data-bs-toggle="collapse" href="#sidebarBill" aria-expanded="false" aria-controls="sidebarBill" class="side-nav-link">
-                    <i class="uil-store"></i>
+                    <i class="uil-invoice"></i>
                     <span> ใบวางบิล </span>
                     <span class="menu-arrow"></span>
                 </a>
@@ -125,7 +125,7 @@
             </li>
             <li class="side-nav-item">
                 <a data-bs-toggle="collapse" href="#sidebarRece" aria-expanded="false" aria-controls="sidebarRece" class="side-nav-link">
-                    <i class="uil-store"></i>
+                    <i class="uil-invoice"></i>
                     <span> ใบเสร็จ </span>
                     <span class="menu-arrow"></span>
                 </a>
@@ -151,7 +151,7 @@
 
             <li class="side-nav-item">
                 <a data-bs-toggle="collapse" href="#sidebarPaymTrans" aria-expanded="false" aria-controls="sidebarPaym" class="side-nav-link">
-                    <i class="uil-store"></i>
+                    <i class="uil-money-withdrawal"></i>
                     <span> ค่าเบี้ยเลี้ยง </span>
                     <span class="menu-arrow"></span>
                 </a>
@@ -169,7 +169,7 @@
             </li>
             <li class="side-nav-item">
                 <a data-bs-toggle="collapse" href="#sidebarPaymComm" aria-expanded="false" aria-controls="sidebarPaym" class="side-nav-link">
-                    <i class="uil-store"></i>
+                    <i class="uil-money-withdrawal"></i>
                     <span> ค่า Commission </span>
                     <span class="menu-arrow"></span>
                 </a>
@@ -187,7 +187,7 @@
             </li>
             <li class="side-nav-item">
                 <a data-bs-toggle="collapse" href="#sidebarPaymSupp" aria-expanded="false" aria-controls="sidebarPaym" class="side-nav-link">
-                    <i class="uil-store"></i>
+                    <i class="uil-money-withdrawal"></i>
                     <span> จ่าย Supplier </span>
                     <span class="menu-arrow"></span>
                 </a>
@@ -208,7 +208,7 @@
 
             <li class="side-nav-item">
                 <a data-bs-toggle="collapse" href="#sidebarReport" aria-expanded="false" aria-controls="sidebarReport" class="side-nav-link">
-                    <i class="uil-envelope"></i>
+                    <i class="uil-graph-bar"></i>
                     <span> รายงาน </span>
                     <span class="menu-arrow"></span>
                 </a>
@@ -228,8 +228,8 @@
 
             <li class="side-nav-item">
                 <a data-bs-toggle="collapse" href="#sidebarMaster" aria-expanded="false" aria-controls="sidebarMaster" class="side-nav-link">
-                    <i class="uil-store"></i>
-                    <span> ข้อมูล Master </span>
+                    <i class="uil-database"></i>
+                    <span> ตั้งค่าระบบ </span>
                     <span class="menu-arrow"></span>
                 </a>
                 <div class="collapse" id="sidebarMaster">
@@ -257,8 +257,8 @@
                 </div>
             </li>
 
-            <li class="side-nav-title">Admin</li>
-
+          @*   <li class="side-nav-title">Admin</li>
+ *@
 
 
 

@@ -123,9 +123,15 @@
                                         </div>
                                         <div class="col-xl-4">
                                             <div class="text-xl-end mt-xl-0 mt-2">
-                                                <a href="/Payment/Trans-Create" class="btn btn-success mb-2 me-2">สร้างใบจ่าย</a>
+                                                @* <a href="/Payment/Trans-Create" class="btn btn-success mb-2 me-2">สร้างใบจ่าย</a> *@
+
+                                                <a href=" @Url.Action("Comm-Create", "Payment")" target="_blank" class="btn btn-success mb-2 me-2">
+                                                    <i class=""></i> สร้างใบจ่าย
+                                                </a>
+
+
                                                 <a href="javascript:void(0);" class="btn btn-light mb-2" data-bs-toggle="modal" data-bs-target="#pdfModal3" title="Print">Print</a>
-                                                @* <button type="button" class="btn btn-light mb-2">Export</button> *@
+                                              
                                             </div>
                                         </div><!-- end col-->
                                     </div>

@@ -140,7 +140,12 @@
                                         </div>
                                         <div class="col-xl-4">
                                             <div class="text-xl-end mt-xl-0 mt-2">
-                                                <a href="/Bill/Create" class="btn btn-success mb-2 me-2">สร้างใบเสร็จ</a>
+                                                @* <a href="/Bill/Create" class="btn btn-success mb-2 me-2">สร้างใบเสร็จ</a> *@
+
+                                                <a href=" @Url.Action("Create", "Bill")" target="_blank" class="btn btn-success mb-2 me-2">
+                                                    <i class=""></i>สร้างใบเสร็จ
+                                                </a>
+
                                                 <button type="button" class="btn btn-light mb-2">Export</button>
                                             </div>
                                         </div><!-- end col-->
