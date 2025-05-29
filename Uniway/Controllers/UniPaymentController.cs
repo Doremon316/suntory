@@ -40,6 +40,18 @@ namespace Hyper.Controllers
             return View();
         }
 
+        [Route("Payment/Payment-tv50-List")]
+        public IActionResult Payment_tv50_List()
+        {
+            return View();
+        }
+
+        [Route("Payment/tv50-Create")]
+        public IActionResult Payment_tv50_Create()
+        {
+            return View();
+        }
+
 
 
     }

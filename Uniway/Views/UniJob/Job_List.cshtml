@@ -61,7 +61,7 @@
 
                     @Html.Partial("~/Views/Shared/page-title.cshtml")
 
-                    
+
 
                     <div class="row">
                         <div class="col-12">
@@ -69,7 +69,7 @@
                                 <div class="card-body">
                                     <div class="row">
                                         <div class="col-lg-6">
-                                            <form >
+                                            <form>
                                                 <div class="form-floating mb-3">
                                                     <input class="form-control" id="floatingInput" placeholder="เลขที่ออเดอร์" />
                                                     <label for="floatingInput">เลขที่ออเดอร์</label>
@@ -89,8 +89,8 @@
                                             </form>
                                         </div>
                                     </div>
-                                    
-                                   
+
+
                                     <div class="row d-none" id="advSearchDiv">
                                         <div class="row">
                                             <div class="col-lg-6">
@@ -143,7 +143,7 @@
                                                         <label for="floatingInput">วันที่รับตู้</label>
                                                     </div>
                                                 </div>
-                                                
+
                                             </div>
                                         </div>
                                         <div class="row">
@@ -164,6 +164,7 @@
                                         </div>
 
                                     </div>
+
                                     <div class="row mb-2">
                                         <div class="col-xl-8">
                                             <form class="row gy-2 gx-2 align-items-center justify-content-xl-start justify-content-between">
@@ -182,159 +183,484 @@
                                             <div class="text-xl-end mt-xl-0 mt-2">
                                                 @* <a href="/Job/Create" class="btn btn-success mb-2 me-2"> สร้างใบสั่งงาน</a> *@
 
-                                                <a href=" @Url.Action("Create", "Job")" target="_blank" class="btn btn-success mb-2 me-2">
-                                                    <i class=""></i> สร้างใบสั่งงาน
+                                                <a href=" @Url.Action("Create", "Job")" target="_blank" class="btn btn-success mb-2 me-1">
+                                                    <i class=""></i> สร้าง
                                                 </a>
+                                                <a href="javascript:void(0);" class="btn btn-light mb-2" data-bs-toggle="modal" data-bs-target="#printJobModal" title="Print"><i class="uil uil-print"></i> </a>
 
-                                               
                                             </div>
                                         </div><!-- end col-->
                                     </div>
 
-                                    <div class="tab-pane show active" id="basic-datatable-preview">
+                                    <ul class="nav nav-tabs nav-pills bg-nav-pills mb-3">
+                                        <li class="nav-item">
+                                            <a href="#orderlist" data-bs-toggle="tab" aria-expanded="false" class="nav-link">
+                                                <i class="mdi mdi-file-document-outline d-md-none d-block"></i>
+                                                <span class="d-none d-md-block">รายการออเดอร์ที่ยังออกใบสั่งงานไม่ครบ (10)</span>
+                                            </a>
+                                        </li>
+                                        <li class="nav-item">
+                                            <a href="#joblistclose" data-bs-toggle="tab" aria-expanded="true" class="nav-link">
+                                                <i class="mdi mdi-file-document-outline d-md-none d-block"></i>
+                                                <span class="d-none d-md-block">รายการรอปิดงาน (4)</span>
+                                            </a>
+                                        </li>
+                                        <li class="nav-item">
+                                            <a href="#joblist" data-bs-toggle="tab" aria-expanded="true" class="nav-link active">
+                                                <i class="mdi mdi-file-document-outline d-md-none d-block"></i>
+                                                <span class="d-none d-md-block">รายการใบสั่งงานทั้งหมด</span>
+                                            </a>
+                                        </li>
+                                    </ul>
+                                    <div id="selected-tab-title" style="text-align: center;" class="fw-bold text-primary mb-3 d-md-none px-2"></div>
 
-                                        <table id="basic-datatable" class="table dt-responsive nowrap w-100">
-                                            <thead class="table-light">
-                                                <tr>
-                                                    <th>เลขที่ใบสั่งงาน</th>
-                                                    <th>วันที่ใบสั่งงาน</th>
-                                                    <th>ลูกค้า</th>
-                                                    <th>เลขที่ออเดอร์</th>
-                                                    <th>เบอร์บุคกิ้ง</th>
-                                                    <th>ขนาดตู้</th>
-                                                    <th>จำนวนตู้</th>
-                                                    <th>เบอร์ตู้</th>
-                                                    <th>สถานที่รับ - ส่งตู้</th>
-                                                    <th>วันที่นัดส่งตู้</th>
-                                                    <th>ค่าใช่จ่ายรวม</th>
-                                                    <th>สถานะใบสั่งงาน</th>
-                                                    <th style="width: 125px;">Action</th>
-                                                </tr>
-                                            </thead>
+                                    <div class="tab-content">
+                                        <div class="tab-pane" id="orderlist">
+                                            <div class="tab-pane show active" id="basic-datatable-preview-order">
+
+                                                <table id="basic-datatable-order" class="table dt-responsive nowrap w-100">
+                                                    <thead class="table-light">
+                                                        <tr>
+                                                            <th>เลขที่ออเดอร์</th>
+                                                            <th>วันที่ออเดอร์</th>
+                                                            <th>ลูกค้า</th>
+                                                            <th>เบอร์บุคกิ้ง</th>
+                                                            <th>วันที่รับตู้</th>
+                                                            <th>สถานที่รับตู้</th>
+                                                            <th>วันที่ส่งตู้</th>
+                                                            <th>สถานที่ส่งตู้</th>
+                                                            <th>สถานะออเดอร์</th>
+                                                            <th>การออกใบสั่งงาน</th>
+                                                            <th style="width: 125px;">Action</th>
+                                                        </tr>
+                                                    </thead>
+
+                                                    <tbody>
+                                                        <tr>
+
+                                                            <td><a href="" class="text-body fw-bold">69881</a> </td>
+                                                            <td>03/02/2025</td>
+                                                            <td>SWIRE</td>
+                                                            <td>
+                                                                <p class="mb-0 txt-muted">#booking no1</p>
+                                                                <p class="mb-0 txt-muted">#booking no2</p>
+                                                            </td>
+                                                            <td>04/03/2025</td>
+                                                            <td>Location A</td>
+                                                            <td>05/03/2025</td>
+                                                            <td>Location B</td>
+                                                            <td>
+                                                                <h5 class="my-0"><span class="badge badge-success-lighten">ออเดอร์ใหม่</span></h5>
+                                                            </td>
+                                                            <td>0/10</td>
+                                                            <td>
+                                                                @* <a href="javascript:void(0);" class="font-18 text-danger me-2" data-bs-toggle="modal" data-bs-target="#pdfModal" title="Delete"><i class="uil uil-print"></i></a> *@
+                                                                <a href="@Url.Action("Create", "Job")" class="font-18 text-primary me-2" data-bs-toggle="tooltip" data-bs-placement="top" title="Edit"><i class="uil uil-pen"></i></a>
+                                                                <a href="javascript:void(0);" class="font-18 text-danger" data-bs-toggle="tooltip" data-bs-placement="top" title="Delete"><i class="uil uil-trash"></i></a>
+                                                            </td>
+                                                        </tr>
+                                                        <tr>
+
+                                                            <td><a href="" class="text-body fw-bold">69882</a> </td>
+                                                            <td>04/02/2025</td>
+                                                            <td>SWIRE</td>
+
+                                                            <td>
+                                                                <p class="mb-0 txt-muted">#booking no1</p>
+                                                                <p class="mb-0 txt-muted">#booking no2</p>
+                                                            </td>
+                                                            <td>04/03/2025</td>
+                                                            <td>Location A</td>
+                                                            <td>05/03/2025</td>
+                                                            <td>Location C</td>
+                                                            <td>
+                                                                <h5 class="my-0"><span class="badge badge-warning-lighten">อยู่ระหว่างขนส่ง</span></h5>
+                                                            </td>
+                                                            <td>7/20</td>
+                                                            <td>
+
+                                                                @*  <a href="javascript:void(0);" class="font-18 text-danger me-2" data-bs-toggle="modal" data-bs-target="#pdfModal" title="Delete"><i class="uil uil-print"></i></a> *@
+                                                                <a href="@Url.Action("Create", "Job")" class="font-18 text-primary me-2" data-bs-toggle="tooltip" data-bs-placement="top" title="Edit"><i class="uil uil-pen"></i></a>
+                                                                <a href="javascript:void(0);" class="font-18 text-danger" data-bs-toggle="tooltip" data-bs-placement="top" title="Delete"><i class="uil uil-trash"></i></a>
+                                                            </td>
+                                                        </tr>
+
+                                                        <tr>
+
+                                                            <td><a href="" class="text-body fw-bold">69983</a> </td>
+                                                            <td>04/02/2025</td>
+                                                            <td>SWIRE</td>
+
+                                                            <td>
+                                                                <p class="mb-0 txt-muted">#booking no1</p>
+                                                                <p class="mb-0 txt-muted">#booking no2</p>
+                                                            </td>
+                                                            <td>04/03/2025</td>
+                                                            <td>Location C</td>
+                                                            <td>05/03/2025</td>
+                                                            <td>Location B</td>
+                                                            <td>
+                                                                <h5 class="my-0"><span class="badge badge-warning-lighten">อยู่ระหว่างขนส่ง</span></h5>
+                                                            </td>
+                                                            <td>14/15</td>
+                                                            <td>
+
+                                                                @* <a href="javascript:void(0);" class="font-18 text-danger me-2" data-bs-toggle="modal" data-bs-target="#pdfModal" title="Delete"><i class="uil uil-print"></i></a> *@
+                                                                <a href="@Url.Action("Create", "Job")" class="font-18 text-primary me-2" data-bs-toggle="tooltip" data-bs-placement="top" title="Edit"><i class="uil uil-pen"></i></a>
+                                                                <a href="javascript:void(0);" class="font-18 text-danger" data-bs-toggle="tooltip" data-bs-placement="top" title="Delete"><i class="uil uil-trash"></i></a>
+                                                            </td>
+                                                        </tr>
+                                                    </tbody>
+                                                </table>
+                                            </div>
+                                        </div>
+                                        <div class="tab-pane" id="joblistclose">
+
+                                            <div class="tab-pane show active" id="basic-datatable-preview-jobclose">
+
+                                                <table id="basic-datatable-jobclose" class="table dt-responsive nowrap w-100">
+                                                    <thead class="table-light">
+                                                        <tr>
+                                                            <th>เลขที่ใบสั่งงาน</th>
+                                                            <th>วันที่ใบสั่งงาน</th>
+                                                            <th>ลูกค้า</th>
+                                                            <th>เลขที่ออเดอร์</th>
+                                                            <th>เบอร์บุคกิ้ง</th>
+                                                            <th>ขนาดตู้</th>
+                                                            <th>จำนวนตู้</th>
+                                                            <th>เบอร์ตู้</th>
+                                                            <th>สถานที่รับ - ส่งตู้</th>
+                                                            <th>วันที่นัดส่งตู้</th>
+                                                            <th>ค่าใช่จ่ายรวม</th>
+                                                            <th>สถานะใบสั่งงาน</th>
+                                                            <th style="width: 125px;">Action</th>
+                                                        </tr>
+                                                    </thead>
 
 
-                                            <tbody>
-                                                <tr>
-                                                    <td><a href="" class="text-body fw-bold">69881</a> </td>
-                                                    <td>03/02/2025</td>
-                                                    <td>SWIRE</td>
-                                                    <td>550699</td>
-                                                    <td>
-                                                        <p class="mb-0 txt-muted">#booking no1</p>
-                                                        <p class="mb-0 txt-muted">#booking no2</p>
-                                                    </td>
-                                                    <td>40A</td>
-                                                    <td>1</td>
-                                                    <td></td>
-                                                    <td>
-                                                        <p class="mb-0 txt-muted">Location A</p>
-                                                        <p class="mb-0 txt-muted">Location B</p>
-                                                    </td>
-                                                    <td>03/02/2025</td>
-                                                    <td>500</td>
-                                                    <td>
-                                                        <h5 class="my-0"><span class="badge badge-warning-lighten">ระหว่างขนส่ง</span></h5>
-                                                    </td>
-                                                    <td>
-                                                        <a href="javascript:void(0);" class="font-18 text-primary me-2" data-bs-toggle="modal" data-bs-target="#pdfModal" title="Delete"><i class="uil uil-print"></i></a>
-                                                        <a href="@Url.Action("Modify", "Job")" class="font-18 text-primary me-2" data-bs-toggle="tooltip" data-bs-placement="top" title="Edit"><i class="uil uil-pen"></i></a>
-                                                        <a href="javascript:void(0);" class="font-18 text-danger" data-bs-toggle="tooltip" data-bs-placement="top" title="Delete"><i class="uil uil-trash"></i></a>
-                                                    </td>
-                                                </tr>
-                                                <tr>
-                                                    <td><a href="" class="text-body fw-bold">69881</a> </td>
-                                                    <td>03/02/2025</td>
-                                                    <td>SWIRE</td>
-                                                    <td>550670</td>
-                                                    <td>
-                                                        <p class="mb-0 txt-muted">#booking no1</p>
-                                                        <p class="mb-0 txt-muted">#booking no2</p>
-                                                    </td>
-                                                    <td>20A</td>
-                                                    <td>2</td>
-                                                    <td>
-                                                       
-                                                    </td>
-                                                    <td>
-                                                        <p class="mb-0 txt-muted">Location A</p>
-                                                        <p class="mb-0 txt-muted">Location B</p>
-                                                    </td>
-                                                    <td>03/02/2025</td>
-                                                    <td>550</td>
-                                                    <td>
-                                                        <h5 class="my-0"><span class="badge badge-warning-lighten">ระหว่างขนส่ง</span></h5>
-                                                    </td>
-                                                    <td>
-                                                        <a href="javascript:void(0);" class="font-18 text-primary me-2" data-bs-toggle="modal" data-bs-target="#pdfModal" title="Delete"><i class="uil uil-print"></i></a>
-                                                        <a href="@Url.Action("Modify", "Job")" class="font-18 text-primary me-2" data-bs-toggle="tooltip" data-bs-placement="top" title="Edit"><i class="uil uil-pen"></i></a>
-                                                        <a href="javascript:void(0);" class="font-18 text-danger" data-bs-toggle="tooltip" data-bs-placement="top" title="Delete"><i class="uil uil-trash"></i></a>
-                                                    </td>
-                                                </tr>
-                                                <tr>
-                                                    <td><a href="" class="text-body fw-bold">69881</a> </td>
-                                                    <td>03/02/2025</td>
-                                                    <td>SWIRE</td>
-                                                    <td>550660</td>
-                                                    <td>
-                                                        <p class="mb-0 txt-muted">#booking no1</p>
-                                                        <p class="mb-0 txt-muted">#booking no2</p>
-                                                    </td>
-                                                    <td>40A</td>
-                                                    <td>1</td>
-                                                    <td>CONT-001</td>
-                                                    <td>
-                                                        <p class="mb-0 txt-muted">Location A</p>
-                                                        <p class="mb-0 txt-muted">Location B</p>
-                                                    </td>
-                                                    <td>03/02/2025</td>
-                                                    <td>500</td>
-                                                    <td>
-                                                        <h5 class="my-0"><span class="badge badge-success-lighten">เสร็จสิ้น</span></h5>
-                                                    </td>
-                                                    <td>
-                                                        <a href="javascript:void(0);" class="font-18 text-primary me-2" data-bs-toggle="modal" data-bs-target="#pdfModal" title="Delete"><i class="uil uil-print"></i></a>
-                                                        <a href="@Url.Action("Modify", "Job")" class="font-18 text-primary me-2" data-bs-toggle="tooltip" data-bs-placement="top" title="Edit"><i class="uil uil-pen"></i></a>
-                                                        <a href="javascript:void(0);" class="font-18 text-danger" data-bs-toggle="tooltip" data-bs-placement="top" title="Delete"><i class="uil uil-trash"></i></a>
-                                                    </td>
-                                                </tr>
-                                                <tr>
-                                                    <td><a href="" class="text-body fw-bold">69881</a> </td>
-                                                    <td>03/02/2025</td>
-                                                    <td>SWIRE</td>
-                                                    <td>550899</td>
-                                                    <td>
-                                                        <p class="mb-0 txt-muted">#booking no1</p>
-                                                        <p class="mb-0 txt-muted">#booking no2</p>
-                                                    </td>
-                                                    <td>20A</td>
-                                                    <td>2</td>
-                                                    <td>
-                                                        <p class="mb-0 txt-muted">CONT-001</p>
-                                                        <p class="mb-0 txt-muted">CONT-002</p>
-                                                    </td>
-                                                    <td>
-                                                        <p class="mb-0 txt-muted">Location A</p>
-                                                        <p class="mb-0 txt-muted">Location B</p>
-                                                    </td>
-                                                    <td>03/02/2025</td>
-                                                    <td>550</td>
-                                                    <td>
-                                                        <h5 class="my-0"><span class="badge badge-warning-lighten">ระหว่างขนส่ง</span></h5>
-                                                    </td>
-                                                    <td>
-                                                        <a href="javascript:void(0);" class="font-18 text-primary me-2" data-bs-toggle="modal" data-bs-target="#pdfModal" title="Delete"><i class="uil uil-print"></i></a>
-                                                        <a href="@Url.Action("Modify", "Job")" class="font-18 text-primary me-2" data-bs-toggle="tooltip" data-bs-placement="top" title="Edit"><i class="uil uil-pen"></i></a>
-                                                        <a href="javascript:void(0);" class="font-18 text-danger" data-bs-toggle="tooltip" data-bs-placement="top" title="Delete"><i class="uil uil-trash"></i></a>
-                                                    </td>
-                                                </tr>
-                                                
-                                            </tbody>
-                                        </table>
+                                                    <tbody>
+                                                        <tr>
+                                                            <td><a href="" class="text-body fw-bold">69881</a> </td>
+                                                            <td>03/02/2025</td>
+                                                            <td>SWIRE</td>
+                                                            <td>550699</td>
+                                                            <td>
+                                                                <p class="mb-0 txt-muted">#booking no1</p>
+                                                                <p class="mb-0 txt-muted">#booking no2</p>
+                                                            </td>
+                                                            <td>40A</td>
+                                                            <td>1</td>
+                                                            <td></td>
+                                                            <td>
+                                                                <p class="mb-0 txt-muted">Location A</p>
+                                                                <p class="mb-0 txt-muted">Location B</p>
+                                                            </td>
+                                                            <td>03/02/2025</td>
+                                                            <td>500</td>
+                                                            <td>
+                                                                <h5 class="my-0"><span class="badge badge-warning-lighten">รอปิดงาน</span></h5>
+                                                            </td>
+                                                            <td>
+                                                                <a href="javascript:void(0);" class="font-18 text-primary me-2" data-bs-toggle="modal" data-bs-target="#pdfModal" title="Delete"><i class="uil uil-print"></i></a>
+                                                                <a href="@Url.Action("Create", "Job")" class="font-18 text-primary me-2" data-bs-toggle="tooltip" data-bs-placement="top" title="Edit"><i class="uil uil-pen"></i></a>
+                                                                <a href="javascript:void(0);" class="font-18 text-danger" data-bs-toggle="tooltip" data-bs-placement="top" title="Delete"><i class="uil uil-trash"></i></a>
+                                                            </td>
+                                                        </tr>
+                                                        <tr>
+                                                            <td><a href="" class="text-body fw-bold">69881</a> </td>
+                                                            <td>03/02/2025</td>
+                                                            <td>SWIRE</td>
+                                                            <td>550670</td>
+                                                            <td>
+                                                                <p class="mb-0 txt-muted">#booking no1</p>
+                                                                <p class="mb-0 txt-muted">#booking no2</p>
+                                                            </td>
+                                                            <td>20A</td>
+                                                            <td>2</td>
+                                                            <td>
+                                                            </td>
+                                                            <td>
+                                                                <p class="mb-0 txt-muted">Location A</p>
+                                                                <p class="mb-0 txt-muted">Location B</p>
+                                                            </td>
+                                                            <td>03/02/2025</td>
+                                                            <td>550</td>
+                                                            <td>
+                                                                <h5 class="my-0"><span class="badge badge-warning-lighten">รอปิดงาน</span></h5>
+                                                            </td>
+                                                            <td>
+                                                                <a href="javascript:void(0);" class="font-18 text-primary me-2" data-bs-toggle="modal" data-bs-target="#pdfModal" title="Delete"><i class="uil uil-print"></i></a>
+                                                                <a href="@Url.Action("Create", "Job")" class="font-18 text-primary me-2" data-bs-toggle="tooltip" data-bs-placement="top" title="Edit"><i class="uil uil-pen"></i></a>
+                                                                <a href="javascript:void(0);" class="font-18 text-danger" data-bs-toggle="tooltip" data-bs-placement="top" title="Delete"><i class="uil uil-trash"></i></a>
+                                                            </td>
+                                                        </tr>
+                                                        <tr>
+                                                            <td><a href="" class="text-body fw-bold">69881</a> </td>
+                                                            <td>03/02/2025</td>
+                                                            <td>SWIRE</td>
+                                                            <td>550660</td>
+                                                            <td>
+                                                                <p class="mb-0 txt-muted">#booking no1</p>
+                                                                <p class="mb-0 txt-muted">#booking no2</p>
+                                                            </td>
+                                                            <td>40A</td>
+                                                            <td>1</td>
+                                                            <td>CONT-001</td>
+                                                            <td>
+                                                                <p class="mb-0 txt-muted">Location A</p>
+                                                                <p class="mb-0 txt-muted">Location B</p>
+                                                            </td>
+                                                            <td>03/02/2025</td>
+                                                            <td>500</td>
+                                                            <td>
+                                                                <h5 class="my-0"><span class="badge badge-warning-lighten">รอปิดงาน</span></h5>
+                                                            </td>
+                                                            <td>
+                                                                <a href="javascript:void(0);" class="font-18 text-primary me-2" data-bs-toggle="modal" data-bs-target="#pdfModal" title="Delete"><i class="uil uil-print"></i></a>
+                                                                <a href="@Url.Action("Create", "Job")" class="font-18 text-primary me-2" data-bs-toggle="tooltip" data-bs-placement="top" title="Edit"><i class="uil uil-pen"></i></a>
+                                                                <a href="javascript:void(0);" class="font-18 text-danger" data-bs-toggle="tooltip" data-bs-placement="top" title="Delete"><i class="uil uil-trash"></i></a>
+                                                            </td>
+                                                        </tr>
+                                                        <tr>
+                                                            <td><a href="" class="text-body fw-bold">69881</a> </td>
+                                                            <td>03/02/2025</td>
+                                                            <td>SWIRE</td>
+                                                            <td>550899</td>
+                                                            <td>
+                                                                <p class="mb-0 txt-muted">#booking no1</p>
+                                                                <p class="mb-0 txt-muted">#booking no2</p>
+                                                            </td>
+                                                            <td>20A</td>
+                                                            <td>2</td>
+                                                            <td>
+                                                                <p class="mb-0 txt-muted">CONT-001</p>
+                                                                <p class="mb-0 txt-muted">CONT-002</p>
+                                                            </td>
+                                                            <td>
+                                                                <p class="mb-0 txt-muted">Location A</p>
+                                                                <p class="mb-0 txt-muted">Location B</p>
+                                                            </td>
+                                                            <td>03/02/2025</td>
+                                                            <td>550</td>
+                                                            <td>
+                                                                <h5 class="my-0"><span class="badge badge-warning-lighten">ระหว่างขนส่ง</span></h5>
+                                                            </td>
+                                                            <td>
+                                                                <a href="javascript:void(0);" class="font-18 text-primary me-2" data-bs-toggle="modal" data-bs-target="#pdfModal" title="Delete"><i class="uil uil-print"></i></a>
+                                                                <a href="@Url.Action("Create", "Job")" class="font-18 text-primary me-2" data-bs-toggle="tooltip" data-bs-placement="top" title="Edit"><i class="uil uil-pen"></i></a>
+                                                                <a href="javascript:void(0);" class="font-18 text-danger" data-bs-toggle="tooltip" data-bs-placement="top" title="Delete"><i class="uil uil-trash"></i></a>
+                                                            </td>
+                                                        </tr>
+
+                                                    </tbody>
+                                                </table>
+
+                                            </div>
+                                        </div>
+
+                                        <div class="tab-pane show active" id="joblist">
+
+                                            <div class="tab-pane show active" id="basic-datatable-preview-job">
+
+                                                <table id="basic-datatable-job" class="table dt-responsive nowrap w-100">
+                                                    <thead class="table-light">
+                                                        <tr>
+                                                            <th>เลขที่ใบสั่งงาน</th>
+                                                            <th>วันที่ใบสั่งงาน</th>
+                                                            <th>ลูกค้า</th>
+                                                            <th>เลขที่ออเดอร์</th>
+                                                            <th>เบอร์บุคกิ้ง</th>
+                                                            <th>ขนาดตู้</th>
+                                                            <th>จำนวนตู้</th>
+                                                            <th>เบอร์ตู้</th>
+                                                            <th>สถานที่รับ - ส่งตู้</th>
+                                                            <th>วันที่นัดส่งตู้</th>
+                                                            <th>ค่าใช่จ่ายรวม</th>
+                                                            <th>สถานะใบสั่งงาน</th>
+                                                            <th style="width: 125px;">Action</th>
+                                                        </tr>
+                                                    </thead>
 
 
-                                        
+                                                    <tbody>
+                                                        <tr>
+                                                            <td><a href="" class="text-body fw-bold">69881</a> </td>
+                                                            <td>03/02/2025</td>
+                                                            <td>SWIRE</td>
+                                                            <td>550699</td>
+                                                            <td>
+                                                                <p class="mb-0 txt-muted">#booking no1</p>
+                                                                <p class="mb-0 txt-muted">#booking no2</p>
+                                                            </td>
+                                                            <td>40A</td>
+                                                            <td>1</td>
+                                                            <td></td>
+                                                            <td>
+                                                                <p class="mb-0 txt-muted">Location A</p>
+                                                                <p class="mb-0 txt-muted">Location B</p>
+                                                            </td>
+                                                            <td>03/02/2025</td>
+                                                            <td>500</td>
+                                                            <td>
+                                                                <h5 class="my-0"><span class="badge badge-warning-lighten">ระหว่างขนส่ง</span></h5>
+                                                            </td>
+                                                            <td>
+                                                                <a href="javascript:void(0);" class="font-18 text-primary me-2" data-bs-toggle="modal" data-bs-target="#pdfModal" title="Delete"><i class="uil uil-print"></i></a>
+                                                                <a href="@Url.Action("Create", "Job")" class="font-18 text-primary me-2" data-bs-toggle="tooltip" data-bs-placement="top" title="Edit"><i class="uil uil-pen"></i></a>
+                                                                <a href="javascript:void(0);" class="font-18 text-danger" data-bs-toggle="tooltip" data-bs-placement="top" title="Delete"><i class="uil uil-trash"></i></a>
+                                                            </td>
+                                                        </tr>
+                                                        <tr>
+                                                            <td><a href="" class="text-body fw-bold">69881</a> </td>
+                                                            <td>03/02/2025</td>
+                                                            <td>SWIRE</td>
+                                                            <td>550670</td>
+                                                            <td>
+                                                                <p class="mb-0 txt-muted">#booking no1</p>
+                                                                <p class="mb-0 txt-muted">#booking no2</p>
+                                                            </td>
+                                                            <td>20A</td>
+                                                            <td>2</td>
+                                                            <td>
+                                                            </td>
+                                                            <td>
+                                                                <p class="mb-0 txt-muted">Location A</p>
+                                                                <p class="mb-0 txt-muted">Location B</p>
+                                                            </td>
+                                                            <td>03/02/2025</td>
+                                                            <td>550</td>
+                                                            <td>
+                                                                <h5 class="my-0"><span class="badge badge-warning-lighten">ระหว่างขนส่ง</span></h5>
+                                                            </td>
+                                                            <td>
+                                                                <a href="javascript:void(0);" class="font-18 text-primary me-2" data-bs-toggle="modal" data-bs-target="#pdfModal" title="Delete"><i class="uil uil-print"></i></a>
+                                                                <a href="@Url.Action("Create", "Job")" class="font-18 text-primary me-2" data-bs-toggle="tooltip" data-bs-placement="top" title="Edit"><i class="uil uil-pen"></i></a>
+                                                                <a href="javascript:void(0);" class="font-18 text-danger" data-bs-toggle="tooltip" data-bs-placement="top" title="Delete"><i class="uil uil-trash"></i></a>
+                                                            </td>
+                                                        </tr>
+                                                        <tr>
+                                                            <td><a href="" class="text-body fw-bold">69881</a> </td>
+                                                            <td>03/02/2025</td>
+                                                            <td>SWIRE</td>
+                                                            <td>550660</td>
+                                                            <td>
+                                                                <p class="mb-0 txt-muted">#booking no1</p>
+                                                                <p class="mb-0 txt-muted">#booking no2</p>
+                                                            </td>
+                                                            <td>40A</td>
+                                                            <td>1</td>
+                                                            <td>CONT-001</td>
+                                                            <td>
+                                                                <p class="mb-0 txt-muted">Location A</p>
+                                                                <p class="mb-0 txt-muted">Location B</p>
+                                                            </td>
+                                                            <td>03/02/2025</td>
+                                                            <td>500</td>
+                                                            <td>
+                                                                <h5 class="my-0"><span class="badge badge-success-lighten">เสร็จสิ้น</span></h5>
+                                                            </td>
+                                                            <td>
+                                                                <a href="javascript:void(0);" class="font-18 text-primary me-2" data-bs-toggle="modal" data-bs-target="#pdfModal" title="Delete"><i class="uil uil-print"></i></a>
+                                                                <a href="@Url.Action("Create", "Job")" class="font-18 text-primary me-2" data-bs-toggle="tooltip" data-bs-placement="top" title="Edit"><i class="uil uil-pen"></i></a>
+                                                                <a href="javascript:void(0);" class="font-18 text-danger" data-bs-toggle="tooltip" data-bs-placement="top" title="Delete"><i class="uil uil-trash"></i></a>
+                                                            </td>
+                                                        </tr>
+                                                        <tr>
+                                                            <td><a href="" class="text-body fw-bold">69881</a> </td>
+                                                            <td>03/02/2025</td>
+                                                            <td>SWIRE</td>
+                                                            <td>550899</td>
+                                                            <td>
+                                                                <p class="mb-0 txt-muted">#booking no1</p>
+                                                                <p class="mb-0 txt-muted">#booking no2</p>
+                                                            </td>
+                                                            <td>20A</td>
+                                                            <td>2</td>
+                                                            <td>
+                                                                <p class="mb-0 txt-muted">CONT-001</p>
+                                                                <p class="mb-0 txt-muted">CONT-002</p>
+                                                            </td>
+                                                            <td>
+                                                                <p class="mb-0 txt-muted">Location A</p>
+                                                                <p class="mb-0 txt-muted">Location B</p>
+                                                            </td>
+                                                            <td>03/02/2025</td>
+                                                            <td>550</td>
+                                                            <td>
+                                                                <h5 class="my-0"><span class="badge badge-warning-lighten">ระหว่างขนส่ง</span></h5>
+                                                            </td>
+                                                            <td>
+                                                                <a href="javascript:void(0);" class="font-18 text-primary me-2" data-bs-toggle="modal" data-bs-target="#pdfModal" title="Delete"><i class="uil uil-print"></i></a>
+                                                                <a href="@Url.Action("Create", "Job")" class="font-18 text-primary me-2" data-bs-toggle="tooltip" data-bs-placement="top" title="Edit"><i class="uil uil-pen"></i></a>
+                                                                <a href="javascript:void(0);" class="font-18 text-danger" data-bs-toggle="tooltip" data-bs-placement="top" title="Delete"><i class="uil uil-trash"></i></a>
+                                                            </td>
+                                                        </tr>
+
+                                                    </tbody>
+                                                </table>
+
+                                            </div>
+                                        </div>
                                     </div>
 
+                                    <!-- Moda add invoice list -->
+                                    <div class="modal fade" id="printJobModal" tabindex="-1" aria-labelledby="addInvoiceListLabel" aria-hidden="true">
+                                        <div class="modal-dialog modal-md">
+
+                                            <div class="modal-content">
+                                                @* head *@
+                                                <div class="modal-header">
+                                                    <h5 class="modal-title" id="addInvoiceListLabel">พิมพ์</h5>
+                                                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                                                </div>
+                                                @* body *@
+                                                <div class="modal-body">
+
+                                                    @* วันที่เริ่มต้น *@
+                                                    <div class="row">
+                                                        <div class="col-md-6">
+                                                            <div class="form-floating mb-3 position-relative" id="datepicker-start">
+                                                                <input type="text" class="form-control" data-provide="datepicker" data-date-container="#datepicker-start" data-date-format="d-M-yyyy" data-date-autoclose="true">
+                                                                <label for="datepicker-start-input">วันที่เริ่มต้น</label>
+                                                            </div>
+                                                        </div>
+                                                        <div class="col-md-6">
+                                                            <div class="form-floating mb-3 position-relative" id="datepicker-end">
+                                                                <input type="text" class="form-control" data-provide="datepicker" data-date-container="#datepicker-end" data-date-format="d-M-yyyy" data-date-autoclose="true">
+                                                                <label for="datepicker-end-input">วันที่สิ้นสุด</label>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+
+                                                    @* ลำดับการพิมพ์ *@
+                                                    <div class="row">
+                                                        <div class="col-lg-12">
+                                                            <div class="d-flex align-items-center mt-2">
+                                                                <label class="me-3 fw-semibold">ลำดับการพิมพ์:</label>
+
+                                                                <div class="form-check form-check-inline">
+                                                                    <input type="radio" id="customRadio6" name="printOrder" class="form-check-input" checked>
+                                                                    <label class="form-check-label" for="customRadio6">พขร.</label>
+                                                                </div>
+
+                                                                <div class="form-check form-check-inline">
+                                                                    <input type="radio" id="customRadio4" name="printOrder" class="form-check-input">
+                                                                    <label class="form-check-label" for="customRadio4">วันที่</label>
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+
+                                                </div>
+
+                                                @* foot *@
+                                                <div class="modal-footer">
+                                                    <a href="javascript:void(0);" class="btn btn-primary me-2" data-bs-toggle="modal" data-bs-target="#pdfModal">พิมพ์</a>
+                                                    <a href="javascript:void(0);" class="btn btn-light" data-bs-dismiss="modal">Close</a>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
                                     <!-- Danger Header Modal -->
                                     <div id="danger-header-modal" class="modal fade" tabindex="-1" role="dialog" aria-labelledby="danger-header-modalLabel" aria-hidden="true">
                                         <div class="modal-dialog">
@@ -467,9 +793,30 @@
     <!-- Daterangepicker js -->
 
     <script>
+
         function toggleAdvDiv() {
           document.getElementById("advSearchDiv").classList.toggle("d-none");
         }
+
+        $(document).ready(function() {
+            $('#basic-datatable-order').DataTable();
+            $('#basic-datatable-job').DataTable();
+            $('#basic-datatable-jobclose').DataTable();
+        });
+
+
+
+               // เมื่อเปลี่ยนแท็บ
+        $('a[data-bs-toggle="tab"]').on('shown.bs.tab', function (e) {
+          var selectedTabText = $(e.target).text(); // ชื่อของแท็บที่ถูกเลือก
+          $('#selected-tab-title').text(selectedTabText); // แสดงชื่อในช่องสีแดง
+        });
+
+        // แสดงชื่อแท็บแรกตอนโหลด
+        $(document).ready(function() {
+          var activeTab = $('.nav-link.active').text();
+          $('#selected-tab-title').text(activeTab);
+        });
     </script>
 
 </body>

@@ -143,87 +143,161 @@
                                             <div class="text-xl-end mt-xl-0 mt-2">
                                                 @* <a href="/Bill/Create" class="btn btn-success mb-2 me-2">สร้างใบวางบิล</a> *@
                                                 <a href="" @Url.Action("Create", "Bill")" target="_blank" class="btn btn-success mb-2 me-2">
-                                                    <i class=""></i> สร้างใบวางบิล
+                                                    <i class=""></i> สร้าง
                                                 </a>
 
-                                           
-
-                                              
                                             </div>
                                         </div><!-- end col-->
                                     </div>
 
-                                    <div class="tab-pane show active" id="basic-datatable-preview">
-                                        <table id="basic-datatable" class="table dt-responsive nowrap w-100">
-                                            <thead class="table-light">
-                                                <tr>
-                                                    <th>เลขที่ใบวางบิล</th>
-                                                    <th>วันที่วางบิล</th>
-                                                    <th>ลูกค้า</th>
-                                                    <th>จำนวน Invoice รวม</th>
-                                                    <th>ยอดรวม</th>
-                                                    <th>Due date</th>
-                                                    <th>สถานะ</th>
-                                                    <th style="width: 125px;">Action</th>
-                                                </tr>
-                                            </thead>
-                                            <tbody>
-                                                <tr>
-                                                    <td><a href="" class="text-body fw-bold">BILL-250504-00001</a> </td>
-                                                    <td>04/05/2025</td>
-                                                    <td>Customer name 001</td>
-                                                    <td>2</td>
-                                                    <td>50,000.00</td>
-                                                    <td>04/06/2025</td>
-                                                    <td>
-                                                        <h5 class="my-0"><span class="badge badge-warning-lighten">วางบิลแล้ว</span></h5>
-                                                    </td>
-                                                    <td>
-                                                        <a href="javascript:void(0);" class="font-18 text-primary me-2" data-bs-toggle="modal" data-bs-target="#pdfModal" title="Print"><i class="uil uil-print"></i></a>
-                                                        <a href="@Url.Action("", "")" class="font-18 text-primary me-2" data-bs-toggle="tooltip" data-bs-placement="top" title="Edit"><i class="uil uil-pen"></i></a>
-                                                        <a href="javascript:void(0);" class="font-18 text-danger" data-bs-toggle="tooltip" data-bs-placement="top" title="Delete"><i class="uil uil-trash"></i></a>
-                                                    </td>
-                                                </tr>
-                                                <tr>
-                                                    <td><a href="" class="text-body fw-bold">BILL-250504-00001</a> </td>
-                                                    <td>03/05/2025</td>
-                                                    <td>Customer name 002</td>
-                                                    <td>1</td>
-                                                    <td>60,000.00</td>
-                                                    <td>04/05/2025</td>
-                                                    <td>
-                                                        <h5 class="my-0"><span class="badge badge-success-lighten">ชำระแล้ว</span></h5>
-                                                    </td>
-                                                    <td>
-                                                        <a href="javascript:void(0);" class="font-18 text-primary me-2" data-bs-toggle="modal" data-bs-target="#pdfModal" title="Print"><i class="uil uil-print"></i></a>
-                                                        <a href="@Url.Action("", "")" class="font-18 text-primary me-2" data-bs-toggle="tooltip" data-bs-placement="top" title="Edit"><i class="uil uil-pen"></i></a>
-                                                        <a href="javascript:void(0);" class="font-18 text-danger" data-bs-toggle="tooltip" data-bs-placement="top" title="Delete"><i class="uil uil-trash"></i></a>
-                                                    </td>
-                                                </tr>
-                                                <tr>
-                                                    <td><a href="" class="text-body fw-bold">BILL-250504-00001</a> </td>
-                                                    <td>02/03/2025</td>
-                                                    <td>Customer name 002</td>
-                                                    <td>1</td>
-                                                    <td>60,000.00</td>
-                                                    <td>15/04/2025</td>
-                                                    <td>
-                                                        <h5 class="my-0"><span class="badge badge-danger-lighten">เกินกำหนด</span></h5>
-                                                    </td>
-                                                    <td>
-                                                        <a href="javascript:void(0);" class="font-18 text-primary me-2" data-bs-toggle="modal" data-bs-target="#pdfModal" title="Print"><i class="uil uil-print"></i></a>
-                                                        <a href="@Url.Action("", "")" class="font-18 text-primary me-2" data-bs-toggle="tooltip" data-bs-placement="top" title="Edit"><i class="uil uil-pen"></i></a>
-                                                        <a href="javascript:void(0);" class="font-18 text-danger" data-bs-toggle="tooltip" data-bs-placement="top" title="Delete"><i class="uil uil-trash"></i></a>
-                                                    </td>
-                                                </tr>
-                                                
-                                                
-                                            </tbody>
-                                        </table>
+                                    <ul class="nav nav-tabs nav-pills bg-nav-pills mb-3">
+                                        <li class="nav-item">
+                                            <a href="#customerlist" data-bs-toggle="tab" aria-expanded="false" class="nav-link">
+
+                                                <i class="mdi mdi-file-document-outline d-md-none d-block"></i>
+
+                                                <span class="d-none d-md-block">รายการชื่อลูกค้าที่รอวางบิล (3)</span>
+                                            </a>
+                                        </li>
+                                        <li class="nav-item">
+                                            <a href="#billlist" data-bs-toggle="tab" aria-expanded="true" class="nav-link active">
+
+                                                <i class="mdi mdi-file-document-outline d-md-none d-block"></i>
+
+                                                <span class="d-none d-md-block">รายการใบวางบิลทั้งหมด</span>
+                                            </a>
+                                        </li>
+                                    </ul>
+
+                                    <div id="selected-tab-title" style="text-align: center;" class="fw-bold text-primary mb-3 d-md-none px-2"></div>
+
+                                    <div class="tab-content">
+
+                                        <div class="tab-pane" id="customerlist">
+
+                                            <div  id="basic-datatable-preview-customer">
+
+                                                <table id="basic-datatable-customer" class="table dt-responsive nowrap w-100">
+                                                    <thead class="table-light">
+                                                        <tr>
+                                                            <th rowspan="2">ชื่อลูกค้า</th>
+                                                            <th colspan="2" style="text-align: center;">ใบกำกับภาษีทั้งหมด</th>
+                                                            <th rowspan="2"  style="width: 125px;">Action</th>
+                                                        </tr>
+                                                        <tr>
+                                                            <th>จำนวน (ใบ)</th>
+                                                            <th>ยอดรวม(บาท)</th>
+                                                        </tr>
+                                                    </thead>
+                                                    <tbody>
+                                                        <tr>
+                                                            <td>Customer A </td>
+                                                            <td>20</td>
+                                                            <td>200,000.00</td>
+                                                            <td>
+                                                                <a href="@Url.Action("Create", "Bill")" class="font-18 text-primary me-2" data-bs-toggle="tooltip" data-bs-placement="top" title="Edit"><i class="uil uil-pen"></i></a>
+                                                            </td>
+                                                        </tr>
+                                                        <tr>
+                                                            <td>Customer B </td>
+                                                            <td>20</td>
+                                                            <td>200,000.00</td>
+                                                            <td>
+                                                                <a href="@Url.Action("Create", "Bill")" class="font-18 text-primary me-2" data-bs-toggle="tooltip" data-bs-placement="top" title="Edit"><i class="uil uil-pen"></i></a>
+                                                            </td>
+                                                        </tr>
+                                                        <tr>
+                                                            <td>Customer C </td>
+                                                            <td>20</td>
+                                                            <td>200,000.00</td>
+                                                            <td>
+                                                                <a href="@Url.Action("Create", "Bill")" class="font-18 text-primary me-2" data-bs-toggle="tooltip" data-bs-placement="top" title="Edit"><i class="uil uil-pen"></i></a>
+                                                            </td>
+                                                        </tr>
+                                                    </tbody>
+                                                </table>
+
+                                            </div>
+                                        </div>
+
+                                        <div class="tab-pane show active" id="billlist">
+
+                                            <div  id="basic-datatable-preview-bill">
+
+                                                <table id="basic-datatable-bill" class="table dt-responsive nowrap w-100">
+
+                                                    <thead class="table-light">
+                                                        <tr>
+                                                            <th>เลขที่ใบวางบิล</th>
+                                                            <th>วันที่วางบิล</th>
+                                                            <th>ลูกค้า</th>
+                                                            <th>จำนวน Invoice รวม</th>
+                                                            <th>ยอดรวม</th>
+                                                            <th>Due date</th>
+                                                            <th>สถานะ</th>
+                                                            <th style="width: 125px;">Action</th>
+                                                        </tr>
+                                                    </thead>
+                                                    <tbody>
+                                                        <tr>
+                                                            <td><a href="" class="text-body fw-bold">BILL-250504-00001</a> </td>
+                                                            <td>04/05/2025</td>
+                                                            <td>Customer name 001</td>
+                                                            <td>2</td>
+                                                            <td>50,000.00</td>
+                                                            <td>04/06/2025</td>
+                                                            <td>
+                                                                <h5 class="my-0"><span class="badge badge-warning-lighten">วางบิลแล้ว</span></h5>
+                                                            </td>
+                                                            <td>
+                                                                <a href="javascript:void(0);" class="font-18 text-primary me-2" data-bs-toggle="modal" data-bs-target="#pdfModal" title="Print"><i class="uil uil-print"></i></a>
+                                                                <a href="@Url.Action("Create", "Bill")" class="font-18 text-primary me-2" data-bs-toggle="tooltip" data-bs-placement="top" title="Edit"><i class="uil uil-pen"></i></a>
+                                                                <a href="javascript:void(0);" class="font-18 text-danger" data-bs-toggle="tooltip" data-bs-placement="top" title="Delete"><i class="uil uil-trash"></i></a>
+                                                            </td>
+                                                        </tr>
+                                                        <tr>
+                                                            <td><a href="" class="text-body fw-bold">BILL-250504-00001</a> </td>
+                                                            <td>03/05/2025</td>
+                                                            <td>Customer name 002</td>
+                                                            <td>1</td>
+                                                            <td>60,000.00</td>
+                                                            <td>04/05/2025</td>
+                                                            <td>
+                                                                <h5 class="my-0"><span class="badge badge-success-lighten">ชำระแล้ว</span></h5>
+                                                            </td>
+                                                            <td>
+                                                                <a href="javascript:void(0);" class="font-18 text-primary me-2" data-bs-toggle="modal" data-bs-target="#pdfModal" title="Print"><i class="uil uil-print"></i></a>
+                                                                <a href="@Url.Action("Create", "Bill")" class="font-18 text-primary me-2" data-bs-toggle="tooltip" data-bs-placement="top" title="Edit"><i class="uil uil-pen"></i></a>
+                                                                <a href="javascript:void(0);" class="font-18 text-danger" data-bs-toggle="tooltip" data-bs-placement="top" title="Delete"><i class="uil uil-trash"></i></a>
+                                                            </td>
+                                                        </tr>
+                                                        <tr>
+                                                            <td><a href="" class="text-body fw-bold">BILL-250504-00001</a> </td>
+                                                            <td>02/03/2025</td>
+                                                            <td>Customer name 002</td>
+                                                            <td>1</td>
+                                                            <td>60,000.00</td>
+                                                            <td>15/04/2025</td>
+                                                            <td>
+                                                                <h5 class="my-0"><span class="badge badge-danger-lighten">เกินกำหนด</span></h5>
+                                                            </td>
+                                                            <td>
+                                                                <a href="javascript:void(0);" class="font-18 text-primary me-2" data-bs-toggle="modal" data-bs-target="#pdfModal" title="Print"><i class="uil uil-print"></i></a>
+                                                                <a href="@Url.Action("Create", "Bill")" class="font-18 text-primary me-2" data-bs-toggle="tooltip" data-bs-placement="top" title="Edit"><i class="uil uil-pen"></i></a>
+                                                                <a href="javascript:void(0);" class="font-18 text-danger" data-bs-toggle="tooltip" data-bs-placement="top" title="Delete"><i class="uil uil-trash"></i></a>
+                                                            </td>
+                                                        </tr>
 
 
-                                        
+                                                    </tbody>
+                                                </table>
+
+                                            </div>
+                                        </div>
                                     </div>
+
+
+                                    
 
                                     <!-- Danger Header Modal -->
                                     <div id="danger-header-modal" class="modal fade" tabindex="-1" role="dialog" aria-labelledby="danger-header-modalLabel" aria-hidden="true">
@@ -360,6 +434,25 @@
         function toggleAdvDiv() {
           document.getElementById("advSearchDiv").classList.toggle("d-none");
         }
+
+         $(document).ready(function() {
+            $('#basic-datatable-customer').DataTable();
+            $('#basic-datatable-bill').DataTable();
+        });
+
+
+
+               // เมื่อเปลี่ยนแท็บ
+        $('a[data-bs-toggle="tab"]').on('shown.bs.tab', function (e) {
+          var selectedTabText = $(e.target).text(); // ชื่อของแท็บที่ถูกเลือก
+          $('#selected-tab-title').text(selectedTabText); // แสดงชื่อในช่องสีแดง
+        });
+
+        // แสดงชื่อแท็บแรกตอนโหลด
+        $(document).ready(function() {
+          var activeTab = $('.nav-link.active').text();
+          $('#selected-tab-title').text(activeTab);
+        });
     </script>
 
 </body>

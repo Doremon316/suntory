@@ -67,7 +67,7 @@
                                 <div class="card-body">
                                     <div class="row">
                                         <div class="col-lg-6">
-                                            <form >
+                                            <form>
                                                 <div class="form-floating mb-3">
                                                     <input class="form-control" id="floatingInput" placeholder="เลขที่ออเดอร์" />
                                                     <label for="floatingInput">เลขที่ออเดอร์</label>
@@ -153,136 +153,324 @@
                                         <div class="col-xl-4">
                                             <div class="text-xl-end mt-xl-0 mt-2">
                                                 @* <a href="/Invoice/Create" class="btn btn-success mb-2 me-2">สร้างใบกำกับภาษี</a> *@
-                                               
-                                                <a href=" @Url.Action("Create", "Invoice")" target="_blank" class="btn btn-success mb-2 me-2">
-                                                    <i class=""></i> สร้างใบกำกับภาษี
+
+                                                <a href=" @Url.Action("Create", "Invoice")" target="_blank" class="btn btn-success mb-2 me-1">
+                                                    <i class=""></i> สร้าง
+                                                </a>
+                                                <a href="javascript:void(0);" class="btn btn-light mb-2 me-1" data-bs-toggle="modal" data-bs-target="#printInvoiceModal" title="Print"><i class="uil uil-print"></i> </a>
+
+                                                <a href="javascript:void(0);" data-bs-toggle="modal" data-bs-target="#signSettingModal" title="Print" class="btn btn-light mb-2">
+                                                    <i class="ri-settings-2-line"></i>
                                                 </a>
 
                                             </div>
                                         </div><!-- end col-->
                                     </div>
 
-                                    <div class="tab-pane show active" id="basic-datatable-preview">
-                                        <table id="basic-datatable" class="table dt-responsive nowrap w-100">
-                                            <thead class="table-light">
-                                                <tr>
-                                                    <th>เลขที่ใบกำกับภาษี</th>
-                                                    <th>วันที่ใบกำกับภาษี</th>
-                                                    <th>ลูกค้า</th>
-                                                    <th>เลขที่ออเดอร์</th>
-                                                    <th>ยอดเงินสุทธิ</th>
-                                                    <th>เบอร์บุคกิ้ง</th>
-                                                    <th>เบอร์ตู้</th>
-                                                    <th>สถานะ</th>
-                                                    <th style="width: 125px;">Action</th>
-                                                </tr>
-                                            </thead>
+                                    <ul class="nav nav-tabs nav-pills bg-nav-pills mb-3">
+                                        <li class="nav-item">
+                                            <a href="#orderlist" data-bs-toggle="tab" aria-expanded="false" class="nav-link">
+                                                <i class="mdi mdi-file-document-outline d-md-none d-block"></i>
+                                                <span class="d-none d-md-block">รายการออเดอร์ที่รอออกใบกำกับภาษี (10)</span>
+                                            </a>
+                                        </li>
+                                        <li class="nav-item">
+                                            <a href="#invoicelist" data-bs-toggle="tab" aria-expanded="true" class="nav-link active">
+                                                <i class="mdi mdi-file-document-outline d-md-none d-block"></i>
+                                                <span class="d-none d-md-block">รายการใบกำกับภาษีทั้งหมด</span>
+                                            </a>
+                                        </li>
+                                    </ul>
+                                    <div id="selected-tab-title" style="text-align: center;" class="fw-bold text-primary mb-3 d-md-none px-2"></div>
+
+                                    <div class="tab-content">
+                                        <div class="tab-pane" id="orderlist">
+                                            <div class="tab-pane show active" id="basic-datatable-preview-order">
+
+                                                <table id="basic-datatable-order" class="table dt-responsive nowrap w-100">
+                                                    <thead class="table-light">
+                                                        <tr>
+                                                            <th>เลขที่ออเดอร์</th>
+                                                            <th>วันที่ออเดอร์</th>
+                                                            <th>ลูกค้า</th>
+                                                            <th>เบอร์บุคกิ้ง</th>
+                                                            <th>วันที่รับตู้</th>
+                                                            <th>สถานที่รับตู้</th>
+                                                            <th>วันที่ส่งตู้</th>
+                                                            <th>สถานที่ส่งตู้</th>
+                                                            <th>สถานะออเดอร์</th>
+                                                            <th>การออกใบสั่งงาน</th>
+                                                            <th style="width: 125px;">Action</th>
+                                                        </tr>
+                                                    </thead>
+
+                                                    <tbody>
+                                                        <tr>
+
+                                                            <td><a href="" class="text-body fw-bold">69881</a> </td>
+                                                            <td>03/02/2025</td>
+                                                            <td>SWIRE</td>
+                                                            <td>
+                                                                <p class="mb-0 txt-muted">#booking no1</p>
+                                                                <p class="mb-0 txt-muted">#booking no2</p>
+                                                            </td>
+                                                            <td>04/03/2025</td>
+                                                            <td>Location A</td>
+                                                            <td>05/03/2025</td>
+                                                            <td>Location B</td>
+                                                            <td>
+                                                                <h5 class="my-0"><span class="badge badge-warning-lighten">ขนส่งเสร็จสิ้น</span></h5>
+                                                            </td>
+                                                            <td>10/10</td>
+                                                            <td>
+                                                                @* <a href="javascript:void(0);" class="font-18 text-danger me-2" data-bs-toggle="modal" data-bs-target="#pdfModal" title="Delete"><i class="uil uil-print"></i></a> *@
+                                                                <a href="@Url.Action("Create", "Invoice")" class="font-18 text-primary me-2" data-bs-toggle="tooltip" data-bs-placement="top" title="Edit"><i class="uil uil-pen"></i></a>
+                                                                <a href="javascript:void(0);" class="font-18 text-danger" data-bs-toggle="tooltip" data-bs-placement="top" title="Delete"><i class="uil uil-trash"></i></a>
+                                                            </td>
+                                                        </tr>
+                                                        <tr>
+
+                                                            <td><a href="" class="text-body fw-bold">69882</a> </td>
+                                                            <td>04/02/2025</td>
+                                                            <td>SWIRE</td>
+
+                                                            <td>
+                                                                <p class="mb-0 txt-muted">#booking no1</p>
+                                                                <p class="mb-0 txt-muted">#booking no2</p>
+                                                            </td>
+                                                            <td>04/03/2025</td>
+                                                            <td>Location A</td>
+                                                            <td>05/03/2025</td>
+                                                            <td>Location C</td>
+                                                            <td>
+                                                                <h5 class="my-0"><span class="badge badge-warning-lighten">ขนส่งเสร็จสิ้น</span></h5>
+                                                            </td>
+                                                            <td>20/20</td>
+                                                            <td>
+
+                                                                @*  <a href="javascript:void(0);" class="font-18 text-danger me-2" data-bs-toggle="modal" data-bs-target="#pdfModal" title="Delete"><i class="uil uil-print"></i></a> *@
+                                                                <a href="@Url.Action("Create", "Invoice")" class="font-18 text-primary me-2" data-bs-toggle="tooltip" data-bs-placement="top" title="Edit"><i class="uil uil-pen"></i></a>
+                                                                <a href="javascript:void(0);" class="font-18 text-danger" data-bs-toggle="tooltip" data-bs-placement="top" title="Delete"><i class="uil uil-trash"></i></a>
+                                                            </td>
+                                                        </tr>
+
+                                                        <tr>
+
+                                                            <td><a href="" class="text-body fw-bold">69983</a> </td>
+                                                            <td>04/02/2025</td>
+                                                            <td>SWIRE</td>
+
+                                                            <td>
+                                                                <p class="mb-0 txt-muted">#booking no1</p>
+                                                                <p class="mb-0 txt-muted">#booking no2</p>
+                                                            </td>
+                                                            <td>04/03/2025</td>
+                                                            <td>Location C</td>
+                                                            <td>05/03/2025</td>
+                                                            <td>Location B</td>
+                                                            <td>
+                                                                <h5 class="my-0"><span class="badge badge-warning-lighten">ขนส่งเสร็จสิ้น</span></h5>
+                                                            </td>
+                                                            <td>15/15</td>
+                                                            <td>
+
+                                                                @* <a href="javascript:void(0);" class="font-18 text-danger me-2" data-bs-toggle="modal" data-bs-target="#pdfModal" title="Delete"><i class="uil uil-print"></i></a> *@
+                                                                <a href="@Url.Action("Create", "Invoice")" class="font-18 text-primary me-2" data-bs-toggle="tooltip" data-bs-placement="top" title="Edit"><i class="uil uil-pen"></i></a>
+                                                                <a href="javascript:void(0);" class="font-18 text-danger" data-bs-toggle="tooltip" data-bs-placement="top" title="Delete"><i class="uil uil-trash"></i></a>
+                                                            </td>
+                                                        </tr>
+                                                    </tbody>
+                                                </table>
+                                            </div>
+                                        </div>
+                                        <div class="tab-pane show active" id="invoicelist">
+                                            <div class="tab-pane show active" id="basic-datatable-preview">
+                                                <table id="basic-datatable" class="table dt-responsive nowrap w-100">
+                                                    <thead class="table-light">
+                                                        <tr>
+                                                            <th>เลขที่ใบกำกับภาษี</th>
+                                                            <th>วันที่ใบกำกับภาษี</th>
+                                                            <th>ลูกค้า</th>
+                                                            <th>เลขที่ออเดอร์</th>
+                                                            <th>ยอดเงินสุทธิ</th>
+                                                            <th>เบอร์บุคกิ้ง</th>
+                                                            <th>เบอร์ตู้</th>
+                                                            <th>สถานะ</th>
+                                                            <th style="width: 125px;">Action</th>
+                                                        </tr>
+                                                    </thead>
 
 
-                                            <tbody>
-                                                <tr>
-                                                    <td><a href="" class="text-body fw-bold">INV-250503-00001</a> </td>
-                                                    <td>03/05/2025</td>
-                                                    <td>SWIRE</td>
-                                                    <td>550699</td>
-                                                    <td>20,000.00</td>
-                                                    <td>
-                                                        <p class="mb-0 txt-muted">#booking no1</p>
-                                                        <p class="mb-0 txt-muted">#booking no2</p>
-                                                    </td>
-                                                    <td>
-                                                        <p class="mb-0 txt-muted">GHGHG-000001</p>
-                                                        <p class="mb-0 txt-muted">GHGHG-000002</p>
-                                                    </td>
-                                                    <td>
-                                                        <h5 class="my-0"><span class="badge badge-success-lighten">เสร็จ</span></h5>
-                                                    </td>
-                                                    <td>
-                                                        <a href="javascript:void(0);" class="font-18 text-primary me-2" data-bs-toggle="modal" data-bs-target="#pdfModal" title="Print"><i class="uil uil-print"></i></a>
-                                                        <a href="javascript:void(0);" class="font-18 text-primary me-2" data-bs-toggle="modal" data-bs-target="#pdfModal2" title="Print"><i class="uil uil-print"></i></a>
-                                                        <a href="@Url.Action("", "")" class="font-18 text-primary me-2" data-bs-toggle="tooltip" data-bs-placement="top" title="Edit"><i class="uil uil-pen"></i></a>
-                                                        <a href="javascript:void(0);" class="font-18 text-danger" data-bs-toggle="tooltip" data-bs-placement="top" title="Delete"><i class="uil uil-trash"></i></a>
-                                                    </td>
-                                                </tr>
-                                                <tr>
-                                                    <td><a href="" class="text-body fw-bold">INV-250503-00002</a> </td>
-                                                    <td>03/05/2025</td>
-                                                    <td>SWIRE</td>
-                                                    <td>550699</td>
-                                                    <td>20,000.00</td>
-                                                    <td>
-                                                        <p class="mb-0 txt-muted">#booking no1</p>
-                                                        <p class="mb-0 txt-muted">#booking no2</p>
-                                                    </td>
-                                                    <td>
-                                                        <p class="mb-0 txt-muted">GHGHG-000001</p>
-                                                        <p class="mb-0 txt-muted">GHGHG-000002</p>
-                                                    </td>
-                                                    <td>
-                                                        <h5 class="my-0"><span class="badge badge-success-lighten">เสร็จ</span></h5>
-                                                    </td>
-                                                    <td>
-                                                        <a href="javascript:void(0);" class="font-18 text-primary me-2" data-bs-toggle="modal" data-bs-target="#pdfModal" title="Print"><i class="uil uil-print"></i></a>
-                                                        <a href="javascript:void(0);" class="font-18 text-primary me-2" data-bs-toggle="modal" data-bs-target="#pdfModal2" title="Print"><i class="uil uil-print"></i></a>
-                                                        <a href="@Url.Action("", "")" class="font-18 text-primary me-2" data-bs-toggle="tooltip" data-bs-placement="top" title="Edit"><i class="uil uil-pen"></i></a>
-                                                        <a href="javascript:void(0);" class="font-18 text-danger" data-bs-toggle="tooltip" data-bs-placement="top" title="Delete"><i class="uil uil-trash"></i></a>
-                                                    </td>
-                                                </tr>
-                                                <tr>
-                                                    <td><a href="" class="text-body fw-bold">INV-250503-00003</a> </td>
-                                                    <td>03/05/2025</td>
-                                                    <td>SWIRE</td>
-                                                    <td>550699</td>
-                                                    <td>20,000.00</td>
-                                                    <td>
-                                                        <p class="mb-0 txt-muted">#booking no1</p>
-                                                        <p class="mb-0 txt-muted">#booking no2</p>
-                                                    </td>
-                                                    <td>
-                                                        <p class="mb-0 txt-muted">GHGHG-000001</p>
-                                                        <p class="mb-0 txt-muted">GHGHG-000002</p>
-                                                    </td>
-                                                    <td>
-                                                        <h5 class="my-0"><span class="badge badge-success-lighten">เสร็จ</span></h5>
-                                                    </td>
-                                                    <td>
-                                                        <a href="javascript:void(0);" class="font-18 text-primary me-2" data-bs-toggle="modal" data-bs-target="#pdfModal" title="Print"><i class="uil uil-print"></i></a>
-                                                        <a href="javascript:void(0);" class="font-18 text-primary me-2" data-bs-toggle="modal" data-bs-target="#pdfModal2" title="Print"><i class="uil uil-print"></i></a>
-                                                        <a href="@Url.Action("", "")" class="font-18 text-primary me-2" data-bs-toggle="tooltip" data-bs-placement="top" title="Edit"><i class="uil uil-pen"></i></a>
-                                                        <a href="javascript:void(0);" class="font-18 text-danger" data-bs-toggle="tooltip" data-bs-placement="top" title="Delete"><i class="uil uil-trash"></i></a>
-                                                    </td>
-                                                </tr>
-                                                <tr>
-                                                    <td><a href="" class="text-body fw-bold">INV-250503-00004</a> </td>
-                                                    <td>03/05/2025</td>
-                                                    <td>SWIRE</td>
-                                                    <td>550699</td>
-                                                    <td>20,000.00</td>
-                                                    <td>
-                                                        <p class="mb-0 txt-muted">#booking no1</p>
-                                                        <p class="mb-0 txt-muted">#booking no2</p>
-                                                    </td>
-                                                    <td>
-                                                        <p class="mb-0 txt-muted">GHGHG-000001</p>
-                                                        <p class="mb-0 txt-muted">GHGHG-000002</p>
-                                                    </td>
-                                                    <td>
-                                                        <h5 class="my-0"><span class="badge badge-danger-lighten">ยกเลิก</span></h5>
-                                                    </td>
-                                                    <td>
-                                                        <a href="javascript:void(0);" class="font-18 text-primary me-2" data-bs-toggle="modal" data-bs-target="#pdfModal" title="Print"><i class="uil uil-print"></i></a>
-                                                        <a href="javascript:void(0);" class="font-18 text-primary me-2" data-bs-toggle="modal" data-bs-target="#pdfModal2" title="Print"><i class="uil uil-print"></i></a>
-                                                        <a href="@Url.Action("", "")" class="font-18 text-primary me-2" data-bs-toggle="tooltip" data-bs-placement="top" title="Edit"><i class="uil uil-pen"></i></a>
-                                                        <a href="javascript:void(0);" class="font-18 text-danger" data-bs-toggle="tooltip" data-bs-placement="top" title="Delete"><i class="uil uil-trash"></i></a>
-                                                    </td>
-                                                </tr>
-                                                
-                                            </tbody>
-                                        </table>
+                                                    <tbody>
+                                                        <tr>
+                                                            <td><a href="" class="text-body fw-bold">INV-250503-00001</a> </td>
+                                                            <td>03/05/2025</td>
+                                                            <td>SWIRE</td>
+                                                            <td>550699</td>
+                                                            <td>20,000.00</td>
+                                                            <td>
+                                                                <p class="mb-0 txt-muted">#booking no1</p>
+                                                                <p class="mb-0 txt-muted">#booking no2</p>
+                                                            </td>
+                                                            <td>
+                                                                <p class="mb-0 txt-muted">GHGHG-000001</p>
+                                                                <p class="mb-0 txt-muted">GHGHG-000002</p>
+                                                            </td>
+                                                            <td>
+                                                                <h5 class="my-0"><span class="badge badge-success-lighten">เสร็จ</span></h5>
+                                                            </td>
+                                                            <td>
+                                                                <a href="javascript:void(0);" class="font-18 text-primary me-2" data-bs-toggle="modal" data-bs-target="#pdfModal" title="Print"><i class="uil uil-print"></i></a>
+                                                                <a href="javascript:void(0);" class="font-18 text-primary me-2" data-bs-toggle="modal" data-bs-target="#pdfModal2" title="Print"><i class="uil uil-print"></i></a>
+                                                                <a href="@Url.Action("Create", "Invoice")" class="font-18 text-primary me-2" data-bs-toggle="tooltip" data-bs-placement="top" title="Edit"><i class="uil uil-pen"></i></a>
+                                                                <a href="javascript:void(0);" class="font-18 text-danger" data-bs-toggle="tooltip" data-bs-placement="top" title="Delete"><i class="uil uil-trash"></i></a>
+                                                            </td>
+                                                        </tr>
+                                                        <tr>
+                                                            <td><a href="" class="text-body fw-bold">INV-250503-00002</a> </td>
+                                                            <td>03/05/2025</td>
+                                                            <td>SWIRE</td>
+                                                            <td>550699</td>
+                                                            <td>20,000.00</td>
+                                                            <td>
+                                                                <p class="mb-0 txt-muted">#booking no1</p>
+                                                                <p class="mb-0 txt-muted">#booking no2</p>
+                                                            </td>
+                                                            <td>
+                                                                <p class="mb-0 txt-muted">GHGHG-000001</p>
+                                                                <p class="mb-0 txt-muted">GHGHG-000002</p>
+                                                            </td>
+                                                            <td>
+                                                                <h5 class="my-0"><span class="badge badge-success-lighten">เสร็จ</span></h5>
+                                                            </td>
+                                                            <td>
+                                                                <a href="javascript:void(0);" class="font-18 text-primary me-2" data-bs-toggle="modal" data-bs-target="#pdfModal" title="Print"><i class="uil uil-print"></i></a>
+                                                                <a href="javascript:void(0);" class="font-18 text-primary me-2" data-bs-toggle="modal" data-bs-target="#pdfModal2" title="Print"><i class="uil uil-print"></i></a>
+                                                                <a href="@Url.Action("Create", "Invoice")" class="font-18 text-primary me-2" data-bs-toggle="tooltip" data-bs-placement="top" title="Edit"><i class="uil uil-pen"></i></a>
+                                                                <a href="javascript:void(0);" class="font-18 text-danger" data-bs-toggle="tooltip" data-bs-placement="top" title="Delete"><i class="uil uil-trash"></i></a>
+                                                            </td>
+                                                        </tr>
+                                                        <tr>
+                                                            <td><a href="" class="text-body fw-bold">INV-250503-00003</a> </td>
+                                                            <td>03/05/2025</td>
+                                                            <td>SWIRE</td>
+                                                            <td>550699</td>
+                                                            <td>20,000.00</td>
+                                                            <td>
+                                                                <p class="mb-0 txt-muted">#booking no1</p>
+                                                                <p class="mb-0 txt-muted">#booking no2</p>
+                                                            </td>
+                                                            <td>
+                                                                <p class="mb-0 txt-muted">GHGHG-000001</p>
+                                                                <p class="mb-0 txt-muted">GHGHG-000002</p>
+                                                            </td>
+                                                            <td>
+                                                                <h5 class="my-0"><span class="badge badge-success-lighten">เสร็จ</span></h5>
+                                                            </td>
+                                                            <td>
+                                                                <a href="javascript:void(0);" class="font-18 text-primary me-2" data-bs-toggle="modal" data-bs-target="#pdfModal" title="Print"><i class="uil uil-print"></i></a>
+                                                                <a href="javascript:void(0);" class="font-18 text-primary me-2" data-bs-toggle="modal" data-bs-target="#pdfModal2" title="Print"><i class="uil uil-print"></i></a>
+                                                                <a href="@Url.Action("Create", "Invoice")" class="font-18 text-primary me-2" data-bs-toggle="tooltip" data-bs-placement="top" title="Edit"><i class="uil uil-pen"></i></a>
+                                                                <a href="javascript:void(0);" class="font-18 text-danger" data-bs-toggle="tooltip" data-bs-placement="top" title="Delete"><i class="uil uil-trash"></i></a>
+                                                            </td>
+                                                        </tr>
+                                                        <tr>
+                                                            <td><a href="" class="text-body fw-bold">INV-250503-00004</a> </td>
+                                                            <td>03/05/2025</td>
+                                                            <td>SWIRE</td>
+                                                            <td>550699</td>
+                                                            <td>20,000.00</td>
+                                                            <td>
+                                                                <p class="mb-0 txt-muted">#booking no1</p>
+                                                                <p class="mb-0 txt-muted">#booking no2</p>
+                                                            </td>
+                                                            <td>
+                                                                <p class="mb-0 txt-muted">GHGHG-000001</p>
+                                                                <p class="mb-0 txt-muted">GHGHG-000002</p>
+                                                            </td>
+                                                            <td>
+                                                                <h5 class="my-0"><span class="badge badge-danger-lighten">ยกเลิก</span></h5>
+                                                            </td>
+                                                            <td>
+                                                                <a href="javascript:void(0);" class="font-18 text-primary me-2" data-bs-toggle="modal" data-bs-target="#pdfModal" title="Print"><i class="uil uil-print"></i></a>
+                                                                <a href="javascript:void(0);" class="font-18 text-primary me-2" data-bs-toggle="modal" data-bs-target="#pdfModal2" title="Print"><i class="uil uil-print"></i></a>
+                                                                <a href="@Url.Action("Create", "Invoice")" class="font-18 text-primary me-2" data-bs-toggle="tooltip" data-bs-placement="top" title="Edit"><i class="uil uil-pen"></i></a>
+                                                                <a href="javascript:void(0);" class="font-18 text-danger" data-bs-toggle="tooltip" data-bs-placement="top" title="Delete"><i class="uil uil-trash"></i></a>
+                                                            </td>
+                                                        </tr>
+
+                                                    </tbody>
+                                                </table>
 
 
-                                        
+
+                                            </div>
+                                        </div>
                                     </div>
+                                    <!-- Moda add invoice list -->
+                                    <div class="modal fade" id="printInvoiceModal" tabindex="-1" aria-labelledby="addInvoiceListLabel" aria-hidden="true">
+                                        <div class="modal-dialog modal-md">
+
+                                            <div class="modal-content">
+                                                @* head *@
+                                                <div class="modal-header">
+                                                    <h5 class="modal-title" id="addInvoiceListLabel">พิมพ์</h5>
+                                                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                                                </div>
+                                                @* body *@
+                                                <div class="modal-body">
+
+                                                    @* วันที่เริ่มต้น *@
+                                                    <div class="row">
+                                                        <div class="col-md-6">
+                                                            <div class="form-floating mb-3 position-relative" id="datepicker-start">
+                                                                <input type="text" class="form-control" data-provide="datepicker" data-date-container="#datepicker-start" data-date-format="d-M-yyyy" data-date-autoclose="true">
+                                                                <label for="datepicker-start-input">วันที่เริ่มต้น</label>
+                                                            </div>
+                                                        </div>
+                                                        <div class="col-md-6">
+                                                            <div class="form-floating mb-3 position-relative" id="datepicker-end">
+                                                                <input type="text" class="form-control" data-provide="datepicker" data-date-container="#datepicker-end" data-date-format="d-M-yyyy" data-date-autoclose="true">
+                                                                <label for="datepicker-end-input">วันที่สิ้นสุด</label>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                    <div class="row">
+                                                        <div class="col-md-6">
+                                                            <div class="form-floating ">
+                                                                <select class="form-select form-select-sm" id="floatingSelect" aria-label="Example select with button addon">
+                                                                    <option value="1">ทั้งหมด</option>
+                                                                    <option value="2" selected>ค่าขนส่ง</option>
+                                                                    <option value="3" selected>ค่าผ่านท่า</option>
+                                                                    <option value="4">อื่นๆ</option>
+                                                                </select>
+                                                                <label for="floatingSelect">ประเภท</label>
+                                                            </div>
+                                                        </div>
+                                                        <div class="col-md-6">
+                                                            <div class="form-floating ">
+                                                                <select class="form-select form-select-sm" id="floatingSelect" aria-label="Example select with button addon">
+                                                                    <option value="1">เลขที่ใบกำกับ</option>
+                                                                    <option value="2" selected>ชื่อลูกค้า</option>
+                                                                    <option value="3" selected>วันที่</option>
+                                                                </select>
+                                                                <label for="floatingSelect">ลำดับการพิมพ์</label>
+                                                            </div>
+
+                                                        </div>
+                                                    </div>
+
+                                                </div>
+
+                                                @* foot *@
+                                                <div class="modal-footer">
+                                                    <a href="javascript:void(0);" class="btn btn-primary me-2" data-bs-toggle="modal" data-bs-target="#pdfModal">พิมพ์</a>
+                                                    <a href="javascript:void(0);" class="btn btn-light" data-bs-dismiss="modal">Close</a>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+
 
                                     <!-- Danger Header Modal -->
                                     <div id="danger-header-modal" class="modal fade" tabindex="-1" role="dialog" aria-labelledby="danger-header-modalLabel" aria-hidden="true">
@@ -339,6 +527,46 @@
                                                 </div>
                                                 <div class="modal-body" style="height:80vh;">
                                                     <iframe src="/pdf/uniway-Invoice-เอกสารแนบ.pdf" width="100%" height="100%" frameborder="0"></iframe>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <!-- Moda add invoice list -->
+                                    <div class="modal fade" id="signSettingModal" tabindex="-1" aria-labelledby="addInvoiceListLabel" aria-hidden="true">
+                                        <div class="modal-dialog modal-md">
+
+                                            <div class="modal-content">
+                                                @* head *@
+                                                <div class="modal-header">
+                                                    <h5 class="modal-title" id="addInvoiceListLabel">ตั้งค่าลายเซ็น</h5>
+                                                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                                                </div>
+                                                @* body *@
+                                                <div class="modal-body">
+                                                    @* search *@
+                                                    <div class="row">
+                                                        <div class="col-lg-12">
+                                                            <div class="form-floating  mb-3">
+                                                                <input class="form-control  form-control-sm" id="floatingInput1" value="ลายเซ็น" placeholder="" />
+                                                                <label for="floatingInput1">ชื่อผู้ออกใบวางบิล</label>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                    <div class="row">
+                                                        <div class="col-lg-12">
+                                                            <div class="form-floating  mb-3">
+                                                                <input class="form-control  form-control-sm" id="floatingInput1" value="ลายเซ็น" placeholder="" />
+                                                                <label for="floatingInput1">ชื่อผู้มีอำนาจวางบิล</label>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                                @* foot *@
+                                                <div class="modal-footer">
+                                                    <a href="javascript:void(0);" class="btn btn-primary me-2" data-bs-dismiss="modal">บันทึก</a>
+
+                                                    <a href="javascript:void(0);" class="btn btn-light" data-bs-dismiss="modal">ปิด</a>
                                                 </div>
                                             </div>
                                         </div>
@@ -414,7 +642,7 @@
     <script src="~/assets/vendor/handlebars/handlebars.min.js"></script>
     <script src="~/assets/vendor/typeahead.js/typeahead.bundle.min.js"></script>
 
-    <!-- Flatpickr Timepicker Plugin js -->
+    <!-- Flatpickr Timepicker Plugin js -->http://localhost:5018/Invoice/Create
     <script src="~/assets/vendor/flatpickr/flatpickr.min.js"></script>
 
     <!-- Typehead Demo js -->
@@ -434,6 +662,25 @@
         function toggleAdvDiv() {
           document.getElementById("advSearchDiv").classList.toggle("d-none");
         }
+
+        $(document).ready(function() {
+            $('#basic-datatable-order').DataTable();
+            $('#basic-datatable-invoice').DataTable();
+        });
+
+
+
+               // เมื่อเปลี่ยนแท็บ
+        $('a[data-bs-toggle="tab"]').on('shown.bs.tab', function (e) {
+          var selectedTabText = $(e.target).text(); // ชื่อของแท็บที่ถูกเลือก
+          $('#selected-tab-title').text(selectedTabText); // แสดงชื่อในช่องสีแดง
+        });
+
+        // แสดงชื่อแท็บแรกตอนโหลด
+        $(document).ready(function() {
+          var activeTab = $('.nav-link.active').text();
+          $('#selected-tab-title').text(activeTab);
+        });
     </script>
 
 </body>
