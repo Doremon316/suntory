@@ -131,10 +131,20 @@
                                                 </a>
 
 
-                                                <a href="javascript:void(0);" class="btn btn-light mb-2" data-bs-toggle="modal" data-bs-target="#pdfModal" title="Print">Print</a>
+                                                @* <a href="javascript:void(0);" class="btn btn-light mb-2" data-bs-toggle="modal" data-bs-target="#pdfModal" title="Print">Print</a> *@
                                                 @* <button type="button" class="btn btn-light mb-2">Export</button> *@
                                             </div>
                                         </div><!-- end col-->
+                                    </div>
+                                    <div class="row ">
+                                        <div class="d-flex justify-content-between align-items-center">
+                                            <div>
+                                                <a href="javascript:void(0);" class="btn btn-light mb-2 me-1" data-bs-toggle="modal" data-bs-target="#pdfModal" title="Print"><i class="uil uil-print"></i> </a>
+                                                <a href="javascript:void(0);" class="btn btn-danger mb-2" data-bs-toggle="modal" data-bs-target="#" title="Print"><i class="uil uil-trash"></i> </a>
+                                            </div>
+                                            <div id="selected-tab-title" style="text-align: center;" class="fw-bold text-primary mb-3 d-md-none px-2"></div>
+                                        </div>
+
                                     </div>
 
                                     <div class="tab-pane show active" id="basic-datatable-preview">

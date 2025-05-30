@@ -181,7 +181,16 @@
                                             </a>
                                         </li>
                                     </ul>
-                                    <div id="selected-tab-title" style="text-align: center;" class="fw-bold text-primary mb-3 d-md-none px-2"></div>
+                                    <div class="row ">
+                                        <div class="d-flex justify-content-between align-items-center">
+                                            <div>
+                                                <a href="javascript:void(0);" class="btn btn-light mb-2 me-1" data-bs-toggle="modal" data-bs-target="#printJobModal" title="Print"><i class="uil uil-print"></i> </a>
+                                                <a href="javascript:void(0);" class="btn btn-danger mb-2" data-bs-toggle="modal" data-bs-target="#printJobModal" title="Print"><i class="uil uil-trash me-1"></i> ตามประเภท </a>
+                                            </div>
+                                            <div id="selected-tab-title" style="text-align: center;" class="fw-bold text-primary mb-3 d-md-none px-2"></div>
+                                        </div>
+
+                                    </div>
 
                                     <div class="tab-content">
                                         <div class="tab-pane" id="orderlist">
@@ -190,6 +199,12 @@
                                                 <table id="basic-datatable-order" class="table dt-responsive nowrap w-100">
                                                     <thead class="table-light">
                                                         <tr>
+                                                            <th style="width: 20px;">
+                                                                <div class="form-check">
+                                                                    <input type="checkbox" class="form-check-input" id="customCheck1">
+                                                                    <label class="form-check-label" for="customCheck1">&nbsp;</label>
+                                                                </div>
+                                                            </th>
                                                             <th>เลขที่ออเดอร์</th>
                                                             <th>วันที่ออเดอร์</th>
                                                             <th>ลูกค้า</th>
@@ -206,7 +221,12 @@
 
                                                     <tbody>
                                                         <tr>
-
+                                                            <td>
+                                                                <div class="form-check">
+                                                                    <input type="checkbox" class="form-check-input" id="customCheck2">
+                                                                    <label class="form-check-label" for="customCheck2">&nbsp;</label>
+                                                                </div>
+                                                            </td>
                                                             <td><a href="" class="text-body fw-bold">69881</a> </td>
                                                             <td>03/02/2025</td>
                                                             <td>SWIRE</td>
@@ -229,7 +249,12 @@
                                                             </td>
                                                         </tr>
                                                         <tr>
-
+                                                            <td>
+                                                                <div class="form-check">
+                                                                    <input type="checkbox" class="form-check-input" id="customCheck2">
+                                                                    <label class="form-check-label" for="customCheck2">&nbsp;</label>
+                                                                </div>
+                                                            </td>
                                                             <td><a href="" class="text-body fw-bold">69882</a> </td>
                                                             <td>04/02/2025</td>
                                                             <td>SWIRE</td>
@@ -255,7 +280,12 @@
                                                         </tr>
 
                                                         <tr>
-
+                                                            <td>
+                                                                <div class="form-check">
+                                                                    <input type="checkbox" class="form-check-input" id="customCheck2">
+                                                                    <label class="form-check-label" for="customCheck2">&nbsp;</label>
+                                                                </div>
+                                                            </td>
                                                             <td><a href="" class="text-body fw-bold">69983</a> </td>
                                                             <td>04/02/2025</td>
                                                             <td>SWIRE</td>
@@ -288,6 +318,12 @@
                                                 <table id="basic-datatable" class="table dt-responsive nowrap w-100">
                                                     <thead class="table-light">
                                                         <tr>
+                                                            <th style="width: 20px;">
+                                                                <div class="form-check">
+                                                                    <input type="checkbox" class="form-check-input" id="customCheck1">
+                                                                    <label class="form-check-label" for="customCheck1">&nbsp;</label>
+                                                                </div>
+                                                            </th>
                                                             <th>เลขที่ใบกำกับภาษี</th>
                                                             <th>วันที่ใบกำกับภาษี</th>
                                                             <th>ลูกค้า</th>
@@ -303,6 +339,12 @@
 
                                                     <tbody>
                                                         <tr>
+                                                            <td>
+                                                                <div class="form-check">
+                                                                    <input type="checkbox" class="form-check-input" id="customCheck2">
+                                                                    <label class="form-check-label" for="customCheck2">&nbsp;</label>
+                                                                </div>
+                                                            </td>
                                                             <td><a href="" class="text-body fw-bold">INV-250503-00001</a> </td>
                                                             <td>03/05/2025</td>
                                                             <td>SWIRE</td>
@@ -327,6 +369,12 @@
                                                             </td>
                                                         </tr>
                                                         <tr>
+                                                            <td>
+                                                                <div class="form-check">
+                                                                    <input type="checkbox" class="form-check-input" id="customCheck2">
+                                                                    <label class="form-check-label" for="customCheck2">&nbsp;</label>
+                                                                </div>
+                                                            </td>
                                                             <td><a href="" class="text-body fw-bold">INV-250503-00002</a> </td>
                                                             <td>03/05/2025</td>
                                                             <td>SWIRE</td>
@@ -351,6 +399,12 @@
                                                             </td>
                                                         </tr>
                                                         <tr>
+                                                            <td>
+                                                                <div class="form-check">
+                                                                    <input type="checkbox" class="form-check-input" id="customCheck2">
+                                                                    <label class="form-check-label" for="customCheck2">&nbsp;</label>
+                                                                </div>
+                                                            </td>
                                                             <td><a href="" class="text-body fw-bold">INV-250503-00003</a> </td>
                                                             <td>03/05/2025</td>
                                                             <td>SWIRE</td>
@@ -375,6 +429,12 @@
                                                             </td>
                                                         </tr>
                                                         <tr>
+                                                            <td>
+                                                                <div class="form-check">
+                                                                    <input type="checkbox" class="form-check-input" id="customCheck2">
+                                                                    <label class="form-check-label" for="customCheck2">&nbsp;</label>
+                                                                </div>
+                                                            </td>
                                                             <td><a href="" class="text-body fw-bold">INV-250503-00004</a> </td>
                                                             <td>03/05/2025</td>
                                                             <td>SWIRE</td>

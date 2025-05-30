@@ -146,7 +146,7 @@
                                                     <i class=""></i>สร้าง
                                                 </a>
 
-                                                <button type="button" class="btn btn-light mb-2">Export</button>
+                                                @* <button type="button" class="btn btn-light mb-2">Export</button> *@
                                             </div>
                                         </div><!-- end col-->
                                     </div>
@@ -170,7 +170,16 @@
                                         </li>
                                     </ul>
 
-                                    <div id="selected-tab-title" style="text-align: center;" class="fw-bold text-primary mb-3 d-md-none px-2"></div>
+                                    <div class="row ">
+                                        <div class="d-flex justify-content-between align-items-center">
+                                            <div>
+                                                <a href="javascript:void(0);" class="btn btn-light mb-2 me-1" data-bs-toggle="modal" data-bs-target="#printJobModal" title="Print"><i class="uil uil-print"></i> </a>
+                                                <a href="javascript:void(0);" class="btn btn-danger mb-2" data-bs-toggle="modal" data-bs-target="#printJobModal" title="Print"><i class="uil uil-trash"></i> </a>
+                                            </div>
+                                            <div id="selected-tab-title" style="text-align: center;" class="fw-bold text-primary mb-3 d-md-none px-2"></div>
+                                        </div>
+
+                                    </div>
 
                                     <div class="tab-content">
 
@@ -234,9 +243,15 @@
 
                                             <div id="basic-datatable-preview-rec">
 
-                                                <table id="basic-datatable" class="table dt-responsive nowrap w-100">
+                                                <table id="basic-datatable-rec" class="table dt-responsive nowrap w-100">
                                                     <thead class="table-light">
                                                         <tr>
+                                                            <th style="width: 20px;">
+                                                                <div class="form-check">
+                                                                    <input type="checkbox" class="form-check-input" id="customCheck1">
+                                                                    <label class="form-check-label" for="customCheck1">&nbsp;</label>
+                                                                </div>
+                                                            </th>
                                                             <th>เลขที่ใบเสร็จ</th>
                                                             <th>วันที่ใบเสร็จ</th>
                                                             <th>ลูกค้า</th>
@@ -248,6 +263,12 @@
                                                     </thead>
                                                     <tbody>
                                                         <tr>
+                                                            <td>
+                                                                <div class="form-check">
+                                                                    <input type="checkbox" class="form-check-input" id="customCheck2">
+                                                                    <label class="form-check-label" for="customCheck2">&nbsp;</label>
+                                                                </div>
+                                                            </td>
                                                             <td><a href="" class="text-body fw-bold">REC-250504-00001</a> </td>
                                                             <td>04/05/2025</td>
                                                             <td>Customer name 001</td>
@@ -264,6 +285,12 @@
                                                             </td>
                                                         </tr>
                                                         <tr>
+                                                            <td>
+                                                                <div class="form-check">
+                                                                    <input type="checkbox" class="form-check-input" id="customCheck2">
+                                                                    <label class="form-check-label" for="customCheck2">&nbsp;</label>
+                                                                </div>
+                                                            </td>
                                                             <td><a href="" class="text-body fw-bold">REC-250504-00001</a> </td>
                                                             <td>04/05/2025</td>
                                                             <td>Customer name 002</td>
@@ -280,6 +307,12 @@
                                                             </td>
                                                         </tr>
                                                         <tr>
+                                                            <td>
+                                                                <div class="form-check">
+                                                                    <input type="checkbox" class="form-check-input" id="customCheck2">
+                                                                    <label class="form-check-label" for="customCheck2">&nbsp;</label>
+                                                                </div>
+                                                            </td>
                                                             <td><a href="" class="text-body fw-bold">REC-250504-00001</a> </td>
                                                             <td>04/05/2025</td>
                                                             <td>Customer name 003</td>

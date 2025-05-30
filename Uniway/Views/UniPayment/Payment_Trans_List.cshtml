@@ -127,16 +127,32 @@
                                                     <i class=""></i> สร้าง
                                                 </a>
 
-                                                <a href="javascript:void(0);" class="btn btn-light mb-2" data-bs-toggle="modal" data-bs-target="#printMonthlyModal" title="Print">Print</a>
+                                                <a href="javascript:void(0);" class="btn btn-light mb-2" data-bs-toggle="modal" data-bs-target="#printMonthlyModal" title="Print"><i class="uil uil-print"></i>ประจำเดือน</a>
                                                 @* <button type="button" class="btn btn-light mb-2">Export</button> *@
                                             </div>
                                         </div><!-- end col-->
+                                    </div>
+                                    <div class="row ">
+                                        <div class="d-flex justify-content-between align-items-center">
+                                            <div>
+                                                <a href="javascript:void(0);" class="btn btn-light mb-2 me-1" data-bs-toggle="modal" data-bs-target="#pdfModal" title="Print"><i class="uil uil-print"></i> </a>
+                                                <a href="javascript:void(0);" class="btn btn-danger mb-2" data-bs-toggle="modal" data-bs-target="#printJobModal" title="Print"><i class="uil uil-trash"></i> </a>
+                                            </div>
+                                            @* <div id="selected-tab-title" style="text-align: center;" class="fw-bold text-primary mb-3 d-md-none px-2"></div> *@
+                                        </div>
+
                                     </div>
 
                                     <div class="tab-pane show active" id="basic-datatable-preview">
                                         <table id="basic-datatable" class="table dt-responsive nowrap w-100">
                                             <thead class="table-light">
                                                 <tr>
+                                                    <th style="width: 20px;">
+                                                        <div class="form-check">
+                                                            <input type="checkbox" class="form-check-input" id="customCheck1">
+                                                            <label class="form-check-label" for="customCheck1">&nbsp;</label>
+                                                        </div>
+                                                    </th>
                                                     <th>เลขที่</th>
                                                     <th>ชื่อ-นามสกุล</th>
                                                     <th>ประจำเดือน</th>
@@ -152,6 +168,12 @@
                                             </thead>
                                             <tbody>
                                                 <tr>
+                                                    <td>
+                                                        <div class="form-check">
+                                                            <input type="checkbox" class="form-check-input" id="customCheck2">
+                                                            <label class="form-check-label" for="customCheck2">&nbsp;</label>
+                                                        </div>
+                                                    </td>
                                                     <td><a href="" class="text-body fw-bold">PAY-T-250505-00001</a> </td>
                                                     <td>นาย name surname001</td>
                                                     <td>2025/05</td>
@@ -173,6 +195,12 @@
                                                 </tr>
 
                                                 <tr>
+                                                    <td>
+                                                        <div class="form-check">
+                                                            <input type="checkbox" class="form-check-input" id="customCheck2">
+                                                            <label class="form-check-label" for="customCheck2">&nbsp;</label>
+                                                        </div>
+                                                    </td>
                                                     <td><a href="" class="text-body fw-bold">PAY-T-250505-00002</a> </td>
                                                     <td>นาย name surname002</td>
                                                     <td>2025/05</td>
@@ -194,6 +222,12 @@
                                                 </tr>
 
                                                 <tr>
+                                                    <td>
+                                                        <div class="form-check">
+                                                            <input type="checkbox" class="form-check-input" id="customCheck2">
+                                                            <label class="form-check-label" for="customCheck2">&nbsp;</label>
+                                                        </div>
+                                                    </td>
                                                     <td><a href="" class="text-body fw-bold">REC-250504-00001</a> </td>
                                                     <td>นาย name surname003</td>
                                                     <td>2025/05</td>
@@ -281,10 +315,9 @@
 
                                                     @* วันที่เริ่มต้น *@
                                                     <div class="row">
-
                                                         <div class="form-floating mb-3 position-relative" id="datepicker2">
-                                                            <input type="month" name="month" id="floatingInput" class="form-control">
-                                                            <label for="floatingInput">ประจำเดือน</label>
+                                                            <input type="month" name="month" id="floatingInputMM" class="form-control">
+                                                            <label for="floatingInputMM">ประจำเดือน</label>
                                                         </div>
                                                     </div>
                                                 </div>
