@@ -147,7 +147,7 @@
                                                             <option value="1">เสร็จ</option>
                                                             <option value="2">ยกเลิก</option>
                                                         </select>
-                                                        <button type="button" data-bs-toggle="modal" data-bs-target="#pdfModal" class="btn btn-sm btn-primary me-2 uil uil-print"><i class=""></i> Print</button>
+                                                        <button type="button" data-bs-toggle="modal" data-bs-target="#pdfModal" class="btn btn-sm btn-light me-2 uil uil-print"><i class=""></i></button>
                                                     </div>
                                                 </div>
 
@@ -191,7 +191,7 @@
                                                                     <td><p>Customer A Name</p></td>
                                                                     <td>35,000</td>
                                                                     <td>10</td>
-                                                                    <td>ค่าลากตู้</td>
+                                                                    <td>ค่าขนส่ง</td>
                                                                     <td>  <h5 class="my-0"><span class="badge badge-success-lighten">เสร็จ</span></h5></td>
 
                                                                     <td class="text-end">
@@ -212,7 +212,7 @@
                                                                     <td><p>Customer A Name</p></td>
                                                                     <td>35,000</td>
                                                                     <td>10</td>
-                                                                    <td>ค่าลากตู้</td>
+                                                                    <td>ค่าขนส่ง</td>
                                                                     <td>  <h5 class="my-0"><span class="badge badge-success-lighten">เสร็จ</span></h5></td>
 
                                                                     <td class="text-end">
@@ -281,8 +281,9 @@
                                                                             <div class="form-floating ">
                                                                                 <select class="form-select form-select-sm" id="floatingSelect" aria-label="Example select with button addon">
                                                                                     <option value="1">รวม</option>
-                                                                                    <option value="2" selected>ค่าลากตู้</option>
-                                                                                    <option value="3">อื่นๆ</option>
+                                                                                    <option value="2" selected>ค่าขนส่ง</option>
+                                                                                    <option value="3" selected>ค่าผ่านท่า</option>
+                                                                                    <option value="4">อื่นๆ</option>
                                                                                 </select>
                                                                                 <label for="floatingSelect">ประเภท</label>
                                                                             </div>
@@ -393,7 +394,7 @@
                                                                                 <tr>
                                                                                     <td>
                                                                                         <select class="form-select form-select-sm" id="inputGroupSelect04" disabled="" aria-label="Example select with button addon">
-                                                                                            <option selected>ค่าลากตู้</option>
+                                                                                            <option selected>ค่าขนส่ง</option>
                                                                                             <option value="ค่าผ่านท่า">ค่าผ่านท่า</option>
                                                                                             <option value="อื่นๆ">อื่นๆ</option>
                                                                                         </select>
@@ -411,7 +412,7 @@
                                                                                 <tr>
                                                                                     <td>
                                                                                         <select class="form-select form-select-sm" id="inputGroupSelect04" disabled="" aria-label="Example select with button addon">
-                                                                                            <option selected>ค่าลากตู้</option>
+                                                                                            <option selected>ค่าขนส่ง</option>
                                                                                             <option value="ค่าผ่านท่า">ค่าผ่านท่า</option>
                                                                                             <option value="อื่นๆ">อื่นๆ</option>
                                                                                         </select>
@@ -429,7 +430,7 @@
                                                                                 <tr>
                                                                                     <td>
                                                                                         <select class="form-select form-select-sm" id="inputGroupSelect04" disabled="" aria-label="Example select with button addon">
-                                                                                            <option selected>ค่าลากตู้</option>
+                                                                                            <option selected>ค่าขนส่ง</option>
                                                                                             <option value="ค่าผ่านท่า">ค่าผ่านท่า</option>
                                                                                             <option value="อื่นๆ">อื่นๆ</option>
                                                                                         </select>
@@ -449,7 +450,12 @@
                                                                                     <td>   </td>
                                                                                     <td>   </td>
                                                                                     <td>   </td>
-                                                                                    <td><b>ภาษีมูลค่าเพิ่ม (VAT) </b></td>
+                                                                                    <td>
+                                                                                        <div class="form-check form-check-inline">
+                                                                                            <input type="checkbox" class="form-check-input " id="customCheck3" checked>
+                                                                                            <label class="form-check-label" for="customCheck3"><b>ภาษีมูลค่าเพิ่ม (VAT) </b></label>
+                                                                                        </div>
+                                                                                    </td>
                                                                                     <td><input type="text" class="form-control form-control-sm" disabled="" placeholder="0" value="350.00"></td>
                                                                                     <td class="text-end">
                                                                                     </td>
@@ -585,7 +591,7 @@
                                                         <div class="col-lg-12">
                                                             <div class="form-floating mb-3">
                                                                 <select class="form-select form-select-sm" id="floatingSelect" aria-label="ประเภทรายได้">
-                                                                    <option selected value="2">ค่าลากตู้</option>
+                                                                    <option selected value="2">ค่าขนส่ง</option>
                                                                     <option value="3">ค่าผ่านท่า</option>
                                                                     <option value="4">อื่นๆ</option>
                                                                 </select>

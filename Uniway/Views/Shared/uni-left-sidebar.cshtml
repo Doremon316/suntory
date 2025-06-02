@@ -159,10 +159,10 @@
                     <ul class="side-nav-second-level">
                        
                         <li>
-                            <a href="@Url.Action("Trans-Create", "Payment")">ออกใบจ่าย</a>
+                            <a href="@Url.Action("Trans-Create", "Payment")">สร้าง</a>
                         </li>
                         <li>
-                            <a href="@Url.Action("Payment-Trans-List", "Payment")">รายการใบจ่าย</a>
+                            <a href="@Url.Action("Payment-Trans-List", "Payment")">รายการ</a>
                         </li>
                     </ul>
                 </div>
@@ -199,6 +199,24 @@
                         </li>
                         <li>
                             <a href="@Url.Action("Payment-Supp-List", "Payment")">รายการใบจ่าย</a>
+                        </li>
+                    </ul>
+                </div>
+            </li>
+            <li class="side-nav-item">
+                <a data-bs-toggle="collapse" href="#sidebarPaymSupp" aria-expanded="false" aria-controls="sidebarPaym" class="side-nav-link">
+                    <i class="uil-money-withdrawal"></i>
+                    <span> ทวิ 50 </span>
+                    <span class="menu-arrow"></span>
+                </a>
+                <div class="collapse" id="sidebarPaymSupp">
+                    <ul class="side-nav-second-level">
+
+                        <li>
+                            <a href="@Url.Action("tv50-Create", "Payment")">สร้าง</a>
+                        </li>
+                        <li>
+                            <a href="@Url.Action("Payment-tv50-List", "Payment")">รายการ</a>
                         </li>
                     </ul>
                 </div>

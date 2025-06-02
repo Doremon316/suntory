@@ -125,96 +125,108 @@
                                                 @* <a href="/Payment/Trans-Create" class="btn btn-success mb-2 me-2">สร้างใบจ่าย</a> *@
 
                                                 <a href=" @Url.Action("Supp-Create", "Payment")" target="_blank" class="btn btn-success mb-2 me-2">
-                                                    <i class=""></i> สร้างใบจ่าย
+                                                    <i class=""></i> สร้าง
                                                 </a>
 
 
-                                                <a href="javascript:void(0);" class="btn btn-light mb-2" data-bs-toggle="modal" data-bs-target="#pdfModal3" title="Print">Print</a>
+                                                @* <a href="javascript:void(0);" class="btn btn-light mb-2" data-bs-toggle="modal" data-bs-target="#pdfModal3" title="Print">Print</a> *@
                                                 @* <button type="button" class="btn btn-light mb-2">Export</button> *@
                                             </div>
                                         </div><!-- end col-->
+                                    </div>
+
+                                    <div class="row ">
+                                        <div class="d-flex justify-content-between align-items-center">
+                                            <div>
+                                                <a href="javascript:void(0);" class="btn btn-light mb-2 me-1" data-bs-toggle="modal" data-bs-target="#pdfModal2" title="Print"><i class="uil uil-print"></i> </a>
+                                                <a href="javascript:void(0);" class="btn btn-danger mb-2" data-bs-toggle="modal" data-bs-target="#printJobModal" title="Print"><i class="uil uil-trash"></i> </a>
+                                            </div>
+                                            @* <div id="selected-tab-title" style="text-align: center;" class="fw-bold text-primary mb-3 d-md-none px-2"></div> *@
+                                        </div>
+
                                     </div>
 
                                     <div class="tab-pane show active" id="basic-datatable-preview">
                                         <table id="basic-datatable" class="table dt-responsive nowrap w-100">
                                             <thead class="table-light">
                                                 <tr>
+                                                    <th style="width: 20px;">
+                                                        <div class="form-check">
+                                                            <input type="checkbox" class="form-check-input" id="customCheck1">
+                                                            <label class="form-check-label" for="customCheck1">&nbsp;</label>
+                                                        </div>
+                                                    </th>
                                                     <th>เลขที่ใบจ่าย</th>
                                                     <th>ชื่อ-นามสกุล</th>
-                                                    <th>ประจำเดือน</th>
-                                                    <th>จำนวนรอบ</th>
-                                                    <th>เบี้ยเลี้ยง</th>
-                                                    <th>ยอดเบิก</th>
-                                                    <th>ค่าใช้จ่าย</th>
-                                                    <th>หัก</th>
-                                                    <th>ยอดจ่ายจริง</th>
+                                                    <th>วันที่จ่าย</th>
+                                                    <th>ยอดเงินรวม</th>
                                                     <th>สถานะ</th>
                                                     <th style="width: 125px;">Action</th>
                                                 </tr>
                                             </thead>
                                             <tbody>
                                                 <tr>
+                                                    <td>
+                                                        <div class="form-check">
+                                                            <input type="checkbox" class="form-check-input" id="customCheck2">
+                                                            <label class="form-check-label" for="customCheck2">&nbsp;</label>
+                                                        </div>
+                                                    </td>
                                                     <td><a href="" class="text-body fw-bold">PAY-T-250505-00001</a> </td>
                                                     <td>นาย name surname001</td>
-                                                    <td>2025/05</td>
-                                                    <td>10</td>
+                                                    <td>05/05/2025</td>
                                                     <td>10,000.00</td>
-                                                    <td>4,000.00</td>
-                                                    <td>2,000</td>
-                                                    <td>500.00</td>
-                                                    <td> <b>7,500.00</b></td>
                                                     <td>
                                                         <h5 class="my-0"><span class="badge badge-success-lighten">ชำระแล้ว</span></h5>
                                                     </td>
                                                     <td>
-                                                        <a href="javascript:void(0);" class="font-18 text-primary me-2" data-bs-toggle="modal" data-bs-target="#pdfModal" title="Print"><i class="uil uil-print"></i></a>
+                                                        <a href="javascript:void(0);" class="font-18 text-primary me-2" data-bs-toggle="modal" data-bs-target="#pdfModal2" title="Print"><i class="uil uil-print"></i></a>
+                                                        <a href="@Url.Action("Supp-Create", "Payment")" class="font-18 text-primary me-2" data-bs-toggle="tooltip" data-bs-placement="top" title="Edit"><i class="uil uil-pen"></i></a>
+                                                        <a href="javascript:void(0);" class="font-18 text-danger" data-bs-toggle="tooltip" data-bs-placement="top" title="Delete"><i class="uil uil-trash"></i></a>
+                                                    </td>
+                                                </tr>
+                                                <tr>
+                                                    <td>
+                                                        <div class="form-check">
+                                                            <input type="checkbox" class="form-check-input" id="customCheck2">
+                                                            <label class="form-check-label" for="customCheck2">&nbsp;</label>
+                                                        </div>
+                                                    </td>
+                                                    <td><a href="" class="text-body fw-bold">PAY-T-250505-00002</a> </td>
+                                                    <td>นาย name surname001</td>
+                                                    <td>05/05/2025</td>
+                                                    <td>10,000.00</td>
+                                                    <td>
+                                                        <h5 class="my-0"><span class="badge badge-success-lighten">ชำระแล้ว</span></h5>
+                                                    </td>
+                                                    <td>
+                                                        <a href="javascript:void(0);" class="font-18 text-primary me-2" data-bs-toggle="modal" data-bs-target="#pdfModal2" title="Print"><i class="uil uil-print"></i></a>
+                                                        <a href="@Url.Action("Supp-Create", "Payment")" class="font-18 text-primary me-2" data-bs-toggle="tooltip" data-bs-placement="top" title="Edit"><i class="uil uil-pen"></i></a>
+                                                        <a href="javascript:void(0);" class="font-18 text-danger" data-bs-toggle="tooltip" data-bs-placement="top" title="Delete"><i class="uil uil-trash"></i></a>
+                                                    </td>
+                                                </tr>
+                                                <tr>
+                                                    <td>
+                                                        <div class="form-check">
+                                                            <input type="checkbox" class="form-check-input" id="customCheck2">
+                                                            <label class="form-check-label" for="customCheck2">&nbsp;</label>
+                                                        </div>
+                                                    </td>
+                                                    <td><a href="" class="text-body fw-bold">PAY-T-250505-00003</a> </td>
+                                                    <td>นาย name surname001</td>
+                                                    <td>05/05/2025</td>
+                                                    <td>10,000.00</td>
+                                                    <td>
+                                                        <h5 class="my-0"><span class="badge badge-success-lighten">ชำระแล้ว</span></h5>
+                                                    </td>
+                                                    <td>
                                                         <a href="javascript:void(0);" class="font-18 text-primary me-2" data-bs-toggle="modal" data-bs-target="#pdfModal2" title="Print"><i class="uil uil-print"></i></a>
                                                         <a href="@Url.Action("Supp-Create", "Payment")" class="font-18 text-primary me-2" data-bs-toggle="tooltip" data-bs-placement="top" title="Edit"><i class="uil uil-pen"></i></a>
                                                         <a href="javascript:void(0);" class="font-18 text-danger" data-bs-toggle="tooltip" data-bs-placement="top" title="Delete"><i class="uil uil-trash"></i></a>
                                                     </td>
                                                 </tr>
 
-                                                <tr>
-                                                    <td><a href="" class="text-body fw-bold">PAY-T-250505-00002</a> </td>
-                                                    <td>นาย name surname002</td>
-                                                    <td>2025/05</td>
-                                                    <td>8</td>
-                                                    <td>80,000.00</td>
-                                                    <td>4,000.00</td>
-                                                    <td>3,000</td>
-                                                    <td>500.00</td>
-                                                    <td> <b>7,000.00</b></td>
-                                                    <td>
-                                                        <h5 class="my-0"><span class="badge badge-success-lighten">ชำระแล้ว</span></h5>
-                                                    </td>
-                                                    <td>
-                                                        <a href="javascript:void(0);" class="font-18 text-primary me-2" data-bs-toggle="modal" data-bs-target="#pdfModal" title="Print"><i class="uil uil-print"></i></a>
-                                                        <a href="javascript:void(0);" class="font-18 text-primary me-2" data-bs-toggle="modal" data-bs-target="#pdfModal2" title="Print"><i class="uil uil-print"></i></a>
-                                                        <a href="@Url.Action("Trans-Create", "Payment")" class="font-18 text-primary me-2" data-bs-toggle="tooltip" data-bs-placement="top" title="Edit"><i class="uil uil-pen"></i></a>
-                                                        <a href="javascript:void(0);" class="font-18 text-danger" data-bs-toggle="tooltip" data-bs-placement="top" title="Delete"><i class="uil uil-trash"></i></a>
-                                                    </td>
-                                                </tr>
-
-                                                <tr>
-                                                    <td><a href="" class="text-body fw-bold">REC-250504-00001</a> </td>
-                                                    <td>นาย name surname003</td>
-                                                    <td>2025/05</td>
-                                                    <td>8</td>
-                                                    <td>80,000.00</td>
-                                                    <td>4,000.00</td>
-                                                    <td>3,000</td>
-                                                    <td>500.00</td>
-                                                    <td> <b>7,000.00</b></td>
-                                                    <td>
-                                                        <h5 class="my-0"><span class="badge badge-success-lighten">ชำระแล้ว</span></h5>
-                                                    </td>
-                                                    <td>
-                                                        <a href="javascript:void(0);" class="font-18 text-primary me-2" data-bs-toggle="modal" data-bs-target="#pdfModal" title="Print"><i class="uil uil-print"></i></a>
-                                                        <a href="javascript:void(0);" class="font-18 text-primary me-2" data-bs-toggle="modal" data-bs-target="#pdfModal2" title="Print"><i class="uil uil-print"></i></a>
-                                                        <a href="@Url.Action("Trans-Create", "Payment")" class="font-18 text-primary me-2" data-bs-toggle="tooltip" data-bs-placement="top" title="Edit"><i class="uil uil-pen"></i></a>
-                                                        <a href="javascript:void(0);" class="font-18 text-danger" data-bs-toggle="tooltip" data-bs-placement="top" title="Delete"><i class="uil uil-trash"></i></a>
-                                                    </td>
-                                                </tr>
+                                                
                                                 
                                                 
                                                 
@@ -224,6 +236,7 @@
 
                                         
                                     </div>
+                                    
 
                                     <!-- Danger Header Modal -->
                                     <div id="danger-header-modal" class="modal fade" tabindex="-1" role="dialog" aria-labelledby="danger-header-modalLabel" aria-hidden="true">
@@ -279,7 +292,7 @@
                                                     <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="ปิด"></button>
                                                 </div>
                                                 <div class="modal-body" style="height:80vh;">
-                                                    <iframe src="/pdf/uniway-เบียเลี้ยง-รายการ.pdf" width="100%" height="100%" frameborder="0"></iframe>
+                                                    <iframe src="/pdf/uniway-pv-ใบสำคัญจ่าย.pdf" width="100%" height="100%" frameborder="0"></iframe>
                                                 </div>
                                             </div>
                                         </div>
