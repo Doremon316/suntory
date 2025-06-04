@@ -83,7 +83,7 @@
                                         </div>
                                         <div class="col-xl-4">
                                             <div class="text-xl-end mt-xl-0 mt-2">
-                                                <button type="button" class="btn btn-danger mb-2" data-bs-toggle="modal" data-backdrop="static" data-bs-target="#modalAddUser" onclick="$('#hdMode').val('add');">เพิ่มหัวลาก</button>
+                                                <button type="button" class="btn btn-danger mb-2" data-bs-toggle="modal" data-backdrop="static" data-bs-target="#modalAddCars" onclick="$('#hdMode').val('add');">เพิ่มหัวลาก</button>
                                                 <button type="button" class="btn btn-light mb-2">Export</button>
                                             </div>
                                         </div><!-- end col-->
@@ -91,10 +91,10 @@
 
 
                                     <input type="hidden" id="hdMode" />
-                                    <input type="hidden" id="hdUserId" />
+                                    <input type="hidden" id="hdCarsId" />
 
                                     <div class="table-responsive">
-                                        <table class="table dt-responsive nowrap w-100" id="tableCar">
+                                        <table class="table dt-responsive nowrap w-100" id="tableCars">
                                             <thead class="table-light">
                                                 <tr>
                                                     <th></th>
@@ -103,56 +103,11 @@
                                                     <th>ยี่ห้อ</th>
                                                     <th>พขร.</th>
                                                     <th>สถานะ</th>
+                                                    <th></th>
                                                 </tr>
                                             </thead>
                                             <tbody>
-                                                <tr>
-                                                    <td>
-                                                        <div class="form-check">
-                                                            <input type="checkbox" class="form-check-input">
-                                                            <label class="form-check-label" for="">&nbsp;</label>
-                                                        </div>
-                                                    </td>
-                                                    <td><label class="text-body fw-bold">75</label> </td>
-                                                    <td>กก-1111</td>
-                                                    <td>Honda</td>
-                                                    <td>นาย ก</td>
-                                                    <td>
-                                                        <i class="mdi mdi-circle text-success"></i> ใช้งานอยู่
-                                                    </td>
-                                                </tr>
-                                                <tr>
-                                                    <td>
-                                                        <div class="form-check">
-                                                            <input type="checkbox" class="form-check-input">
-                                                            <label class="form-check-label" for="">&nbsp;</label>
-                                                        </div>
-                                                    </td>
-                                                    <td><label class="text-body fw-bold">76</label> </td>
-                                                    <td>กก-2222</td>
-                                                    <td>Toyota</td>
-                                                    <td>นาย ข</td>
-                                                    <td>
-                                                        <i class="mdi mdi-circle text-success"></i> เสียหาย
-                                                    </td>
-                                                </tr>
-
-                                                <tr>
-                                                    <td>
-                                                        <div class="form-check">
-                                                            <input type="checkbox" class="form-check-input">
-                                                            <label class="form-check-label" for="">&nbsp;</label>
-                                                        </div>
-                                                    </td>
-                                                    <td><label class="text-body fw-bold">77</label> </td>
-                                                    <td>ขข-7777</td>
-                                                    <td>Nissan</td>
-                                                    <td>นาย มานพ</td>
-                                                    <td>
-                                                        <i class="mdi mdi-circle text-danger"></i> ลาออก
-                                                    </td>
-                                                </tr>
-
+                                           
 
                                             </tbody>
                                         </table>
@@ -163,7 +118,7 @@
                     </div>
                     <!-- end row -->
                     <!--  Modal content for the Large example -->
-                    <div class="modal fade" id="modalAddUser" tabindex="-1" role="dialog" aria-labelledby="myLargeModalLabel" aria-hidden="true">
+                    <div class="modal fade" id="modalAddCars" tabindex="-1" role="dialog" aria-labelledby="myLargeModalLabel" aria-hidden="true">
                         <div class="modal-dialog modal-lg">
                             <div class="modal-content">
                                 <div class="modal-header">
@@ -171,7 +126,7 @@
                                     <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
                                 </div>
                                 <div class="modal-body">
-                                    <form id="userForm" class="needs-validation">
+                                    <form id="CarsForm" class="needs-validation">
                                         <div class="row g-2">
                                             <div class="mb-3 col-md-6">
                                                 <label for="txtCarNo" class="form-label">เลขที่รถ</label>
@@ -194,14 +149,14 @@
                                                 <label for="txtBuyDate" class="form-label">วันที่ซื้อ</label>
                                                 <input type="text" class="form-control" id="txtBuyDate" name="txtBuyDate" placeholder="วันที่ซื้อ">
                                                 <div class="invalid-feedback">
-                                                    Please provide a valid firstname.
+                                                    Please provide a valid .
                                                 </div>
                                             </div>
                                             <div class="mb-3 col-md-6">
                                                 <label for="txtTaxDate" class="form-label">วันที่ภาษี</label>
                                                 <input type="text" class="form-control" id="txtTaxDate" name="txtTaxDate" placeholder="วันที่ภาษี">
                                                 <div class="invalid-feedback">
-                                                    Please provide a valid lastname.
+                                                    Please provide a valid .
                                                 </div>
                                             </div>
                                         </div>
@@ -229,7 +184,7 @@
                                         <div class="row g-2">
                                             <div class="mb-3 col-md-6">
                                                 <label for="txtPrice" class="form-label">ราคา</label>
-                                                <input type="text" class="form-control" id="txtPrice" name="txtPrice" placeholder="จังหวัด">
+                                                <input type="text" class="form-control" id="txtPrice" name="txtPrice" placeholder="ราคา">
                                                 <div class="invalid-feedback">
 
                                                 </div>
@@ -245,15 +200,23 @@
                                         <div class="row g-2">
                                             <div class="mb-3 col-md-6">
                                                 <label for="txtMStatus" class="form-label">พขร.</label>
-                                                <select class="form-select" id="floatingSelect" aria-label="สถานะออเดอร์">
+                                                <select class="form-select" id="floatingSelect" aria-label="ผู้ขับ">
                                                     <option value="1">นาย ก</option>
                                                     <option value="2">นาย ข</option>
                                                     <option value="3">นาย ค</option>
                                                 </select>
                                             </div>
+                                            <div class="mb-3 col-md-6">
+                                                <label for="txtMStatus" class="form-label">สถานะ</label>
+                                                <select class="form-select" id="dllStatus" aria-label="สถานะ">
+                                                    <option value="0">ใช้งาน</option>
+                                                    <option value="1">ไม่ใช้งาน</option>
+                                                   
+                                                </select>
+                                            </div>
                                         </div>
 
-                                        <button type="button" id="btnSave" onclick="SaveUser()" class="btn btn-primary">Save</button>
+                                        <button type="button" id="btnSave" onclick="SaveCars()" class="btn btn-primary">Save</button>
                                     </form>
                                 </div>
                             </div><!-- /.modal-content -->
@@ -315,25 +278,26 @@
     @*<script src="http://ajax.googleapis.com/ajax/libs/jquery/2.0.0/jquery.min.js"></script>*@
     <script type="text/javascript">
 
-        $('#modalAddUser').on('hidden.bs.modal', function () {
+        $('#modalAddCars').on('hidden.bs.modal', function () {
             $(this).find('form').trigger('reset');
         })
 
         $(document).ready(function () {
-            // GenerateUser();
+             GenerateCars();
 
-            $("#userForm").validate({
+
+            $("#CarsForm").validate({
                 rules: {
-                    txtUsername: "required",
-                    txtPassword: "required",
-                    txtFirstname: "required",
-                    txtLastname: "required"
+                    txtCarNo: "required",
+                    txtCarRegis: "required",
+                    txtBuyDate: "required",
+                    txtTaxDate: "required"
                 },
                 messages: {
-                    txtUsername: "Please input username",
-                    txtPassword: "Please input password",
-                    txtFirstname: "Please input firstname",
-                    txtLastname: "Please input lastname"
+                    txtCarsname: "Please input CardNo",
+                    txtPassword: "Please input CarRegis",
+                    txtFirstname: "Please input BuyDate",
+                    txtLastname: "Please input TaxDate"
 
                 }
             });
@@ -343,18 +307,18 @@
         });
 
 
-        function GenerateUser() {
+        function GenerateCars() {
             $.ajax({
                 type: "POST",
-                url: "https://localhost:7034/Appservice/GetUserList",
+                url: "https://localhost:7034/Appservice/GetCarsList",
                 // use token
                 headers: { "Authorization": "Bearer " + window.localStorage.getItem("token") },
                 //data: JSON.stringify({ name: 'test' }),
                 contentType: "application/json; charset=utf-8",
                 dataType: "json",
                 success: function (response) {
-                    console.log("renderUser" + response.d);
-                    renderUser(response);
+                    console.log("renderCars" + response.d);
+                    renderCars(response);
                 },
                 failure: function (response) {
                     alert(response.d);
@@ -366,34 +330,34 @@
 
         function ShowModalEdit(id) {
 
-            var validator = $("#userForm").validate();
+            var validator = $("#CarsForm").validate();
             validator.resetForm();
 
             $('#hdMode').val('edit');
-            $('#hdUserId').val(id);
-            $('#modalAddUser').modal('show');
+            $('#hdCarsId').val(id);
+            $('#modalAddCars').modal('show');
 
             $.ajax({
                 type: "POST",
-                url: "https://localhost:7034/Appservice/GetUserById?id=" + id,
+                url: "https://localhost:7034/Appservice/GetCarsById?id=" + id,
                 // use token
                 headers: { "Authorization": "Bearer " + window.localStorage.getItem("token") },
                 //data: JSON.stringify({ name: 'test' }),
                 contentType: "application/json; charset=utf-8",
                 dataType: "json",
                 success: function (response) {
-                    console.log("renderUser" + response.d);
-                    $("#txtUsername").val(response[0].username);
-                    $("#txtPassword").val(response[0].password);
-                    $("#txtFirstname").val(response[0].firstname);
-                    $("#txtLastname").val(response[0].lastname);
-                    if (response[0].status == '1') {
-                        $("#statusCheck").prop('checked', true)
-                    }
-                    else {
-                        $("#statusCheck").prop('checked', false)
-                    }
-
+                    console.log("renderCars" + response.d);
+                    $('#txtCarNo').val(response.carCode);
+                    $('#txtCarRegis').val(response.carRegis);
+                    $('#txtBuyDate').val(response.purchaseDate);
+                    $('#TaxDate').val(response.taxDate);
+                    $('#txtBrand').val(response.carBrand);
+                    $('#txtModel').val(response.carModel);
+                    $('#txtPrice').val(response.carPrice);
+                    $('#txtVat').val(response.carVat);
+                    $('#floatingSelect').val(response.driverId);
+                    $('#dllStatus').val(response.status);
+         
                 },
                 failure: function (response) {
                     alert(response.d);
@@ -403,16 +367,16 @@
 
         }
 
-        function DeleteUser(id) {
+        function DeleteCars(id) {
 
             $.ajax({
                 type: 'POST',
                 headers: { "Authorization": "Bearer " + window.localStorage.getItem("token") },
-                url: "https://localhost:7034/Appservice/DeleteUser?id=" + id,
+                url: "https://localhost:7034/Appservice/DeleteCars?id=" + id,
                 contentType: "application/json; charset=utf-8",
                 success: function (result) {
                     console.log(result);
-                    GenerateUser();
+                    GenerateCars();
                 },
                 error: function () {
                     alert('Failed to receive the Data');
@@ -422,9 +386,9 @@
 
         }
 
-        function SaveUser() {
+        function SaveCars() {
 
-            $("#userForm").valid();
+            $("#CarsForm").valid();
 
 
             var d = new Date();
@@ -437,20 +401,23 @@
             var id = 0;
             var mode = "";
             if ($('#hdMode').val() == 'add') {
-                mode = "SaveUser";
+                mode = "SaveCars";
                 id = 0
             } else {
-                mode = "EditUser";
-                id = $('#hdUserId').val();
+                mode = "EditCars";
+                id = $('#hdCarsId').val();
             }
 
-
-            var username = $("#txtUsername").val();
-            var password = $("#txtPassword").val();
-            var firstname = $("#txtFirstname").val();
-            var lastname = $("#txtLastname").val();
-            var create_date = currentDate;
-            var create_by = "123";
+  
+            var CarNo = $('#txtCarNo').val();
+            var CarRegis = $('#txtCarRegis').val();
+            var BuyDate = currentDate;
+            var TaxDate = currentDate;
+            var Brand = $('#txtBrand').val();
+            var Model = $('#txtModel').val();
+            var Price = $('#txtPrice').val();
+            var Vat = $('#txtVat').val();
+            var DriverId= $('#floatingSelect').val();
             var update_date = currentDate;
             var update_by = "123";
             var status = "1";
@@ -464,19 +431,22 @@
 
             var dataToSend = {
                 id: id,
-                username: username,
-                password: password,
-                firstname: firstname,
-                lastname: lastname,
-                create_date: create_date,
-                create_by: create_by,
-                update_date: update_date,
-                update_by: update_by,
-                status: status,
+                CarCode: CarNo,
+                CarRegis: CarRegis,
+                PurchaseDate: BuyDate,
+                TaxDate: TaxDate,
+                CarBrand: Brand,
+                CarModel: Model,
+                CarPrice: Price,
+                CarVat: Vat,
+                DriverId: DriverId,
+                UpdateDate: update_date,
+                UpdateBy: update_by,
+                Status: status,
             };
 
 
-            if (username != "" && password != "" && firstname != "" && lastname != "") {
+            if (CarNo != "" && CarRegis != "" && BuyDate != "" && TaxDate != "" ) {
 
                 $.ajax({
                     type: 'POST',
@@ -486,16 +456,16 @@
                     data: JSON.stringify(dataToSend),
                     success: function (result) {
                         $('#success-alert-modal').modal('show');
-                        if (mode == 'SaveUser') {
-                            $("#userForm")[0].reset();
+                        if (mode == 'SaveCars') {
+                            $("#CarsForm")[0].reset();
 
                         }
                         else {
-                            $("#userForm")[0].reset();
-                            $('#modalAddUser').modal('toggle');
+                            $("#CarsForm")[0].reset();
+                            $('#modalAddCars').modal('toggle');
                         }
                         console.log(result);
-                        GenerateUser();
+                        GenerateCars();
                     },
                     error: function () {
                         alert('Failed to receive the Data');
@@ -508,26 +478,24 @@
             }
         }
 
-        function renderUser(dataSource) {
+        function renderCars(dataSource) {
 
             $.ajaxSetup({
                 cache: false
             });
 
-            $('#tableUser').dataTable({
+            $('#tableCars').dataTable({
                 "data": dataSource,
                 "columns": [{
                     "data": "id",
                 }, {
-                    "data": "username",
+                    "data": "carCode",
                 }, {
-                    "data": "firstname",
+                    "data": "carRegis",
                 }, {
-                    "data": "lastname",
+                    "data": "carBrand",
                 }, {
-                    "data": "create_date",
-                }, {
-                    "data": "create_by",
+                    "data": "driverId",
                 }, {
                     "data": "status",
                 }, {
@@ -544,7 +512,7 @@
 
                 }, {
 
-                    "targets": 6,
+                    "targets": 5,
                     data: 'status',
                     render: function (data, type, row) {
                         if (row.status == "1") {
@@ -557,10 +525,10 @@
                     "className": "table-action",
 
                 }, {
-                    "targets": 7,
+                    "targets": 6,
                     data: 'id',
                     render: function (data, type, row) {
-                        return ' <a href="javascript: void(0);" onclick="ShowModalEdit(' + row.id + ');" lass="action-icon"> <i class="mdi mdi-pencil"></i></a><a href="javascript: void(0);" onclick="DeleteUser(' + row.id + ')" class="action-icon"> <i class="mdi mdi-delete"></i></a>';
+                        return ' <a href="javascript: void(0);" onclick="ShowModalEdit(' + row.id + ');" lass="action-icon"> <i class="mdi mdi-pencil"></i></a><a href="javascript: void(0);" onclick="DeleteCars(' + row.id + ')" class="action-icon"> <i class="mdi mdi-delete"></i></a>';
                     },
                     "className": "table-action",
 
