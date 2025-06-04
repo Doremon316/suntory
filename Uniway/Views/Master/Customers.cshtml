@@ -88,7 +88,7 @@
                                         </div>
                                         <div class="col-xl-4">
                                             <div class="text-xl-end mt-xl-0 mt-2">
-                                                <button type="button" class="btn btn-danger mb-2" data-bs-toggle="modal" data-backdrop="static" data-bs-target="#modalAddUser" onclick="$('#hdMode').val('add');">Add Customers</button>
+                                                <button type="button" class="btn btn-danger mb-2" data-bs-toggle="modal" data-backdrop="static" data-bs-target="#modalAddCustomer" onclick="$('#hdMode').val('add');">Add Customers</button>
                                                 <button type="button" class="btn btn-light mb-2">Export</button>
                                             </div>
                                         </div><!-- end col-->
@@ -96,10 +96,10 @@
 
 
                                     <input type="hidden" id="hdMode" />
-                                    <input type="hidden" id="hdUserId" />
+                                    <input type="hidden" id="hdCustomerId" />
 
                                     <div class="table-responsive">
-                                        <table class="table dt-responsive nowrap w-100" id="tableUser">
+                                        <table class="table dt-responsive nowrap w-100" id="tableCustomer">
                                             <thead class="table-light">
                                                 <tr>
                                                     <th></th>
@@ -108,70 +108,10 @@
                                                     <th>เครดิต</th>
                                                     <th>วงเงิน</th>
                                                     <th>สถานะ</th>
+                                                    <th></th>
                                                 </tr>
                                             </thead>
                                             <tbody>
-                                                <tr>
-                                                    <td>
-                                                        <div class="form-check">
-                                                            <input type="checkbox" class="form-check-input">
-                                                            <label class="form-check-label" for="">&nbsp;</label>
-                                                        </div>
-                                                    </td>
-                                                    <td><label class="text-body fw-bold">001</label> </td>
-                                                    <td>บริษัท กกก จำกัด</td>
-                                                    <td>0</td>
-                                                    <td>0</td>
-                                                    <td>
-                                                        <i class="mdi mdi-circle text-success"></i> ใช้งานอยู่
-                                                    </td>
-                                                </tr>
-                                                <tr>
-                                                    <td>
-                                                        <div class="form-check">
-                                                            <input type="checkbox" class="form-check-input">
-                                                            <label class="form-check-label" for="">&nbsp;</label>
-                                                        </div>
-                                                    </td>
-                                                    <td><label class="text-body fw-bold">002</label> </td>
-                                                    <td>บริษัท ขขข จำกัด</td>
-                                                    <td>0</td>
-                                                    <td>0</td>
-                                                    <td>
-                                                        <i class="mdi mdi-circle text-success"></i> ใช้งานอยู่
-                                                    </td>
-                                                </tr>
-                                                <tr>
-                                                    <td>
-                                                        <div class="form-check">
-                                                            <input type="checkbox" class="form-check-input">
-                                                            <label class="form-check-label" for="">&nbsp;</label>
-                                                        </div>
-                                                    </td>
-                                                    <td><label class="text-body fw-bold">003</label> </td>
-                                                    <td>บริษัท คคค จำกัด</td>
-                                                    <td>0</td>
-                                                    <td>0</td>
-                                                    <td>
-                                                        <i class="mdi mdi-circle text-success"></i> ใช้งานอยู่
-                                                    </td>
-                                                </tr>
-
-                                                <tr>
-                                                    <td>
-                                                        <div class="form-check">
-                                                            <input type="checkbox" class="form-check-input">
-                                                            <label class="form-check-label" for="">&nbsp;</label>
-                                                        </div>
-                                                    </td>
-                                                    <td><label class="text-body fw-bold">004</label> </td>
-                                                    <td>บริษัท ขขข จำกัด</td>
-                                                    <td>0</td>
-                                                    <td>0</td>
-                                                    <td>
-                                                        <i class="mdi mdi-circle text-danger"></i> ไม่ใช้งาน
-                                                    </td>
-                                                </tr>
                                             </tbody>
                                         </table>
                                     </div>
@@ -181,7 +121,7 @@
                     </div>
                     <!-- end row -->
                     <!--  Modal content for the Large example -->
-                    <div class="modal fade" id="modalAddUser" tabindex="-1" role="dialog" aria-labelledby="myLargeModalLabel" aria-hidden="true">
+                    <div class="modal fade" id="modalAddCustomer" tabindex="-1" role="dialog" aria-labelledby="myLargeModalLabel" aria-hidden="true">
                         <div class="modal-dialog modal-lg">
                             <div class="modal-content">
                                 <div class="modal-header">
@@ -189,11 +129,11 @@
                                     <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
                                 </div>
                                 <div class="modal-body">
-                                    <form id="userForm" class="needs-validation">
+                                    <form id="CustomerForm" class="needs-validation">
                                         <div class="row g-2">
                                             <div class="mb-3 col-md-6">
-                                                <label for="txtUsername" class="form-label">รหัสลูกค้า</label>
-                                                <input type="text" class="form-control" id="txtCusId" name="txtUsername" placeholder="รหัสลูกค้า">
+                                                <label for="txtCustomerCode" class="form-label">รหัสลูกค้า</label>
+                                                <input type="text" class="form-control" id="txtCustomerCode" name="txtCustomerCode" placeholder="รหัสลูกค้า">
                                                 <div class="invalid-feedback">
                                                     Please provide a valid .
                                                 </div>
@@ -208,15 +148,15 @@
                                         </div>
                                         <div class="row g-2">
                                             <div class="mb-3 col-md-6">
-                                                <label for="txtType" class="form-label">เลขผู้เสียภาษี</label>
-                                                <input type="text" class="form-control" id="txtType" name="txtType" placeholder="เลขผู้เสียภาษี">
+                                                <label for="txtTaxId" class="form-label">เลขผู้เสียภาษี</label>
+                                                <input type="text" class="form-control" id="txtTaxId" name="txtTaxId" placeholder="เลขผู้เสียภาษี">
                                                 <div class="invalid-feedback">
                                                     Please provide a valid .
                                                 </div>
                                             </div>
                                             <div class="mb-3 col-md-6">
-                                                <label for="txtTax" class="form-label">ประเภท</label>
-                                                <input type="text" class="form-control" id="txtTax" name="txtTax" placeholder="ประเภท">
+                                                <label for="txtType" class="form-label">ประเภท</label>
+                                                <input type="text" class="form-control" id="txtType" name="txtType" placeholder="ประเภท">
                                                 <div class="invalid-feedback">
                                                     Please provide a valid .
                                                 </div>
@@ -253,19 +193,19 @@
                                         <div class="row g-2">
                                             <div class="mb-3 col-md-4">
                                                 <label for="txtCredit" class="form-label">ให้เครดิต</label>
-                                                <input type="text" class="form-control" id="txtCredit" name="txtCredit" placeholder="จังหวัด">
-                                                  
+                                                <input type="text" class="form-control" id="txtCredit" name="txtCredit" placeholder="ให้เครดิต">
+
                                             </div>
                                             <div class="mb-3 col-md-4">
-                                                <label for="txtPostCode" class="form-label">วงเงินเครดิต</label>
-                                                <input type="text" class="form-control" id="txtPostCode" name="txtPostCode" placeholder="วงเงินเครดิต">
+                                                <label for="txtCreditLimit" class="form-label">วงเงินเครดิต</label>
+                                                <input type="text" class="form-control" id="txtCreditLimit" name="txtCreditLimit" placeholder="วงเงินเครดิต">
                                                 <div class="invalid-feedback">
 
                                                 </div>
                                             </div>
                                             <div class="mb-3 col-md-4">
-                                                <label for="txtPostCode" class="form-label">วงเงินทดลองจ่าย</label>
-                                                <input type="text" class="form-control" id="txtPostCode" name="txtPostCode" placeholder="วงเงินทดลองจ่าย">
+                                                <label for="txtTrailCredit" class="form-label">วงเงินทดลองจ่าย</label>
+                                                <input type="text" class="form-control" id="txtTrailCredit" name="txtTrailCredit" placeholder="วงเงินทดลองจ่าย">
                                                 <div class="invalid-feedback">
 
                                                 </div>
@@ -277,11 +217,89 @@
                                         <div class="mb-2">
                                             <div class="form-check">
                                                 <input type="checkbox" class="form-check-input" id="statusCheck">
-                                                <label class="form-check-label" for="statusCheck">Actived User</label>
+                                                <label class="form-check-label" for="statusCheck">Actived Customer</label>
                                             </div>
                                         </div>
+                                        <div class="sticky-bottom bg-white p-3 d-flex justify-content-center align-items-center gap-2">
+                                            <button type="button" class="btn btn btn-success" onclick="SaveCustomer()">บันทึกข้อมูล</button>
 
-                                        <button type="button" id="btnSave" onclick="SaveUser()" class="btn btn-primary">Sign up</button>
+                                        </div>
+
+                                           
+
+                                    </form>
+                                </div>
+                            </div><!-- /.modal-content -->
+                        </div><!-- /.modal-dialog -->
+                    </div><!-- /.modal -->
+                    <!--  Modal Tarif -->
+                    <div class="modal fade" id="modalAddTarif" tabindex="-1" role="dialog" aria-labelledby="myLargeModalLabel" aria-hidden="true">
+                        <div class="modal-dialog modal-lg">
+                            <div class="modal-content">
+                                <div class="modal-header">
+                                    <h4 class="modal-title" id="myLargeModalLabel">ข้อมูลราคาค่าขนส่ง</h4>
+                                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                                </div>
+
+
+                                <div class="modal-body">
+                                    <form id="TarifForm" class="needs-validation">
+                                        <div class="row ">
+
+                                            <div class="col-xxl-12">
+                                                <div class="card">
+
+                                                    <div class="border border-light rounded p-3 mx-1">
+                                                        <div class=" d-flex justify-content-between align-items-center mb-2">
+                                                            <h4 class="header-title mb-0">รายการวางบิล</h4>
+                                                            <div class="text-xl-end mt-xl-0 mt-2 d-flex">
+                                                                <button type="button"id="btnAddTarif"  class="btn btn-sm btn-primary me-2">เพิ่ม</button>
+                                                            </div>
+                                                        </div>
+                                                        <div class="card-body pt-0" data-simplebar style="max-height: 450px;">
+                                                            <!-- ตาราง -->
+                                                            <div class="table-responsive">
+                                                                <table class="table table-sm table-centered font-14" id="tableTarif">
+                                                                    <thead class="table-light">
+                                                                        <tr>
+                                                                            <th>FROM</th>
+                                                                            <th>TO</th>
+                                                                            <th>BATH/TRIP</th>
+                                                                            <th></th>
+                                                                        </tr>
+                                                                    </thead>
+                                                                    <tbody>
+                                                                        <tr>
+                                                                            <td><input type="text" class="form-control form-control-sm"  placeholder="" value="PAT"></td>
+                                                                            <td><input type="text" class="form-control form-control-sm"  placeholder="" value="CIMCLKB"></td>
+                                                                            <td><input type="text" class="form-control form-control-sm"  placeholder="" value="2,000.00"></td>
+
+                                                                            <td class="text-end">
+                                                                                <a href="javascript:void(0);" class="font-18 text-danger" data-bs-toggle="tooltip" data-bs-placement="top" title="Delete"><i class="uil uil-trash"></i></a>
+                                                                            </td>
+                                                                        </tr>
+                                                        
+                                                               
+                                                                    </tbody>
+                                                                </table>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+
+                                                    <div class="sticky-bottom bg-white border border-light p-3 d-flex justify-content-center align-items-center gap-2">
+
+                                                        <button type="button" class="btn btn btn-success" data-bs-toggle="modal" data-bs-target="#standard-modal">บันทึกข้อมูล</button>
+                                                        <a href="/Bill/Bill-List" class="btn btn btn-light">กลับ</a>
+
+
+
+                                                    </div>
+
+
+                                                </div>
+
+                                            </div> <!-- end col -->
+                                        </div>
                                     </form>
                                 </div>
                             </div><!-- /.modal-content -->
@@ -343,46 +361,76 @@
     @*<script src="http://ajax.googleapis.com/ajax/libs/jquery/2.0.0/jquery.min.js"></script>*@
     <script type="text/javascript">
 
-        $('#modalAddUser').on('hidden.bs.modal', function () {
-            $(this).find('form').trigger('reset');
+        $('#modalAddCustomer').on('hidden.bs.modal', function () {
+            //$(this).find('form').trigger('reset');
         })
 
-        $(document).ready(function () {
-            GenerateUser();
+      
 
-            $("#userForm").validate({
+        $(document).ready(function () {
+            GenerateCustomer();
+
+            var table = $('#tableTarif').DataTable({
+                // Optional: Disable sorting on columns with input fields
+                "columnDefs": [
+                    { "orderable": false, "targets": [0, 1, 2, 3] }
+                ]
+            });
+
+            $("#CustomerForm").validate({
                 rules: {
-                    txtUsername: "required",
-                    txtPassword: "required",
-                    txtFirstname: "required",
-                    txtLastname: "required"
+                    txtCustomerCode: "required",
+                    txtCustomerName: "required",
+                    txtTaxId: "required",
+                    txtType: "required",
+                    txtAddress: "required",
+                    txtProvince: "required",
+                    txtPostCode: "required",
+
                 },
                 messages: {
-                    txtUsername: "Please input username",
-                    txtPassword: "Please input password",
-                    txtFirstname: "Please input firstname",
-                    txtLastname: "Please input lastname"
+
+                    txtCustomerCode: "Please input Customer Code",
+                    txtCustomerName: "Please input Customer Name",
+                    txtTaxId: "Please input taxid",
+                    txtType: "Please input type",
+                    txtAddress: "Please input address",
+                    txtProvince: "Please input province",
+                    txtPostCode: "Please input postcode",
+
 
                 }
             });
 
-      
+       
+            $('#btnAddTarif').on('click', function () {
+                // Data for the new row as an array (matches column order)
+                var newRowData = [
+                    '<input type="text" class="form-control form-control-sm"  placeholder="" >',
+                    '<input type="text" class="form-control form-control-sm"  placeholder="" >',
+                    '<input type="text" class="form-control form-control-sm"  placeholder="" >',
+                    '<a href="javascript:void(0);" class="font-18 text-danger" data-bs-toggle="tooltip" data-bs-placement="top" title="Delete"><i class="uil uil-trash"></i></a>'
+                ];
+
+                table.row.add(newRowData).draw();
+
+            });
 
         });
 
 
-        function GenerateUser() {
+        function GenerateCustomer() {
             $.ajax({
                 type: "POST",
-                url: "https://localhost:7034/Appservice/GetUserList",
+                url: "https://localhost:7034/Appservice/GetCustomerList",
                 // use token
                 headers: { "Authorization": "Bearer " + window.localStorage.getItem("token") },
                 //data: JSON.stringify({ name: 'test' }),
                 contentType: "application/json; charset=utf-8",
                 dataType: "json",
                 success: function (response) {
-                    console.log("renderUser" + response.d);
-                    renderUser(response);
+                    console.log("renderCustomer" + response.d);
+                    renderCustomer(response);
                 },
                 failure: function (response) {
                     alert(response.d);
@@ -392,30 +440,43 @@
 
         }
 
+       
+
         function ShowModalEdit(id) {
 
-            var validator = $("#userForm").validate();
+            var validator = $("#CustomerForm").validate();
             validator.resetForm();
-            
+
             $('#hdMode').val('edit');
-            $('#hdUserId').val(id);
-            $('#modalAddUser').modal('show');
+            $('#hdCustomerId').val(id);
+            $('#modalAddCustomer').modal('show');
 
             $.ajax({
                 type: "POST",
-                url: "https://localhost:7034/Appservice/GetUserById?id=" + id,
+                url: "https://localhost:7034/Appservice/GetCustomerById?id=" + id,
                 // use token
                 headers: { "Authorization": "Bearer " + window.localStorage.getItem("token") },
                 //data: JSON.stringify({ name: 'test' }),
                 contentType: "application/json; charset=utf-8",
                 dataType: "json",
                 success: function (response) {
-                    console.log("renderUser" + response.d);
-                    $("#txtUsername").val(response[0].username);
-                    $("#txtPassword").val(response[0].password);
-                    $("#txtFirstname").val(response[0].firstname);
-                    $("#txtLastname").val(response[0].lastname);
-                    if (response[0].status == '1') {
+
+
+                    console.log("renderCustomer" + response.d);
+
+
+                    $("#txtCustomerCode").val(response.customers_code);
+                    $("#txtCustomerName").val(response.customers_name);
+                    $("#txtTaxId").val(response.taxId);
+                    $("#txtType").val(response.customer_type);
+                    $("#txtAddress").val(response.address);
+                    $("#txtProvince").val(response.province);
+                    $("#txtPostCode").val(response.zip_code);
+                    $("#txtCredit").val(response.credit_granted);
+                    $("#txtCreditLimit").val(response.credit_limit);
+                    $("#txtTrailCredit").val(response.trial_credit_limit);
+
+                    if (response.status == '1') {
                         $("#statusCheck").prop('checked', true)
                     }
                     else {
@@ -431,16 +492,29 @@
 
         }
 
-        function DeleteUser(id) {
+
+        function ShowModalTarif(id) {
+
+            var validator = $("#TarifForm").validate();
+            validator.resetForm();
+
+            $('#hdMode').val('edit');
+            $('#hdCustomerId').val(id);
+            $('#modalAddTarif').modal('show');
+
+
+        }
+
+        function DeleteCustomer(id) {
 
             $.ajax({
                 type: 'POST',
                 headers: { "Authorization": "Bearer " + window.localStorage.getItem("token") },
-                url: "https://localhost:7034/Appservice/DeleteUser?id=" + id,
+                url: "https://localhost:7034/Appservice/DeleteCustomer?id=" + id,
                 contentType: "application/json; charset=utf-8",
                 success: function (result) {
                     console.log(result);
-                    GenerateUser();
+                    GenerateCustomer();
                 },
                 error: function () {
                     alert('Failed to receive the Data');
@@ -450,9 +524,9 @@
 
         }
 
-        function SaveUser() {
+        function SaveCustomer() {
 
-            $("#userForm").valid();
+            $("#CustomerForm").valid();
 
 
             var d = new Date();
@@ -465,20 +539,25 @@
             var id = 0;
             var mode = "";
             if ($('#hdMode').val() == 'add') {
-                mode = "SaveUser";
+                mode = "SaveCustomer";
                 id = 0
             } else {
-                mode = "EditUser";
-                id = $('#hdUserId').val();
+                mode = "EditCustomer";
+                id = $('#hdCustomerId').val();
             }
 
 
-            var username = $("#txtUsername").val();
-            var password = $("#txtPassword").val();
-            var firstname = $("#txtFirstname").val();
-            var lastname = $("#txtLastname").val();
-            var create_date = currentDate;
-            var create_by = "123";
+
+            var CustomerCode = $("#txtCustomerCode").val();
+            var CustomerName = $("#txtCustomerName").val();
+            var TaxId = $("#txtTaxId").val();
+            var Type = $("#txtType").val();
+            var Address = $("#txtAddress").val();
+            var Province = $("#txtProvince").val();
+            var PostCode = $("#txtPostCode").val();
+            var Credit = $("#txtCredit").val();
+            var CreditLimit = $("#txtCreditLimit").val();
+            var TrailCredit = $("#txtTrailCredit").val();
             var update_date = currentDate;
             var update_by = "123";
             var status = "1";
@@ -492,19 +571,23 @@
 
             var dataToSend = {
                 id: id,
-                username: username,
-                password: password,
-                firstname: firstname,
-                lastname: lastname,
-                create_date: create_date,
-                create_by: create_by,
-                update_date: update_date,
-                update_by: update_by,
+                customers_code: CustomerCode,
+                customers_name: CustomerName,
+                TaxId: TaxId,
+                customer_type: Type,
+                Address: Address,
+                Province: Province,
+                zip_code: PostCode,
+                credit_granted: Credit,
+                credit_limit: CreditLimit,
+                trial_credit_limit: TrailCredit,
+                UpdateDate: update_date,
+                UpdateBy: update_by,
                 status: status,
             };
 
 
-            if (username != "" && password != "" && firstname != "" && lastname != "") {
+            if (CustomerCode != "" && CustomerName != "" && TaxId != "" && Type != "" && Address != "" && Province != "" && PostCode != "") {
 
                 $.ajax({
                     type: 'POST',
@@ -514,16 +597,16 @@
                     data: JSON.stringify(dataToSend),
                     success: function (result) {
                         $('#success-alert-modal').modal('show');
-                        if (mode == 'SaveUser') {
-                            $("#userForm")[0].reset();
-                          
+                        if (mode == 'SaveCustomer') {
+                            $("#CustomerForm")[0].reset();
+
                         }
                         else {
-                            $("#userForm")[0].reset();
-                            $('#modalAddUser').modal('toggle');
+                            $("#CustomerForm")[0].reset();
+                            $('#modalAddCustomer').modal('toggle');
                         }
                         console.log(result);
-                        GenerateUser();
+                        GenerateCustomer();
                     },
                     error: function () {
                         alert('Failed to receive the Data');
@@ -536,26 +619,24 @@
             }
         }
 
-        function renderUser(dataSource) {
+        function renderCustomer(dataSource) {
 
             $.ajaxSetup({
                 cache: false
             });
 
-            $('#tableUser').dataTable({
+            $('#tableCustomer').dataTable({
                 "data": dataSource,
                 "columns": [{
                     "data": "id",
                 }, {
-                    "data": "username",
+                    "data": "customers_code",
                 }, {
-                    "data": "firstname",
+                    "data": "customers_name",
                 }, {
-                    "data": "lastname",
+                    "data": "credit_granted",
                 }, {
-                    "data": "create_date",
-                }, {
-                    "data": "create_by",
+                    "data": "credit_limit",
                 }, {
                     "data": "status",
                 }, {
@@ -572,7 +653,7 @@
 
                 }, {
 
-                    "targets": 6,
+                    "targets": 5,
                     data: 'status',
                     render: function (data, type, row) {
                         if (row.status == "1") {
@@ -585,10 +666,10 @@
                     "className": "table-action",
 
                 }, {
-                    "targets": 7,
+                    "targets": 6,
                     data: 'id',
                     render: function (data, type, row) {
-                        return ' <a href="javascript: void(0);" onclick="ShowModalEdit(' + row.id + ');" lass="action-icon"> <i class="mdi mdi-pencil"></i></a><a href="javascript: void(0);" onclick="DeleteUser(' + row.id + ')" class="action-icon"> <i class="mdi mdi-delete"></i></a>';
+                        return ' <a href="javascript: void(0);" onclick="ShowModalEdit(' + row.id + ');" lass="action-icon"> <i class="mdi mdi-pencil"></i></a> <a href="javascript: void(0);" onclick="ShowModalTarif(' + row.id + ');" lass="action-icon"> <i class="mdi mdi-truck"></i></a> <a href="javascript: void(0);" onclick="DeleteCustomer(' + row.id + ')" class="action-icon"> <i class="mdi mdi-delete"></i></a>';
                     },
                     "className": "table-action",
 

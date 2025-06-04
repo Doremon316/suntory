@@ -28,7 +28,7 @@ namespace Hyper.Controllers
             return View();
         }
 
-        public IActionResult Driver()
+        public IActionResult Employee()
         {
             return View();
         }

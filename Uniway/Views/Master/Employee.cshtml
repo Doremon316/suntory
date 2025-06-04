@@ -1,6 +1,6 @@
 ﻿
 @{
-    ViewBag.Title = "Driver";
+    ViewBag.Title = "Employee";
     ViewBag.subTitle = "Master";
     Layout = null;
 }
@@ -52,7 +52,7 @@
                                         <div class="col-lg-6">
                                             <form>
                                                 <div class="form-floating mb-3">
-                                                    <input class="form-control" id="floatingInput" placeholder="User Name" />
+                                                    <input class="form-control" id="floatingInput" placeholder="Employee Name" />
                                                     <label for="floatingInput">ชื่อ</label>
                                                 </div>
                                             </form>
@@ -60,7 +60,7 @@
                                         <div class="col-lg-6">
                                             <form>
                                                 <div class="form-floating mb-3">
-                                                    <input class="form-control" id="floatingInput" placeholder="User Name" />
+                                                    <input class="form-control" id="floatingInput" placeholder="Employee Name" />
                                                     <label for="floatingInput">นามสกุล</label>
                                                 </div>
                                             </form>
@@ -83,7 +83,7 @@
                                         </div>
                                         <div class="col-xl-4">
                                             <div class="text-xl-end mt-xl-0 mt-2">
-                                                <button type="button" class="btn btn-danger mb-2" data-bs-toggle="modal" data-backdrop="static" data-bs-target="#modalAddUser" onclick="$('#hdMode').val('add');">เพิ่มคนขับรถ</button>
+                                                <button type="button" class="btn btn-danger mb-2" data-bs-toggle="modal" data-backdrop="static" data-bs-target="#modalAddEmployee" onclick="$('#hdMode').val('add');">เพิ่มคนขับรถ</button>
                                                 <button type="button" class="btn btn-light mb-2">Export</button>
                                             </div>
                                         </div><!-- end col-->
@@ -91,10 +91,10 @@
 
 
                                     <input type="hidden" id="hdMode" />
-                                    <input type="hidden" id="hdUserId" />
+                                    <input type="hidden" id="hdEmployeeId" />
 
                                     <div class="table-responsive">
-                                        <table class="table dt-responsive nowrap w-100" id="tableDriver">
+                                        <table class="table dt-responsive nowrap w-100" id="tableEmployee">
                                             <thead class="table-light">
                                                 <tr>
                                                     <th></th>
@@ -106,54 +106,7 @@
                                                 </tr>
                                             </thead>
                                             <tbody>
-                                                <tr>
-                                                    <td>
-                                                        <div class="form-check">
-                                                            <input type="checkbox" class="form-check-input">
-                                                            <label class="form-check-label" for="">&nbsp;</label>
-                                                        </div>
-                                                    </td>
-                                                    <td><label class="text-body fw-bold">00001</label> </td>
-                                                    <td>มานพ</td>
-                                                    <td>เทรเลอร์</td>
-                                                    <td>05/03/2025</td>
-                                                    <td>
-                                                        <i class="mdi mdi-circle text-success"></i> ทำงานอยู่
-                                                    </td>
-                                                </tr>
-                                                <tr>
-                                                    <td>
-                                                        <div class="form-check">
-                                                            <input type="checkbox" class="form-check-input">
-                                                            <label class="form-check-label" for="">&nbsp;</label>
-                                                        </div>
-                                                    </td>
-                                                    <td><label class="text-body fw-bold">00002</label> </td>
-                                                    <td>มานี</td>
-                                                    <td>ลีลา</td>
-                                                    <td>01/03/2024</td>
-                                                    <td>
-                                                        <i class="mdi mdi-circle text-success"></i> ทำงานอยู่
-                                                    </td>
-                                                </tr>
-
-                                                <tr>
-                                                    <td>
-                                                        <div class="form-check">
-                                                            <input type="checkbox" class="form-check-input">
-                                                            <label class="form-check-label" for="">&nbsp;</label>
-                                                        </div>
-                                                    </td>
-                                                    <td><label class="text-body fw-bold">00003</label> </td>
-                                                    <td>กากา</td>
-                                                    <td>ปาปาปาปา</td>
-                                                    <td>01/03/2024</td>
-                                                    <td>
-                                                        <i class="mdi mdi-circle text-danger"></i> ลาออก
-                                                    </td>
-                                                </tr>
-
-
+                   
                                             </tbody>
                                         </table>
                                     </div>
@@ -163,7 +116,7 @@
                     </div>
                     <!-- end row -->
                     <!--  Modal content for the Large example -->
-                    <div class="modal fade" id="modalAddUser" tabindex="-1" role="dialog" aria-labelledby="myLargeModalLabel" aria-hidden="true">
+                    <div class="modal fade" id="modalAddEmployee" tabindex="-1" role="dialog" aria-labelledby="myLargeModalLabel" aria-hidden="true">
                         <div class="modal-dialog modal-lg">
                             <div class="modal-content">
                                 <div class="modal-header">
@@ -171,18 +124,18 @@
                                     <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
                                 </div>
                                 <div class="modal-body">
-                                    <form id="userForm" class="needs-validation">
+                                    <form id="EmployeeForm" class="needs-validation">
                                         <div class="row g-2">
                                             <div class="mb-3 col-md-6">
-                                                <label for="txtUsername" class="form-label">รหัสพนังาน</label>
-                                                <input type="text" class="form-control" id="txtUsername" name="txtUsername" placeholder="รหัสพนังาน">
+                                                <label for="txtEmployeeCode" class="form-label">รหัสพนังาน</label>
+                                                <input type="text" class="form-control" id="txtEmployeeCode" name="txtEmployeeCode" placeholder="รหัสพนังาน">
                                                 <div class="invalid-feedback">
                                                     Please provide a valid .
                                                 </div>
                                             </div>
                                             <div class="mb-3 col-md-6">
-                                                <label for="txtPassword" class="form-label">เลขที่บัตรปชช.</label>
-                                                <input type="text" class="form-control" id="txtUsername" name="txtUsername" placeholder="เลขที่บัตรปชช.">
+                                                <label for="txtEmployeeIdCard" class="form-label">เลขที่บัตรปชช.</label>
+                                                <input type="text" class="form-control" id="txtEmployeeIdCard" name="txtEmployeeIdCard" placeholder="เลขที่บัตรปชช.">
                                                 <div class="invalid-feedback">
                                                     Please provide a valid .
                                                 </div>
@@ -208,8 +161,8 @@
 
                                         <div class="row g-2">
                                             <div class="mb-3 col-md-6">
-                                                <label for="txtMStatus" class="form-label">สถานะสมรส</label>
-                                                <select class="form-select" id="floatingSelect" aria-label="สถานะออเดอร์">
+                                                <label for="dllMStatus" class="form-label">สถานะสมรส</label>
+                                                <select class="form-select" id="dllMStatus" aria-label="สถานะออเดอร์">
                                                     <option value="1">โสด</option>
                                                     <option value="2">สมรส</option>
                                                     <option value="3">หย่าร้าง</option>
@@ -289,7 +242,7 @@
                                             </div>
                                         </div>
 
-                                        <button type="button" id="btnSave" onclick="SaveUser()" class="btn btn-primary">Save</button>
+                                        <button type="button" id="btnSave" onclick="SaveEmployee()" class="btn btn-primary">Save</button>
                                     </form>
                                 </div>
                             </div><!-- /.modal-content -->
@@ -351,26 +304,39 @@
     @*<script src="http://ajax.googleapis.com/ajax/libs/jquery/2.0.0/jquery.min.js"></script>*@
     <script type="text/javascript">
 
-        $('#modalAddUser').on('hidden.bs.modal', function () {
+        $('#modalAddEmployee').on('hidden.bs.modal', function () {
             $(this).find('form').trigger('reset');
         })
 
         $(document).ready(function () {
-            // GenerateUser();
+            GenerateEmployee();
 
-            $("#userForm").validate({
+            $("#EmployeeForm").validate({
                 rules: {
-                    txtUsername: "required",
-                    txtPassword: "required",
+                    txtEmployeeCode: "required",
+                    txtEmployeeIdCard: "required",
                     txtFirstname: "required",
-                    txtLastname: "required"
+                    txtLastname: "required",             
+                    txtBirthday: "required",
+                    txtAge: "required",
+                    txtStartday: "required",
+                    txtAddress: "required",
+                    txtProvince: "required",
+                    txtZipCode: "required",
+                    txtTel: "required",
                 },
                 messages: {
-                    txtUsername: "Please input username",
-                    txtPassword: "Please input password",
-                    txtFirstname: "Please input firstname",
-                    txtLastname: "Please input lastname"
-
+                    txtEmployeeCode: "Please input Employeename",
+                    txtEmployeeIdCard: "Please input Id Card",
+                    txtFirstname: "Please input Firstname",
+                    txtLastname: "Please input Lastname",
+                    txtBirthday: "Please input Birthday",
+                    txtAge: "Please input Age",
+                    txtStartday: "Please input Startday",
+                    txtAddress: "Please input Address",
+                    txtProvince: "Please input Province",
+                    txtZipCode: "Please input ZipCode",
+                    txtTel: "Please input Telephone",
                 }
             });
 
@@ -379,18 +345,18 @@
         });
 
 
-        function GenerateUser() {
+        function GenerateEmployee() {
             $.ajax({
                 type: "POST",
-                url: "https://localhost:7034/Appservice/GetUserList",
+                url: "https://localhost:7034/Appservice/GetEmployeeList",
                 // use token
                 headers: { "Authorization": "Bearer " + window.localStorage.getItem("token") },
                 //data: JSON.stringify({ name: 'test' }),
                 contentType: "application/json; charset=utf-8",
                 dataType: "json",
                 success: function (response) {
-                    console.log("renderUser" + response.d);
-                    renderUser(response);
+                    console.log("renderEmployee" + response.d);
+                    renderEmployee(response);
                 },
                 failure: function (response) {
                     alert(response.d);
@@ -402,33 +368,36 @@
 
         function ShowModalEdit(id) {
 
-            var validator = $("#userForm").validate();
+            var validator = $("#EmployeeForm").validate();
             validator.resetForm();
 
             $('#hdMode').val('edit');
-            $('#hdUserId').val(id);
-            $('#modalAddUser').modal('show');
+            $('#hdEmployeeId').val(id);
+            $('#modalAddEmployee').modal('show');
 
             $.ajax({
                 type: "POST",
-                url: "https://localhost:7034/Appservice/GetUserById?id=" + id,
+                url: "https://localhost:7034/Appservice/GetEmployeeById?id=" + id,
                 // use token
                 headers: { "Authorization": "Bearer " + window.localStorage.getItem("token") },
                 //data: JSON.stringify({ name: 'test' }),
                 contentType: "application/json; charset=utf-8",
                 dataType: "json",
                 success: function (response) {
-                    console.log("renderUser" + response.d);
-                    $("#txtUsername").val(response[0].username);
-                    $("#txtPassword").val(response[0].password);
-                    $("#txtFirstname").val(response[0].firstname);
-                    $("#txtLastname").val(response[0].lastname);
-                    if (response[0].status == '1') {
-                        $("#statusCheck").prop('checked', true)
-                    }
-                    else {
-                        $("#statusCheck").prop('checked', false)
-                    }
+                    console.log("renderEmployee" + response.d);
+                    $("#txtEmployeeCode").val(response.employeeCode);
+                    $("#txtEmployeeIdCard").val(response.id13);
+                    $("#txtFirstname").val(response.firstname);
+                    $("#txtLastname").val(response.lastname);
+                    $("#txtBirthday").val(response.birthDate);
+                    $("#txtAge").val(response.Age);
+                    $("#txtStartday").val(response.startDate);
+                    $("#txtAddress").val(response.address);
+                    $("#txtProvince").val(response.province);
+                    $("#txtZipCode").val(response.zipCode);
+                    $("#txtTel").val(response.phoneNumber);
+
+               
 
                 },
                 failure: function (response) {
@@ -439,16 +408,16 @@
 
         }
 
-        function DeleteUser(id) {
+        function DeleteEmployee(id) {
 
             $.ajax({
                 type: 'POST',
                 headers: { "Authorization": "Bearer " + window.localStorage.getItem("token") },
-                url: "https://localhost:7034/Appservice/DeleteUser?id=" + id,
+                url: "https://localhost:7034/Appservice/DeleteEmployee?id=" + id,
                 contentType: "application/json; charset=utf-8",
                 success: function (result) {
                     console.log(result);
-                    GenerateUser();
+                    GenerateEmployee();
                 },
                 error: function () {
                     alert('Failed to receive the Data');
@@ -458,9 +427,9 @@
 
         }
 
-        function SaveUser() {
+        function SaveEmployee() {
 
-            $("#userForm").valid();
+            $("#EmployeeForm").valid();
 
 
             var d = new Date();
@@ -473,46 +442,54 @@
             var id = 0;
             var mode = "";
             if ($('#hdMode').val() == 'add') {
-                mode = "SaveUser";
+                mode = "SaveEmployee";
                 id = 0
             } else {
-                mode = "EditUser";
-                id = $('#hdUserId').val();
+                mode = "EditEmployee";
+                id = $('#hdEmployeeId').val();
             }
 
 
-            var username = $("#txtUsername").val();
-            var password = $("#txtPassword").val();
-            var firstname = $("#txtFirstname").val();
-            var lastname = $("#txtLastname").val();
-            var create_date = currentDate;
-            var create_by = "123";
-            var update_date = currentDate;
+            var EmployeeCode = $('#txtEmployeeCode').val();
+            var EmployeeIdCard = $('#txtEmployeeIdCard').val();
+            var firstName = $('#txtFirstname').val();
+            var lastName = $('#txtLastname').val();
+            var maritalStatus = $('#dllMStatus').val(); // ค่าที่เลือกจาก dropdown
+            var birthday = $('#txtBirthday').val();
+            var age = $('#txtAge').val();
+            var startDate = $('#txtStartday').val();
+            var retireDate = $('#txtRetireday').val();
+            var address = $('#txtAddress').val();
+            var province = $('#txtProvince').val();
+            var zipCode = $('#txtZipCode').val();
+            var tel = $('#txtTel').val();
             var update_by = "123";
-            var status = "1";
+            var remark = $('#txtRemark').val();
 
-            if ($('#statusCheck').is(':checked')) {
-                status = "1";
-            }
-            else {
-                status = "0";
-            }
 
             var dataToSend = {
                 id: id,
-                username: username,
-                password: password,
-                firstname: firstname,
-                lastname: lastname,
-                create_date: create_date,
-                create_by: create_by,
-                update_date: update_date,
-                update_by: update_by,
-                status: status,
+                EmployeeCode: EmployeeCode,
+                Id13: EmployeeIdCard,
+                Firstname: firstName,
+                Lastname: lastName,
+                MarrieStatus: maritalStatus,
+                BirthDate: currentDate,
+                Age: age,
+                StartDate: currentDate,
+                EndDate: currentDate,
+                Address: address,
+                Province: province,
+                ZipCode: zipCode,
+                PhoneNumber: tel,
+                UpdateDate: currentDate,
+                UpdateBy: update_by,
+                Status: "1",
             };
 
 
-            if (username != "" && password != "" && firstname != "" && lastname != "") {
+
+            if (EmployeeCode != "" && EmployeeIdCard != "" && firstName != "" && lastName != "") {
 
                 $.ajax({
                     type: 'POST',
@@ -522,16 +499,16 @@
                     data: JSON.stringify(dataToSend),
                     success: function (result) {
                         $('#success-alert-modal').modal('show');
-                        if (mode == 'SaveUser') {
-                            $("#userForm")[0].reset();
+                        if (mode == 'SaveEmployee') {
+                            $("#EmployeeForm")[0].reset();
 
                         }
                         else {
-                            $("#userForm")[0].reset();
-                            $('#modalAddUser').modal('toggle');
+                            $("#EmployeeForm")[0].reset();
+                            $('#modalAddEmployee').modal('toggle');
                         }
                         console.log(result);
-                        GenerateUser();
+                        GenerateEmployee();
                     },
                     error: function () {
                         alert('Failed to receive the Data');
@@ -544,28 +521,24 @@
             }
         }
 
-        function renderUser(dataSource) {
+        function renderEmployee(dataSource) {
 
             $.ajaxSetup({
                 cache: false
             });
 
-            $('#tableUser').dataTable({
+            $('#tableEmployee').dataTable({
                 "data": dataSource,
                 "columns": [{
                     "data": "id",
                 }, {
-                    "data": "username",
+                    "data": "employeeCode",
                 }, {
                     "data": "firstname",
                 }, {
                     "data": "lastname",
                 }, {
-                    "data": "create_date",
-                }, {
-                    "data": "create_by",
-                }, {
-                    "data": "status",
+                    "data": "startDate",           
                 }, {
                     "data": "id",
                 }],
@@ -580,7 +553,7 @@
 
                 }, {
 
-                    "targets": 6,
+                    "targets": 4,
                     data: 'status',
                     render: function (data, type, row) {
                         if (row.status == "1") {
@@ -593,10 +566,10 @@
                     "className": "table-action",
 
                 }, {
-                    "targets": 7,
+                    "targets": 5,
                     data: 'id',
                     render: function (data, type, row) {
-                        return ' <a href="javascript: void(0);" onclick="ShowModalEdit(' + row.id + ');" lass="action-icon"> <i class="mdi mdi-pencil"></i></a><a href="javascript: void(0);" onclick="DeleteUser(' + row.id + ')" class="action-icon"> <i class="mdi mdi-delete"></i></a>';
+                        return ' <a href="javascript: void(0);" onclick="ShowModalEdit(' + row.id + ');" lass="action-icon"> <i class="mdi mdi-pencil"></i></a><a href="javascript: void(0);" onclick="DeleteEmployee(' + row.id + ')" class="action-icon"> <i class="mdi mdi-delete"></i></a>';
                     },
                     "className": "table-action",
 

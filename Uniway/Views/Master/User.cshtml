@@ -106,8 +106,8 @@
                                                     <th>UserName</th>
                                                     <th>ชื่อ</th>
                                                     <th>นามสกุล</th>
-                                                    <th>Create Date</th>
-                                                    <th>Create by</th>
+                                                    <th>Update Date</th>
+                                                    <th>Update by</th>
                                                     <th>สถานะ</th>
                                                     <th></th>
                                                 </tr>
@@ -368,8 +368,6 @@
             var password = $("#txtPassword").val();
             var firstname = $("#txtFirstname").val();
             var lastname = $("#txtLastname").val();
-            var create_date = currentDate;
-            var create_by = "123";
             var update_date = currentDate;
             var update_by = "123";
             var status = "1";
@@ -387,8 +385,6 @@
                 password: password,
                 firstname: firstname,
                 lastname: lastname,
-                create_date: create_date,
-                create_by: create_by,
                 update_date: update_date,
                 update_by: update_by,
                 status: status,
@@ -444,9 +440,9 @@
                 }, {
                     "data": "lastname",
                 }, {
-                    "data": "create_date",
+                    "data": "update_date",
                 }, {
-                    "data": "create_by",
+                    "data": "update_by",
                 }, {
                     "data": "status",
                 }, {
