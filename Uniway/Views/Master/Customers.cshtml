@@ -17,9 +17,15 @@
     <link href="~/assets/vendor/datatables.net-fixedheader-bs5/css/fixedHeader.bootstrap5.min.css" rel="stylesheet" type="text/css" />
     <link href="~/assets/vendor/datatables.net-buttons-bs5/css/buttons.bootstrap5.min.css" rel="stylesheet" type="text/css" />
     <link href="~/assets/vendor/datatables.net-select-bs5/css/select.bootstrap5.min.css" rel="stylesheet" type="text/css" />
+    <!-- Select2 css -->
+    <link href="~/assets/vendor/select2/css/select2.min.css" rel="stylesheet" type="text/css" />
     <style type="text/css">
         .error {
             color: red;
+        }
+
+        .js-select2-tarif {
+            width: 300px !important;
         }
     </style>
 
@@ -225,7 +231,7 @@
 
                                         </div>
 
-                                           
+
 
                                     </form>
                                 </div>
@@ -253,8 +259,9 @@
                                                         <div class=" d-flex justify-content-between align-items-center mb-2">
                                                             <h4 class="header-title mb-0">รายการวางบิล</h4>
                                                             <div class="text-xl-end mt-xl-0 mt-2 d-flex">
-                                                                <button type="button"id="btnAddTarif"  class="btn btn-sm btn-primary me-2">เพิ่ม</button>
+                                                                <button type="button" id="btnAddTarif" class="btn btn-sm btn-primary me-2" onclick="addNewRowTalif()">เพิ่ม</button>
                                                             </div>
+
                                                         </div>
                                                         <div class="card-body pt-0" data-simplebar style="max-height: 450px;">
                                                             <!-- ตาราง -->
@@ -269,17 +276,6 @@
                                                                         </tr>
                                                                     </thead>
                                                                     <tbody>
-                                                                        <tr>
-                                                                            <td><input type="text" class="form-control form-control-sm"  placeholder="" value="PAT"></td>
-                                                                            <td><input type="text" class="form-control form-control-sm"  placeholder="" value="CIMCLKB"></td>
-                                                                            <td><input type="text" class="form-control form-control-sm"  placeholder="" value="2,000.00"></td>
-
-                                                                            <td class="text-end">
-                                                                                <a href="javascript:void(0);" class="font-18 text-danger" data-bs-toggle="tooltip" data-bs-placement="top" title="Delete"><i class="uil uil-trash"></i></a>
-                                                                            </td>
-                                                                        </tr>
-                                                        
-                                                               
                                                                     </tbody>
                                                                 </table>
                                                             </div>
@@ -288,7 +284,7 @@
 
                                                     <div class="sticky-bottom bg-white border border-light p-3 d-flex justify-content-center align-items-center gap-2">
 
-                                                        <button type="button" class="btn btn btn-success" data-bs-toggle="modal" data-bs-target="#standard-modal">บันทึกข้อมูล</button>
+                                                        <button type="button" class="btn btn btn-success" data-bs-toggle="modal" data-bs-target="#standard-modal" onclick="SaveTarif()">บันทึกข้อมูล</button>
                                                         <a href="/Bill/Bill-List" class="btn btn btn-light">กลับ</a>
 
 
@@ -353,6 +349,7 @@
     <script src="~/assets/vendor/datatables.net-keytable/js/dataTables.keyTable.min.js"></script>
     <script src="~/assets/vendor/datatables.net-select/js/dataTables.select.min.js"></script>
     <script src="~/assets/vendor/jquery-datatables-checkboxes/js/dataTables.checkboxes.min.js"></script>
+    <script src="~/assets/vendor/select2/js/select2.min.js"></script>
     <script src="~/assets/js/validate/jquery.validate.min.js"></script>
 
     <!-- App js -->
@@ -365,18 +362,16 @@
             //$(this).find('form').trigger('reset');
         })
 
-      
 
+        var statusOptions = [];
         $(document).ready(function () {
             GenerateCustomer();
-
             var table = $('#tableTarif').DataTable({
                 // Optional: Disable sorting on columns with input fields
                 "columnDefs": [
                     { "orderable": false, "targets": [0, 1, 2, 3] }
                 ]
             });
-
             $("#CustomerForm").validate({
                 rules: {
                     txtCustomerCode: "required",
@@ -402,22 +397,76 @@
                 }
             });
 
-       
-            $('#btnAddTarif').on('click', function () {
-                // Data for the new row as an array (matches column order)
-                var newRowData = [
-                    '<input type="text" class="form-control form-control-sm"  placeholder="" >',
-                    '<input type="text" class="form-control form-control-sm"  placeholder="" >',
-                    '<input type="text" class="form-control form-control-sm"  placeholder="" >',
-                    '<a href="javascript:void(0);" class="font-18 text-danger" data-bs-toggle="tooltip" data-bs-placement="top" title="Delete"><i class="uil uil-trash"></i></a>'
-                ];
-
-                table.row.add(newRowData).draw();
-
-            });
-
         });
 
+        function addNewRowTalif() {
+
+            var d = new Date();
+            var month = d.getMonth() + 1;
+            var day = d.getDate();
+            var customersId = $('#hdCustomerId').val();
+            var currentDate = d.getFullYear() + '-' +
+                (('' + month).length < 2 ? '0' : '') + month + '-' +
+                (('' + day).length < 2 ? '0' : '') + day;
+
+            var dataToSend = {
+                id: 0,
+                CustomersId: customersId,
+                LocationFrom: 0,
+                LocationTo: 0,
+                Price: 0,
+                UpdateDate: currentDate,
+                UpdateBy: 'admin',
+            };
+
+            $.ajax({
+                type: 'POST',
+                headers: { "Authorization": "Bearer " + window.localStorage.getItem("token") },
+                url: "https://localhost:7034/Appservice/SaveTaif",
+                contentType: "application/json; charset=utf-8",
+                data: JSON.stringify(dataToSend),
+                success: function (result) {
+                    GenerateTarif(customersId);
+                },
+                error: function () {
+                    alert('Failed to receive the Data');
+                    console.log('Failed ');
+                }
+            });
+
+        }
+
+        function GenerateDDLTarif() {
+
+            $('.js-select2-tarif').select2({
+                tags: true,
+                dropdownParent: $("#modalAddTarif"),
+                placeholder: 'ค้นหาหรือเลือก Yard', // Placeholder text for the dropdown
+                allowClear: true, // Allows the user to clear the selected item
+                ajax: {
+                    url: 'https://localhost:7034/Appservice/select2', // ตัวอย่าง: API ของ GitHub
+                    headers: { "Authorization": "Bearer " + window.localStorage.getItem("token") },
+                    dataType: 'json',
+                    delay: 250, // Debounce user input, preventing too many requests
+                    data: function (params) {
+                        return {
+                            searchTerm: params.term // Send the user's input as 'searchTerm' to the API
+                        };
+                    },
+                    processResults: function (data) {
+                        // Select2 expects results to be in 'data.results'
+                        return {
+                            results: data.results
+                        };
+                    },
+                    cache: true // Cache results for faster subsequent searches
+                },
+                minimumInputLength: 0 // Allows showing results even with no input
+            });
+
+
+
+        }
 
         function GenerateCustomer() {
             $.ajax({
@@ -440,7 +489,53 @@
 
         }
 
-       
+        function GenerateTarif(id) {
+            $.ajax({
+                type: "POST",
+                url: "https://localhost:7034/Appservice/GetTaifById?id=" + id,
+                // use token
+                headers: { "Authorization": "Bearer " + window.localStorage.getItem("token") },
+                //data: JSON.stringify({ name: 'test' }),
+                contentType: "application/json; charset=utf-8",
+                dataType: "json",
+                success: function (response) {
+
+                    console.log("GetTaifById" + response.d);
+
+                    $.ajax({
+                        type: "POST",
+                        url: 'https://localhost:7034/Appservice/GetYardList', // ตัวอย่าง:
+                        headers: { "Authorization": "Bearer " + window.localStorage.getItem("token") },
+                        //data: JSON.stringify({ name: 'test' }),
+                        contentType: "application/json; charset=utf-8",
+                        dataType: "json",
+                        success: function (data) {
+                            statusOptions = data; // เก็บข้อมูลที่ได้จาก API ไว้ในตัวแปร
+                            renderTarif(response);
+
+                            $('.js-select2-tarif').select2({
+                                tags: true,
+                                width: '250px',
+                                dropdownParent: $("#modalAddTarif"),
+                                placeholder: 'ค้นหาหรือเลือก Yard', // Placeholder text for the dropdown
+                            });
+                        },
+                        failure: function (data) {
+                            alert(response.d);
+                        }
+
+                    });
+
+
+                    //GenerateDDLTarif();
+
+                },
+                failure: function (response) {
+                    alert(response.d);
+                }
+
+            });
+        }
 
         function ShowModalEdit(id) {
 
@@ -492,8 +587,8 @@
 
         }
 
-
         function ShowModalTarif(id) {
+
 
             var validator = $("#TarifForm").validate();
             validator.resetForm();
@@ -501,26 +596,83 @@
             $('#hdMode').val('edit');
             $('#hdCustomerId').val(id);
             $('#modalAddTarif').modal('show');
+            GenerateTarif(id);
+
+
+
+        }
+
+        function DeleteTarif(id) {
+
+            bootbox.confirm({
+                title: "ยืนยันการลบข้อมูล",
+                message: "คุณต้องการลบข้อมูลค่าขนส่งหรือไม่ ?",
+                buttons: {
+                    cancel: {
+                        label: '<i class="fa fa-times"></i> Cancel'
+                    },
+                    confirm: {
+                        label: '<i class="fa fa-check"></i> Confirm'
+                    }
+                },
+                callback: function (result) {
+                    if (result) {
+                        $.ajax({
+                            type: 'POST',
+                            headers: { "Authorization": "Bearer " + window.localStorage.getItem("token") },
+                            url: "https://localhost:7034/Appservice/DeleteTaif?id=" + id,
+                            contentType: "application/json; charset=utf-8",
+                            success: function (result) {
+                                console.log(result);
+                                GenerateTarif($('#hdCustomerId').val());
+                            },
+                            error: function () {
+                                alert('Failed to receive the Data');
+                                console.log('Failed ');
+                            }
+                        });
+                    }
+                }
+            });
 
 
         }
 
         function DeleteCustomer(id) {
 
-            $.ajax({
-                type: 'POST',
-                headers: { "Authorization": "Bearer " + window.localStorage.getItem("token") },
-                url: "https://localhost:7034/Appservice/DeleteCustomer?id=" + id,
-                contentType: "application/json; charset=utf-8",
-                success: function (result) {
-                    console.log(result);
-                    GenerateCustomer();
+            bootbox.confirm({
+                title: "ยืนยันการลบข้อมูล",
+                message: "คุณต้องการลบข้อมูลลูกค้าหรือไม่ ?",
+                buttons: {
+                    cancel: {
+                        label: '<i class="fa fa-times"></i> Cancel'
+                    },
+                    confirm: {
+                        label: '<i class="fa fa-check"></i> Confirm'
+                    }
                 },
-                error: function () {
-                    alert('Failed to receive the Data');
-                    console.log('Failed ');
+                callback: function (result) {
+                    if (result) {
+                        $.ajax({
+                            type: 'POST',
+                            headers: { "Authorization": "Bearer " + window.localStorage.getItem("token") },
+                            url: "https://localhost:7034/Appservice/DeleteCustomer?id=" + id,
+                            contentType: "application/json; charset=utf-8",
+                            success: function (result) {
+                                console.log(result);
+                                GenerateCustomer();
+                            },
+                            error: function () {
+                                alert('Failed to receive the Data');
+                                console.log('Failed ');
+                            }
+                        });
+                    }
                 }
             });
+
+
+
 
         }
 
@@ -619,6 +771,54 @@
             }
         }
 
+        function SaveTarif() {
+
+
+
+            var d = new Date();
+            var month = d.getMonth() + 1;
+            var day = d.getDate();
+
+            var currentDate = d.getFullYear() + '-' +
+                (('' + month).length < 2 ? '0' : '') + month + '-' +
+                (('' + day).length < 2 ? '0' : '') + day;
+            var id = 0;
+            id = $('#hdCustomerId').val();
+
+            var tableData = []; // สร้าง Array เปล่าสำหรับเก็บข้อมูลทั้งหมด
+
+            // เลือกเฉพาะแถวข้อมูล (<tr>) ภายใน <tbody> ของตารางที่มี ID เป็น myDataTable
+            $('#tableTarif tbody tr').each(function () {
+                var row = $(this); // แถวปัจจุบัน
+                var rowObject = {};
+                // Object สำหรับเก็บข้อมูลในแถวปัจจุบัน
+                rowObject.CustomersId = id;
+                rowObject.LocationFrom = row.find('td').eq(0).find('.js-select2-tarif').val();
+                rowObject.LocationTo = row.find('td').eq(1).find('.js-select2-tarif').val();
+                rowObject.Price = parseFloat(row.find('td').find('.text-price').val());
+
+                tableData.push(rowObject);
+            });
+
+
+            $.ajax({
+                type: 'POST',
+                headers: { "Authorization": "Bearer " + window.localStorage.getItem("token") },
+                url: "https://localhost:7034/Appservice/SaveTaifList",
+                contentType: "application/json; charset=utf-8",
+                data: JSON.stringify(tableData),
+                success: function (result) {
+
+                },
+                error: function () {
+                    alert('Failed to receive the Data');
+                    console.log('Failed ');
+                }
+            });
+
+
+        }
+
         function renderCustomer(dataSource) {
 
             $.ajaxSetup({
@@ -685,6 +885,98 @@
                 },
                 "dom": '<"html5buttons"B>lTfgitp',
                 "buttons": []
+            });
+        }
+
+        function renderTarif(dataSource) {
+
+            $.ajaxSetup({
+                cache: false
+            });
+
+            $('#tableTarif').dataTable({
+                "data": dataSource,
+                "columns": [{
+                    "data": "locationFrom",
+                }, {
+                    "data": "locationTo",
+                }, {
+                    "data": "price",
+                }, {
+                    "data": "id",
+                }],
+                "columnDefs": [{
+                    "targets": 0,
+                    data: 'locationFrom',
+                    render: function (data, type, row) {
+                        var selectHtml = '<select class="js-select2-tarif form-control" style="width:180px" data-row-id="' + row.id + '">'; // เพิ่ม data-row-id เพื่ออ้างอิงง่ายๆ
+                        selectHtml += '<option value="">-- Select Status --</option>'; // เพิ่ม option สำหรับเลือก
+                        // สร้าง options จากข้อมูลที่ดึงมาจาก API
+                        statusOptions.forEach(function (option) {
+                            selectHtml += '<option value="' + option.id + '"';
+                            if (option.id === data) {
+                                selectHtml += ' selected';
+                            }
+                            selectHtml += '>' + option.yardName + '</option>';
+                        });
+                        selectHtml += '</select>';
+                        return selectHtml;
+                    },
+                    "width": "30%",
+                    "className": "",
+
+                }, {
+                    "targets": 1,
+                    data: 'locationTo',
+                    render: function (data, type, row) {
+                        var selectHtml = '<select class="js-select2-tarif form-control"  style="width:180px" data-row-id="' + row.id + '">'; // เพิ่ม data-row-id เพื่ออ้างอิงง่ายๆ
+                        selectHtml += '<option value="">-- Select Status --</option>'; // เพิ่ม option สำหรับเลือก
+                        // สร้าง options จากข้อมูลที่ดึงมาจาก API
+                        statusOptions.forEach(function (option) {
+                            selectHtml += '<option value="' + option.id + '"';
+                            if (option.id === data) {
+                                selectHtml += ' selected';
+                            }
+                            selectHtml += '>' + option.yardName + '</option>';
+                        });
+                        selectHtml += '</select>';
+                        return selectHtml;
+                    },
+                    "width": "30%",
+                    "className": "",
+
+                }, {
+                    "targets": 2,
+                    data: 'price',
+                    render: function (data, type, row) {
+                        return '<input type="text" class="form-control text-price"  style="width:100px"  placeholder="" value="' + row.price + '">';
+                    },
+                    "width": "20%",
+                    "className": "text-center",
+
+                }, {
+                    "targets": 3,
+                    data: 'id',
+                    render: function (data, type, row) {
+                        return '<a href="javascript: void(0);" onclick="DeleteTarif(' + row.id + ')" class="action-icon"> <i class="mdi mdi-delete"></i></a>';
+                    },
+                    "className": "table-action",
+
+                }],
+                "bDestroy": true,
+                "bSort": false,
+                "paging": false,
+                "filter": false,
+                "info": false,
+                "dom": 'Zlfrtip',
+                "colResize": {
+                    "tableWidthFixed": true
+                },
+                "dom": '<"html5buttons"B>lTfgitp',
+                "buttons": [],
+                drawCallback: function () {
+
+                }
             });
         }
     </script>

@@ -76,7 +76,7 @@
                                         </div>
                                         <div class="col-xl-4">
                                             <div class="text-xl-end mt-xl-0 mt-2">
-                                                <button type="button" class="btn btn-danger mb-2" data-bs-toggle="modal" data-backdrop="static" data-bs-target="#modalAddUser" onclick="$('#hdMode').val('add');">Add Yard</button>
+                                                <button type="button" class="btn btn-danger mb-2" data-bs-toggle="modal" data-backdrop="static" data-bs-target="#modalAddUnit" onclick="$('#hdMode').val('add');">Add Unit</button>
                                                 <button type="button" class="btn btn-light mb-2">Export</button>
                                             </div>
                                         </div><!-- end col-->
@@ -84,51 +84,20 @@
 
 
                                     <input type="hidden" id="hdMode" />
-                                    <input type="hidden" id="hdUserId" />
+                                    <input type="hidden" id="hdUnitId" />
 
                                     <div class="table-responsive">
-                                        <table class="table dt-responsive nowrap w-100" id="tableUser">
+                                        <table class="table dt-responsive nowrap w-100" id="tableUnit">
                                             <thead class="table-light">
                                                 <tr>
                                                     <th></th>
-                                                    <th>ID</th>
+                                                    <th>Unit Code</th>
                                                     <th>หน่วยนับ</th>
+                                                    <th></th>
                                                 </tr>
                                             </thead>
                                             <tbody>
-                                                <tr>
-                                                    <td>
-                                                        <div class="form-check">
-                                                            <input type="checkbox" class="form-check-input">
-                                                            <label class="form-check-label" for="">&nbsp;</label>
-                                                        </div>
-                                                    </td>
-                                                    <td><label class="text-body fw-bold">001</label> </td>
-                                                    <td>20'D</td>
-
-                                                </tr>
-                                                <tr>
-                                                    <td>
-                                                        <div class="form-check">
-                                                            <input type="checkbox" class="form-check-input">
-                                                            <label class="form-check-label" for="">&nbsp;</label>
-                                                        </div>
-                                                    </td>
-                                                    <td><label class="text-body fw-bold">002</label> </td>
-                                                    <td>20'HQ</td>
-
-                                                </tr>
-                                                <tr>
-                                                    <td>
-                                                        <div class="form-check">
-                                                            <input type="checkbox" class="form-check-input">
-                                                            <label class="form-check-label" for="">&nbsp;</label>
-                                                        </div>
-                                                    </td>
-                                                    <td><label class="text-body fw-bold">003</label> </td>
-                                                    <td>20'FL</td>
-
-                                                </tr>
+                                               
                        
                                             </tbody>
                                         </table>
@@ -139,7 +108,7 @@
                     </div>
                     <!-- end row -->
                     <!--  Modal content for the Large example -->
-                    <div class="modal fade" id="modalAddUser" tabindex="-1" role="dialog" aria-labelledby="myLargeModalLabel" aria-hidden="true">
+                    <div class="modal fade" id="modalAddUnit" tabindex="-1" role="dialog" aria-labelledby="myLargeModalLabel" aria-hidden="true">
                         <div class="modal-dialog modal-lg">
                             <div class="modal-content">
                                 <div class="modal-header">
@@ -147,11 +116,11 @@
                                     <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
                                 </div>
                                 <div class="modal-body">
-                                    <form id="userForm" class="needs-validation">
+                                    <form id="UnitForm" class="needs-validation">
                                         <div class="row g-2">
                                             <div class="mb-3 col-md-6">
-                                                <label for="txtUnitID" class="form-label">Unit ID</label>
-                                                <input type="text" class="form-control" id="txtUnitID" name="txtUnitID" placeholder="Unit ID">
+                                                <label for="txtUnitCode" class="form-label">Unit Code</label>
+                                                <input type="text" class="form-control" id="txtUnitCode" name="txtUnitCode" placeholder="Unit Code">
                                                 <div class="invalid-feedback">
                                                     Please provide a valid .
                                                 </div>
@@ -167,7 +136,7 @@
                                         </div>
                                       
 
-                                        <button type="button" id="btnSave" onclick="SaveUser()" class="btn btn-primary">Sign up</button>
+                                        <button type="button" id="btnSave" onclick="SaveUnit()" class="btn btn-primary">Sign up</button>
                                     </form>
                                 </div>
                             </div><!-- /.modal-content -->
@@ -227,272 +196,224 @@
     <script src="~/assets/js/app.min.js"></script>
 
     @*<script src="http://ajax.googleapis.com/ajax/libs/jquery/2.0.0/jquery.min.js"></script>*@
-    <script type="text/javascript">
+<script type="text/javascript">
 
-        $('#modalAddUser').on('hidden.bs.modal', function () {
-            $(this).find('form').trigger('reset');
-        })
+    $('#modalAddUnit').on('hidden.bs.modal', function () {
+        $(this).find('form').trigger('reset');
+    })
 
-        $(document).ready(function () {
-            GenerateUser();
+    $(document).ready(function () {
+        GenerateUnit();
 
-            $("#userForm").validate({
-                rules: {
-                    txtUsername: "required",
-                    txtPassword: "required",
-                    txtFirstname: "required",
-                    txtLastname: "required"
-                },
-                messages: {
-                    txtUsername: "Please input username",
-                    txtPassword: "Please input password",
-                    txtFirstname: "Please input firstname",
-                    txtLastname: "Please input lastname"
 
-                }
-            });
+        $("#UnitForm").validate({
+            rules: {
+                txtUnitCode: "required",
+                txtUnitname: "required",
+             
+            },
+            messages: {
+                txtUnitCode: "Please input Unit Code",
+                txtUnitname: "Please input Unit Name",
+              
 
-      
-
+            }
         });
 
 
-        function GenerateUser() {
-            $.ajax({
-                type: "POST",
-                url: "https://localhost:7034/Appservice/GetUserList",
-                // use token
-                headers: { "Authorization": "Bearer " + window.localStorage.getItem("token") },
-                //data: JSON.stringify({ name: 'test' }),
-                contentType: "application/json; charset=utf-8",
-                dataType: "json",
-                success: function (response) {
-                    console.log("renderUser" + response.d);
-                    renderUser(response);
-                },
-                failure: function (response) {
-                    alert(response.d);
-                }
 
-            });
+    });
 
-        }
 
-        function ShowModalEdit(id) {
+    function GenerateUnit() {
+        $.ajax({
+            type: "POST",
+            url: "https://localhost:7034/Appservice/GetUnitList",
+            // use token
+            headers: { "Authorization": "Bearer " + window.localStorage.getItem("token") },
+            //data: JSON.stringify({ name: 'test' }),
+            contentType: "application/json; charset=utf-8",
+            dataType: "json",
+            success: function (response) {
+                console.log("renderUnit" + response.d);
+                renderUnit(response);
+            },
+            failure: function (response) {
+                alert(response.d);
+            }
 
-            var validator = $("#userForm").validate();
-            validator.resetForm();
+        });
+
+    }
+
+    function ShowModalEdit(id) {
+
+        var validator = $("#UnitForm").validate();
+        validator.resetForm();
+
+        $('#hdMode').val('edit');
+        $('#hdUnitId').val(id);
+        $('#modalAddUnit').modal('show');
+
+        $.ajax({
+            type: "POST",
+            url: "https://localhost:7034/Appservice/GetUnitById?id=" + id,
+            // use token
+            headers: { "Authorization": "Bearer " + window.localStorage.getItem("token") },
+            //data: JSON.stringify({ name: 'test' }),
+            contentType: "application/json; charset=utf-8",
+            dataType: "json",
+            success: function (response) {
+                console.log("renderUnit" + response.d);
+
+                $('#txtUnitCode').val(response.unitCode || ''); // ใช้ || '' เพื่อป้องกัน undefined/null
+                $('#txtUnitName').val(response.unitName || '');
             
-            $('#hdMode').val('edit');
-            $('#hdUserId').val(id);
-            $('#modalAddUser').modal('show');
+            },
+            failure: function (response) {
+                alert(response.d);
+            }
 
-            $.ajax({
-                type: "POST",
-                url: "https://localhost:7034/Appservice/GetUserById?id=" + id,
-                // use token
-                headers: { "Authorization": "Bearer " + window.localStorage.getItem("token") },
-                //data: JSON.stringify({ name: 'test' }),
-                contentType: "application/json; charset=utf-8",
-                dataType: "json",
-                success: function (response) {
-                    console.log("renderUser" + response.d);
-                    $("#txtUsername").val(response[0].username);
-                    $("#txtPassword").val(response[0].password);
-                    $("#txtFirstname").val(response[0].firstname);
-                    $("#txtLastname").val(response[0].lastname);
-                    if (response[0].status == '1') {
-                        $("#statusCheck").prop('checked', true)
-                    }
-                    else {
-                        $("#statusCheck").prop('checked', false)
-                    }
+        });
 
-                },
-                failure: function (response) {
-                    alert(response.d);
-                }
+    }
 
-            });
+    function DeleteUnit(id) {
 
+        $.ajax({
+            type: 'POST',
+            headers: { "Authorization": "Bearer " + window.localStorage.getItem("token") },
+            url: "https://localhost:7034/Appservice/DeleteUnit?id=" + id,
+            contentType: "application/json; charset=utf-8",
+            success: function (result) {
+                console.log(result);
+                GenerateUnit();
+            },
+            error: function () {
+                alert('Failed to receive the Data');
+                console.log('Failed ');
+            }
+        });
+
+    }
+
+    function SaveUnit() {
+
+        $("#UnitForm").valid();
+
+
+        var d = new Date();
+        var month = d.getMonth() + 1;
+        var day = d.getDate();
+
+        var currentDate = d.getFullYear() + '-' +
+            (('' + month).length < 2 ? '0' : '') + month + '-' +
+            (('' + day).length < 2 ? '0' : '') + day;
+        var id = 0;
+        var mode = "";
+        if ($('#hdMode').val() == 'add') {
+            mode = "SaveUnit";
+            id = 0
+        } else {
+            mode = "EditUnit";
+            id = $('#hdUnitId').val();
         }
 
-        function DeleteUser(id) {
+        var update_by = "admin";
+        var status = "1";
+
+
+
+        const UnitData = {
+            // Frontend ID        : Backend Model Property
+            UnitCode: $('#txtUnitCode').val(),     // txtUnitCode maps to UnitCode    
+            UnitName: $('#txtUnitname').val(),     // txtUnitname maps to UnitName       
+            UpdateDate: currentDate,
+            UpdateBy: update_by,
+            Status: "1",
+        };
+
+        if ($('#txtUnitCode').val() != "" && $('#txtUnitname').val() != "" ) {
 
             $.ajax({
                 type: 'POST',
                 headers: { "Authorization": "Bearer " + window.localStorage.getItem("token") },
-                url: "https://localhost:7034/Appservice/DeleteUser?id=" + id,
+                url: "https://localhost:7034/Appservice/" + mode,
                 contentType: "application/json; charset=utf-8",
+                data: JSON.stringify(UnitData),
                 success: function (result) {
+                    $('#success-alert-modal').modal('show');
+                    if (mode == 'SaveUnit') {
+                        $("#UnitForm")[0].reset();
+
+                    }
+                    else {
+                        $("#UnitForm")[0].reset();
+                        $('#modalAddUnit').modal('toggle');
+                    }
                     console.log(result);
-                    GenerateUser();
+                    GenerateUnit();
                 },
                 error: function () {
                     alert('Failed to receive the Data');
                     console.log('Failed ');
                 }
             });
+        }
+        else {
 
         }
+    }
 
-        function SaveUser() {
+    function renderUnit(dataSource) {
 
-            $("#userForm").valid();
+        $.ajaxSetup({
+            cache: false
+        });
 
-
-            var d = new Date();
-            var month = d.getMonth() + 1;
-            var day = d.getDate();
-
-            var currentDate = d.getFullYear() + '-' +
-                (('' + month).length < 2 ? '0' : '') + month + '-' +
-                (('' + day).length < 2 ? '0' : '') + day;
-            var id = 0;
-            var mode = "";
-            if ($('#hdMode').val() == 'add') {
-                mode = "SaveUser";
-                id = 0
-            } else {
-                mode = "EditUser";
-                id = $('#hdUserId').val();
-            }
-
-
-            var username = $("#txtUsername").val();
-            var password = $("#txtPassword").val();
-            var firstname = $("#txtFirstname").val();
-            var lastname = $("#txtLastname").val();
-            var create_date = currentDate;
-            var create_by = "123";
-            var update_date = currentDate;
-            var update_by = "123";
-            var status = "1";
-
-            if ($('#statusCheck').is(':checked')) {
-                status = "1";
-            }
-            else {
-                status = "0";
-            }
-
-            var dataToSend = {
-                id: id,
-                username: username,
-                password: password,
-                firstname: firstname,
-                lastname: lastname,
-                create_date: create_date,
-                create_by: create_by,
-                update_date: update_date,
-                update_by: update_by,
-                status: status,
-            };
-
-
-            if (username != "" && password != "" && firstname != "" && lastname != "") {
-
-                $.ajax({
-                    type: 'POST',
-                    headers: { "Authorization": "Bearer " + window.localStorage.getItem("token") },
-                    url: "https://localhost:7034/Appservice/" + mode,
-                    contentType: "application/json; charset=utf-8",
-                    data: JSON.stringify(dataToSend),
-                    success: function (result) {
-                        $('#success-alert-modal').modal('show');
-                        if (mode == 'SaveUser') {
-                            $("#userForm")[0].reset();
-                          
-                        }
-                        else {
-                            $("#userForm")[0].reset();
-                            $('#modalAddUser').modal('toggle');
-                        }
-                        console.log(result);
-                        GenerateUser();
-                    },
-                    error: function () {
-                        alert('Failed to receive the Data');
-                        console.log('Failed ');
-                    }
-                });
-            }
-            else {
-
-            }
-        }
-
-        function renderUser(dataSource) {
-
-            $.ajaxSetup({
-                cache: false
-            });
-
-            $('#tableUser').dataTable({
-                "data": dataSource,
-                "columns": [{
-                    "data": "id",
-                }, {
-                    "data": "username",
-                }, {
-                    "data": "firstname",
-                }, {
-                    "data": "lastname",
-                }, {
-                    "data": "create_date",
-                }, {
-                    "data": "create_by",
-                }, {
-                    "data": "status",
-                }, {
-                    "data": "id",
-                }],
-                "columnDefs": [{
-                    "targets": 0,
-                    data: 'id',
-                    render: function (data, type, row) {
-                        return '<input style="width:20px;height:20px;"  value="' + row.id + '" type="checkbox" id="chk_' + row.id + '">';
-                    },
-                    "width": "30px",
-                    "className": "text-center",
-
-                }, {
-
-                    "targets": 6,
-                    data: 'status',
-                    render: function (data, type, row) {
-                        if (row.status == "1") {
-                            return '<td><i class="mdi mdi-circle text-success"></i>Actived</td>';
-                        }
-                        else {
-                            return '<td><i class="mdi mdi-circle text-danger"></i>InActived</td>';
-                        }
-                    },
-                    "className": "table-action",
-
-                }, {
-                    "targets": 7,
-                    data: 'id',
-                    render: function (data, type, row) {
-                        return ' <a href="javascript: void(0);" onclick="ShowModalEdit(' + row.id + ');" lass="action-icon"> <i class="mdi mdi-pencil"></i></a><a href="javascript: void(0);" onclick="DeleteUser(' + row.id + ')" class="action-icon"> <i class="mdi mdi-delete"></i></a>';
-                    },
-                    "className": "table-action",
-
-                }],
-                "bDestroy": true,
-                "bSort": true,
-                "paging": true,
-                "filter": true,
-                "info": false,
-                "dom": 'Zlfrtip',
-                "colResize": {
-                    "tableWidthFixed": false
+        $('#tableUnit').dataTable({
+            "data": dataSource,
+            "columns": [{
+                "data": "id",
+            }, {
+                "data": "unitCode",
+            }, {
+                "data": "unitName",
+            }, {
+                "data": "id",
+            }],
+            "columnDefs": [{
+                "targets": 0,
+                data: 'id',
+                render: function (data, type, row) {
+                    return '<input style="width:20px;height:20px;"  value="' + row.id + '" type="checkbox" id="chk_' + row.id + '">';
                 },
-                "dom": '<"html5buttons"B>lTfgitp',
-                "buttons": []
-            });
-        }
-    </script>
+                "width": "30px",
+                "className": "text-center",
+
+            }, {
+                "targets": 3,
+                data: 'id',
+                render: function (data, type, row) {
+                    return ' <a href="javascript: void(0);" onclick="ShowModalEdit(' + row.id + ');" lass="action-icon"> <i class="mdi mdi-pencil"></i></a><a href="javascript: void(0);" onclick="DeleteUnit(' + row.id + ')" class="action-icon"> <i class="mdi mdi-delete"></i></a>';
+                },
+                "className": "table-action",
+
+            }],
+            "bDestroy": true,
+            "bSort": true,
+            "paging": true,
+            "filter": true,
+            "info": false,
+            "dom": 'Zlfrtip',
+            "colResize": {
+                "tableWidthFixed": false
+            },
+            "dom": '<"html5buttons"B>lTfgitp',
+            "buttons": []
+        });
+    }
+</script>
 
 </body>
 

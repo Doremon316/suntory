@@ -87,7 +87,7 @@
                                         </div>
                                         <div class="col-xl-4">
                                             <div class="text-xl-end mt-xl-0 mt-2">
-                                                <button type="button" class="btn btn-danger mb-2" data-bs-toggle="modal" data-backdrop="static" data-bs-target="#modalAddUser" onclick="$('#hdMode').val('add');">Add Yard</button>
+                                                <button type="button" class="btn btn-danger mb-2" data-bs-toggle="modal" data-backdrop="static" data-bs-target="#modalAddYard" onclick="$('#hdMode').val('add');">Add Yard</button>
                                                 <button type="button" class="btn btn-light mb-2">Export</button>
                                             </div>
                                         </div><!-- end col-->
@@ -95,10 +95,10 @@
 
 
                                     <input type="hidden" id="hdMode" />
-                                    <input type="hidden" id="hdUserId" />
+                                    <input type="hidden" id="hdYardId" />
 
                                     <div class="table-responsive">
-                                        <table class="table dt-responsive nowrap w-100" id="tableUser">
+                                        <table class="table dt-responsive nowrap w-100" id="tableYard">
                                             <thead class="table-light">
                                                 <tr>
                                                     <th></th>
@@ -107,62 +107,11 @@
                                                     <th>ชื่อผู้ติดต่อ</th>
                                                     <th>โทรศัพท์</th>
                                                     <th>ประเภท</th>
-
+                                                    <th></th>
                                                 </tr>
                                             </thead>
                                             <tbody>
-                                                <tr>
-                                                    <td>
-                                                        <div class="form-check">
-                                                            <input type="checkbox" class="form-check-input">
-                                                            <label class="form-check-label" for="">&nbsp;</label>
-                                                        </div>
-                                                    </td>
-                                                    <td><label class="text-body fw-bold">001</label> </td>
-                                                    <td>DEPOT</td>
-                                                    <td>นาย ก</td>
-                                                    <td>088-888-8888</td>
-                                                    <td>ท่าเรือ</td>
-                                                </tr>
-                                                <tr>
-                                                    <td>
-                                                        <div class="form-check">
-                                                            <input type="checkbox" class="form-check-input">
-                                                            <label class="form-check-label" for="">&nbsp;</label>
-                                                        </div>
-                                                    </td>
-                                                    <td><label class="text-body fw-bold">002</label> </td>
-                                                    <td>A-ONE</td>
-                                                    <td>นาย ข</td>
-                                                    <td>099-999-9999</td>
-                                                    <td>ท่าเรือ</td>
-                                                </tr>
-                                                <tr>
-                                                    <td>
-                                                        <div class="form-check">
-                                                            <input type="checkbox" class="form-check-input">
-                                                            <label class="form-check-label" for="">&nbsp;</label>
-                                                        </div>
-                                                    </td>
-                                                    <td><label class="text-body fw-bold">003</label> </td>
-                                                    <td>B2 (LCB)</td>
-                                                    <td>นาย ค</td>
-                                                    <td>088-777-7777</td>
-                                                    <td>ลานคอนเทนเนอร์</td>
-                                                </tr>
-                                                <tr>
-                                                    <td>
-                                                        <div class="form-check">
-                                                            <input type="checkbox" class="form-check-input">
-                                                            <label class="form-check-label" for="">&nbsp;</label>
-                                                        </div>
-                                                    </td>
-                                                    <td><label class="text-body fw-bold">004</label> </td>
-                                                    <td>B1 (LCB)</td>
-                                                    <td>นาย ง</td>
-                                                    <td>088-888-9999</td>
-                                                    <td>ลานคอนเทนเนอร์</td>
-                                                </tr>
+                                     
                                             </tbody>
                                         </table>
                                     </div>
@@ -172,7 +121,7 @@
                     </div>
                     <!-- end row -->
                     <!--  Modal content for the Large example -->
-                    <div class="modal fade" id="modalAddUser" tabindex="-1" role="dialog" aria-labelledby="myLargeModalLabel" aria-hidden="true">
+                    <div class="modal fade" id="modalAddYard" tabindex="-1" role="dialog" aria-labelledby="myLargeModalLabel" aria-hidden="true">
                         <div class="modal-dialog modal-lg">
                             <div class="modal-content">
                                 <div class="modal-header">
@@ -180,18 +129,18 @@
                                     <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
                                 </div>
                                 <div class="modal-body">
-                                    <form id="userForm" class="needs-validation">
+                                    <form id="YardForm" class="needs-validation">
                                         <div class="row g-2">
                                             <div class="mb-3 col-md-6">
-                                                <label for="txtUsername" class="form-label">รหัส</label>
-                                                <input type="text" class="form-control" id="txtCusId" name="txtUsername" placeholder="รหัส">
+                                                <label for="txtYardCode" class="form-label">รหัส</label>
+                                                <input type="text" class="form-control" id="txtYardCode" name="txtYardCode" placeholder="รหัส">
                                                 <div class="invalid-feedback">
                                                     Please provide a valid .
                                                 </div>
                                             </div>
                                             <div class="mb-3 col-md-6">
-                                                <label for="txtTax" class="form-label">ประเภท</label>
-                                                <input type="text" class="form-control" id="txtTax" name="txtTax" placeholder="ประเภท">
+                                                <label for="txtYardType" class="form-label">ประเภท</label>
+                                                <input type="text" class="form-control" id="txtYardType" name="txtYardType" placeholder="ประเภท">
                                                 <div class="invalid-feedback">
                                                     Please provide a valid .
                                                 </div>
@@ -201,8 +150,8 @@
                                         <div class="row g-2">
 
                                             <div class="mb-3 col-md-12">
-                                                <label for="txtCustomerName" class="form-label">ชื่อสถานที่</label>
-                                                <input type="text" class="form-control" id="txtCustomerName" name="txtCustomerName" placeholder="ชื่อสถานที่">
+                                                <label for="txtYardname" class="form-label">ชื่อสถานที่</label>
+                                                <input type="text" class="form-control" id="txtYardname" name="txtYardname" placeholder="ชื่อสถานที่">
                                                 <div class="invalid-feedback">
                                                     Please provide a valid .
                                                 </div>
@@ -238,15 +187,15 @@
                                         </div>
                                         <div class="row g-2">
                                             <div class="mb-3 col-md-6">
-                                                <label for="txtProvince" class="form-label">โทรศัพท์</label>
-                                                <input type="text" class="form-control" id="txtProvince" name="txtProvince" placeholder="โทรศัพท์">
+                                                <label for="txtTel" class="form-label">โทรศัพท์</label>
+                                                <input type="text" class="form-control" id="txtTel" name="txtTel" placeholder="โทรศัพท์">
                                                 <div class="invalid-feedback">
 
                                                 </div>
                                             </div>
                                             <div class="mb-3 col-md-6">
-                                                <label for="txtPostCode" class="form-label">Email</label>
-                                                <input type="text" class="form-control" id="txtPostCode" name="txtPostCode" placeholder="Email">
+                                                <label for="txtEmail" class="form-label">Email</label>
+                                                <input type="text" class="form-control" id="txtEmail" name="txtEmail" placeholder="Email">
                                                 <div class="invalid-feedback">
 
                                                 </div>
@@ -254,22 +203,22 @@
                                         </div>
                                         <div class="row g-2">
                                             <div class="mb-3 col-md-6">
-                                                <label for="txtProvince" class="form-label">ชื่อผู้ติดต่อ</label>
-                                                <input type="text" class="form-control" id="txtProvince" name="txtProvince" placeholder="โทรศัพท์">
+                                                <label for="txtContractName" class="form-label">ชื่อผู้ติดต่อ</label>
+                                                <input type="text" class="form-control" id="txtContractName" name="txtContractName" placeholder="ชื่อผู้ติดต่อ">
                                                 <div class="invalid-feedback">
 
                                                 </div>
                                             </div>
                                             <div class="mb-3 col-md-6">
-                                                <label for="txtPostCode" class="form-label">เบอร์ผู้ติดต่อ</label>
-                                                <input type="text" class="form-control" id="txtPostCode" name="txtPostCode" placeholder="Email">
+                                                <label for="txtContractTel" class="form-label">เบอร์ผู้ติดต่อ</label>
+                                                <input type="text" class="form-control" id="txtContractTel" name="txtContractTel" placeholder="เบอร์ผู้ติดต่อ">
                                                 <div class="invalid-feedback">
 
                                                 </div>
                                             </div>
                                         </div>
 
-                                        <button type="button" id="btnSave" onclick="SaveUser()" class="btn btn-primary">Sign up</button>
+                                        <button type="button" id="btnSave" onclick="SaveYard()" class="btn btn-primary">Sign up</button>
                                     </form>
                                 </div>
                             </div><!-- /.modal-content -->
@@ -329,272 +278,264 @@
     <script src="~/assets/js/app.min.js"></script>
 
     @*<script src="http://ajax.googleapis.com/ajax/libs/jquery/2.0.0/jquery.min.js"></script>*@
-    <script type="text/javascript">
+<script type="text/javascript">
 
-        $('#modalAddUser').on('hidden.bs.modal', function () {
-            $(this).find('form').trigger('reset');
-        })
+    $('#modalAddYard').on('hidden.bs.modal', function () {
+        $(this).find('form').trigger('reset');
+    })
 
-        $(document).ready(function () {
-            GenerateUser();
+    $(document).ready(function () {
+        GenerateYard();
 
-            $("#userForm").validate({
-                rules: {
-                    txtUsername: "required",
-                    txtPassword: "required",
-                    txtFirstname: "required",
-                    txtLastname: "required"
-                },
-                messages: {
-                    txtUsername: "Please input username",
-                    txtPassword: "Please input password",
-                    txtFirstname: "Please input firstname",
-                    txtLastname: "Please input lastname"
 
-                }
-            });
+        $("#YardForm").validate({
+            rules: {
+                txtYardCode: "required",
+                txtYardname: "required",
+                txtContractName: "required",
+                txtContractTel: "required"
+            },
+            messages: {
+                txtYardCode: "Please input Yard Code",
+                txtYardname: "Please input Yard Name",
+                txtContractName: "Please input Contract Name",
+                txtContractTel: "Please input Contract Tel."
 
-      
-
+            }
         });
 
 
-        function GenerateUser() {
-            $.ajax({
-                type: "POST",
-                url: "https://localhost:7034/Appservice/GetUserList",
-                // use token
-                headers: { "Authorization": "Bearer " + window.localStorage.getItem("token") },
-                //data: JSON.stringify({ name: 'test' }),
-                contentType: "application/json; charset=utf-8",
-                dataType: "json",
-                success: function (response) {
-                    console.log("renderUser" + response.d);
-                    renderUser(response);
-                },
-                failure: function (response) {
-                    alert(response.d);
-                }
 
-            });
+    });
 
+
+    function GenerateYard() {
+        $.ajax({
+            type: "POST",
+            url: "https://localhost:7034/Appservice/GetYardList",
+            // use token
+            headers: { "Authorization": "Bearer " + window.localStorage.getItem("token") },
+            //data: JSON.stringify({ name: 'test' }),
+            contentType: "application/json; charset=utf-8",
+            dataType: "json",
+            success: function (response) {
+                console.log("renderYard" + response.d);
+                renderYard(response);
+            },
+            failure: function (response) {
+                alert(response.d);
+            }
+
+        });
+
+    }
+
+    function ShowModalEdit(id) {
+
+        var validator = $("#YardForm").validate();
+        validator.resetForm();
+
+        $('#hdMode').val('edit');
+        $('#hdYardId').val(id);
+        $('#modalAddYard').modal('show');
+
+        $.ajax({
+            type: "POST",
+            url: "https://localhost:7034/Appservice/GetYardById?id=" + id,
+            // use token
+            headers: { "Authorization": "Bearer " + window.localStorage.getItem("token") },
+            //data: JSON.stringify({ name: 'test' }),
+            contentType: "application/json; charset=utf-8",
+            dataType: "json",
+            success: function (response) {
+                console.log("renderYard" + response.d);
+
+                $('#txtYardCode').val(response.yardCode || ''); // ใช้ || '' เพื่อป้องกัน undefined/null
+                $('#txtYardType').val(response.yardType || '');
+                $('#txtYardname').val(response.yardName || '');
+                $('#txtAddress').val(response.address || '');
+                $('#txtProvince').val(response.province || '');
+                $('#txtPostCode').val(response.zipCode || ''); // สังเกตว่า C# เป็น ZipCode
+                $('#txtTel').val(response.telephone || '');
+                $('#txtEmail').val(response.email || '');
+                $('#txtContractName').val(response.contactName || '');
+                $('#txtContractTel').val(response.contactTel || '');
+
+
+
+            },
+            failure: function (response) {
+                alert(response.d);
+            }
+
+        });
+
+    }
+
+    function DeleteYard(id) {
+
+        $.ajax({
+            type: 'POST',
+            headers: { "Authorization": "Bearer " + window.localStorage.getItem("token") },
+            url: "https://localhost:7034/Appservice/DeleteYard?id=" + id,
+            contentType: "application/json; charset=utf-8",
+            success: function (result) {
+                console.log(result);
+                GenerateYard();
+            },
+            error: function () {
+                alert('Failed to receive the Data');
+                console.log('Failed ');
+            }
+        });
+
+    }
+
+    function SaveYard() {
+
+        $("#YardForm").valid();
+
+
+        var d = new Date();
+        var month = d.getMonth() + 1;
+        var day = d.getDate();
+
+        var currentDate = d.getFullYear() + '-' +
+            (('' + month).length < 2 ? '0' : '') + month + '-' +
+            (('' + day).length < 2 ? '0' : '') + day;
+        var id = 0;
+        var mode = "";
+        if ($('#hdMode').val() == 'add') {
+            mode = "SaveYard";
+            id = 0
+        } else {
+            mode = "EditYard";
+            id = $('#hdYardId').val();
         }
 
-        function ShowModalEdit(id) {
+        var update_by = "admin";
+        var status = "1";
 
-            var validator = $("#userForm").validate();
-            validator.resetForm();
-            
-            $('#hdMode').val('edit');
-            $('#hdUserId').val(id);
-            $('#modalAddUser').modal('show');
+ 
 
-            $.ajax({
-                type: "POST",
-                url: "https://localhost:7034/Appservice/GetUserById?id=" + id,
-                // use token
-                headers: { "Authorization": "Bearer " + window.localStorage.getItem("token") },
-                //data: JSON.stringify({ name: 'test' }),
-                contentType: "application/json; charset=utf-8",
-                dataType: "json",
-                success: function (response) {
-                    console.log("renderUser" + response.d);
-                    $("#txtUsername").val(response[0].username);
-                    $("#txtPassword").val(response[0].password);
-                    $("#txtFirstname").val(response[0].firstname);
-                    $("#txtLastname").val(response[0].lastname);
-                    if (response[0].status == '1') {
-                        $("#statusCheck").prop('checked', true)
-                    }
-                    else {
-                        $("#statusCheck").prop('checked', false)
-                    }
+        const yardData = {
+            // Frontend ID        : Backend Model Property
+            YardCode: $('#txtYardCode').val(),     // txtYardCode maps to YardCode
+            YardType: $('#txtYardType').val(),     // txtYardType maps to YardType
+            YardName: $('#txtYardname').val(),     // txtYardname maps to YardName
+            Address: $('#txtAddress').val(),       // txtAddress maps to Address
+            Province: $('#txtProvince').val(),     // txtProvince maps to Province
+            ZipCode: $('#txtPostCode').val(),      // txtPostCode maps to ZipCode (Important: Renamed from PostCode)
+            Telephone: $('#txtTel').val(),         // txtTel maps to Telephone
+            Email: $('#txtEmail').val(),           // txtEmail maps to Email
+            ContactName: $('#txtContractName').val(), // txtContractName maps to ContactName
+            ContactTel: $('#txtContractTel').val() ,   // txtContractTel maps to ContactTel
+            UpdateDate: currentDate,
+            UpdateBy: update_by,
+            Status: "1",
+        };
 
-                },
-                failure: function (response) {
-                    alert(response.d);
-                }
-
-            });
-
-        }
-
-        function DeleteUser(id) {
+        if ($('#txtYardCode').val() != "" && $('#txtYardname').val() != "" && $('#txtContractName').val() != "" && $('#txtContractTel').val() != "") {
 
             $.ajax({
                 type: 'POST',
                 headers: { "Authorization": "Bearer " + window.localStorage.getItem("token") },
-                url: "https://localhost:7034/Appservice/DeleteUser?id=" + id,
+                url: "https://localhost:7034/Appservice/" + mode,
                 contentType: "application/json; charset=utf-8",
+                data: JSON.stringify(yardData),
                 success: function (result) {
+                    $('#success-alert-modal').modal('show');
+                    if (mode == 'SaveYard') {
+                        $("#YardForm")[0].reset();
+
+                    }
+                    else {
+                        $("#YardForm")[0].reset();
+                        $('#modalAddYard').modal('toggle');
+                    }
                     console.log(result);
-                    GenerateUser();
+                    GenerateYard();
                 },
                 error: function () {
                     alert('Failed to receive the Data');
                     console.log('Failed ');
                 }
             });
+        }
+        else {
 
         }
+    }
 
-        function SaveUser() {
+    function renderYard(dataSource) {
 
-            $("#userForm").valid();
+        $.ajaxSetup({
+            cache: false
+        });
 
-
-            var d = new Date();
-            var month = d.getMonth() + 1;
-            var day = d.getDate();
-
-            var currentDate = d.getFullYear() + '-' +
-                (('' + month).length < 2 ? '0' : '') + month + '-' +
-                (('' + day).length < 2 ? '0' : '') + day;
-            var id = 0;
-            var mode = "";
-            if ($('#hdMode').val() == 'add') {
-                mode = "SaveUser";
-                id = 0
-            } else {
-                mode = "EditUser";
-                id = $('#hdUserId').val();
-            }
-
-
-            var username = $("#txtUsername").val();
-            var password = $("#txtPassword").val();
-            var firstname = $("#txtFirstname").val();
-            var lastname = $("#txtLastname").val();
-            var create_date = currentDate;
-            var create_by = "123";
-            var update_date = currentDate;
-            var update_by = "123";
-            var status = "1";
-
-            if ($('#statusCheck').is(':checked')) {
-                status = "1";
-            }
-            else {
-                status = "0";
-            }
-
-            var dataToSend = {
-                id: id,
-                username: username,
-                password: password,
-                firstname: firstname,
-                lastname: lastname,
-                create_date: create_date,
-                create_by: create_by,
-                update_date: update_date,
-                update_by: update_by,
-                status: status,
-            };
-
-
-            if (username != "" && password != "" && firstname != "" && lastname != "") {
-
-                $.ajax({
-                    type: 'POST',
-                    headers: { "Authorization": "Bearer " + window.localStorage.getItem("token") },
-                    url: "https://localhost:7034/Appservice/" + mode,
-                    contentType: "application/json; charset=utf-8",
-                    data: JSON.stringify(dataToSend),
-                    success: function (result) {
-                        $('#success-alert-modal').modal('show');
-                        if (mode == 'SaveUser') {
-                            $("#userForm")[0].reset();
-                          
-                        }
-                        else {
-                            $("#userForm")[0].reset();
-                            $('#modalAddUser').modal('toggle');
-                        }
-                        console.log(result);
-                        GenerateUser();
-                    },
-                    error: function () {
-                        alert('Failed to receive the Data');
-                        console.log('Failed ');
-                    }
-                });
-            }
-            else {
-
-            }
-        }
-
-        function renderUser(dataSource) {
-
-            $.ajaxSetup({
-                cache: false
-            });
-
-            $('#tableUser').dataTable({
-                "data": dataSource,
-                "columns": [{
-                    "data": "id",
-                }, {
-                    "data": "username",
-                }, {
-                    "data": "firstname",
-                }, {
-                    "data": "lastname",
-                }, {
-                    "data": "create_date",
-                }, {
-                    "data": "create_by",
-                }, {
-                    "data": "status",
-                }, {
-                    "data": "id",
-                }],
-                "columnDefs": [{
-                    "targets": 0,
-                    data: 'id',
-                    render: function (data, type, row) {
-                        return '<input style="width:20px;height:20px;"  value="' + row.id + '" type="checkbox" id="chk_' + row.id + '">';
-                    },
-                    "width": "30px",
-                    "className": "text-center",
-
-                }, {
-
-                    "targets": 6,
-                    data: 'status',
-                    render: function (data, type, row) {
-                        if (row.status == "1") {
-                            return '<td><i class="mdi mdi-circle text-success"></i>Actived</td>';
-                        }
-                        else {
-                            return '<td><i class="mdi mdi-circle text-danger"></i>InActived</td>';
-                        }
-                    },
-                    "className": "table-action",
-
-                }, {
-                    "targets": 7,
-                    data: 'id',
-                    render: function (data, type, row) {
-                        return ' <a href="javascript: void(0);" onclick="ShowModalEdit(' + row.id + ');" lass="action-icon"> <i class="mdi mdi-pencil"></i></a><a href="javascript: void(0);" onclick="DeleteUser(' + row.id + ')" class="action-icon"> <i class="mdi mdi-delete"></i></a>';
-                    },
-                    "className": "table-action",
-
-                }],
-                "bDestroy": true,
-                "bSort": true,
-                "paging": true,
-                "filter": true,
-                "info": false,
-                "dom": 'Zlfrtip',
-                "colResize": {
-                    "tableWidthFixed": false
+        $('#tableYard').dataTable({
+            "data": dataSource,
+            "columns": [{
+                "data": "id",
+            }, {
+                "data": "yardCode",
+            }, {
+                "data": "yardName",
+            }, {
+                "data": "contactName",
+            }, {
+                "data": "contactTel",
+            }, {
+                "data": "yardType",
+            }, {
+                "data": "id",
+            }],
+            "columnDefs": [{
+                "targets": 0,
+                data: 'id',
+                render: function (data, type, row) {
+                    return '<input style="width:20px;height:20px;"  value="' + row.id + '" type="checkbox" id="chk_' + row.id + '">';
                 },
-                "dom": '<"html5buttons"B>lTfgitp',
-                "buttons": []
-            });
-        }
-    </script>
+                "width": "30px",
+                "className": "text-center",
+
+            }, {
+
+                "targets": 5,
+                data: 'status',
+                render: function (data, type, row) {
+                    if (row.status == "1") {
+                        return '<td><i class="mdi mdi-circle text-success"></i>Actived</td>';
+                    }
+                    else {
+                        return '<td><i class="mdi mdi-circle text-danger"></i>InActived</td>';
+                    }
+                },
+                "className": "table-action",
+
+            }, {
+                "targets": 6,
+                data: 'id',
+                render: function (data, type, row) {
+                    return ' <a href="javascript: void(0);" onclick="ShowModalEdit(' + row.id + ');" lass="action-icon"> <i class="mdi mdi-pencil"></i></a><a href="javascript: void(0);" onclick="DeleteYard(' + row.id + ')" class="action-icon"> <i class="mdi mdi-delete"></i></a>';
+                },
+                "className": "table-action",
+
+            }],
+            "bDestroy": true,
+            "bSort": true,
+            "paging": true,
+            "filter": true,
+            "info": false,
+            "dom": 'Zlfrtip',
+            "colResize": {
+                "tableWidthFixed": false
+            },
+            "dom": '<"html5buttons"B>lTfgitp',
+            "buttons": []
+        });
+    }
+</script>
 
 </body>
 
