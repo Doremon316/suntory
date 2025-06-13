@@ -228,7 +228,7 @@
     function GenerateUnit() {
         $.ajax({
             type: "POST",
-            url: "https://localhost:7034/Appservice/GetUnitList",
+            url: "https://localhost:7034/Masterservice/GetUnitList",
             // use token
             headers: { "Authorization": "Bearer " + window.localStorage.getItem("token") },
             //data: JSON.stringify({ name: 'test' }),
@@ -257,7 +257,7 @@
 
         $.ajax({
             type: "POST",
-            url: "https://localhost:7034/Appservice/GetUnitById?id=" + id,
+            url: "https://localhost:7034/Masterservice/GetUnitById?id=" + id,
             // use token
             headers: { "Authorization": "Bearer " + window.localStorage.getItem("token") },
             //data: JSON.stringify({ name: 'test' }),
@@ -283,7 +283,7 @@
         $.ajax({
             type: 'POST',
             headers: { "Authorization": "Bearer " + window.localStorage.getItem("token") },
-            url: "https://localhost:7034/Appservice/DeleteUnit?id=" + id,
+            url: "https://localhost:7034/Masterservice/DeleteUnit?id=" + id,
             contentType: "application/json; charset=utf-8",
             success: function (result) {
                 console.log(result);
@@ -338,7 +338,7 @@
             $.ajax({
                 type: 'POST',
                 headers: { "Authorization": "Bearer " + window.localStorage.getItem("token") },
-                url: "https://localhost:7034/Appservice/" + mode,
+                url: "https://localhost:7034/Masterservice/" + mode,
                 contentType: "application/json; charset=utf-8",
                 data: JSON.stringify(UnitData),
                 success: function (result) {

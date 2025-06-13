@@ -312,7 +312,7 @@
     function GenerateYard() {
         $.ajax({
             type: "POST",
-            url: "https://localhost:7034/Appservice/GetYardList",
+            url: "https://localhost:7034/Masterservice/GetYardList",
             // use token
             headers: { "Authorization": "Bearer " + window.localStorage.getItem("token") },
             //data: JSON.stringify({ name: 'test' }),
@@ -341,7 +341,7 @@
 
         $.ajax({
             type: "POST",
-            url: "https://localhost:7034/Appservice/GetYardById?id=" + id,
+            url: "https://localhost:7034/Masterservice/GetYardById?id=" + id,
             // use token
             headers: { "Authorization": "Bearer " + window.localStorage.getItem("token") },
             //data: JSON.stringify({ name: 'test' }),
@@ -377,7 +377,7 @@
         $.ajax({
             type: 'POST',
             headers: { "Authorization": "Bearer " + window.localStorage.getItem("token") },
-            url: "https://localhost:7034/Appservice/DeleteYard?id=" + id,
+            url: "https://localhost:7034/Masterservice/DeleteYard?id=" + id,
             contentType: "application/json; charset=utf-8",
             success: function (result) {
                 console.log(result);
@@ -440,7 +440,7 @@
             $.ajax({
                 type: 'POST',
                 headers: { "Authorization": "Bearer " + window.localStorage.getItem("token") },
-                url: "https://localhost:7034/Appservice/" + mode,
+                url: "https://localhost:7034/Masterservice/" + mode,
                 contentType: "application/json; charset=utf-8",
                 data: JSON.stringify(yardData),
                 success: function (result) {

@@ -166,7 +166,7 @@
                                                 </div>
                                                 <div class="scrollable-table px-2" style=" max-height: 600px; overflow-y: auto;">
 
-                                                    <table id="basic-datatable" class="table table-sm w-100 text-center align-middle">
+                                                    <table id="tableContainter" class="table table-sm w-100 text-center align-middle">
                                                         <thead class="table-light">
                                                             <tr>
                                                                 <th>ขนาดตู้ / ประเภท</th>
@@ -195,7 +195,7 @@
                                                                     </select>
                                                                 </td>
                                                             </tr>
-                                                             <tr>
+                                                            <tr>
                                                                 <td>40 B</td>
                                                                 <td> <input data-toggle="touchspin" type="text" value="0"></td>
                                                                 <td>
@@ -215,7 +215,7 @@
                                                                     </select>
                                                                 </td>
                                                             </tr>
-                                                             <tr>
+                                                            <tr>
                                                                 <td>40 B</td>
                                                                 <td> <input data-toggle="touchspin" type="text" value="0"></td>
                                                                 <td>
@@ -235,7 +235,7 @@
                                                                     </select>
                                                                 </td>
                                                             </tr>
-                                                             <tr>
+                                                            <tr>
                                                                 <td>40 B</td>
                                                                 <td> <input data-toggle="touchspin" type="text" value="0"></td>
                                                                 <td>
@@ -245,7 +245,7 @@
                                                                     </select>
                                                                 </td>
                                                             </tr>
-                                                             <tr>
+                                                            <tr>
                                                                 <td>40 B</td>
                                                                 <td> <input data-toggle="touchspin" type="text" value="0"></td>
                                                                 <td>
@@ -254,7 +254,7 @@
                                                                         <option>Full</option>
                                                                     </select>
                                                                 </td>
-                                                                 <tr>
+                                                            <tr>
                                                                 <td>40 B</td>
                                                                 <td> <input data-toggle="touchspin" type="text" value="0"></td>
                                                                 <td>
@@ -293,579 +293,9 @@
                         </div>
                     </div>
 
-                  @*   <div class="row">
-                        <div class="col-12">
-                            <div class="card">
-                                <div class="card-body">
 
-                                    <div class="row">
-                                        <div class="col-xxl-7">
-                                            
-                                            <div class="border border-light p-3 rounded mx-1 ">
-                                                <div class="col-auto mb-2">
-                                                    <h4 class="header-title">ข้อมูลออเดอร์</h4>
-                                                </div>
-                                                <div class="row">
-                                                    <div class="col-md-6">
-                                                        <div class="form-floating mb-3">
-                                                            <input class="form-control form-control-sm" id="floatingInput" placeholder="เลขออเดอร์" disabled="" value="69999" />
-                                                            <label for="floatingInput">เลขออเดอร์</label>
-                                                        </div>
-                                                    </div>
-                                                    <div class="col-md-6">
-                                                        <div class="form-floating form-control-sm mb-3 position-relative" id="datepicker2">
-                                                            <input type="text" class="form-control" data-provide="datepicker" data-date-container="#datepicker2" data-date-format="d-M-yyyy" data-date-autoclose="true">
-                                                            <label for="datepicker2">วันที่ออเดอร์</label>
-                                                        </div>
-                                                    </div>
-                                                </div>
-                                                <div class="row">
-                                                    <div class="col-md-8">
-                                                        <div class="form-floating mb-3">
-                                                            <input class="form-control form-control-sm" id="floatingInput" placeholder="ลูกค้า" />
-                                                            <label for="floatingInput">ลูกค้า</label>
-                                                        </div>
-                                                    </div>
-                                                    <div class="col-md-4">
-                                                        <div class="form-floating mb-3">
-                                                            <select class="form-select  form-select-sm" id="floatingSelect" aria-label="ประเภท">
-                                                                <option selected>ทั้งหมด</option>
-                                                                <option value="1">EX</option>
-                                                                <option value="2">IM</option>
-                                                            </select>
-                                                            <label for="floatingSelect">ประเภท</label>
-                                                        </div>
-                                                    </div>
-                                                </div>
-                                                <div class="row">
-                                                    <div class="col-md-6">
-                                                        <div class="form-floating mb-3">
-                                                            <input class="form-control  form-control-sm" id="floatingInput" placeholder="ลูกค้า" />
-                                                            <label for="floatingInput">เบอร์บุ้คกิ้ง 1</label>
-                                                        </div>
-                                                    </div>
-                                                    <div class="col-md-6">
-                                                        <div class="form-floating mb-3">
-                                                            <input class="form-control  form-control-sm" id="floatingInput" placeholder="ลูกค้า" />
-                                                            <label for="floatingInput">เบอร์บุ้คกิ้ง 2</label>
-                                                        </div>
-                                                    </div>
-                                                </div>
-                                                <div class="row">
-                                                    <div class="form-floating mb-3">
-                                                        <select class="form-select form-select-sm" id="floatingSelect001" aria-label="สถานที่รับตู้">
-                                                            <option selected>ทั้งหมด</option>
-                                                            <option value="1">location A</option>
-                                                            <option value="2">location B</option>
-                                                            <option value="3">location C</option>
-                                                        </select>
-                                                        <label for="floatingSelect001">สถานที่รับตู้</label>
-                                                    </div>
-                                                </div>
-                                                <div class="row">
-                                                    <div class="col-md-6">
-                                                        <div class="form-floating mb-3 position-relative" id="datepicker2">
-                                                            <input type="text" class="form-control form-control-sm" data-provide="datepicker" data-date-container="#datepicker2" data-date-format="d-M-yyyy" data-date-autoclose="true">
-                                                            <label for="floatingInput">วันที่รับตู้</label>
-                                                        </div>
-                                                    </div>
-                                                    <div class="col-md-6">
-                                                        <div class="form-floating mb-3">
-                                                            <input class="form-control  form-control-sm" id="floatingInput" placeholder="ติดต่อ" value="" />
-                                                            <label for="floatingInput">ติดต่อ</label>
-                                                        </div>
-                                                    </div>
-                                                </div>
 
-                                                <div class="row">
-                                                    <div class="form-floating mb-3">
-                                                        <select class="form-select form-select-sm" id="floatingSelect" aria-label="สถานที่คืนตู้">
-                                                            <option selected>ทั้งหมด</option>
-                                                            <option value="1">location A</option>
-                                                            <option value="2">location B</option>
-                                                            <option value="3">location C</option>
-                                                        </select>
-                                                        <label for="floatingSelect">สถานที่คืนตู้</label>
-                                                    </div>
-                                                </div>
 
-                                                <div class="row">
-                                                    <div class="col-md-6">
-                                                        <div class="form-floating mb-3 position-relative" id="datepicker2">
-                                                            <input type="text" class="form-control form-control-sm" data-provide="datepicker" data-date-container="#datepicker2" data-date-format="d-M-yyyy" data-date-autoclose="true">
-                                                            <label for="floatingInput">วันที่คืนตู้</label>
-                                                        </div>
-                                                    </div>
-                                                    <div class="col-md-6">
-                                                        <div class="form-floating mb-3">
-                                                            <input class="form-control  form-control-sm" id="floatingInput" placeholder="ติดต่อ" value="" />
-                                                            <label for="floatingInput">ติดต่อ</label>
-                                                        </div>
-                                                    </div>
-                                                </div>
-
-                                            </div>
-                                        </div>
-
-                                        <div class="col-xxl-5">
-                                            <div class="border border-light p-3 rounded mx-1 ">
-                                                <div class="col-auto">
-                                                    <h4 class="header-title">จำนวนตู้</h4>
-                                                </div>
-                                                <form class="row gy-2 gx-2 my-2 align-items-center justify-content-xl-start justify-content-between">
-
-                                                    <div class="col-auto">
-                                                        <div class="form-check form-switch">
-                                                            <input type="checkbox" class="form-check-input" id="advSearchSwitch" onchange="toggleAdvDiv()">
-                                                            <label class="form-check-label" for="advSearchSwitch">แสดงเฉพาะตู้ที่เลือก</label>
-                                                        </div>
-                                                    </div>
-                                                </form>
-                                                <div class="tab-pane show active" id="basic-datatable-preview">
-
-                                                    <table id="basic-datatable" class="table table-sm  dt-responsive nowrap w-100">
-                                                        <thead class="table-light">
-                                                            <tr>
-                                                                <th>ขนาดตู้ / ประเภท</th>
-                                                                <th>จำนวนตู้</th>
-                                                                <th>สถานะ</th>
-                                                            </tr>
-                                                        </thead>
-                                                        <tbody>
-                                                            <tr>
-                                                                <td>20 A</td>
-                                                                <td> <input data-toggle="touchspin" type="text" value="0"></td>
-                                                                <td>
-                                                                    <select class="form-select" id="example-select">
-                                                                        <option>Empty</option>
-                                                                        <option>Full</option>
-                                                                    </select>
-                                                                </td>
-
-                                                            </tr>
-                                                            <tr>
-                                                                <td>40 A</td>
-                                                                <td> <input data-toggle="touchspin" type="text" value="0"></td>
-                                                                <td>
-                                                                    <select class="form-select" id="example-select">
-                                                                        <option>Empty</option>
-                                                                        <option>Full</option>
-                                                                    </select>
-                                                                </td>
-                                                            </tr>
-                                                            <tr>
-                                                                <td>20 A</td>
-                                                                <td> <input data-toggle="touchspin" type="text" value="0"></td>
-                                                                <td>
-                                                                    <select class="form-select" id="example-select">
-                                                                        <option>Empty</option>
-                                                                        <option>Full</option>
-                                                                    </select>
-                                                                </td>
-
-                                                            </tr>
-                                                            <tr>
-                                                                <td>40 A</td>
-                                                                <td> <input data-toggle="touchspin" type="text" value="0"></td>
-                                                                <td>
-                                                                    <select class="form-select" id="example-select">
-                                                                        <option>Empty</option>
-                                                                        <option>Full</option>
-                                                                    </select>
-                                                                </td>
-                                                            </tr>
-                                                            <tr>
-                                                                <td>20 A</td>
-                                                                <td> <input data-toggle="touchspin" type="text" value="0"></td>
-                                                                <td>
-                                                                    <select class="form-select" id="example-select">
-                                                                        <option>Empty</option>
-                                                                        <option>Full</option>
-                                                                    </select>
-                                                                </td>
-
-                                                            </tr>
-                                                            <tr>
-                                                                <td>40 A</td>
-                                                                <td> <input data-toggle="touchspin" type="text" value="0"></td>
-                                                                <td>
-                                                                    <select class="form-select" id="example-select">
-                                                                        <option>Empty</option>
-                                                                        <option>Full</option>
-                                                                    </select>
-                                                                </td>
-                                                            </tr>
-                                                            <tr>
-                                                                <td>20 A</td>
-                                                                <td> <input data-toggle="touchspin" type="text" value="0"></td>
-                                                                <td>
-                                                                    <select class="form-select" id="example-select">
-                                                                        <option>Empty</option>
-                                                                        <option>Full</option>
-                                                                    </select>
-                                                                </td>
-
-                                                            </tr>
-                                                            <tr>
-                                                                <td>40 A</td>
-                                                                <td> <input data-toggle="touchspin" type="text" value="0"></td>
-                                                                <td>
-                                                                    <select class="form-select" id="example-select">
-                                                                        <option>Empty</option>
-                                                                        <option>Full</option>
-                                                                    </select>
-                                                                </td>
-                                                            </tr>
-                                                            <tr>
-                                                                <td>20 A</td>
-                                                                <td> <input data-toggle="touchspin" type="text" value="0"></td>
-                                                                <td>
-                                                                    <select class="form-select" id="example-select">
-                                                                        <option>Empty</option>
-                                                                        <option>Full</option>
-                                                                    </select>
-                                                                </td>
-
-                                                            </tr>
-                                                            <tr>
-                                                                <td>40 A</td>
-                                                                <td> <input data-toggle="touchspin" type="text" value="0"></td>
-                                                                <td>
-                                                                    <select class="form-select" id="example-select">
-                                                                        <option>Empty</option>
-                                                                        <option>Full</option>
-                                                                    </select>
-                                                                </td>
-                                                            </tr>
-                                                            <tr>
-                                                                <td>20 A</td>
-                                                                <td> <input data-toggle="touchspin" type="text" value="0"></td>
-                                                                <td>
-                                                                    <select class="form-select" id="example-select">
-                                                                        <option>Empty</option>
-                                                                        <option>Full</option>
-                                                                    </select>
-                                                                </td>
-
-                                                            </tr>
-                                                            <tr>
-                                                                <td>40 A</td>
-                                                                <td> <input data-toggle="touchspin" type="text" value="0"></td>
-                                                                <td>
-                                                                    <select class="form-select" id="example-select">
-                                                                        <option>Empty</option>
-                                                                        <option>Full</option>
-                                                                    </select>
-                                                                </td>
-                                                            </tr>
-                                                            <tr>
-                                                                <td>20 A</td>
-                                                                <td> <input data-toggle="touchspin" type="text" value="0"></td>
-                                                                <td>
-                                                                    <select class="form-select" id="example-select">
-                                                                        <option>Empty</option>
-                                                                        <option>Full</option>
-                                                                    </select>
-                                                                </td>
-
-                                                            </tr>
-                                                            <tr>
-                                                                <td>40 A</td>
-                                                                <td> <input data-toggle="touchspin" type="text" value="0"></td>
-                                                                <td>
-                                                                    <select class="form-select" id="example-select">
-                                                                        <option>Empty</option>
-                                                                        <option>Full</option>
-                                                                    </select>
-                                                                </td>
-                                                            </tr>
-                                                            <tr>
-                                                                <td>20 A</td>
-                                                                <td> <input data-toggle="touchspin" type="text" value="0"></td>
-                                                                <td>
-                                                                    <select class="form-select" id="example-select">
-                                                                        <option>Empty</option>
-                                                                        <option>Full</option>
-                                                                    </select>
-                                                                </td>
-
-                                                            </tr>
-                                                            <tr>
-                                                                <td>40 A</td>
-                                                                <td> <input data-toggle="touchspin" type="text" value="0"></td>
-                                                                <td>
-                                                                    <select class="form-select" id="example-select">
-                                                                        <option>Empty</option>
-                                                                        <option>Full</option>
-                                                                    </select>
-                                                                </td>
-                                                            </tr>
-                                                            <tr>
-                                                                <td>20 A</td>
-                                                                <td> <input data-toggle="touchspin" type="text" value="0"></td>
-                                                                <td>
-                                                                    <select class="form-select" id="example-select">
-                                                                        <option>Empty</option>
-                                                                        <option>Full</option>
-                                                                    </select>
-                                                                </td>
-
-                                                            </tr>
-                                                            <tr>
-                                                                <td>40 A</td>
-                                                                <td> <input data-toggle="touchspin" type="text" value="0"></td>
-                                                                <td>
-                                                                    <select class="form-select" id="example-select">
-                                                                        <option>Empty</option>
-                                                                        <option>Full</option>
-                                                                    </select>
-                                                                </td>
-                                                            </tr>
-                                                            <tr>
-                                                                <td>20 A</td>
-                                                                <td> <input data-toggle="touchspin" type="text" value="0"></td>
-                                                                <td>
-                                                                    <select class="form-select" id="example-select">
-                                                                        <option>Empty</option>
-                                                                        <option>Full</option>
-                                                                    </select>
-                                                                </td>
-
-                                                            </tr>
-                                                            <tr>
-                                                                <td>40 A</td>
-                                                                <td> <input data-toggle="touchspin" type="text" value="0"></td>
-                                                                <td>
-                                                                    <select class="form-select" id="example-select">
-                                                                        <option>Empty</option>
-                                                                        <option>Full</option>
-                                                                    </select>
-                                                                </td>
-                                                            </tr>
-                                                            <tr>
-                                                                <td>20 A</td>
-                                                                <td> <input data-toggle="touchspin" type="text" value="0"></td>
-                                                                <td>
-                                                                    <select class="form-select" id="example-select">
-                                                                        <option>Empty</option>
-                                                                        <option>Full</option>
-                                                                    </select>
-                                                                </td>
-
-                                                            </tr>
-                                                            <tr>
-                                                                <td>40 A</td>
-                                                                <td> <input data-toggle="touchspin" type="text" value="0"></td>
-                                                                <td>
-                                                                    <select class="form-select" id="example-select">
-                                                                        <option>Empty</option>
-                                                                        <option>Full</option>
-                                                                    </select>
-                                                                </td>
-                                                            </tr>
-                                                            <tr>
-                                                                <td>20 A</td>
-                                                                <td> <input data-toggle="touchspin" type="text" value="0"></td>
-                                                                <td>
-                                                                    <select class="form-select" id="example-select">
-                                                                        <option>Empty</option>
-                                                                        <option>Full</option>
-                                                                    </select>
-                                                                </td>
-
-                                                            </tr>
-                                                            <tr>
-                                                                <td>40 A</td>
-                                                                <td> <input data-toggle="touchspin" type="text" value="0"></td>
-                                                                <td>
-                                                                    <select class="form-select" id="example-select">
-                                                                        <option>Empty</option>
-                                                                        <option>Full</option>
-                                                                    </select>
-                                                                </td>
-                                                            </tr>
-                                                            <tr>
-                                                                <td>20 A</td>
-                                                                <td> <input data-toggle="touchspin" type="text" value="0"></td>
-                                                                <td>
-                                                                    <select class="form-select" id="example-select">
-                                                                        <option>Empty</option>
-                                                                        <option>Full</option>
-                                                                    </select>
-                                                                </td>
-
-                                                            </tr>
-                                                            <tr>
-                                                                <td>40 A</td>
-                                                                <td> <input data-toggle="touchspin" type="text" value="0"></td>
-                                                                <td>
-                                                                    <select class="form-select" id="example-select">
-                                                                        <option>Empty</option>
-                                                                        <option>Full</option>
-                                                                    </select>
-                                                                </td>
-                                                            </tr>
-                                                            <tr>
-                                                                <td>20 A</td>
-                                                                <td> <input data-toggle="touchspin" type="text" value="0"></td>
-                                                                <td>
-                                                                    <select class="form-select" id="example-select">
-                                                                        <option>Empty</option>
-                                                                        <option>Full</option>
-                                                                    </select>
-                                                                </td>
-
-                                                            </tr>
-                                                            <tr>
-                                                                <td>40 A</td>
-                                                                <td> <input data-toggle="touchspin" type="text" value="0"></td>
-                                                                <td>
-                                                                    <select class="form-select" id="example-select">
-                                                                        <option>Empty</option>
-                                                                        <option>Full</option>
-                                                                    </select>
-                                                                </td>
-                                                            </tr>
-                                                            <tr>
-                                                                <td>20 A</td>
-                                                                <td> <input data-toggle="touchspin" type="text" value="0"></td>
-                                                                <td>
-                                                                    <select class="form-select" id="example-select">
-                                                                        <option>Empty</option>
-                                                                        <option>Full</option>
-                                                                    </select>
-                                                                </td>
-
-                                                            </tr>
-                                                            <tr>
-                                                                <td>40 A</td>
-                                                                <td> <input data-toggle="touchspin" type="text" value="0"></td>
-                                                                <td>
-                                                                    <select class="form-select" id="example-select">
-                                                                        <option>Empty</option>
-                                                                        <option>Full</option>
-                                                                    </select>
-                                                                </td>
-                                                            </tr>
-                                                            <tr>
-                                                                <td>20 A</td>
-                                                                <td> <input data-toggle="touchspin" type="text" value="0"></td>
-                                                                <td>
-                                                                    <select class="form-select" id="example-select">
-                                                                        <option>Empty</option>
-                                                                        <option>Full</option>
-                                                                    </select>
-                                                                </td>
-
-                                                            </tr>
-                                                            <tr>
-                                                                <td>40 A</td>
-                                                                <td> <input data-toggle="touchspin" type="text" value="0"></td>
-                                                                <td>
-                                                                    <select class="form-select" id="example-select">
-                                                                        <option>Empty</option>
-                                                                        <option>Full</option>
-                                                                    </select>
-                                                                </td>
-                                                            </tr>
-                                                            <tr>
-                                                                <td>20 A</td>
-                                                                <td> <input data-toggle="touchspin" type="text" value="0"></td>
-                                                                <td>
-                                                                    <select class="form-select" id="example-select">
-                                                                        <option>Empty</option>
-                                                                        <option>Full</option>
-                                                                    </select>
-                                                                </td>
-
-                                                            </tr>
-                                                            <tr>
-                                                                <td>40 A</td>
-                                                                <td> <input data-toggle="touchspin" type="text" value="0"></td>
-                                                                <td>
-                                                                    <select class="form-select" id="example-select">
-                                                                        <option>Empty</option>
-                                                                        <option>Full</option>
-                                                                    </select>
-                                                                </td>
-                                                            </tr>
-                                                            <tr>
-                                                                <td>20 A</td>
-                                                                <td> <input data-toggle="touchspin" type="text" value="0"></td>
-                                                                <td>
-                                                                    <select class="form-select" id="example-select">
-                                                                        <option>Empty</option>
-                                                                        <option>Full</option>
-                                                                    </select>
-                                                                </td>
-
-                                                            </tr>
-                                                            <tr>
-                                                                <td>40 A</td>
-                                                                <td> <input data-toggle="touchspin" type="text" value="0"></td>
-                                                                <td>
-                                                                    <select class="form-select" id="example-select">
-                                                                        <option>Empty</option>
-                                                                        <option>Full</option>
-                                                                    </select>
-                                                                </td>
-                                                            </tr>
-                                                        </tbody>
-                                                    </table>
-                                                </div> <!-- end preview-->
-
-                                                <h5>จำนวนตู้รวม 0</h5>
-                                            </div>
-
-                                        </div>
-
-                                    </div>
-
-                                </div>
-
-                                <div class="sticky-bottom bg-white border border-light p-3 d-flex justify-content-center align-items-center gap-2">
-
-                                    <button type="button" class="btn btn-sm btn-success" data-bs-toggle="modal" data-bs-target="#standard-modal">บันทึกข้อมูล</button>
-                                    <button type="button" class="btn btn-sm btn-light">เริ่มใหม่</button>
-                                    <a href="/Job/Job-List" class="btn btn-sm btn-light">กลับ</a>
-
-                                </div>
-                                <!-- end row -->
-                                <!-- Modal -->
-                                <div id="standard-modal" class="modal fade" tabindex="-1" role="dialog" aria-labelledby="standard-modalLabel" aria-hidden="true">
-                                    <div class="modal-dialog">
-                                        <div class="modal-content">
-                                            <div class="modal-header">
-                                                <h4 class="modal-title" id="standard-modalLabel">ยืนยันการสร้างออเดอร์</h4>
-                                                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
-                                            </div>
-                                            <div class="modal-footer">
-                                                <button type="button" class="btn btn-light" data-bs-dismiss="modal">ปิด</button>
-                                                <button type="button" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#success-alert-modal">ยืนยัน</button>
-                                            </div>
-                                        </div><!-- /.modal-content -->
-                                    </div><!-- /.modal-dialog -->
-                                </div><!-- /.modal -->
-                                <!-- Success Alert Modal -->
-                                <div id="success-alert-modal" class="modal fade" tabindex="-1" role="dialog" aria-hidden="true">
-                                    <div class="modal-dialog modal-sm">
-                                        <div class="modal-content modal-filled bg-success">
-                                            <div class="modal-body p-4">
-                                                <div class="text-center">
-                                                    <i class="ri-check-line h1"></i>
-                                                    <h4 class="mt-2">สำเร็จ!</h4>
-                                                    <button type="button" class="btn btn-light my-2" data-bs-dismiss="modal">ปิด</button>
-                                                </div>
-                                            </div>
-                                        </div><!-- /.modal-content -->
-                                    </div><!-- /.modal-dialog -->
-                                </div><!-- /.modal -->
-
-                            </div> <!-- end card-body -->
-                        </div> <!-- end card-->
-                    </div>  *@<!-- end col-->
-               
-                
                 </div>
                 <!-- end row-->
 
@@ -949,6 +379,78 @@
     <!-- App js -->
     <script src="~/assets/js/app.min.js"></script>
 
+    <script type="text/javascript">
+
+        function GenerateTableContainter() {
+            $.ajax({
+                type: "POST",
+                url: "https://localhost:7034/Masterservice/GetUnitList",
+                // use token
+                headers: { "Authorization": "Bearer " + window.localStorage.getItem("token") },
+                //data: JSON.stringify({ name: 'test' }),
+                contentType: "application/json; charset=utf-8",
+                dataType: "json",
+                success: function (response) {
+                    console.log("renderUnit" + response.d);
+                    renderUnit(response);
+                },
+                failure: function (response) {
+                    alert(response.d);
+                }
+
+            });
+
+        }
+
+
+        function renderUnit(dataSource) {
+
+            $.ajaxSetup({
+                cache: false
+            });
+
+            $('#tableContainter').dataTable({
+                "data": dataSource,
+                "columns": [{
+                    "data": "unitName",
+                }, {
+                    "data": "unitName",
+                }, {
+                    "data": "status",
+                }],
+                "columnDefs": [{
+                    "targets": 0,
+                    data: 'id',
+                    render: function (data, type, row) {
+                        return '<input style="width:20px;height:20px;"  value="' + row.id + '" type="checkbox" id="chk_' + row.id + '">';
+                    },
+                    "width": "30px",
+                    "className": "text-center",
+
+                }, {
+                    "targets": 3,
+                    data: 'id',
+                    render: function (data, type, row) {
+                        return ' <a href="javascript: void(0);" onclick="ShowModalEdit(' + row.id + ');" lass="action-icon"> <i class="mdi mdi-pencil"></i></a><a href="javascript: void(0);" onclick="DeleteUnit(' + row.id + ')" class="action-icon"> <i class="mdi mdi-delete"></i></a>';
+                    },
+                    "className": "table-action",
+
+                }],
+                "bDestroy": true,
+                "bSort": true,
+                "paging": true,
+                "filter": true,
+                "info": false,
+                "dom": 'Zlfrtip',
+                "colResize": {
+                    "tableWidthFixed": false
+                },
+                "dom": '<"html5buttons"B>lTfgitp',
+                "buttons": []
+            });
+        }
+    </script>
+
 </body>
 
-</html>
+</html >

@@ -310,7 +310,7 @@
         function GenerateCars() {
             $.ajax({
                 type: "POST",
-                url: "https://localhost:7034/Appservice/GetCarsList",
+                url: "https://localhost:7034/Masterservice/GetCarsList",
                 // use token
                 headers: { "Authorization": "Bearer " + window.localStorage.getItem("token") },
                 //data: JSON.stringify({ name: 'test' }),
@@ -339,7 +339,7 @@
 
             $.ajax({
                 type: "POST",
-                url: "https://localhost:7034/Appservice/GetCarsById?id=" + id,
+                url: "https://localhost:7034/Masterservice/GetCarsById?id=" + id,
                 // use token
                 headers: { "Authorization": "Bearer " + window.localStorage.getItem("token") },
                 //data: JSON.stringify({ name: 'test' }),
@@ -372,7 +372,7 @@
             $.ajax({
                 type: 'POST',
                 headers: { "Authorization": "Bearer " + window.localStorage.getItem("token") },
-                url: "https://localhost:7034/Appservice/DeleteCars?id=" + id,
+                url: "https://localhost:7034/Masterservice/DeleteCars?id=" + id,
                 contentType: "application/json; charset=utf-8",
                 success: function (result) {
                     console.log(result);
@@ -451,7 +451,7 @@
                 $.ajax({
                     type: 'POST',
                     headers: { "Authorization": "Bearer " + window.localStorage.getItem("token") },
-                    url: "https://localhost:7034/Appservice/" + mode,
+                    url: "https://localhost:7034/Masterservice/" + mode,
                     contentType: "application/json; charset=utf-8",
                     data: JSON.stringify(dataToSend),
                     success: function (result) {

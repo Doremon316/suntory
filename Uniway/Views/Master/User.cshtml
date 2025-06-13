@@ -265,7 +265,7 @@
         function GenerateUser() {
             $.ajax({
                 type: "POST",
-                url: "https://localhost:7034/Appservice/GetUserList",
+                url: "https://localhost:7034/Masterservice/GetUserList",
                 // use token
                 headers: { "Authorization": "Bearer " + window.localStorage.getItem("token") },
                 //data: JSON.stringify({ name: 'test' }),
@@ -294,7 +294,7 @@
 
             $.ajax({
                 type: "POST",
-                url: "https://localhost:7034/Appservice/GetUserById?id=" + id,
+                url: "https://localhost:7034/Masterservice/GetUserById?id=" + id,
                 // use token
                 headers: { "Authorization": "Bearer " + window.localStorage.getItem("token") },
                 //data: JSON.stringify({ name: 'test' }),
@@ -327,7 +327,7 @@
             $.ajax({
                 type: 'POST',
                 headers: { "Authorization": "Bearer " + window.localStorage.getItem("token") },
-                url: "https://localhost:7034/Appservice/DeleteUser?id=" + id,
+                url: "https://localhost:7034/Masterservice/DeleteUser?id=" + id,
                 contentType: "application/json; charset=utf-8",
                 success: function (result) {
                     console.log(result);
@@ -396,7 +396,7 @@
                 $.ajax({
                     type: 'POST',
                     headers: { "Authorization": "Bearer " + window.localStorage.getItem("token") },
-                    url: "https://localhost:7034/Appservice/" + mode,
+                    url: "https://localhost:7034/Masterservice/" + mode,
                     contentType: "application/json; charset=utf-8",
                     data: JSON.stringify(dataToSend),
                     success: function (result) {
