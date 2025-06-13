@@ -1,6 +1,6 @@
 ﻿
 @{
-    ViewBag.Title = "Yard";
+    ViewBag.Title = "Locations";
     ViewBag.subTitle = "Master";
     Layout = null;
 }
@@ -87,7 +87,7 @@
                                         </div>
                                         <div class="col-xl-4">
                                             <div class="text-xl-end mt-xl-0 mt-2">
-                                                <button type="button" class="btn btn-danger mb-2" data-bs-toggle="modal" data-backdrop="static" data-bs-target="#modalAddYard" onclick="$('#hdMode').val('add');">Add Yard</button>
+                                                <button type="button" class="btn btn-danger mb-2" data-bs-toggle="modal" data-backdrop="static" data-bs-target="#modalAddLocations" onclick="$('#hdMode').val('add');">Add Yard</button>
                                                 <button type="button" class="btn btn-light mb-2">Export</button>
                                             </div>
                                         </div><!-- end col-->
@@ -95,10 +95,10 @@
 
 
                                     <input type="hidden" id="hdMode" />
-                                    <input type="hidden" id="hdYardId" />
+                                    <input type="hidden" id="hdLocationsId" />
 
                                     <div class="table-responsive">
-                                        <table class="table dt-responsive nowrap w-100" id="tableYard">
+                                        <table class="table dt-responsive nowrap w-100" id="tableLocations">
                                             <thead class="table-light">
                                                 <tr>
                                                     <th></th>
@@ -121,7 +121,7 @@
                     </div>
                     <!-- end row -->
                     <!--  Modal content for the Large example -->
-                    <div class="modal fade" id="modalAddYard" tabindex="-1" role="dialog" aria-labelledby="myLargeModalLabel" aria-hidden="true">
+                    <div class="modal fade" id="modalAddLocations" tabindex="-1" role="dialog" aria-labelledby="myLargeModalLabel" aria-hidden="true">
                         <div class="modal-dialog modal-lg">
                             <div class="modal-content">
                                 <div class="modal-header">
@@ -129,18 +129,18 @@
                                     <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
                                 </div>
                                 <div class="modal-body">
-                                    <form id="YardForm" class="needs-validation">
+                                    <form id="LocationsForm" class="needs-validation">
                                         <div class="row g-2">
                                             <div class="mb-3 col-md-6">
-                                                <label for="txtYardCode" class="form-label">รหัส</label>
-                                                <input type="text" class="form-control" id="txtYardCode" name="txtYardCode" placeholder="รหัส">
+                                                <label for="txtLocationsCode" class="form-label">รหัส</label>
+                                                <input type="text" class="form-control" id="txtLocationsCode" name="txtLocationsCode" placeholder="รหัส">
                                                 <div class="invalid-feedback">
                                                     Please provide a valid .
                                                 </div>
                                             </div>
                                             <div class="mb-3 col-md-6">
-                                                <label for="txtYardType" class="form-label">ประเภท</label>
-                                                <input type="text" class="form-control" id="txtYardType" name="txtYardType" placeholder="ประเภท">
+                                                <label for="txtLocationsType" class="form-label">ประเภท</label>
+                                                <input type="text" class="form-control" id="txtLocationsType" name="txtLocationsType" placeholder="ประเภท">
                                                 <div class="invalid-feedback">
                                                     Please provide a valid .
                                                 </div>
@@ -150,8 +150,8 @@
                                         <div class="row g-2">
 
                                             <div class="mb-3 col-md-12">
-                                                <label for="txtYardname" class="form-label">ชื่อสถานที่</label>
-                                                <input type="text" class="form-control" id="txtYardname" name="txtYardname" placeholder="ชื่อสถานที่">
+                                                <label for="txtLocationsname" class="form-label">ชื่อสถานที่</label>
+                                                <input type="text" class="form-control" id="txtLocationsname" name="txtLocationsname" placeholder="ชื่อสถานที่">
                                                 <div class="invalid-feedback">
                                                     Please provide a valid .
                                                 </div>
@@ -280,24 +280,24 @@
     @*<script src="http://ajax.googleapis.com/ajax/libs/jquery/2.0.0/jquery.min.js"></script>*@
 <script type="text/javascript">
 
-    $('#modalAddYard').on('hidden.bs.modal', function () {
+    $('#modalAddLocations').on('hidden.bs.modal', function () {
         $(this).find('form').trigger('reset');
     })
 
     $(document).ready(function () {
-        GenerateYard();
+        GenerateLocations();
 
 
         $("#YardForm").validate({
             rules: {
-                txtYardCode: "required",
-                txtYardname: "required",
+                txtLocationsCode: "required",
+                txtLocationsname: "required",
                 txtContractName: "required",
                 txtContractTel: "required"
             },
             messages: {
-                txtYardCode: "Please input Yard Code",
-                txtYardname: "Please input Yard Name",
+                txtLocationsCode: "Please input Locations Code",
+                txtLocationsname: "Please input Locations Name",
                 txtContractName: "Please input Contract Name",
                 txtContractTel: "Please input Contract Tel."
 
@@ -309,17 +309,17 @@
     });
 
 
-    function GenerateYard() {
+    function GenerateLocations() {
         $.ajax({
             type: "POST",
-            url: "https://localhost:7034/Masterservice/GetYardList",
+            url: "https://localhost:7034/Masterservice/GetLocationsList",
             // use token
             headers: { "Authorization": "Bearer " + window.localStorage.getItem("token") },
             //data: JSON.stringify({ name: 'test' }),
             contentType: "application/json; charset=utf-8",
             dataType: "json",
             success: function (response) {
-                console.log("renderYard" + response.d);
+                console.log("renderLocations" + response.d);
                 renderYard(response);
             },
             failure: function (response) {
@@ -332,12 +332,12 @@
 
     function ShowModalEdit(id) {
 
-        var validator = $("#YardForm").validate();
+        var validator = $("#LocationsForm").validate();
         validator.resetForm();
 
         $('#hdMode').val('edit');
-        $('#hdYardId').val(id);
-        $('#modalAddYard').modal('show');
+        $('#hdLocationsId').val(id);
+        $('#modalAddLocations').modal('show');
 
         $.ajax({
             type: "POST",
@@ -348,11 +348,11 @@
             contentType: "application/json; charset=utf-8",
             dataType: "json",
             success: function (response) {
-                console.log("renderYard" + response.d);
+                console.log("renderLocations" + response.d);
 
-                $('#txtYardCode').val(response.yardCode || ''); // ใช้ || '' เพื่อป้องกัน undefined/null
-                $('#txtYardType').val(response.yardType || '');
-                $('#txtYardname').val(response.yardName || '');
+                $('#txtLocationsCode').val(response.yardCode || ''); // ใช้ || '' เพื่อป้องกัน undefined/null
+                $('#txtLocationsType').val(response.yardType || '');
+                $('#txtLocationsname').val(response.yardName || '');
                 $('#txtAddress').val(response.address || '');
                 $('#txtProvince').val(response.province || '');
                 $('#txtPostCode').val(response.zipCode || ''); // สังเกตว่า C# เป็น ZipCode
@@ -372,16 +372,16 @@
 
     }
 
-    function DeleteYard(id) {
+    function DeleteLocations(id) {
 
         $.ajax({
             type: 'POST',
             headers: { "Authorization": "Bearer " + window.localStorage.getItem("token") },
-            url: "https://localhost:7034/Masterservice/DeleteYard?id=" + id,
+            url: "https://localhost:7034/Masterservice/DeleteLocations?id=" + id,
             contentType: "application/json; charset=utf-8",
             success: function (result) {
                 console.log(result);
-                GenerateYard();
+                GenerateLocations();
             },
             error: function () {
                 alert('Failed to receive the Data');
@@ -391,9 +391,9 @@
 
     }
 
-    function SaveYard() {
+    function SaveLocations() {
 
-        $("#YardForm").valid();
+        $("#LocationsForm").valid();
 
 
         var d = new Date();
@@ -406,11 +406,11 @@
         var id = 0;
         var mode = "";
         if ($('#hdMode').val() == 'add') {
-            mode = "SaveYard";
+            mode = "SaveLocations";
             id = 0
         } else {
-            mode = "EditYard";
-            id = $('#hdYardId').val();
+            mode = "EditLocations";
+            id = $('#hdLocationsId').val();
         }
 
         var update_by = "admin";
@@ -418,11 +418,11 @@
 
  
 
-        const yardData = {
+        const locationsData = {
             // Frontend ID        : Backend Model Property
-            YardCode: $('#txtYardCode').val(),     // txtYardCode maps to YardCode
-            YardType: $('#txtYardType').val(),     // txtYardType maps to YardType
-            YardName: $('#txtYardname').val(),     // txtYardname maps to YardName
+            LocationsCode: $('#txtLocationsCode').val(),     // txtYardCode maps to YardCode
+            LocationsType: $('#txtLocationsType').val(),     // txtYardType maps to YardType
+            LocationsName: $('#txtLocationsname').val(),     // txtYardname maps to YardName
             Address: $('#txtAddress').val(),       // txtAddress maps to Address
             Province: $('#txtProvince').val(),     // txtProvince maps to Province
             ZipCode: $('#txtPostCode').val(),      // txtPostCode maps to ZipCode (Important: Renamed from PostCode)
@@ -435,26 +435,26 @@
             Status: "1",
         };
 
-        if ($('#txtYardCode').val() != "" && $('#txtYardname').val() != "" && $('#txtContractName').val() != "" && $('#txtContractTel').val() != "") {
+        if ($('#txtLocationsCode').val() != "" && $('#txtLocationsname').val() != "" && $('#txtContractName').val() != "" && $('#txtContractTel').val() != "") {
 
             $.ajax({
                 type: 'POST',
                 headers: { "Authorization": "Bearer " + window.localStorage.getItem("token") },
                 url: "https://localhost:7034/Masterservice/" + mode,
                 contentType: "application/json; charset=utf-8",
-                data: JSON.stringify(yardData),
+                data: JSON.stringify(locationsData),
                 success: function (result) {
                     $('#success-alert-modal').modal('show');
-                    if (mode == 'SaveYard') {
-                        $("#YardForm")[0].reset();
+                    if (mode == 'SaveLocations') {
+                        $("#LocationsForm")[0].reset();
 
                     }
                     else {
-                        $("#YardForm")[0].reset();
-                        $('#modalAddYard').modal('toggle');
+                        $("#LocationsForm")[0].reset();
+                        $('#modalAddLocations').modal('toggle');
                     }
                     console.log(result);
-                    GenerateYard();
+                    GenerateLocations();
                 },
                 error: function () {
                     alert('Failed to receive the Data');
@@ -467,26 +467,26 @@
         }
     }
 
-    function renderYard(dataSource) {
+    function renderLocations(dataSource) {
 
         $.ajaxSetup({
             cache: false
         });
 
-        $('#tableYard').dataTable({
+        $('#tableLocations').dataTable({
             "data": dataSource,
             "columns": [{
                 "data": "id",
             }, {
-                "data": "yardCode",
+                "data": "locationsCode",
             }, {
-                "data": "yardName",
+                "data": "locationsName",
             }, {
                 "data": "contactName",
             }, {
                 "data": "contactTel",
             }, {
-                "data": "yardType",
+                "data": "locationsType",
             }, {
                 "data": "id",
             }],
@@ -517,7 +517,7 @@
                 "targets": 6,
                 data: 'id',
                 render: function (data, type, row) {
-                    return ' <a href="javascript: void(0);" onclick="ShowModalEdit(' + row.id + ');" lass="action-icon"> <i class="mdi mdi-pencil"></i></a><a href="javascript: void(0);" onclick="DeleteYard(' + row.id + ')" class="action-icon"> <i class="mdi mdi-delete"></i></a>';
+                    return ' <a href="javascript: void(0);" onclick="ShowModalEdit(' + row.id + ');" lass="action-icon"> <i class="mdi mdi-pencil"></i></a><a href="javascript: void(0);" onclick="DeleteLocations(' + row.id + ')" class="action-icon"> <i class="mdi mdi-delete"></i></a>';
                 },
                 "className": "table-action",
 

@@ -441,7 +441,7 @@
             $('.js-select2-tarif').select2({
                 tags: true,
                 dropdownParent: $("#modalAddTarif"),
-                placeholder: 'ค้นหาหรือเลือก Yard', // Placeholder text for the dropdown
+                placeholder: 'ค้นหาหรือเลือก Locations', // Placeholder text for the dropdown
                 allowClear: true, // Allows the user to clear the selected item
                 ajax: {
                     url: 'https://localhost:7034/Masterservice/select2', // ตัวอย่าง: API ของ GitHub
@@ -504,7 +504,7 @@
 
                     $.ajax({
                         type: "POST",
-                        url: 'https://localhost:7034/Masterservice/GetYardList', // ตัวอย่าง:
+                        url: 'https://localhost:7034/Masterservice/GetLocationsList', // ตัวอย่าง:
                         headers: { "Authorization": "Bearer " + window.localStorage.getItem("token") },
                         //data: JSON.stringify({ name: 'test' }),
                         contentType: "application/json; charset=utf-8",
@@ -517,7 +517,7 @@
                                 tags: true,
                                 width: '250px',
                                 dropdownParent: $("#modalAddTarif"),
-                                placeholder: 'ค้นหาหรือเลือก Yard', // Placeholder text for the dropdown
+                                placeholder: 'ค้นหาหรือเลือก Locations', // Placeholder text for the dropdown
                             });
                         },
                         failure: function (data) {
@@ -917,7 +917,7 @@
                             if (option.id === data) {
                                 selectHtml += ' selected';
                             }
-                            selectHtml += '>' + option.yardName + '</option>';
+                            selectHtml += '>' + option.locationsName + '</option>';
                         });
                         selectHtml += '</select>';
                         return selectHtml;
@@ -937,7 +937,7 @@
                             if (option.id === data) {
                                 selectHtml += ' selected';
                             }
-                            selectHtml += '>' + option.yardName + '</option>';
+                            selectHtml += '>' + option.locationsName + '</option>';
                         });
                         selectHtml += '</select>';
                         return selectHtml;

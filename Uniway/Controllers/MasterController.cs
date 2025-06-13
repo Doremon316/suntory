@@ -38,7 +38,7 @@ namespace Hyper.Controllers
             return View();
         }
 
-        public IActionResult Yard()
+        public IActionResult Locations()
         {
             return View();
         }
