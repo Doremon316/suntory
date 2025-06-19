@@ -320,7 +320,7 @@
             dataType: "json",
             success: function (response) {
                 console.log("renderLocations" + response.d);
-                renderYard(response);
+                renderLocations(response);
             },
             failure: function (response) {
                 alert(response.d);
@@ -420,6 +420,7 @@
 
         const locationsData = {
             // Frontend ID        : Backend Model Property
+            Id : id,
             LocationsCode: $('#txtLocationsCode').val(),     // txtYardCode maps to YardCode
             LocationsType: $('#txtLocationsType').val(),     // txtYardType maps to YardType
             LocationsName: $('#txtLocationsname').val(),     // txtYardname maps to YardName
@@ -504,7 +505,7 @@
                 "targets": 5,
                 data: 'status',
                 render: function (data, type, row) {
-                    if (row.status == "1") {
+                    if (row.status == "A") {
                         return '<td><i class="mdi mdi-circle text-success"></i>Actived</td>';
                     }
                     else {

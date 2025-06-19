@@ -444,7 +444,7 @@
                 placeholder: 'ค้นหาหรือเลือก Locations', // Placeholder text for the dropdown
                 allowClear: true, // Allows the user to clear the selected item
                 ajax: {
-                    url: 'https://localhost:7034/Masterservice/select2', // ตัวอย่าง: API ของ GitHub
+                    url: 'https://localhost:7034/Masterservice/GetLocationsForSelect', // ตัวอย่าง: API ของ GitHub
                     headers: { "Authorization": "Bearer " + window.localStorage.getItem("token") },
                     dataType: 'json',
                     delay: 250, // Debounce user input, preventing too many requests
@@ -856,7 +856,7 @@
                     "targets": 5,
                     data: 'status',
                     render: function (data, type, row) {
-                        if (row.status == "1") {
+                        if (row.status == "A") {
                             return '<td><i class="mdi mdi-circle text-success"></i>Actived</td>';
                         }
                         else {

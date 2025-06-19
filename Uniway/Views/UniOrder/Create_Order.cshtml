@@ -37,7 +37,35 @@
     <!-- Flatpickr Timepicker css -->
     <link href="~/assets/vendor/flatpickr/flatpickr.min.css" rel="stylesheet" type="text/css" />
 
+
+
     @Html.Partial("~/Views/Shared/head-css.cshtml")
+
+    <style type="text/css">
+        .error {
+            color: red;
+        }
+
+        .select2-selection__clear {
+            display: none;
+        }
+
+        .form-floating .select2-container--bootstrap-5 .select2-selection {
+            height: calc(2.5rem + 30px); /* หรือค่าที่เหมาะสมกับ form-floating-height ของคุณ */
+            padding: 1rem 0.75rem; /* หรือค่าที่เหมาะสม */
+        }
+
+        .form-floating .select2-container--bootstrap-5 .select2-selection__rendered {
+            margin-top: 0.6rem; /* ปรับเพื่อเลื่อนข้อความที่เลือกให้ต่ำลง */
+            margin-left: 0.25rem; /* ปรับระยะห่างด้านซ้าย */
+        }
+
+        /* สำหรับ multiple select อาจต้องปรับ min-height แทน height */
+        .form-floating .select2-container--bootstrap-5 .select2-selection--multiple {
+            min-height: calc(3.5rem + 2px); /* ปรับ min-height */
+            padding-top: 1.25rem; /* อาจต้องปรับให้สูงขึ้นเพื่อรองรับ label */
+        }
+    </style>
 </head>
 
 <body>
@@ -62,253 +90,150 @@
                         <div class="col-12">
                             <div class="card">
                                 <div class="card-body">
-                                    <div class="row g-3">
-                                        <!-- Order Info -->
-                                        <div class="col-xxl-6">
-                                            <div class="border p-3 rounded">
-                                                <h5 class="mb-3">ข้อมูลออเดอร์</h5>
-                                                <div class="row g-2">
-                                                    <div class="col-md-6">
-                                                        <div class="form-floating">
-                                                            <input class="form-control form-control-sm" id="orderNo" placeholder="เลขออเดอร์" disabled value="69999" />
-                                                            <label for="orderNo">เลขออเดอร์</label>
+                                    <form id="OrderForm" class="needs-validation">
+                                        <div class="row g-3">
+                                            <!-- Order Info -->
+                                            <div class="col-xxl-6">
+                                                <div class="border p-3 rounded">
+                                                    <h5 class="mb-3">ข้อมูลออเดอร์</h5>
+                                                    <div class="row g-2">
+                                                        <div class="col-md-6">
+                                                            <div class="form-floating">
+                                                                <input class="form-control form-control-sm" id="txtOrderNo" placeholder="เลขออเดอร์" disabled value="TEST1" />
+                                                                <label for="orderNo">เลขออเดอร์</label>
+                                                            </div>
                                                         </div>
-                                                    </div>
-                                                    <div class="col-md-6">
-                                                        <div class="form-floating">
-                                                            <input type="text" class="form-control form-control-sm" id="orderDate" placeholder="วันที่ออเดอร์" />
-                                                            <label for="orderDate">วันที่ออเดอร์</label>
+                                                        <div class="col-md-6">
+                                                            <div class="form-floating" id="datepicker2">
+                                                                <input type="text" class="form-control form-control-sm" id="txtOrderDate" placeholder="วันที่ออเดอร์" data-provide="datepicker" data-date-container="#datepicker2" data-date-format="d-M-yyyy" data-date-autoclose="true" />
+                                                                <label for="orderDate">วันที่ออเดอร์</label>
+                                                            </div>
                                                         </div>
-                                                    </div>
-                                                    <div class="col-md-8">
-                                                        <div class="form-floating">
-                                                            <input class="form-control form-control-sm" id="customer" placeholder="ลูกค้า" />
-                                                            <label for="customer">ลูกค้า</label>
+                                                        <div class="col-md-8">
+                                                            <div class="form-floating">
+                                                                <select class="form-select form-select-sm" id="ddlCustomer">
+                                                                </select>
+                                                                <label for="customer">ลูกค้า</label>
+                                                            </div>
                                                         </div>
-                                                    </div>
-                                                    <div class="col-md-4">
-                                                        <div class="form-floating">
-                                                            <select class="form-select form-select-sm" id="orderType">
-                                                                <option selected>ทั้งหมด</option>
-                                                                <option value="1">EX</option>
-                                                                <option value="2">IM</option>
-                                                            </select>
-                                                            <label for="orderType">ประเภท</label>
+                                                        <div class="col-md-4">
+                                                            <div class="form-floating">
+                                                                <select class="form-select" id="ddlOrderType">
+                                                                    <option selected>ทั้งหมด</option>
+                                                                    <option value="1">EX</option>
+                                                                    <option value="2">IM</option>
+                                                                </select>
+                                                                <label for="orderType">ประเภท</label>
+                                                            </div>
                                                         </div>
-                                                    </div>
-                                                    <div class="col-md-6">
-                                                        <div class="form-floating">
-                                                            <input class="form-control form-control-sm" id="booking1" placeholder="เบอร์บุ้คกิ้ง 1" />
-                                                            <label for="booking1">เบอร์บุ้คกิ้ง 1</label>
+                                                        <div class="col-md-6">
+                                                            <div class="form-floating">
+                                                                <input class="form-control form-control-sm" id="txtBooking1" placeholder="เบอร์บุ้คกิ้ง 1" />
+                                                                <label for="booking1">เบอร์บุ้คกิ้ง 1</label>
+                                                            </div>
                                                         </div>
-                                                    </div>
-                                                    <div class="col-md-6">
-                                                        <div class="form-floating">
-                                                            <input class="form-control form-control-sm" id="booking2" placeholder="เบอร์บุ้คกิ้ง 2" />
-                                                            <label for="booking2">เบอร์บุ้คกิ้ง 2</label>
+                                                        <div class="col-md-6">
+                                                            <div class="form-floating">
+                                                                <input class="form-control form-control-sm" id="txtBooking2" placeholder="เบอร์บุ้คกิ้ง 2" />
+                                                                <label for="booking2">เบอร์บุ้คกิ้ง 2</label>
+                                                            </div>
                                                         </div>
-                                                    </div>
-                                                    <div class="col-md-12">
-                                                        <div class="form-floating">
-                                                            <select class="form-select form-select-sm" id="pickupLocation">
-                                                                <option selected>ทั้งหมด</option>
-                                                                <option value="1">location A</option>
-                                                                <option value="2">location B</option>
-                                                            </select>
-                                                            <label for="pickupLocation">สถานที่รับตู้</label>
+                                                        <div class="col-md-12">
+                                                            <div class="form-floating">
+                                                                <select class="form-select" id="dllPickupLocation">
+                                                                </select>
+                                                                <label for="dllPickupLocation">สถานที่รับตู้</label>
+                                                            </div>
                                                         </div>
-                                                    </div>
-                                                    <div class="col-md-6">
-                                                        <div class="form-floating">
-                                                            <input type="text" class="form-control form-control-sm" id="pickupDate" placeholder="วันที่รับตู้" />
-                                                            <label for="pickupDate">วันที่รับตู้</label>
+                                                        <div class="col-md-6">
+                                                            <div class="form-floating" id="datepicker2">
+                                                                <input type="text" class="form-control form-control-sm" id="txtPickupDate" placeholder="วันที่รับตู้" data-provide="datepicker" data-date-container="#datepicker2" data-date-format="d-M-yyyy" data-date-autoclose="true" />
+                                                                <label for="pickupDate">วันที่รับตู้</label>
+                                                            </div>
                                                         </div>
-                                                    </div>
-                                                    <div class="col-md-6">
-                                                        <div class="form-floating">
-                                                            <input class="form-control form-control-sm" id="pickupContact" placeholder="ติดต่อ" />
-                                                            <label for="pickupContact">ติดต่อ</label>
+                                                        <div class="col-md-6">
+                                                            <div class="form-floating">
+                                                                <input class="form-control form-control-sm" id="txtPickupContact" placeholder="ติดต่อ" />
+                                                                <label for="pickupContact">ติดต่อ</label>
+                                                            </div>
                                                         </div>
-                                                    </div>
-                                                    <div class="col-md-12">
-                                                        <div class="form-floating">
-                                                            <select class="form-select form-select-sm" id="returnLocation">
-                                                                <option selected>ทั้งหมด</option>
-                                                                <option value="1">location A</option>
-                                                                <option value="2">location B</option>
-                                                            </select>
-                                                            <label for="returnLocation">สถานที่คืนตู้</label>
+                                                        <div class="col-md-12">
+                                                            <div class="form-floating">
+                                                                <select class="form-select form-select-sm" id="dllReturnLocation">
+                                                                </select>
+                                                                <label for="returnLocation">สถานที่คืนตู้</label>
+                                                            </div>
                                                         </div>
-                                                    </div>
-                                                    <div class="col-md-6">
-                                                        <div class="form-floating">
-                                                            <input type="text" class="form-control form-control-sm" id="returnDate" placeholder="วันที่คืนตู้" />
-                                                            <label for="returnDate">วันที่คืนตู้</label>
+                                                        <div class="col-md-6">
+                                                            <div class="form-floating" id="datepicker2">
+                                                                <input type="text" class="form-control form-control-sm" id="txtReturnDate" placeholder="วันที่คืนตู้" data-provide="datepicker" data-date-container="#datepicker2" data-date-format="d-M-yyyy" data-date-autoclose="true" />
+                                                                <label for="returnDate">วันที่คืนตู้</label>
+                                                            </div>
                                                         </div>
-                                                    </div>
-                                                    <div class="col-md-6">
-                                                        <div class="form-floating">
-                                                            <input class="form-control form-control-sm" id="returnContact" placeholder="ติดต่อ" />
-                                                            <label for="returnContact">ติดต่อ</label>
+                                                        <div class="col-md-6">
+                                                            <div class="form-floating">
+                                                                <input class="form-control form-control-sm" id="txtReturnContact" placeholder="ติดต่อ" />
+                                                                <label for="returnContact">ติดต่อ</label>
+                                                            </div>
                                                         </div>
                                                     </div>
                                                 </div>
                                             </div>
-                                        </div>
 
-                                        <!-- จำนวนตู้ -->
-                                        <div class="col-xxl-6">
-                                            <div class="border p-3 rounded ">
-                                                <h5 class="mb-3">จำนวนตู้</h5>
-                                                <div class="form-check form-switch mb-3">
-                                                    <input class="form-check-input" type="checkbox" id="onlySelected" />
-                                                    <label class="form-check-label" for="onlySelected">แสดงเฉพาะตู้ที่เลือก</label>
-                                                </div>
-                                                <div class="scrollable-table px-2" style=" max-height: 600px; overflow-y: auto;">
+                                            <!-- จำนวนตู้ -->
+                                            <div class="col-xxl-6">
+                                                <div class="border p-3 rounded ">
+                                                    <h5 class="mb-3">จำนวนตู้</h5>
+                                                    <div class="form-check form-switch mb-3">
+                                                        <input class="form-check-input" type="checkbox" id="onlySelected" />
+                                                        <label class="form-check-label" for="onlySelected">แสดงเฉพาะตู้ที่เลือก</label>
+                                                    </div>
+                                                    <div class="scrollable-table px-2" style=" max-height: 600px; overflow-y: auto;">
 
-                                                    <table id="tableContainter" class="table table-sm w-100 text-center align-middle">
-                                                        <thead class="table-light">
-                                                            <tr>
-                                                                <th>ขนาดตู้ / ประเภท</th>
-                                                                <th>จำนวนตู้</th>
-                                                                <th>สถานะ</th>
-                                                            </tr>
-                                                        </thead>
-                                                        <tbody>
-                                                            <tr>
-                                                                <td>20 A</td>
-                                                                <td> <input data-toggle="touchspin" type="text" value="0"></td>
-                                                                <td>
-                                                                    <select class="form-select" id="example-select">
-                                                                        <option>Empty</option>
-                                                                        <option>Full</option>
-                                                                    </select>
-                                                                </td>
-                                                            </tr>
-                                                            <tr>
-                                                                <td>40 A</td>
-                                                                <td> <input data-toggle="touchspin" type="text" value="0"></td>
-                                                                <td>
-                                                                    <select class="form-select" id="example-select">
-                                                                        <option>Empty</option>
-                                                                        <option>Full</option>
-                                                                    </select>
-                                                                </td>
-                                                            </tr>
-                                                            <tr>
-                                                                <td>40 B</td>
-                                                                <td> <input data-toggle="touchspin" type="text" value="0"></td>
-                                                                <td>
-                                                                    <select class="form-select" id="example-select">
-                                                                        <option>Empty</option>
-                                                                        <option>Full</option>
-                                                                    </select>
-                                                                </td>
-                                                            </tr>
-                                                            <tr>
-                                                                <td>40 B</td>
-                                                                <td> <input data-toggle="touchspin" type="text" value="0"></td>
-                                                                <td>
-                                                                    <select class="form-select" id="example-select">
-                                                                        <option>Empty</option>
-                                                                        <option>Full</option>
-                                                                    </select>
-                                                                </td>
-                                                            </tr>
-                                                            <tr>
-                                                                <td>40 B</td>
-                                                                <td> <input data-toggle="touchspin" type="text" value="0"></td>
-                                                                <td>
-                                                                    <select class="form-select" id="example-select">
-                                                                        <option>Empty</option>
-                                                                        <option>Full</option>
-                                                                    </select>
-                                                                </td>
-                                                            </tr>
-                                                            <tr>
-                                                                <td>40 B</td>
-                                                                <td> <input data-toggle="touchspin" type="text" value="0"></td>
-                                                                <td>
-                                                                    <select class="form-select" id="example-select">
-                                                                        <option>Empty</option>
-                                                                        <option>Full</option>
-                                                                    </select>
-                                                                </td>
-                                                            </tr>
-                                                            <tr>
-                                                                <td>40 B</td>
-                                                                <td> <input data-toggle="touchspin" type="text" value="0"></td>
-                                                                <td>
-                                                                    <select class="form-select" id="example-select">
-                                                                        <option>Empty</option>
-                                                                        <option>Full</option>
-                                                                    </select>
-                                                                </td>
-                                                            </tr>
-                                                            <tr>
-                                                                <td>40 B</td>
-                                                                <td> <input data-toggle="touchspin" type="text" value="0"></td>
-                                                                <td>
-                                                                    <select class="form-select" id="example-select">
-                                                                        <option>Empty</option>
-                                                                        <option>Full</option>
-                                                                    </select>
-                                                                </td>
-                                                            <tr>
-                                                                <td>40 B</td>
-                                                                <td> <input data-toggle="touchspin" type="text" value="0"></td>
-                                                                <td>
-                                                                    <select class="form-select" id="example-select">
-                                                                        <option>Empty</option>
-                                                                        <option>Full</option>
-                                                                    </select>
-                                                                </td>
-                                                            </tr>
-                                                            <tr>
-                                                                <td>40 B</td>
-                                                                <td> <input data-toggle="touchspin" type="text" value="0"></td>
-                                                                <td>
-                                                                    <select class="form-select" id="example-select">
-                                                                        <option>Empty</option>
-                                                                        <option>Full</option>
-                                                                    </select>
-                                                                </td>
-                                                            </tr>
-                                                            </tr>
-                                                        </tbody>
-                                                    </table>
+                                                        <table id="tableContainter" class="table table-sm w-100 text-center align-middle">
+                                                            <thead class="table-light">
+                                                                <tr>
+                                                                    <th>ขนาดตู้ / ประเภท</th>
+                                                                    <th>จำนวนตู้</th>
+                                                                    <th>สถานะ</th>
+                                                                    <th></th>
+                                                                </tr>
+                                                            </thead>
+                                                            <tbody>
+                                                            </tbody>
+                                                        </table>
+                                                    </div>
+                                                    <p class="mt-2">จำนวนตู้รวม 0</p>
                                                 </div>
-                                                <p class="mt-2">จำนวนตู้รวม 0</p>
                                             </div>
                                         </div>
+                                    </form>
+
+                                    <div class="sticky-bottom bg-white border-top p-3 d-flex justify-content-center gap-2">
+                                        <button type="button" class="btn btn-sm btn-success" data-bs-toggle="modal" data-bs-target="#standard-modal" onclick="SaveOrder()">บันทึกข้อมูล</button>
+                                        <button type="button" class="btn btn-sm btn-light">เริ่มใหม่</button>
+                                        <a href="/Job/Job-List" class="btn btn-sm btn-light">กลับ</a>
                                     </div>
-                                </div>
-
-                                <div class="sticky-bottom bg-white border-top p-3 d-flex justify-content-center gap-2">
-                                    <button type="button" class="btn btn-sm btn-success" data-bs-toggle="modal" data-bs-target="#standard-modal">บันทึกข้อมูล</button>
-                                    <button type="button" class="btn btn-sm btn-light">เริ่มใหม่</button>
-                                    <a href="/Job/Job-List" class="btn btn-sm btn-light">กลับ</a>
                                 </div>
                             </div>
                         </div>
+
+
+
+
                     </div>
+                    <!-- end row-->
 
+                </div> <!-- container -->
 
+            </div> <!-- content -->
+            @Html.Partial("~/Views/Shared/footer.cshtml")
 
+        </div>
 
-                </div>
-                <!-- end row-->
-
-            </div> <!-- container -->
-
-        </div> <!-- content -->
-        @Html.Partial("~/Views/Shared/footer.cshtml")
-
-    </div>
-
-    <!-- ============================================================== -->
-    <!-- End Page content -->
-    <!-- ============================================================== -->
+        <!-- ============================================================== -->
+        <!-- End Page content -->
+        <!-- ============================================================== -->
     </div>
     <!-- END wrapper -->
     @Html.Partial("~/Views/Shared/right-sidebar.cshtml")
@@ -381,10 +306,30 @@
 
     <script type="text/javascript">
 
+        $(document).ready(function () {
+            GenerateDdl();
+            GenerateTableContainter();
+
+
+
+            //$("#OrderForm").validate({
+            //    rules: {
+            //        txtOrderDate: "required",
+            //    },
+            //    messages: {
+            //        txtOrderDate: "Please input Unit Code",
+            //    }
+            //});
+
+
+        });
+
         function GenerateTableContainter() {
+
+
             $.ajax({
                 type: "POST",
-                url: "https://localhost:7034/Masterservice/GetUnitList",
+                url: "https://localhost:7034/Masterservice/GetUnitContainer",
                 // use token
                 headers: { "Authorization": "Bearer " + window.localStorage.getItem("token") },
                 //data: JSON.stringify({ name: 'test' }),
@@ -392,7 +337,8 @@
                 dataType: "json",
                 success: function (response) {
                     console.log("renderUnit" + response.d);
-                    renderUnit(response);
+                    renderUnitContainer(response);
+                    $("input[name='txtTouchSpin']").TouchSpin();
                 },
                 failure: function (response) {
                     alert(response.d);
@@ -402,8 +348,96 @@
 
         }
 
+        function GenerateDdl() {
 
-        function renderUnit(dataSource) {
+            $('#dllPickupLocation').select2({
+                tags: true,
+                theme: "bootstrap-5",
+                placeholder: 'สถานที่รับตู้', // Placeholder text for the dropdown
+
+                ajax: {
+                    url: 'https://localhost:7034/Masterservice/GetLocationsForSelect', // ตัวอย่าง: API ของ GitHub
+                    headers: { "Authorization": "Bearer " + window.localStorage.getItem("token") },
+                    dataType: 'json',
+                    delay: 250, // Debounce user input, preventing too many requests
+                    data: function (params) {
+                        return {
+                            searchTerm: params.term // Send the user's input as 'searchTerm' to the API
+                        };
+                    },
+                    processResults: function (data) {
+                        // Select2 expects results to be in 'data.results'
+                        return {
+                            results: data.results
+                        };
+                    },
+                    cache: true // Cache results for faster subsequent searches
+                },
+                minimumInputLength: 0 // Allows showing results even with no input
+            });
+
+
+            $('#dllReturnLocation').select2({
+                tags: true,
+                theme: "bootstrap-5",
+                placeholder: 'สถานที่คืนตู้', // Placeholder text for the dropdown
+
+                ajax: {
+                    url: 'https://localhost:7034/Masterservice/GetLocationsForSelect', // ตัวอย่าง: API ของ GitHub
+                    headers: { "Authorization": "Bearer " + window.localStorage.getItem("token") },
+                    dataType: 'json',
+                    delay: 250, // Debounce user input, preventing too many requests
+                    data: function (params) {
+                        return {
+                            searchTerm: params.term // Send the user's input as 'searchTerm' to the API
+                        };
+                    },
+                    processResults: function (data) {
+                        // Select2 expects results to be in 'data.results'
+                        return {
+                            results: data.results
+                        };
+                    },
+                    cache: true // Cache results for faster subsequent searches
+                },
+                minimumInputLength: 0 // Allows showing results even with no input
+            });
+
+
+            $('#ddlCustomer').select2({
+                tags: true,
+                theme: "bootstrap-5",
+                placeholder: 'ลูกค้า', // Placeholder text for the dropdown
+
+                ajax: {
+                    url: 'https://localhost:7034/Masterservice/GetCustomerForSelect', // ตัวอย่าง: API ของ GitHub
+                    headers: { "Authorization": "Bearer " + window.localStorage.getItem("token") },
+                    dataType: 'json',
+                    delay: 250, // Debounce user input, preventing too many requests
+                    data: function (params) {
+                        return {
+                            searchTerm: params.term // Send the user's input as 'searchTerm' to the API
+                        };
+                    },
+                    processResults: function (data) {
+                        // Select2 expects results to be in 'data.results'
+                        return {
+                            results: data.results
+                        };
+                    },
+                    cache: true // Cache results for faster subsequent searches
+                },
+                minimumInputLength: 0 // Allows showing results even with no input
+            });
+
+
+
+        }
+
+
+
+
+        function renderUnitContainer(dataSource) {
 
             $.ajaxSetup({
                 cache: false
@@ -412,32 +446,37 @@
             $('#tableContainter').dataTable({
                 "data": dataSource,
                 "columns": [{
-                    "data": "unitName",
+                    "data": "containerName",
                 }, {
-                    "data": "unitName",
+                    "data": "containerCount",
                 }, {
-                    "data": "status",
+                    "data": "containerStatus",
+                }, {
+                    "data": "containerTypeId",
                 }],
                 "columnDefs": [{
-                    "targets": 0,
-                    data: 'id',
+                    "targets": 1,
+                    data: 'containerCount',
                     render: function (data, type, row) {
-                        return '<input style="width:20px;height:20px;"  value="' + row.id + '" type="checkbox" id="chk_' + row.id + '">';
+                        return '<input name="txtTouchSpin" data-toggle="touchspin" type="text" value=' + row.containerCount + '>';
                     },
-                    "width": "30px",
-                    "className": "text-center",
+                    "width": "120px"
 
                 }, {
-                    "targets": 3,
-                    data: 'id',
+                    "targets": 2,
+                    data: 'containerStatus',
                     render: function (data, type, row) {
-                        return ' <a href="javascript: void(0);" onclick="ShowModalEdit(' + row.id + ');" lass="action-icon"> <i class="mdi mdi-pencil"></i></a><a href="javascript: void(0);" onclick="DeleteUnit(' + row.id + ')" class="action-icon"> <i class="mdi mdi-delete"></i></a>';
-                    },
-                    "className": "table-action",
-
+                        return ' <select class="form-select" id="example-select"><option value="0" >Empty</option><option value="1" >Full</option></select>'
+                    }
+                }, {
+                    "targets": 3,
+                    data: 'ContainerTypeId',
+                    render: function (data, type, row) {
+                        return '<input  type="hidden" value=' + row.containerTypeId + '>';
+                    }
                 }],
                 "bDestroy": true,
-                "bSort": true,
+                "bSort": false,
                 "paging": true,
                 "filter": true,
                 "info": false,
@@ -449,8 +488,109 @@
                 "buttons": []
             });
         }
+
+        function SaveOrder() {
+
+
+
+            var d = new Date();
+            var month = d.getMonth() + 1;
+            var day = d.getDate();
+
+            var currentDate = d.getFullYear() + '-' +
+                (('' + month).length < 2 ? '0' : '') + month + '-' +
+                (('' + day).length < 2 ? '0' : '') + day;
+            var id = 0;
+            var mode = "";
+            if ($('#hdMode').val() == 'add') {
+                mode = "SaveOrders";
+                id = 0
+            } else {
+                mode = "SaveOrders";
+                //id = $('#hdUnitId').val();
+            }
+
+            var update_by = "admin";
+            var status = "1";
+
+
+
+            const orderData = {
+                // Assuming Id is not set for new orders, or retrieved for existing ones
+                // If you are editing an existing order, you would populate 'Id' here
+                // Id: $('#txtOrderNo').val() ? parseInt($('#txtOrderNo').val()) : 0, // Assuming order number can be used as ID if numeric
+                Id: 0, // Start with 0 for new orders. If editing, populate this from your existing order data.
+                DocNo: $('#txtOrderNo').val(),
+                DocDate: $('#txtOrderDate').val() ? new Date($('#txtOrderDate').val()).toISOString() : null, // Convert to ISO string for backend
+                CustomerId: $('#ddlCustomer').val() ? parseInt($('#ddlCustomer').val()) : null, // Convert to int
+                OrderTypeId: $('#ddlOrderType').val() !== "ทั้งหมด" ? parseInt($('#ddlOrderType').val()) : null, // Convert to int
+                StatusId: 1, // You'll need to set a default or dynamic status ID
+                BookingNo1: $('#txtBooking1').val(),
+                BookingNo2: $('#txtBooking2').val(),
+                PickupLocationId: $('#dllPickupLocation').val() ? parseInt($('#dllPickupLocation').val()) : null, // Convert to int
+                PickupDate: $('#txtPickupDate').val() ? new Date($('#txtPickupDate').val()).toISOString() : null, // Convert to ISO string
+                PickupContact: $('#txtPickupContact').val(),
+                ReturnLocationId: $('#dllReturnLocation').val() ? parseInt($('#dllReturnLocation').val()) : null, // Convert to int
+                ReturnDate: $('#txtReturnDate').val() ? new Date($('#txtReturnDate').val()).toISOString() : null, // Convert to ISO string
+                ReturnContact: $('#txtReturnContact').val(),
+                Description: '', // Add a field for description if you have one, or leave empty
+                UpdateDate: new Date().toISOString(), // Set current date/time
+                UpdateBy: 'System', // Replace with actual user if logged in
+                IsDeleted: false // Default to false
+            };
+
+
+            const containers = [];
+            const dataTable = $('#tableContainter').DataTable(); // Get the DataTable instance
+
+            // Iterate through all rows in the DataTable (including hidden ones if 'onlySelected' is active)
+            dataTable.rows().every(function () {
+                const rowData = this.data(); // Get the original data source for this row
+                const rowNode = this.node(); // Get the DOM node for this row
+
+                // Extract values from the dynamically rendered input and select elements
+                const ContainerName = rowData.containerName; // This comes directly from your original data source
+                const quantity = parseInt($(rowNode).find('input[name="txtTouchSpin"]').val()) || 0;
+                const status = $(rowNode).find('select#example-select').val() || null; // Using ID, but a class or data-attribute is safer if multiple selects
+                const containerTypeId = parseInt($(rowNode).find('input[type="hidden"]').val()) || null;
+
+                // Only include containers with a quantity greater than 0
+                if (quantity > 0) {
+                    containers.push({ 
+                        ContainerName: ContainerName,
+                        ContainerTypeId: containerTypeId,
+                        ContainerCount: quantity,
+                        ContainerStatus: status,
+                        // OrderId will be set by the backend
+                    });
+                }
+            });
+
+            orderData.Containers = containers;
+
+
+
+            $.ajax({
+                type: 'POST',
+                headers: { "Authorization": "Bearer " + window.localStorage.getItem("token") },
+                url: "https://localhost:7034/Transportservice/" + mode,
+                contentType: "application/json; charset=utf-8",
+                data: JSON.stringify(orderData),
+                success: function (result) {
+
+                    console.log(result);
+                    location.reload();
+                },
+                error: function () {
+                    alert('Failed to receive the Data');
+                    console.log('Failed ');
+                }
+
+            });
+        }
+
     </script>
 
 </body>
 
-</html >
+</html>

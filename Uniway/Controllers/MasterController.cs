@@ -23,7 +23,7 @@ namespace Hyper.Controllers
             return View();
         }
 
-        public IActionResult User()
+        public IActionResult ContainerType()
         {
             return View();
         }

@@ -1,6 +1,6 @@
 ﻿
 @{
-    ViewBag.Title = "Unit";
+    ViewBag.Title = "ContainerType";
     ViewBag.subTitle = "Master";
     Layout = null;
 }
@@ -76,7 +76,7 @@
                                         </div>
                                         <div class="col-xl-4">
                                             <div class="text-xl-end mt-xl-0 mt-2">
-                                                <button type="button" class="btn btn-danger mb-2" data-bs-toggle="modal" data-backdrop="static" data-bs-target="#modalAddUnit" onclick="$('#hdMode').val('add');">Add Unit</button>
+                                                <button type="button" class="btn btn-danger mb-2" data-bs-toggle="modal" data-backdrop="static" data-bs-target="#modalAddContainerType" onclick="$('#hdMode').val('add');">Add ContainerType</button>
                                                 <button type="button" class="btn btn-light mb-2">Export</button>
                                             </div>
                                         </div><!-- end col-->
@@ -84,14 +84,14 @@
 
 
                                     <input type="hidden" id="hdMode" />
-                                    <input type="hidden" id="hdUnitId" />
+                                    <input type="hidden" id="hdContainerTypeId" />
 
                                     <div class="table-responsive">
-                                        <table class="table dt-responsive nowrap w-100" id="tableUnit">
+                                        <table class="table dt-responsive nowrap w-100" id="tableContainerType">
                                             <thead class="table-light">
                                                 <tr>
                                                     <th></th>
-                                                    <th>Unit Code</th>
+                                                    <th>ประเภท</th>
                                                     <th>หน่วยนับ</th>
                                                     <th></th>
                                                 </tr>
@@ -108,26 +108,26 @@
                     </div>
                     <!-- end row -->
                     <!--  Modal content for the Large example -->
-                    <div class="modal fade" id="modalAddUnit" tabindex="-1" role="dialog" aria-labelledby="myLargeModalLabel" aria-hidden="true">
+                    <div class="modal fade" id="modalAddContainerType" tabindex="-1" role="dialog" aria-labelledby="myLargeModalLabel" aria-hidden="true">
                         <div class="modal-dialog modal-lg">
                             <div class="modal-content">
                                 <div class="modal-header">
-                                    <h4 class="modal-title" id="myLargeModalLabel">เพิ่มหน่วยนับ (Unit)</h4>
+                                    <h4 class="modal-title" id="myLargeModalLabel">เพิ่มหน่วยนับ (ContainerType)</h4>
                                     <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
                                 </div>
                                 <div class="modal-body">
-                                    <form id="UnitForm" class="needs-validation">
+                                    <form id="ContainerTypeForm" class="needs-validation">
                                         <div class="row g-2">
                                             <div class="mb-3 col-md-6">
-                                                <label for="txtUnitCode" class="form-label">Unit Code</label>
-                                                <input type="text" class="form-control" id="txtUnitCode" name="txtUnitCode" placeholder="Unit Code">
+                                                <label for="txtContainerTypeCode" class="form-label">ประเภท</label>
+                                                <input type="text" class="form-control" id="txtContainerTypeCode" name="txtContainerTypeCode" placeholder="ประเภท">
                                                 <div class="invalid-feedback">
                                                     Please provide a valid .
                                                 </div>
                                             </div>
                                             <div class="mb-3 col-md-6">
-                                                <label for="txtUnitName" class="form-label">หน่วยนับ</label>
-                                                <input type="text" class="form-control" id="txtUnitName" name="txtUnitName" placeholder="หน่วยนับ">
+                                                <label for="txtContainerTypeName" class="form-label">หน่วยนับ</label>
+                                                <input type="text" class="form-control" id="txtContainerTypeName" name="txtContainerTypeName" placeholder="หน่วยนับ">
                                                 <div class="invalid-feedback">
                                                     Please provide a valid .
                                                 </div>
@@ -136,7 +136,7 @@
                                         </div>
                                       
 
-                                        <button type="button" id="btnSave" onclick="SaveUnit()" class="btn btn-primary">Sign up</button>
+                                        <button type="button" id="btnSave" onclick="SaveContainerType()" class="btn btn-primary">บันทึกข้อมูล</button>
                                     </form>
                                 </div>
                             </div><!-- /.modal-content -->
@@ -198,23 +198,23 @@
     @*<script src="http://ajax.googleapis.com/ajax/libs/jquery/2.0.0/jquery.min.js"></script>*@
 <script type="text/javascript">
 
-    $('#modalAddUnit').on('hidden.bs.modal', function () {
+    $('#modalAddContainerType').on('hidden.bs.modal', function () {
         $(this).find('form').trigger('reset');
     })
 
     $(document).ready(function () {
-        GenerateUnit();
+        GenerateContainerType();
 
 
-        $("#UnitForm").validate({
+        $("#ContainerTypeForm").validate({
             rules: {
-                txtUnitCode: "required",
-                txtUnitname: "required",
+                txtContainerTypeCode: "required",
+                txtContainerTypename: "required",
              
             },
             messages: {
-                txtUnitCode: "Please input Unit Code",
-                txtUnitname: "Please input Unit Name",
+                txtContainerTypeCode: "Please input ContainerType Code",
+                txtContainerTypename: "Please input ContainerType Name",
               
 
             }
@@ -225,18 +225,18 @@
     });
 
 
-    function GenerateUnit() {
+    function GenerateContainerType() {
         $.ajax({
             type: "POST",
-            url: "https://localhost:7034/Masterservice/GetUnitList",
+            url: "https://localhost:7034/Masterservice/GetContainerTypeList",
             // use token
             headers: { "Authorization": "Bearer " + window.localStorage.getItem("token") },
             //data: JSON.stringify({ name: 'test' }),
             contentType: "application/json; charset=utf-8",
             dataType: "json",
             success: function (response) {
-                console.log("renderUnit" + response.d);
-                renderUnit(response);
+                console.log("renderContainerType" + response.d);
+                renderContainerType(response);
             },
             failure: function (response) {
                 alert(response.d);
@@ -248,26 +248,26 @@
 
     function ShowModalEdit(id) {
 
-        var validator = $("#UnitForm").validate();
+        var validator = $("#ContainerTypeForm").validate();
         validator.resetForm();
 
         $('#hdMode').val('edit');
-        $('#hdUnitId').val(id);
-        $('#modalAddUnit').modal('show');
+        $('#hdContainerTypeId').val(id);
+        $('#modalAddContainerType').modal('show');
 
         $.ajax({
             type: "POST",
-            url: "https://localhost:7034/Masterservice/GetUnitById?id=" + id,
+            url: "https://localhost:7034/Masterservice/GetContainerTypeById?id=" + id,
             // use token
             headers: { "Authorization": "Bearer " + window.localStorage.getItem("token") },
             //data: JSON.stringify({ name: 'test' }),
             contentType: "application/json; charset=utf-8",
             dataType: "json",
             success: function (response) {
-                console.log("renderUnit" + response.d);
+                console.log("renderContainerType" + response.d);
 
-                $('#txtUnitCode').val(response.unitCode || ''); // ใช้ || '' เพื่อป้องกัน undefined/null
-                $('#txtUnitName').val(response.unitName || '');
+                $('#txtContainerTypeCode').val(response.code || ''); // ใช้ || '' เพื่อป้องกัน undefined/null
+                $('#txtContainerTypeName').val(response.nameTh || '');
             
             },
             failure: function (response) {
@@ -278,16 +278,16 @@
 
     }
 
-    function DeleteUnit(id) {
+    function DeleteContainerType(id) {
 
         $.ajax({
             type: 'POST',
             headers: { "Authorization": "Bearer " + window.localStorage.getItem("token") },
-            url: "https://localhost:7034/Masterservice/DeleteUnit?id=" + id,
+            url: "https://localhost:7034/Masterservice/DeleteContainerType?id=" + id,
             contentType: "application/json; charset=utf-8",
             success: function (result) {
                 console.log(result);
-                GenerateUnit();
+                GenerateContainerType();
             },
             error: function () {
                 alert('Failed to receive the Data');
@@ -297,9 +297,9 @@
 
     }
 
-    function SaveUnit() {
+    function SaveContainerType() {
 
-        $("#UnitForm").valid();
+        $("#ContainerTypeForm").valid();
 
 
         var d = new Date();
@@ -312,11 +312,11 @@
         var id = 0;
         var mode = "";
         if ($('#hdMode').val() == 'add') {
-            mode = "SaveUnit";
+            mode = "SaveContainerType";
             id = 0
         } else {
-            mode = "EditUnit";
-            id = $('#hdUnitId').val();
+            mode = "EditContainerType";
+            id = $('#hdContainerTypeId').val();
         }
 
         var update_by = "admin";
@@ -324,35 +324,35 @@
 
 
 
-        const UnitData = {
+        const ContainerTypeData = {
             // Frontend ID        : Backend Model Property
-            UnitCode: $('#txtUnitCode').val(),     // txtUnitCode maps to UnitCode    
-            UnitName: $('#txtUnitname').val(),     // txtUnitname maps to UnitName       
+            Id: id,
+            Code: $('#txtContainerTypeCode').val(),   
+            NameTh: $('#txtContainerTypeName').val(),      
             UpdateDate: currentDate,
             UpdateBy: update_by,
-            Status: "1",
         };
 
-        if ($('#txtUnitCode').val() != "" && $('#txtUnitname').val() != "" ) {
+        if ($('#txtContainerTypeCode').val() != "" && $('#txtContainerTypename').val() != "" ) {
 
             $.ajax({
                 type: 'POST',
                 headers: { "Authorization": "Bearer " + window.localStorage.getItem("token") },
                 url: "https://localhost:7034/Masterservice/" + mode,
                 contentType: "application/json; charset=utf-8",
-                data: JSON.stringify(UnitData),
+                data: JSON.stringify(ContainerTypeData),
                 success: function (result) {
                     $('#success-alert-modal').modal('show');
-                    if (mode == 'SaveUnit') {
-                        $("#UnitForm")[0].reset();
+                    if (mode == 'SaveContainerType') {
+                        $("#ContainerTypeForm")[0].reset();
 
                     }
                     else {
-                        $("#UnitForm")[0].reset();
-                        $('#modalAddUnit').modal('toggle');
+                        $("#ContainerTypeForm")[0].reset();
+                        $('#modalAddContainerType').modal('toggle');
                     }
                     console.log(result);
-                    GenerateUnit();
+                    GenerateContainerType();
                 },
                 error: function () {
                     alert('Failed to receive the Data');
@@ -365,20 +365,20 @@
         }
     }
 
-    function renderUnit(dataSource) {
+    function renderContainerType(dataSource) {
 
         $.ajaxSetup({
             cache: false
         });
 
-        $('#tableUnit').dataTable({
+        $('#tableContainerType').dataTable({
             "data": dataSource,
             "columns": [{
                 "data": "id",
             }, {
-                "data": "unitCode",
+                "data": "code",
             }, {
-                "data": "unitName",
+                "data": "nameTh",
             }, {
                 "data": "id",
             }],
@@ -395,7 +395,7 @@
                 "targets": 3,
                 data: 'id',
                 render: function (data, type, row) {
-                    return ' <a href="javascript: void(0);" onclick="ShowModalEdit(' + row.id + ');" lass="action-icon"> <i class="mdi mdi-pencil"></i></a><a href="javascript: void(0);" onclick="DeleteUnit(' + row.id + ')" class="action-icon"> <i class="mdi mdi-delete"></i></a>';
+                    return ' <a href="javascript: void(0);" onclick="ShowModalEdit(' + row.id + ');" lass="action-icon"> <i class="mdi mdi-pencil"></i></a><a href="javascript: void(0);" onclick="DeleteContainerType(' + row.id + ')" class="action-icon"> <i class="mdi mdi-delete"></i></a>';
                 },
                 "className": "table-action",
 
