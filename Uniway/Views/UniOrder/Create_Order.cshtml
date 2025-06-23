@@ -92,6 +92,8 @@
                                 <div class="card-body">
                                     <form id="OrderForm" class="needs-validation">
                                         <div class="row g-3">
+                                            <input type="hidden" id="hdMode" />
+                                            <input type="hidden" id="hdOrderId" />
                                             <!-- Order Info -->
                                             <div class="col-xxl-6">
                                                 <div class="border p-3 rounded">
@@ -309,7 +311,16 @@
         $(document).ready(function () {
             GenerateDdl();
             GenerateTableContainter();
+            var orderId = getUrlParameter('id');
+            if (orderId != "") {
+                $('#hdMode').val('edit');
+                GenerateEditOrder(orderId);
+                $('#hdOrderId').val(orderId);
 
+            }
+            else {
+                $('#hdMode').val('add');
+            }
 
 
             //$("#OrderForm").validate({
@@ -367,8 +378,14 @@
                     },
                     processResults: function (data) {
                         // Select2 expects results to be in 'data.results'
+
+                        const mappedResults = data.results.map(item => ({
+                            id: item.id,   // Replace 'YourLocationIDProperty' with the actual ID property name from your API
+                            text: item.text // Replace 'YourLocationNameProperty' with the actual text property name from your API
+                        }));
+
                         return {
-                            results: data.results
+                            results: mappedResults
                         };
                     },
                     cache: true // Cache results for faster subsequent searches
@@ -394,8 +411,13 @@
                     },
                     processResults: function (data) {
                         // Select2 expects results to be in 'data.results'
+                        const mappedResults = data.results.map(item => ({
+                            id: item.id,   // Replace 'YourLocationIDProperty' with the actual ID property name from your API
+                            text: item.text // Replace 'YourLocationNameProperty' with the actual text property name from your API
+                        }));
+
                         return {
-                            results: data.results
+                            results: mappedResults
                         };
                     },
                     cache: true // Cache results for faster subsequent searches
@@ -434,8 +456,133 @@
 
         }
 
+        function GenerateEditOrder(id) {
 
+            $.ajax({
+                type: "POST",
+                url: "https://localhost:7034/Transportservice/GetOrdersById?id=" + id,
+                // use token
+                headers: { "Authorization": "Bearer " + window.localStorage.getItem("token") },
+                //data: JSON.stringify({ name: 'test' }),
+                contentType: "application/json; charset=utf-8",
+                dataType: "json",
+                success: function (data) {
 
+                    $('#txtOrderNo').val(data.docNo);
+                    $('#txtOrderDate').datepicker('setDate', data.docDate);
+
+                   // $('#ddlCustomer').val(data.customerId);
+                    if (data.customerId) {
+
+                        $.ajax({
+                            type: "POST", // หรือ POST ขึ้นอยู่กับ API ของคุณ
+                            url: "https://localhost:7034/Masterservice/GetCustomerById?id=" + data.customerId,
+                            headers: { "Authorization": "Bearer " + window.localStorage.getItem("token") },
+                            dataType: "json",
+                            success: function (customerData) {
+                                // สมมติว่า locationData มีโครงสร้างเช่น { id: X, name: "ชื่อสถานที่" }
+                                if (customerData && customerData.id && customerData.customers_name) {
+                                    var newOption = new Option(customerData.customers_name, customerData.id, true, true);
+                                    $('#ddlCustomer').append(newOption).trigger('change');
+                                }
+                            },
+                            error: function (jqXHR, textStatus, errorThrown) {
+                                console.error("Error fetching pickup location details:", textStatus, errorThrown);
+                                // คุณอาจจะเพิ่มการแจ้งเตือนผู้ใช้ในกรณีที่โหลดข้อมูลไม่ได้
+                            }
+                        });
+
+                    }
+
+                   
+                    $('#ddlOrderType').val(data.orderTypeId);
+                    $('#txtBooking1').val(data.bookingNo1);
+                    $('#txtBooking2').val(data.bookingNo2);
+                    //$('#dllPickupLocation').val(data.pickupLocationId);
+                    //$('#dllPickupLocation').trigger('change');
+
+                    if (data.pickupLocationId) {
+
+                        $.ajax({
+                            type: "POST", // หรือ POST ขึ้นอยู่กับ API ของคุณ
+                            url: "https://localhost:7034/Masterservice/GetLocationsById?id=" + data.pickupLocationId,
+                            headers: { "Authorization": "Bearer " + window.localStorage.getItem("token") },
+                            dataType: "json",
+                            success: function (locationData) {
+                                // สมมติว่า locationData มีโครงสร้างเช่น { id: X, name: "ชื่อสถานที่" }
+                                if (locationData && locationData.id && locationData.locationsName) {
+                                    var newOption = new Option(locationData.locationsName, locationData.id, true, true);
+                                    $('#dllPickupLocation').append(newOption).trigger('change');
+                                }
+                            },
+                            error: function (jqXHR, textStatus, errorThrown) {
+                                console.error("Error fetching pickup location details:", textStatus, errorThrown);
+                                // คุณอาจจะเพิ่มการแจ้งเตือนผู้ใช้ในกรณีที่โหลดข้อมูลไม่ได้
+                            }
+                        });
+
+                    }
+
+                    $('#txtPickupDate').datepicker('setDate', data.pickupDate);
+                    $('#txtPickupContact').val(data.pickupContact);
+                    //$('#dllReturnLocation').val(data.returnLocationId);
+                    //$('#dllReturnLocation').trigger('change');
+                    if (data.returnLocationId) {
+
+                        $.ajax({
+                            type: "POST", // หรือ POST ขึ้นอยู่กับ API ของคุณ
+                            url: "https://localhost:7034/Masterservice/GetLocationsById?id=" + data.returnLocationId,
+                            headers: { "Authorization": "Bearer " + window.localStorage.getItem("token") },
+                            dataType: "json",
+                            success: function (locationData) {
+                                // สมมติว่า locationData มีโครงสร้างเช่น { id: X, name: "ชื่อสถานที่" }
+                                if (locationData && locationData.id && locationData.locationsName) {
+                                    var newOption = new Option(locationData.locationsName, locationData.id, true, true);
+                                    $('#dllReturnLocation').append(newOption).trigger('change');
+                                }
+                            },
+                            error: function (jqXHR, textStatus, errorThrown) {
+                                console.error("Error fetching pickup location details:", textStatus, errorThrown);
+                                // คุณอาจจะเพิ่มการแจ้งเตือนผู้ใช้ในกรณีที่โหลดข้อมูลไม่ได้
+                            }
+                        });
+
+                    }
+
+                    $('#txtReturnDate').datepicker('setDate', data.returnDate);
+                    $('#txtReturnContact').val(data.returnContact);
+                    GenerateEditContainer(data.containers);
+                },
+                failure: function (response) {
+                    alert(response.d);
+                }
+
+            });
+
+        }
+
+        function GenerateEditContainer(data) {
+
+            $('#tableContainter').DataTable().rows().every(function () {
+                const rowNode = this.node();
+                const rowData = this.data();
+
+                const containerTypeId = $(rowNode).find('input[type="hidden"]').val();
+                const containerCount = $(rowNode).find('input[name="txtTouchSpin"]').val();
+                const containerStatus = $(rowNode).find('select').val();
+
+                if (containerTypeId !== null) {
+                    // วนลูปผ่าน array 'data' เพื่อหา object ที่มี containerTypeId ตรงกัน
+                    for (let i = 0; i < data.length; i++) {
+                        if (containerTypeId == data[i].containerTypeId) {
+                            $(rowNode).find('input[name="txtTouchSpin"]').val(data[i].containerCount);
+                            $(rowNode).find('select').val(data[i].containerStatus);
+                            break;
+                        }
+                    }
+                }
+            });
+        }
 
         function renderUnitContainer(dataSource) {
 
@@ -506,8 +653,8 @@
                 mode = "SaveOrders";
                 id = 0
             } else {
-                mode = "SaveOrders";
-                //id = $('#hdUnitId').val();
+                mode = "EditOrders";
+                id = $('#hdOrderId').val();
             }
 
             var update_by = "admin";
@@ -519,7 +666,7 @@
                 // Assuming Id is not set for new orders, or retrieved for existing ones
                 // If you are editing an existing order, you would populate 'Id' here
                 // Id: $('#txtOrderNo').val() ? parseInt($('#txtOrderNo').val()) : 0, // Assuming order number can be used as ID if numeric
-                Id: 0, // Start with 0 for new orders. If editing, populate this from your existing order data.
+                Id: id, // Start with 0 for new orders. If editing, populate this from your existing order data.
                 DocNo: $('#txtOrderNo').val(),
                 DocDate: $('#txtOrderDate').val() ? new Date($('#txtOrderDate').val()).toISOString() : null, // Convert to ISO string for backend
                 CustomerId: $('#ddlCustomer').val() ? parseInt($('#ddlCustomer').val()) : null, // Convert to int
@@ -556,7 +703,7 @@
 
                 // Only include containers with a quantity greater than 0
                 if (quantity > 0) {
-                    containers.push({ 
+                    containers.push({
                         ContainerName: ContainerName,
                         ContainerTypeId: containerTypeId,
                         ContainerCount: quantity,
@@ -588,6 +735,14 @@
 
             });
         }
+
+        function getUrlParameter(name) {
+            name = name.replace(/[\[]/, '\\[').replace(/[\]]/, '\\]');
+            var regex = new RegExp('[\\?&]' + name + '=([^&#]*)');
+            var results = regex.exec(location.search);
+            return results === null ? '' : decodeURIComponent(results[1].replace(/\+/g, ' '));
+        }
+
 
     </script>
 

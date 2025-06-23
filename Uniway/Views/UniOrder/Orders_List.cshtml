@@ -61,7 +61,7 @@
 
                     @Html.Partial("~/Views/Shared/page-title.cshtml")
 
-                    
+
 
                     <div class="row">
                         <div class="col-12">
@@ -69,7 +69,7 @@
                                 <div class="card-body">
                                     <div class="row">
                                         <div class="col-lg-6">
-                                            <form >
+                                            <form>
                                                 <div class="form-floating mb-3">
                                                     <input class="form-control" id="floatingInput" placeholder="เลขที่ออเดอร์" />
                                                     <label for="floatingInput">เลขที่ออเดอร์</label>
@@ -94,7 +94,7 @@
                                             </form>
                                         </div>
                                     </div>
-                                   
+
                                     <div class="row d-none" id="advSearchDiv">
                                         <div class="row">
                                             <div class="col-lg-12">
@@ -105,7 +105,7 @@
                                                     </div>
                                                 </form>
                                             </div>
-                                           
+
                                         </div>
                                         <div class="row">
                                             <div class="col-lg-6">
@@ -122,7 +122,7 @@
                                                     <label for="floatingInput">วันที่ออเดอร์</label>
                                                 </div>
                                             </div>
-                                            
+
                                         </div>
                                         <div class="row">
                                             <div class="row">
@@ -140,7 +140,7 @@
                                                         <label for="floatingInput">วันที่รับตู้</label>
                                                     </div>
                                                 </div>
-                                               
+
                                             </div>
                                         </div>
                                         <div class="row">
@@ -177,13 +177,13 @@
                                         </div>
                                         <div class="col-xl-4">
                                             <div class="text-xl-end mt-xl-0 mt-2">
-                                               @*  <button type="button" onclick="window.open('/Order/Create-Order', '_blank')" class="btn btn-success mb-2 me-2"><i class=""></i> สร้างออเดอร์</button> *@
+                                                @*  <button type="button" onclick="window.open('/Order/Create-Order', '_blank')" class="btn btn-success mb-2 me-2"><i class=""></i> สร้างออเดอร์</button> *@
 
                                                 <a href=" @Url.Action("Create-Order", "Order")" target="_blank" class="btn btn-success mb-2 me-2">
                                                     <i class=""></i> สร้าง
                                                 </a>
 
-                                               
+
                                             </div>
                                         </div><!-- end col-->
                                     </div>
@@ -199,9 +199,9 @@
 
                                     </div>
 
-                                    <div class="tab-pane show active" id="basic-datatable-preview">
+                                    <div class="tab-pane show active">
 
-                                        <table id="basic-datatable" class="table dt-responsive nowrap w-100">
+                                        <table id="tableOrders" class="table dt-responsive nowrap w-100">
                                             <thead class="table-light">
                                                 <tr>
                                                     <th style="width: 20px;">
@@ -278,8 +278,8 @@
                                                     </td>
                                                     <td>7/20</td>
                                                     <td>
-                                                       
-                                                       @*  <a href="javascript:void(0);" class="font-18 text-danger me-2" data-bs-toggle="modal" data-bs-target="#pdfModal" title="Delete"><i class="uil uil-print"></i></a> *@
+
+                                                        @*  <a href="javascript:void(0);" class="font-18 text-danger me-2" data-bs-toggle="modal" data-bs-target="#pdfModal" title="Delete"><i class="uil uil-print"></i></a> *@
                                                         <a href="@Url.Action("Modify-Order", "Order")" class="font-18 text-info me-2" data-bs-toggle="tooltip" data-bs-placement="top" title="Edit"><i class="uil uil-pen"></i></a>
                                                         <a href="javascript:void(0);" class="font-18 text-danger" data-bs-toggle="tooltip" data-bs-placement="top" title="Delete"><i class="uil uil-trash"></i></a>
                                                     </td>
@@ -319,7 +319,7 @@
                                         </table>
 
 
-                                        
+
                                     </div>
 
                                     <!-- Danger Header Modal -->
@@ -452,7 +452,184 @@
 
     <script>
         function toggleAdvDiv() {
-          document.getElementById("advSearchDiv").classList.toggle("d-none");
+            document.getElementById("advSearchDiv").classList.toggle("d-none");
+        }
+
+
+        $(document).ready(function () {
+            GenerateOrder();
+
+        });
+
+
+        function GenerateOrder() {
+            $.ajax({
+                type: "POST",
+                url: "https://localhost:7034/Transportservice/GetOrdersList",
+                // use token
+                headers: { "Authorization": "Bearer " + window.localStorage.getItem("token") },
+                //data: JSON.stringify({ name: 'test' }),
+                contentType: "application/json; charset=utf-8",
+                dataType: "json",
+                success: function (response) {
+                    console.log("renderOrder" + response.d);
+                    renderOrder(response);
+                },
+                failure: function (response) {
+                    alert(response.d);
+                }
+
+            });
+
+        }
+
+        function ShowEdit(id) {
+
+           var url = '@Url.Action("Create-Order", "Order")' + '?id=' + id;
+           window.location.href = url;
+        }
+
+        function DeleteOrder(id) {
+            bootbox.confirm({
+                title: "ยืนยันการลบข้อมูล",
+                message: "คุณต้องการลบข้อมูลออเดอร์หรือไม่ ?",
+                buttons: {
+                    cancel: {
+                        label: '<i class="fa fa-times"></i> Cancel'
+                    },
+                    confirm: {
+                        label: '<i class="fa fa-check"></i> Confirm'
+                    }
+                },
+                callback: function (result) {
+                    if (result) {
+                        $.ajax({
+                            type: 'POST',
+                            headers: { "Authorization": "Bearer " + window.localStorage.getItem("token") },
+                            url: "https://localhost:7034/Transportservice/DeleteOrders?id=" + id,
+                            contentType: "application/json; charset=utf-8",
+                            success: function (result) {
+                                console.log(result);
+                                GenerateOrder();
+                            },
+                            error: function () {
+                                alert('Failed to receive the Data');
+                                console.log('Failed ');
+                            }
+                        });
+                    }
+                }
+            });
+
+
+        }
+
+
+
+        function renderOrder(dataSource) {
+
+            $.ajaxSetup({
+                cache: false
+            });
+
+            $('#tableOrders').dataTable({
+                "data": dataSource,
+                "columns": [{
+                    "data": "id",
+                }, {
+                    "data": "docNo",
+                }, {
+                    "data": "docDate",
+                    // Add a render function for docDate
+                    "render": function (data, type, row) {
+                        if (data) {
+                            var date = new Date(data);
+                            var day = String(date.getDate()).padStart(2, '0');
+                            var month = String(date.getMonth() + 1).padStart(2, '0'); // Months are 0-indexed
+                            var year = date.getFullYear();
+                            return day + '/' + month + '/' + year;
+                        }
+                        return '';
+                    }
+                }, {
+                    "data": "customer.customers_name",
+                }, {
+                    "data": "bookingNo1",
+                    "render": function (data, type, row) {
+                        let displayValue = data || ''; // Start with bookingNo1, default to empty string if null
+                        if (row.bookingNo2) { // Only add bookingNo2 if it exists
+                            displayValue += '<br>' + row.bookingNo2; // Add a line break and bookingNo2
+                        }
+                        return displayValue;
+                    }
+                }, {
+                    "data": "pickupDate",
+                    "render": function (data, type, row) {
+                        if (data) {
+                            var date = new Date(data);
+                            var day = String(date.getDate()).padStart(2, '0');
+                            var month = String(date.getMonth() + 1).padStart(2, '0'); // Months are 0-indexed
+                            var year = date.getFullYear();
+                            return day + '/' + month + '/' + year;
+                        }
+                        return '';
+                    }
+                }, {
+                    "data": "pickupLocation.locationsName",
+                }, {
+                    "data": "returnDate",
+                    "render": function (data, type, row) {
+                        if (data) {
+                            var date = new Date(data);
+                            var day = String(date.getDate()).padStart(2, '0');
+                            var month = String(date.getMonth() + 1).padStart(2, '0'); // Months are 0-indexed
+                            var year = date.getFullYear();
+                            return day + '/' + month + '/' + year;
+                        }
+                        return '';
+                    }
+                }, {
+                    "data": "returnLocation.locationsName",
+                }, {
+                    "data": "status.nameTh" ,
+                    render: function (data, type, row) {
+                        return '<span class="badge badge-info-lighten">' + row.status.nameTh + '</span>';
+                    },
+                }, {
+                    "data": "id",
+                }, {
+                    "data": "id",
+                },],
+                "columnDefs": [{
+                    "targets": 0,
+                    data: 'id',
+                    render: function (data, type, row) {
+                        return '<input style="width:20px;height:20px;"  value="' + row.id + '" type="checkbox" id="chk_' + row.id + '">';
+                    },
+                    "width": "30px",
+                    "className": "text-center",
+
+                }, {
+                    "targets": 11,
+                    data: 'id',
+                    render: function (data, type, row) {
+                        return ' <a href="javascript: void(0);" onclick="ShowEdit(' + row.id + ');" lass="action-icon"> <i class="mdi mdi-pencil"></i></a><a href="javascript: void(0);" onclick="DeleteOrder(' + row.id + ')" class="action-icon"> <i class="mdi mdi-delete"></i></a>';
+                    },
+                    "className": "table-action",
+
+                }],
+                "bDestroy": true,
+                "bSort": true,
+                "paging": true,
+                "filter": true,
+                "info": false,
+                "dom": 'Zlfrtip',
+                "colResize": {
+                    "tableWidthFixed": false
+                },
+                "dom": '<"html5buttons"B>lTfgitp',
+                "buttons": []
+            });
         }
     </script>
 
