@@ -498,7 +498,7 @@
 					function login() {
 					$.ajax({
 						type: "POST",
-						url: "https://localhost:7034/login",
+						url: AppConfig.ServiceBaseUrl + "/login",
 						data: JSON.stringify({"username": "123","password": "123"}),
 						contentType: "application/json; charset=utf-8",
 						dataType: "json",
@@ -518,7 +518,7 @@
 				 function GenerateUser(token) {
 					$.ajax({
 						type: "POST",
-						url: "https://localhost:7034/WeatherForecast/GetUserID?name=test",
+						url: AppConfig.ServiceBaseUrl + "/WeatherForecast/GetUserID?name=test",
 						// use token
 						headers: {"Authorization": "Bearer " + window.localStorage.getItem("token") },
 						//data: JSON.stringify({ name: 'test' }),

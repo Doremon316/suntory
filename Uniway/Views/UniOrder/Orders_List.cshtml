@@ -377,7 +377,7 @@
         function GenerateOrder() {
             $.ajax({
                 type: "POST",
-                url: "https://localhost:7034/Transportservice/GetOrdersList",
+                url: AppConfig.ServiceBaseUrl + "/Transportservice/GetOrdersList",
                 // use token
                 headers: { "Authorization": "Bearer " + window.localStorage.getItem("token") },
                 //data: JSON.stringify({ name: 'test' }),
@@ -418,7 +418,7 @@
                         $.ajax({
                             type: 'POST',
                             headers: { "Authorization": "Bearer " + window.localStorage.getItem("token") },
-                            url: "https://localhost:7034/Transportservice/DeleteOrders?id=" + id,
+                            url: AppConfig.ServiceBaseUrl + "/Transportservice/DeleteOrders?id=" + id,
                             contentType: "application/json; charset=utf-8",
                             success: function (result) {
                                 console.log(result);

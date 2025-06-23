@@ -128,7 +128,7 @@
 
             $.ajax({
                 type: "POST",
-                url: "https://localhost:7034/Appservice/login?username=" + userName + "&password=" + pwd,
+                url: AppConfig.ServiceBaseUrl + "/Appservice/login?username=" + userName + "&password=" + pwd,
                 //data: JSON.stringify({"username": userName,"password": pwd}),
                 contentType: "application/json; charset=utf-8",
                 dataType: "json",

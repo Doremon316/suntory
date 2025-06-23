@@ -312,7 +312,7 @@
     function GenerateLocations() {
         $.ajax({
             type: "POST",
-            url: "https://localhost:7034/Masterservice/GetLocationsList",
+            url: AppConfig.ServiceBaseUrl + "/Masterservice/GetLocationsList",
             // use token
             headers: { "Authorization": "Bearer " + window.localStorage.getItem("token") },
             //data: JSON.stringify({ name: 'test' }),
@@ -341,7 +341,7 @@
 
         $.ajax({
             type: "POST",
-            url: "https://localhost:7034/Masterservice/GetYardById?id=" + id,
+            url: AppConfig.ServiceBaseUrl + "/Masterservice/GetYardById?id=" + id,
             // use token
             headers: { "Authorization": "Bearer " + window.localStorage.getItem("token") },
             //data: JSON.stringify({ name: 'test' }),
@@ -377,7 +377,7 @@
         $.ajax({
             type: 'POST',
             headers: { "Authorization": "Bearer " + window.localStorage.getItem("token") },
-            url: "https://localhost:7034/Masterservice/DeleteLocations?id=" + id,
+            url: AppConfig.ServiceBaseUrl + "/Masterservice/DeleteLocations?id=" + id,
             contentType: "application/json; charset=utf-8",
             success: function (result) {
                 console.log(result);
@@ -441,7 +441,7 @@
             $.ajax({
                 type: 'POST',
                 headers: { "Authorization": "Bearer " + window.localStorage.getItem("token") },
-                url: "https://localhost:7034/Masterservice/" + mode,
+                url: AppConfig.ServiceBaseUrl + "/Masterservice/" + mode,
                 contentType: "application/json; charset=utf-8",
                 data: JSON.stringify(locationsData),
                 success: function (result) {

@@ -340,7 +340,7 @@
 
             $.ajax({
                 type: "POST",
-                url: "https://localhost:7034/Masterservice/GetUnitContainer",
+                url: AppConfig.ServiceBaseUrl + "/Masterservice/GetUnitContainer",
                 // use token
                 headers: { "Authorization": "Bearer " + window.localStorage.getItem("token") },
                 //data: JSON.stringify({ name: 'test' }),
@@ -460,7 +460,7 @@
 
             $.ajax({
                 type: "POST",
-                url: "https://localhost:7034/Transportservice/GetOrdersById?id=" + id,
+                url: AppConfig.ServiceBaseUrl + "/Transportservice/GetOrdersById?id=" + id,
                 // use token
                 headers: { "Authorization": "Bearer " + window.localStorage.getItem("token") },
                 //data: JSON.stringify({ name: 'test' }),
@@ -476,7 +476,7 @@
 
                         $.ajax({
                             type: "POST", // หรือ POST ขึ้นอยู่กับ API ของคุณ
-                            url: "https://localhost:7034/Masterservice/GetCustomerById?id=" + data.customerId,
+                            url: AppConfig.ServiceBaseUrl + "/Masterservice/GetCustomerById?id=" + data.customerId,
                             headers: { "Authorization": "Bearer " + window.localStorage.getItem("token") },
                             dataType: "json",
                             success: function (customerData) {
@@ -505,7 +505,7 @@
 
                         $.ajax({
                             type: "POST", // หรือ POST ขึ้นอยู่กับ API ของคุณ
-                            url: "https://localhost:7034/Masterservice/GetLocationsById?id=" + data.pickupLocationId,
+                            url: AppConfig.ServiceBaseUrl + "/Masterservice/GetLocationsById?id=" + data.pickupLocationId,
                             headers: { "Authorization": "Bearer " + window.localStorage.getItem("token") },
                             dataType: "json",
                             success: function (locationData) {
@@ -531,7 +531,7 @@
 
                         $.ajax({
                             type: "POST", // หรือ POST ขึ้นอยู่กับ API ของคุณ
-                            url: "https://localhost:7034/Masterservice/GetLocationsById?id=" + data.returnLocationId,
+                            url: AppConfig.ServiceBaseUrl + "/Masterservice/GetLocationsById?id=" + data.returnLocationId,
                             headers: { "Authorization": "Bearer " + window.localStorage.getItem("token") },
                             dataType: "json",
                             success: function (locationData) {
@@ -720,7 +720,7 @@
             $.ajax({
                 type: 'POST',
                 headers: { "Authorization": "Bearer " + window.localStorage.getItem("token") },
-                url: "https://localhost:7034/Transportservice/" + mode,
+                url: AppConfig.ServiceBaseUrl + "/Transportservice/" + mode,
                 contentType: "application/json; charset=utf-8",
                 data: JSON.stringify(orderData),
                 success: function (result) {

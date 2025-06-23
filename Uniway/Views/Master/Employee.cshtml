@@ -348,7 +348,7 @@
         function GenerateEmployee() {
             $.ajax({
                 type: "POST",
-                url: "https://localhost:7034/Masterservice/GetEmployeeList",
+                url: AppConfig.ServiceBaseUrl + "/Masterservice/GetEmployeeList",
                 // use token
                 headers: { "Authorization": "Bearer " + window.localStorage.getItem("token") },
                 //data: JSON.stringify({ name: 'test' }),
@@ -377,7 +377,7 @@
 
             $.ajax({
                 type: "POST",
-                url: "https://localhost:7034/Masterservice/GetEmployeeById?id=" + id,
+                url: AppConfig.ServiceBaseUrl + "/Masterservice/GetEmployeeById?id=" + id,
                 // use token
                 headers: { "Authorization": "Bearer " + window.localStorage.getItem("token") },
                 //data: JSON.stringify({ name: 'test' }),
@@ -413,7 +413,7 @@
             $.ajax({
                 type: 'POST',
                 headers: { "Authorization": "Bearer " + window.localStorage.getItem("token") },
-                url: "https://localhost:7034/Masterservice/DeleteEmployee?id=" + id,
+                url: AppConfig.ServiceBaseUrl + "/Masterservice/DeleteEmployee?id=" + id,
                 contentType: "application/json; charset=utf-8",
                 success: function (result) {
                     console.log(result);
@@ -494,7 +494,7 @@
                 $.ajax({
                     type: 'POST',
                     headers: { "Authorization": "Bearer " + window.localStorage.getItem("token") },
-                    url: "https://localhost:7034/Masterservice/" + mode,
+                    url: AppConfig.ServiceBaseUrl + "/Masterservice/" + mode,
                     contentType: "application/json; charset=utf-8",
                     data: JSON.stringify(dataToSend),
                     success: function (result) {
