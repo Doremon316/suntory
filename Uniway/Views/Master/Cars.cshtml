@@ -417,7 +417,7 @@
             var Vat = $('#txtVat').val();
             var DriverId= $('#floatingSelect').val();
             var update_date = currentDate;
-            var update_by = "123";
+            var update_by = window.localStorage.getItem("userId");
             var status = "1";
 
             if ($('#statusCheck').is(':checked')) {

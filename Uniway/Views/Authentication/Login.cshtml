@@ -136,8 +136,7 @@
                     //keep token
                     if (response.token != "") {
                         window.localStorage.setItem("token", response.token);
-                        //GenerateUser();
-                        //window.location = '@Url.Action("Index", "Dashboards")';
+                        window.localStorage.setItem("userId", response.userId);
                         window.location = '@Url.Action("Orders_List", "UniOrder")';
                     }
                     else {
