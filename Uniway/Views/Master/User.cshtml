@@ -234,6 +234,7 @@
     @*<script src="http://ajax.googleapis.com/ajax/libs/jquery/2.0.0/jquery.min.js"></script>*@
     <script type="text/javascript">
 
+   
         $('#modalAddUser').on('hidden.bs.modal', function () {
             $(this).find('form').trigger('reset');
         })
@@ -257,7 +258,7 @@
                 }
             });
 
-      
+
 
         });
 
@@ -265,7 +266,7 @@
         function GenerateUser() {
             $.ajax({
                 type: "POST",
-                url: "https://localhost:7034/Masterservice/GetUserList",
+                url: AppConfig.ServiceBaseUrl + "/Masterservice/GetUserList",
                 // use token
                 headers: { "Authorization": "Bearer " + window.localStorage.getItem("token") },
                 //data: JSON.stringify({ name: 'test' }),
@@ -287,14 +288,14 @@
 
             var validator = $("#userForm").validate();
             validator.resetForm();
-            
+
             $('#hdMode').val('edit');
             $('#hdUserId').val(id);
             $('#modalAddUser').modal('show');
 
             $.ajax({
                 type: "POST",
-                url: "https://localhost:7034/Masterservice/GetUserById?id=" + id,
+                url: AppConfig.ServiceBaseUrl + "/Masterservice/GetUserById?id=" + id,
                 // use token
                 headers: { "Authorization": "Bearer " + window.localStorage.getItem("token") },
                 //data: JSON.stringify({ name: 'test' }),
@@ -327,7 +328,7 @@
             $.ajax({
                 type: 'POST',
                 headers: { "Authorization": "Bearer " + window.localStorage.getItem("token") },
-                url: "https://localhost:7034/Masterservice/DeleteUser?id=" + id,
+                url: AppConfig.ServiceBaseUrl + "/Masterservice/DeleteUser?id=" + id,
                 contentType: "application/json; charset=utf-8",
                 success: function (result) {
                     console.log(result);
@@ -396,14 +397,14 @@
                 $.ajax({
                     type: 'POST',
                     headers: { "Authorization": "Bearer " + window.localStorage.getItem("token") },
-                    url: "https://localhost:7034/Masterservice/" + mode,
+                    url: AppConfig.ServiceBaseUrl + "/Masterservice/" + mode,
                     contentType: "application/json; charset=utf-8",
                     data: JSON.stringify(dataToSend),
                     success: function (result) {
                         $('#success-alert-modal').modal('show');
                         if (mode == 'SaveUser') {
                             $("#userForm")[0].reset();
-                          
+
                         }
                         else {
                             $("#userForm")[0].reset();

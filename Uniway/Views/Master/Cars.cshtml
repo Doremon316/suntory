@@ -337,7 +337,7 @@
 
             $.ajax({
                 type: "POST",
-                url: "https://localhost:7034/Masterservice/GetCarsById?id=" + id,
+                url: AppConfig.ServiceBaseUrl + "/Masterservice/GetCarsById?id=" + id,
                 // use token
                 headers: { "Authorization": "Bearer " + window.localStorage.getItem("token") },
                 //data: JSON.stringify({ name: 'test' }),

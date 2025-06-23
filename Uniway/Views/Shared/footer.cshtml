@@ -16,3 +16,13 @@
     </div>
 </footer>
 <!-- end Footer -->
+@* **เพิ่มโค้ดตรงนี้** *@
+@inject Microsoft.Extensions.Configuration.IConfiguration Configuration
+<script>
+        // สร้าง Object เพื่อเก็บค่า config เพื่อไม่ให้ตัวแปรไปปะปนกับ global scope มากเกินไป
+        var AppConfig = AppConfig || {};
+        AppConfig.ServiceBaseUrl = '@Configuration["ApiSettings:ServiceBaseUrl"]';
+
+        // สำหรับ debug:
+        console.log("AppConfig.ServiceBaseUrl:", AppConfig.ServiceBaseUrl);
+</script>

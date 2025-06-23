@@ -4,6 +4,14 @@ namespace Hyper.Controllers
 {
     public class MasterController : Controller
     {
+        private readonly IConfiguration _configuration;
+
+        public MasterController(IConfiguration configuration)
+        {
+            _configuration = configuration;
+            
+        }
+
         public IActionResult Products()
         {
             return View();
@@ -17,7 +25,13 @@ namespace Hyper.Controllers
         public IActionResult Orders()
         {
             return View();
-        }    
+        }
+
+        public IActionResult User()
+        {
+          
+            return View();
+        }
         public IActionResult Customers()
         {
             return View();
