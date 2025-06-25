@@ -1220,6 +1220,27 @@
          function hideJobManageDiv() {
           document.getElementById("jobManageDiv").classList.add("d-none");
         }
+
+        function GenerateOrder() {
+            $.ajax({
+                type: "POST",
+                url: AppConfig.ServiceBaseUrl + "/Transportservice/GetOrdersList",
+                // use token
+                headers: { "Authorization": "Bearer " + window.localStorage.getItem("token") },
+                //data: JSON.stringify({ name: 'test' }),
+                contentType: "application/json; charset=utf-8",
+                dataType: "json",
+                success: function (response) {
+                    console.log("renderOrder" + response.d);
+                    renderOrder(response);
+                },
+                failure: function (response) {
+                    alert(response.d);
+                }
+
+            });
+
+        }
     </script>
 
 </body>
