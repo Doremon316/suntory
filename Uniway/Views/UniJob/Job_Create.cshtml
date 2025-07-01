@@ -81,7 +81,7 @@
                                                                     <input type="search" class="form-control dropdown-toggle" placeholder="เลขที่ออเดอร์" id="top-search">
                                                                     <button class="input-group-text btn btn-primary" type="button">โหลดข้อมูล</button>
 
-                                                                    <a href="javascript:void(0);" class="input-group-text btn btn-primary me-2 mx-1" data-bs-toggle="modal" data-bs-target="#exampleModalFullscreenLg" title="Delete"><i class="mdi mdi-magnify search-icon"></i></a>
+                                                                    <a href="javascript:void(0);" class="input-group-text btn btn-primary me-2 mx-1" data-bs-toggle="modal" data-bs-target="#modalBrowseOrder" title="Delete"><i class="mdi mdi-magnify search-icon"></i></a>
                                                                 </div>
                                                             </form>
                                                         </div>
@@ -90,68 +90,69 @@
                                                         <div class="">
                                                             <div class="row">
                                                                 <div class="col-md-4">
+                                                                    <input type="hidden" id="hddOrderId" />
                                                                     <h6 class="font-14">เลขออเดอร์</h6>
-                                                                    <p class="text-sm lh-150">66980</p>
+                                                                    <p class="text-sm lh-150" id="txtDocNo"></p>
                                                                 </div>
                                                                 <div class="col-md-4">
                                                                     <h6 class="font-14">วันที่ออเดอร์</h6>
-                                                                    <p class="text-sm lh-150">05/03/2025</p>
+                                                                    <p class="text-sm lh-150" id="txtDocDate"></p>
                                                                 </div>
                                                                 <div class="col-md-4">
                                                                     <h6 class="font-14">ประเภท</h6>
-                                                                    <p class="text-sm lh-150">EX</p>
+                                                                    <p class="text-sm lh-150" id="txtOrderType"></p>
                                                                 </div>
                                                             </div>
                                                             <div class="row">
                                                                 <div class="col-md-4">
                                                                     <h6 class="font-14">ลูกค้า</h6>
-                                                                    <p class="text-sm lh-150">Custoner name 001</p>
+                                                                    <p class="text-sm lh-150" id="txtCustomerName"></p>
                                                                 </div>
                                                                 <div class="col-md-4">
                                                                     <h6 class="font-14">จำนวนตู้ทั้งหมด</h6>
-                                                                    <p class="text-sm lh-150">20</p>
+                                                                    <p class="text-sm lh-150" id="txtContainerCount"></p>
                                                                 </div>
                                                                 <div class="col-md-4">
                                                                     <h6 class="font-14">ออกใบสั่งงานแล้ว </h6>
-                                                                    <p class="text-sm lh-150">10/20 ตู้</p>
+                                                                    <p class="text-sm lh-150" id="txtJobCount"></p>
                                                                 </div>
                                                             </div>
                                                             <div class="row">
                                                                 <div class="col-md-4">
                                                                     <h6 class="font-14">สถานที่รับตู้</h6>
-                                                                    <p class="text-sm lh-150">Location A</p>
+                                                                    <p class="text-sm lh-150" id="txtPickupLocation"></p>
                                                                 </div>
                                                                 <div class="col-md-4">
                                                                     <h6 class="font-14">วันที่รับตู้</h6>
-                                                                    <p class="text-sm lh-150">05/03/2025</p>
+                                                                    <p class="text-sm lh-150" id="txtPickupDate"></p>
                                                                 </div>
                                                                 <div class="col-md-4">
                                                                     <h6 class="font-14">ติดต่อ</h6>
-                                                                    <p class="text-sm lh-150">099-969-9999</p>
+                                                                    <p class="text-sm lh-150" id="txtPickupContact"></p>
                                                                 </div>
                                                             </div>
                                                             <div class="row">
                                                                 <div class="col-md-4">
                                                                     <h6 class="font-14">สถานที่รับตู้</h6>
-                                                                    <p class="text-sm lh-150">Location B</p>
+                                                                    <p class="text-sm lh-150" id="txtReturnLocation"></p>
                                                                 </div>
                                                                 <div class="col-md-4">
                                                                     <h6 class="font-14">วันที่รับตู้</h6>
-                                                                    <p class="text-sm lh-150">08/03/2025</p>
+                                                                    <p class="text-sm lh-150" id="txtReturnDate"></p>
                                                                 </div>
                                                                 <div class="col-md-4">
                                                                     <h6 class="font-14">ติดต่อ</h6>
-                                                                    <p class="text-sm lh-150">097-999-9789</p>
+                                                                    <p class="text-sm lh-150" id="txtReturnContact"></p>
                                                                 </div>
                                                             </div>
                                                             <div class="row">
                                                                 <div class="col-md-4">
                                                                     <h6 class="font-14">เบอร์บุ้คกิ้ง 1</h6>
-                                                                    <p class="text-sm lh-150">Bookno01</p>
+                                                                    <p class="text-sm lh-150" id="txtBooking1"></p>
                                                                 </div>
                                                                 <div class="col-md-4">
                                                                     <h6 class="font-14">เบอร์บุ้คกิ้ง 2</h6>
-                                                                    <p class="text-sm lh-150">Bookno02</p>
+                                                                    <p class="text-sm lh-150" id="txtBooking2"></p>
                                                                 </div>
 
                                                             </div>
@@ -181,7 +182,7 @@
                                                 <div class="card-body pt-0" data-simplebar style="max-height: 550px;">
                                                     <div class="d-flex justify-content-between align-items-center mb-2 ">
                                                         <div class="text-xl-end mt-xl-0 d-flex">
-                                                            <button type="button" onclick="showJobManageDiv()" class="btn btn-sm btn-primary me-2">เพิ่มใบสั่งงาน</button>
+                                                            <button type="button" onclick="showJobManageDiv()" id="btnAddJob" class="btn btn-sm btn-primary me-2" style="display:none">เพิ่มใบสั่งงาน</button>
                                                         </div>
                                                     </div>
 
@@ -348,14 +349,13 @@
                                             </div>
                                         </div> <!-- end col -->
                                     </div> <!-- end section 1 -->
-
                                     @* section 2 *@
                                     <div class="row">
 
 
                                         <div class="col-xxl-12">
                                             <div class="card">
-                                               
+
                                                 <div class="card-body d-none" id="jobManageDiv">
                                                     <h4 class="header-title">จัดการใบสั่งงาน</h4>
                                                     <div class="tab-content">
@@ -385,7 +385,7 @@
                                                                             <div class="row  mb-3" ">
 
 
-                                                                            @*   Col 1 detail job *@
+                                                                                @*   Col 1 detail job *@
                                                                                 <div class="col-md-6">
                                                                                     <div class="border border-light p-3 rounded mx-1 ">
 
@@ -418,77 +418,66 @@
                                                                                                     </div>
                                                                                                 </div>
 
-                                                                                                <div class="col-md-6">
-                                                                                                    <h6 class="font-15 mt-2">สถานะตู้</h6>
-                                                                                                    <div class="d-flex">
-                                                                                                        <div class="form-check me-3">
-                                                                                                            <input type="radio" id="customRadio1" name="customRadio" class="form-check-input">
-                                                                                                            <label class="form-check-label" for="customRadio1">ตู้เปล่า</label>
+                                                                                                @*<div class="col-md-6">
+                                                                                                        <h6 class="font-15 mt-2">สถานะตู้</h6>
+                                                                                                        <div class="d-flex">
+                                                                                                            <div class="form-check me-3">
+                                                                                                                <input type="radio" id="customRadio1" name="customRadio" class="form-check-input">
+                                                                                                                <label class="form-check-label" for="customRadio1">ตู้เปล่า</label>
+                                                                                                            </div>
+                                                                                                            <div class="form-check me-3">
+                                                                                                                <input type="radio" id="customRadio2" name="customRadio" class="form-check-input">
+                                                                                                                <label class="form-check-label" for="customRadio2">ตู้หนัก</label>
+                                                                                                            </div>
                                                                                                         </div>
-                                                                                                        <div class="form-check me-3">
-                                                                                                            <input type="radio" id="customRadio2" name="customRadio" class="form-check-input">
-                                                                                                            <label class="form-check-label" for="customRadio2">ตู้หนัก</label>
-                                                                                                        </div>
-                                                                                                    </div>
-                                                                                                </div>
+                                                                                                    </div>*@
                                                                                             </div>
 
+                                                                                            <div class="d-flex align-items-center mt-2">
+                                                                                                <div class="input-group">
+                                                                                                    <h6 class="font-14 me-2 mb-0">พนักงานขับ</h6>
+                                                                                                    <select class="form-select" id="ddlEmployee" aria-label="Example select with button addon"> </select>
+
+                                                                                                </div>
+                                                                                            </div>
                                                                                             <div class="d-flex align-items-center">
                                                                                                 <div class="input-group">
                                                                                                     <h6 class="font-14 me-2 mb-0">รถหัวลาก</h6>
-                                                                                                    <select class="form-select" id="inputGroupSelect04" aria-label="Example select with button addon">
-                                                                                                        <option selected>Choose...</option>
-                                                                                                        <option value="1">One</option>
-                                                                                                        <option value="2">Two</option>
-                                                                                                        <option value="3">Three</option>
-                                                                                                    </select>
-                                                                                                    <button class="input-group-text btn btn-primary mx-1" type="button"><span class="mdi mdi-magnify search-icon"></span></button>
+                                                                                                    <select class="form-select" id="ddlCars" aria-label="Example select with button addon"> </select>
+
                                                                                                 </div>
                                                                                             </div>
-                                                                                            <div class="d-flex align-items-center mt-2">
-                                                                                                <div class="input-group">
-                                                                                                    <h6 class="font-14 me-2 mb-0">หนักงานขับ</h6>
-                                                                                                    <select class="form-select" id="inputGroupSelect04" aria-label="Example select with button addon">
-                                                                                                        <option selected>Choose...</option>
-                                                                                                        <option value="1">One</option>
-                                                                                                        <option value="2">Two</option>
-                                                                                                        <option value="3">Three</option>
-                                                                                                    </select>
-                                                                                                    <button class="input-group-text btn btn-primary mx-1" type="button"><span class="mdi mdi-magnify search-icon"></span></button>
-                                                                                                </div>
-                                                                                            </div>
+
                                                                                             <div class="d-flex align-items-center mt-2">
                                                                                                 <div class="input-group">
                                                                                                     <h6 class="font-14 me-2 mb-0">แคร่หาง</h6>
-                                                                                                    <select class="form-select" id="inputGroupSelect04" aria-label="Example select with button addon">
-                                                                                                        <option selected>Choose...</option>
-                                                                                                        <option value="1">One</option>
-                                                                                                        <option value="2">Two</option>
-                                                                                                        <option value="3">Three</option>
+                                                                                                    <select class="form-select" id="ddlCarTails" aria-label="Example select with button addon">
                                                                                                     </select>
-                                                                                                    <button class="input-group-text btn btn-primary mx-1" type="button"><span class="mdi mdi-magnify search-icon"></span></button>
+
                                                                                                 </div>
                                                                                             </div>
                                                                                             <div class="d-flex align-items-center mt-2">
                                                                                                 <div class="input-group">
                                                                                                     <h6 class="font-14 me-2 mb-0">ตู้ที่ 1</h6>
-                                                                                                    <input type="search" class="form-control dropdown-toggle" placeholder="" disabled="" id="top-search">
-                                                                                                    <input type="search" class="form-control dropdown-toggle" placeholder="" disabled="" id="top-search">
-                                                                                                    <a href="javascript:void(0);" class="input-group-text btn btn-primary me-2 mx-1" data-bs-toggle="modal" data-bs-target="#searchCont" title="Delete"><i class="mdi mdi-magnify search-icon"></i></a>
-                                                                                                    <button class="input-group-text btn btn-danger mx-1" type="button"><span class="mdi mdi-trash-can-outline search-icon"></span></button>
+                                                                                                    <input type="text" class="form-control" placeholder="" disabled="" id="txtConatainer1_1" />
+                                                                                                    <input type="hidden" id="hdConatainerId1_1" />
+
+                                                                                                    <button type="button" class="input-group-text btn btn-primary me-2 mx-1" onclick="modalContainer()"><i class="mdi mdi-magnify search-icon"></i></button>
+                                                                                                    <button type="button" class="input-group-text btn btn-danger mx-1" onclick="clearContainer()"><span class="mdi mdi-trash-can-outline search-icon"></span></button>
 
                                                                                                 </div>
                                                                                             </div>
                                                                                             <div class="d-flex align-items-center mt-2">
                                                                                                 <div class="input-group">
                                                                                                     <h6 class="font-14 me-2 mb-0">ตู้ที่ 2</h6>
-                                                                                                    <input type="search" class="form-control dropdown-toggle" placeholder="" disabled="" id="top-search">
-                                                                                                    <input type="search" class="form-control dropdown-toggle" placeholder="" disabled="" id="top-search">
-                                                                                                    <a href="javascript:void(0);" class="input-group-text btn btn-primary me-2 mx-1" data-bs-toggle="modal" data-bs-target="#searchCont" title="Delete"><i class="mdi mdi-magnify search-icon"></i></a>
-                                                                                                    <button class="input-group-text btn btn-danger mx-1" type="button"><span class="mdi mdi-trash-can-outline search-icon"></span></button>
+                                                                                                    <input type="text" class="form-control" placeholder="" disabled="" id="txtConatainer1_2">
+                                                                                                    <input type="hidden" id="hdConatainerId1_2" />
+                                                                                                    <button type="button" class="input-group-text btn btn-primary me-2 mx-1" onclick="modalContainer()"><i class="mdi mdi-magnify search-icon"></i></button>
+                                                                                                    <button type="button" class="input-group-text btn btn-danger mx-1" onclick="clearContainer()"><span class="mdi mdi-trash-can-outline search-icon"></span></button>
                                                                                                 </div>
                                                                                             </div>
-
+                                                                                            <input type="hidden" id="hdContainer" />
+                                                                                            <input type="hidden" id="hdContainerCount1" value="1" />
 
 
                                                                                         </form>
@@ -496,7 +485,7 @@
                                                                                     </div>
                                                                                 </div>
 
-                                                                            @*  Col 2 ค่าใช้จ่าย *@
+                                                                                @*  Col 2 ค่าใช้จ่าย *@
                                                                                 <div class="col-md-6">
 
                                                                                     <div class="border border-light rounded p-3 mx-1">
@@ -509,7 +498,7 @@
 
                                                                                             <!-- ตาราง -->
                                                                                             <div class="table-responsive">
-                                                                                                <table class="table table-sm table-centered font-14">
+                                                                                                <table class="table table-sm table-centered font-14" id="tableJobExpense" width="450px">
                                                                                                     <thead class="table-light">
                                                                                                         <tr>
                                                                                                             <th>ค่าใช้จ่าย</th>
@@ -517,36 +506,14 @@
                                                                                                         </tr>
                                                                                                     </thead>
                                                                                                     <tbody>
-                                                                                                        <!-- ใช้ class, ไม่ใช้ id ซ้ำ -->
-                                                                                                        <tr>
-                                                                                                            <td>ค่าทางด่วน</td>
-                                                                                                            <td><input type="text" class="form-control form-control-sm" placeholder="0" value="0"></td>
-                                                                                                        </tr>
-                                                                                                        <tr>
-                                                                                                            <td>ค่าเบี้ยเลี้ยง</td>
-                                                                                                            <td><input type="text" class="form-control form-control-sm" placeholder="0" value="0"></td>
-                                                                                                        </tr>
-                                                                                                        <tr>
-                                                                                                            <td>ค่าผ่านท่า</td>
-                                                                                                            <td><input type="text" class="form-control form-control-sm" placeholder="0" value="0"></td>
-                                                                                                        </tr>
-                                                                                                        <tr>
-                                                                                                            <td>ค่าน้ำมัน (สด)</td>
-                                                                                                            <td><input type="text" class="form-control form-control-sm" placeholder="0" value="0"></td>
-                                                                                                        </tr>
-                                                                                                        <tr>
-                                                                                                            <td>อื่นๆ</td>
-                                                                                                            <td><input type="text" class="form-control form-control-sm" placeholder="0" value="0"></td>
-                                                                                                        </tr>
-                                                                                                        <tr>
-                                                                                                            <td>ค่าน้ำมัน (แท็งค์)</td>
-                                                                                                            <td><input type="text" class="form-control form-control-sm" placeholder="0" value="0"></td>
-                                                                                                        </tr>
-                                                                                                        <tr class="table-light">
-                                                                                                            <td><b>ค่าใช้จ่ายรวม</b></td>
-                                                                                                            <td><input type="text" class="form-control form-control-sm" disabled value="0"></td>
-                                                                                                        </tr>
                                                                                                     </tbody>
+                                                                                                    <tfoot>
+                                                                                                        <tr class="table-light">
+                                                                                                            <th><b>ค่าใช้จ่ายรวม</b></th>
+                                                                                                            <th></th>
+
+                                                                                                        </tr>
+                                                                                                    </tfoot>
                                                                                                 </table>
                                                                                             </div>
                                                                                         </div>
@@ -580,7 +547,7 @@
                                                                             <div class="row  mb-3" ">
 
 
-                                                                            @*   Col 1 detail job *@
+                                                                                @*   Col 1 detail job *@
                                                                                 <div class="col-md-6">
                                                                                     <div class="border border-light p-3 rounded mx-1 ">
 
@@ -616,16 +583,16 @@
                                                                                                 <div class="d-flex align-items-center mt-2">
                                                                                                     <div class="input-group">
                                                                                                         <h6 class="font-14 me-2 mb-0">ตู้ที่ 1</h6>
-                                                                                                        <input type="search" class="form-control dropdown-toggle" placeholder="" disabled="" id="top-search">
-                                                                                                        <input type="search" class="form-control dropdown-toggle" placeholder="" id="top-search">
+                                                                                                        <input type="text" class="form-control" placeholder="" disabled="" id="top-search">
+                                                                                                        <input type="text" class="form-control" placeholder="" id="top-search">
                                                                                                         <button class="input-group-text btn btn-primary mx-1" type="button"><span class="mdi mdi-window-close search-icon"></span></button>
                                                                                                     </div>
                                                                                                 </div>
                                                                                                 <div class="d-flex align-items-center mt-2">
                                                                                                     <div class="input-group">
                                                                                                         <h6 class="font-14 me-2 mb-0">ตู้ที่ 2</h6>
-                                                                                                        <input type="search" class="form-control dropdown-toggle" placeholder="" disabled="" id="top-search">
-                                                                                                        <input type="search" class="form-control dropdown-toggle" placeholder="" id="top-search">
+                                                                                                        <input type="search" class="form-control" placeholder="" disabled="" id="top-search">
+                                                                                                        <input type="search" class="form-control" placeholder="" id="top-search">
                                                                                                         <button class="input-group-text btn btn-primary mx-1" type="button"><span class="mdi mdi-window-close search-icon"></span></button>
                                                                                                     </div>
                                                                                                 </div>
@@ -645,7 +612,7 @@
                                                                                     </div>
                                                                                 </div>
 
-                                                                            @*  Col 2 ค่าใช้จ่าย *@
+                                                                                @*  Col 2 ค่าใช้จ่าย *@
                                                                                 <div class="col-md-6">
 
                                                                                     <div class="border border-light rounded p-3 mx-1">
@@ -802,18 +769,18 @@
                                     </div>
 
                                     <!-- Moda Search Order -->
-                                    <div class="modal fade" id="exampleModalFullscreenLg" tabindex="-1" aria-labelledby="exampleModalFullscreenLgLabel" aria-hidden="true">
+                                    <div class="modal fade" id="modalBrowseOrder" tabindex="-1" aria-labelledby="exampleModalFullscreenLgLabel" aria-hidden="true">
                                         <div class="modal-dialog modal-xl">
 
                                             <div class="modal-content">
-                                                                            @* head *@
+                                                @* head *@
                                                 <div class="modal-header">
                                                     <h5 class="modal-title" id="exampleModalFullscreenLgLabel">ค้นหาออเดอร์</h5>
                                                     <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
                                                 </div>
-                                                                            @* body *@
+                                                @* body *@
                                                 <div class="modal-body">
-                                                                                @* search *@
+                                                    @* search *@
                                                     <div class="row">
                                                         <div class="col-lg-6">
 
@@ -856,13 +823,13 @@
                                                         <div class="col-xl-8">
                                                             <div class="row gy-2 gx-2 align-items-center justify-content-xl-start justify-content-between">
                                                                 <div class="col-auto">
-                                                                    <button type="button" class="btn btn-primary mb-2 me-2"><i class="mdi mdi-magnify me-1"></i> ค้นหา</button>
+                                                                    <button type="button" onclick="GenerateOrder()" class="btn btn-primary mb-2 me-2">ค้นหา</button>
                                                                 </div>
                                                             </div>
                                                         </div>
                                                     </div>
-                                                                                @* table *@
-                                                    <table id="basic-datatable" class="table dt-responsive nowrap w-100">
+
+                                                    <table id="tableOrders" class="table dt-responsive nowrap w-100">
                                                         <thead class="table-light">
                                                             <tr>
 
@@ -873,46 +840,10 @@
                                                             </tr>
                                                         </thead>
                                                         <tbody>
-                                                            <tr>
-
-                                                                <td><a href="" class="text-body fw-bold">69881</a> </td>
-                                                                <td>03/02/2025</td>
-                                                                <td>Customer 001</td>
-                                                                <td>
-                                                                    <a href="javascript:void(0);" class="font-18 text-info" data-bs-toggle="tooltip" data-bs-placement="top" title="Pick"><i class="mdi mdi-hand-pointing-left"></i></a>
-                                                                </td>
-                                                            </tr>
-                                                            <tr>
-
-                                                                <td><a href="" class="text-body fw-bold">69882</a> </td>
-                                                                <td>04/02/2025</td>
-                                                                <td>Customer 002</td>
-                                                                <td>
-                                                                    <a href="javascript:void(0);" class="font-18 text-info" data-bs-toggle="tooltip" data-bs-placement="top" title="Pick"><i class="mdi mdi-hand-pointing-left"></i></a>
-                                                                </td>
-                                                            </tr>
-                                                            <tr>
-
-                                                                <td><a href="" class="text-body fw-bold">69883</a> </td>
-                                                                <td>05/02/2025</td>
-                                                                <td>Customer 003</td>
-                                                                <td>
-                                                                    <a href="javascript:void(0);" class="font-18 text-info" data-bs-toggle="tooltip" data-bs-placement="top" title="Pick"><i class="mdi mdi-hand-pointing-left"></i></a>
-                                                                </td>
-                                                            </tr>
-                                                            <tr>
-
-                                                                <td><a href="" class="text-body fw-bold">69884</a> </td>
-                                                                <td>06/02/2025</td>
-                                                                <td>Customer 004</td>
-                                                                <td>
-                                                                    <a href="javascript:void(0);" class="font-18 text-info" data-bs-toggle="tooltip" data-bs-placement="top" title="Pick"><i class="mdi mdi-hand-pointing-left"></i></a>
-                                                                </td>
-                                                            </tr>
                                                         </tbody>
                                                     </table>
                                                 </div>
-                                                                            @* foot *@
+                                                @* foot *@
                                                 <div class="modal-footer">
                                                     <a href="javascript:void(0);" class="btn btn-light" data-bs-dismiss="modal">Close</a>
                                                 </div>
@@ -925,177 +856,22 @@
                                         <div class="modal-dialog modal-lg">
 
                                             <div class="modal-content">
-                                                                            @* head *@
+                                                @* head *@
                                                 <div class="modal-header">
                                                     <h5 class="modal-title" id="exampleModalFullscreenLgLabel">รายการตู้ที่ยังไม่ออกใบสั่งาน</h5>
                                                     <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
                                                 </div>
-                                                                            @* body *@
+                                                @* body *@
                                                 <div class="modal-body">
                                                     <div class="card">
                                                         <div class="card-header d-flex justify-content-between align-items-center">
                                                             <p class="mb-0 text-muted">เลื่อกตู้ด้านล่างเพื่อออกใบสั่งงาน</p>
 
-                                                            <div class="float-end">
-                                                                <i class="mdi mdi-arrow-right-bold widget-icon"></i>
-                                                            </div>
+
                                                         </div>
 
-                                                        <div class="card-body pt-0 mb-2" data-simplebar style="max-height: 450px;">
+                                                        <div class="card-body pt-0 mb-2" data-simplebar style="max-height: 450px;" id="dvContainer">
 
-                                                            <div class="d-flex align-items-center">
-                                                                <div class="flex-shrink-0">
-                                                                    <div class="avatar-sm rounded">
-                                                                        <span class="avatar-title bg-success-lighten text-success border border-success rounded-circle h3 my-0">
-                                                                            <i class="mdi mdi-circle-slice-8"></i>
-                                                                        </span>
-                                                                    </div>
-                                                                </div>
-                                                                <div class="flex-grow-1 ms-2">
-                                                                    <h4 class="mt-0 mb-1 font-16 fw-semibold">40 A</h4>
-                                                                    <p class="mb-0 text-muted">66980-0010</p>
-                                                                </div>
-                                                                <a href="javascript:void(0);" class="btn btn-sm btn-light">
-                                                                    <i class="mdi mdi-plus"></i>
-                                                                </a>
-                                                            </div>
-
-                                                            <hr>
-
-                                                            <div class="d-flex align-items-center">
-                                                                <div class="flex-shrink-0">
-                                                                    <div class="avatar-sm rounded">
-                                                                        <span class="avatar-title bg-success-lighten text-success border border-success rounded-circle h3 my-0">
-                                                                            <i class="mdi mdi-circle-slice-8"></i>
-                                                                        </span>
-                                                                    </div>
-                                                                </div>
-                                                                <div class="flex-grow-1 ms-2">
-                                                                    <h4 class="mt-0 mb-1 font-16 fw-semibold">40 A</h4>
-                                                                    <p class="mb-0 text-muted">66980-0011</p>
-                                                                </div>
-                                                                <a href="javascript:void(0);" class="btn btn-sm btn-light">
-                                                                    <i class="mdi mdi-plus"></i>
-                                                                </a>
-                                                            </div>
-
-                                                            <hr>
-
-                                                            <div class="d-flex align-items-center">
-                                                                <div class="flex-shrink-0">
-                                                                    <div class="avatar-sm rounded">
-                                                                        <span class="avatar-title bg-success-lighten text-success border border-success rounded-circle h3 my-0">
-                                                                            <i class="mdi mdi-circle-slice-8"></i>
-                                                                        </span>
-                                                                    </div>
-                                                                </div>
-                                                                <div class="flex-grow-1 ms-2">
-                                                                    <h4 class="mt-0 mb-1 font-16 fw-semibold">40 A</h4>
-                                                                    <p class="mb-0 text-muted">66980-0012</p>
-                                                                </div>
-                                                                <a href="javascript:void(0);" class="btn btn-sm btn-light">
-                                                                    <i class="mdi mdi-plus"></i>
-                                                                </a>
-                                                            </div>
-
-                                                            <hr>
-
-                                                            <div class="d-flex align-items-center">
-                                                                <div class="flex-shrink-0">
-                                                                    <div class="avatar-sm rounded">
-                                                                        <span class="avatar-title bg-success-lighten text-success border border-success rounded-circle h3 my-0">
-                                                                            <i class="mdi mdi-circle-slice-8"></i>
-                                                                        </span>
-                                                                    </div>
-                                                                </div>
-                                                                <div class="flex-grow-1 ms-2">
-                                                                    <h4 class="mt-0 mb-1 font-16 fw-semibold">40 A</h4>
-                                                                    <p class="mb-0 text-muted">66980-0013</p>
-                                                                </div>
-                                                                <a href="javascript:void(0);" class="btn btn-sm btn-light">
-                                                                    <i class="mdi mdi-plus"></i>
-                                                                </a>
-                                                            </div>
-
-                                                            <hr>
-
-                                                            <div class="d-flex align-items-center">
-                                                                <div class="flex-shrink-0">
-                                                                    <div class="avatar-sm rounded">
-                                                                        <span class="avatar-title bg-warning-lighten text-warning border border-warning rounded-circle h3 my-0">
-                                                                            <i class="mdi mdi-circle-slice-4"></i>
-                                                                        </span>
-                                                                    </div>
-                                                                </div>
-                                                                <div class="flex-grow-1 ms-2">
-                                                                    <h4 class="mt-0 mb-1 font-16 fw-semibold">20 A</h4>
-                                                                    <p class="mb-0 text-muted">66980-0014</p>
-                                                                </div>
-                                                                <a href="javascript:void(0);" class="btn btn-sm btn-light">
-                                                                    <i class="mdi mdi-plus"></i>
-                                                                </a>
-                                                            </div>
-
-                                                            <hr>
-
-
-                                                            <div class="d-flex align-items-center">
-                                                                <div class="flex-shrink-0">
-                                                                    <div class="avatar-sm rounded">
-                                                                        <span class="avatar-title bg-warning-lighten text-warning border border-warning rounded-circle h3 my-0">
-                                                                            <i class="mdi mdi-circle-slice-4"></i>
-                                                                        </span>
-                                                                    </div>
-                                                                </div>
-                                                                <div class="flex-grow-1 ms-2">
-                                                                    <h4 class="mt-0 mb-1 font-16 fw-semibold">20 A</h4>
-                                                                    <p class="mb-0 text-muted">66980-0015</p>
-                                                                </div>
-                                                                <a href="javascript:void(0);" class="btn btn-sm btn-light">
-                                                                    <i class="mdi mdi-plus"></i>
-                                                                </a>
-                                                            </div>
-
-                                                            <hr>
-
-                                                            <div class="d-flex align-items-center">
-                                                                <div class="flex-shrink-0">
-                                                                    <div class="avatar-sm rounded">
-                                                                        <span class="avatar-title bg-warning-lighten text-warning border border-warning rounded-circle h3 my-0">
-                                                                            <i class="mdi mdi-circle-slice-4"></i>
-                                                                        </span>
-                                                                    </div>
-                                                                </div>
-                                                                <div class="flex-grow-1 ms-2">
-                                                                    <h4 class="mt-0 mb-1 font-16 fw-semibold">20 A</h4>
-                                                                    <p class="mb-0 text-muted">66980-0016</p>
-                                                                </div>
-                                                                <a href="javascript:void(0);" class="btn btn-sm btn-light">
-                                                                    <i class="mdi mdi-plus"></i>
-                                                                </a>
-                                                            </div>
-
-                                                            <hr>
-
-
-                                                            <div class="d-flex align-items-center">
-                                                                <div class="flex-shrink-0">
-                                                                    <div class="avatar-sm rounded">
-                                                                        <span class="avatar-title bg-warning-lighten text-warning border border-warning rounded-circle h3 my-0">
-                                                                            <i class="mdi mdi-circle-slice-4"></i>
-                                                                        </span>
-                                                                    </div>
-                                                                </div>
-                                                                <div class="flex-grow-1 ms-2">
-                                                                    <h4 class="mt-0 mb-1 font-16 fw-semibold">20 A</h4>
-                                                                    <p class="mb-0 text-muted">66980-0017</p>
-                                                                </div>
-                                                                <a href="javascript:void(0);" class="btn btn-sm btn-light">
-                                                                    <i class="mdi mdi-plus"></i>
-                                                                </a>
-                                                            </div>
-
-                                                            <hr>
 
                                                             <div class="d-flex align-items-center">
                                                                 <div class="flex-shrink-0">
@@ -1118,7 +894,7 @@
                                                     </div>
 
                                                 </div>
-                                                                            @* foot *@
+                                                @* foot *@
                                                 <div class="modal-footer">
                                                     <a href="javascript:void(0);" class="btn btn-light" data-bs-dismiss="modal">Close</a>
                                                 </div>
@@ -1135,7 +911,7 @@
                 </div> <!-- container -->
 
             </div> <!-- content -->
-                                        @Html.Partial("~/Views/Shared/footer.cshtml")
+            @Html.Partial("~/Views/Shared/footer.cshtml")
 
         </div>
 
@@ -1145,9 +921,9 @@
 
     </div>
     <!-- END wrapper -->
-                                @Html.Partial("~/Views/Shared/right-sidebar.cshtml")
+    @Html.Partial("~/Views/Shared/right-sidebar.cshtml")
 
-                                @Html.Partial("~/Views/Shared/footer-scripts.cshtml")
+    @Html.Partial("~/Views/Shared/footer-scripts.cshtml")
 
     <!-- Bootstrap Datepicker Plugin js -->
     <script src="~/assets/vendor/bootstrap-datepicker/js/bootstrap-datepicker.min.js"></script>
@@ -1214,12 +990,18 @@
     <script src="~/assets/js/app.min.js"></script>
 
     <script>
+
         function showJobManageDiv() {
-          document.getElementById("jobManageDiv").classList.remove("d-none");
+            document.getElementById("jobManageDiv").classList.remove("d-none");
         }
-         function hideJobManageDiv() {
-          document.getElementById("jobManageDiv").classList.add("d-none");
+        function hideJobManageDiv() {
+            document.getElementById("jobManageDiv").classList.add("d-none");
         }
+
+        $(document).ready(function () {
+            GenerateDdl();
+            GenerateJobExpense();
+        });
 
         function GenerateOrder() {
             $.ajax({
@@ -1241,6 +1023,438 @@
             });
 
         }
+
+        function GenerateOrderContainer() {
+            $.ajax({
+                type: "POST",
+                url: AppConfig.ServiceBaseUrl + "/Transportservice/GetOrdersList",
+                // use token
+                headers: { "Authorization": "Bearer " + window.localStorage.getItem("token") },
+                //data: JSON.stringify({ name: 'test' }),
+                contentType: "application/json; charset=utf-8",
+                dataType: "json",
+                success: function (response) {
+                    console.log("renderOrder" + response.d);
+                    renderOrder(response);
+                },
+                failure: function (response) {
+                    alert(response.d);
+                }
+
+            });
+
+        }
+
+        function GenerateDdl() {
+
+            $('#ddlEmployee').select2({
+                tags: true,
+                theme: "bootstrap-5",
+                placeholder: 'พนักงานขับรถ', // Placeholder text for the dropdown
+
+                ajax: {
+                    url: 'https://localhost:7034/Masterservice/GetEmployeeForSelect', // ตัวอย่าง: API ของ GitHub
+                    headers: { "Authorization": "Bearer " + window.localStorage.getItem("token") },
+                    dataType: 'json',
+                    delay: 250, // Debounce user input, preventing too many requests
+                    data: function (params) {
+                        return {
+                            searchTerm: params.term // Send the user's input as 'searchTerm' to the API
+                        };
+                    },
+                    processResults: function (data) {
+                        // Select2 expects results to be in 'data.results'
+
+                        const mappedResults = data.results.map(item => ({
+                            id: item.id,   // Replace 'YourLocationIDProperty' with the actual ID property name from your API
+                            text: item.text // Replace 'YourLocationNameProperty' with the actual text property name from your API
+                        }));
+
+                        return {
+                            results: mappedResults
+                        };
+                    },
+                    cache: true // Cache results for faster subsequent searches
+                },
+                minimumInputLength: 0 // Allows showing results even with no input
+            });
+
+
+            $('#ddlCars').select2({
+                tags: true,
+                theme: "bootstrap-5",
+                placeholder: 'สถานที่คืนตู้', // Placeholder text for the dropdown
+
+                ajax: {
+                    url: 'https://localhost:7034/Masterservice/GetCarForSelect', // ตัวอย่าง: API ของ GitHub
+                    headers: { "Authorization": "Bearer " + window.localStorage.getItem("token") },
+                    dataType: 'json',
+                    delay: 250, // Debounce user input, preventing too many requests
+                    data: function (params) {
+                        return {
+                            searchTerm: params.term // Send the user's input as 'searchTerm' to the API
+                        };
+                    },
+                    processResults: function (data) {
+                        // Select2 expects results to be in 'data.results'
+                        const mappedResults = data.results.map(item => ({
+                            id: item.id,   // Replace 'YourLocationIDProperty' with the actual ID property name from your API
+                            text: item.text // Replace 'YourLocationNameProperty' with the actual text property name from your API
+                        }));
+
+                        return {
+                            results: mappedResults
+                        };
+                    },
+                    cache: true // Cache results for faster subsequent searches
+                },
+                minimumInputLength: 0 // Allows showing results even with no input
+            });
+
+            $('#ddlCarTails').select2({
+                tags: true,
+                theme: "bootstrap-5",
+                placeholder: 'สถานที่คืนตู้', // Placeholder text for the dropdown
+
+                ajax: {
+                    url: 'https://localhost:7034/Masterservice/GetCarForSelect', // ตัวอย่าง: API ของ GitHub
+                    headers: { "Authorization": "Bearer " + window.localStorage.getItem("token") },
+                    dataType: 'json',
+                    delay: 250, // Debounce user input, preventing too many requests
+                    data: function (params) {
+                        return {
+                            searchTerm: params.term // Send the user's input as 'searchTerm' to the API
+                        };
+                    },
+                    processResults: function (data) {
+                        // Select2 expects results to be in 'data.results'
+                        const mappedResults = data.results.map(item => ({
+                            id: item.id,   // Replace 'YourLocationIDProperty' with the actual ID property name from your API
+                            text: item.text // Replace 'YourLocationNameProperty' with the actual text property name from your API
+                        }));
+
+                        return {
+                            results: mappedResults
+                        };
+                    },
+                    cache: true // Cache results for faster subsequent searches
+                },
+                minimumInputLength: 0 // Allows showing results even with no input
+            });
+
+
+
+
+        }
+
+
+        function GenerateJobExpense() {
+
+
+            $.ajax({
+                type: "POST",
+                url: AppConfig.ServiceBaseUrl + "/Transportservice/GetJobStatusExpense",
+                // use token
+                headers: { "Authorization": "Bearer " + window.localStorage.getItem("token") },
+                //data: JSON.stringify({ name: 'test' }),
+                contentType: "application/json; charset=utf-8",
+                dataType: "json",
+                success: function (response) {
+                    console.log("renderUnit" + response.d);
+                    renderJobExpense(response);
+
+                },
+                failure: function (response) {
+                    alert(response.d);
+                }
+
+            });
+
+        }
+
+        function SelectOrder(id) {
+
+            $.ajax({
+                type: 'POST',
+                headers: { "Authorization": "Bearer " + window.localStorage.getItem("token") },
+                url: AppConfig.ServiceBaseUrl + "/Transportservice/GetOrdersById?id=" + id,
+                contentType: "application/json; charset=utf-8",
+                success: function (result) {
+                    $('#modalBrowseOrder').modal('hide');
+                    console.log(result);
+                    $('#hddOrderId').val(result.id);
+                    $('#txtDocNo').text(result.docNo || '');
+                    $('#txtDocDate').text(formatDate(result.docDate) || '');
+                    $('#txtOrderType').text(result.orderType || '');
+                    $('#txtCustomerName').text(result.customer.customers_name || '');
+                    $('#txtContainerCount').text(result.containers.length || '0');
+                    $('#txtJobCount').text('0/0');
+                    $('#txtPickupLocation').text(result.pickupLocation.locationsName || '');
+                    $('#txtPickupDate').text(formatDate(result.pickupDate) || '');
+                    $('#txtPickupContact').text(result.pickupContact || '');
+                    $('#txtReturnLocation').text(result.returnLocation.locationsName || '');
+                    $('#txtReturnDate').text(formatDate(result.returnDate) || '');
+                    $('#txtReturnContact').text(result.returnContact || '');
+                    $('#txtBooking1').text(result.bookingNo1 || '');
+                    $('#txtBooking2').text(result.bookingNo2 || '');
+                    renderContainer(result.orderContainer);
+                    $('#btnAddJob').css("display", "block");
+                },
+                error: function () {
+                    alert('Failed to receive the Data');
+                    console.log('Failed ');
+                }
+            });
+
+        }
+
+        // ฟังก์ชันช่วยในการจัดรูปแบบวันที่
+        function formatDate(dateString) {
+            if (!dateString) return '';
+            const date = new Date(dateString);
+            // ตรวจสอบว่า date เป็นวันที่ที่ถูกต้องหรือไม่
+            if (isNaN(date.getTime())) {
+                return dateString; // ถ้าไม่สามารถแปลงเป็นวันที่ได้ ให้คืนค่าเดิม
+            }
+            const day = String(date.getDate()).padStart(2, '0');
+            const month = String(date.getMonth() + 1).padStart(2, '0'); // Month is 0-indexed
+            const year = date.getFullYear();
+            return `${day}/${month}/${year}`;
+        }
+
+        function renderOrder(dataSource) {
+
+            $.ajaxSetup({
+                cache: false
+            });
+
+            $('#tableOrders').dataTable({
+                "data": dataSource,
+                "columns": [{
+                    "data": "docNo",
+                }, {
+                    "data": "docDate",
+                    // Add a render function for docDate
+                    "render": function (data, type, row) {
+                        if (data) {
+                            var date = new Date(data);
+                            var day = String(date.getDate()).padStart(2, '0');
+                            var month = String(date.getMonth() + 1).padStart(2, '0'); // Months are 0-indexed
+                            var year = date.getFullYear();
+                            return day + '/' + month + '/' + year;
+                        }
+                        return '';
+                    }
+                }, {
+                    "data": "customer.customers_name",
+                }, {
+                    "data": "id",
+                },],
+                "columnDefs": [{
+                    "targets": 3,
+                    data: 'id',
+                    render: function (data, type, row) {
+                        return '<a href="javascript: void(0);" onclick="SelectOrder(' + row.id + ')" class="action-icon"> <i class="mdi mdi-hand-pointing-left"></i></a>';
+                    },
+                    "className": "table-action",
+
+                }],
+                "bDestroy": true,
+                "bSort": true,
+                "paging": true,
+                "filter": true,
+                "info": false,
+                "dom": 'Zlfrtip',
+                "colResize": {
+                    "tableWidthFixed": false
+                },
+                "dom": '<"html5buttons"B>lTfgitp',
+                "buttons": []
+            });
+        }
+
+        function renderContainer(dataSource) {
+            var htmlCard = "";
+            $('#dvContainer').empty();
+            dataSource.forEach(function (item) {
+
+                htmlCard += '<div class="d-flex align-items-center">';
+                htmlCard += '<div class="flex-shrink-0">';
+                htmlCard += '<div class="avatar-sm rounded">';
+
+                if (item.containerType.nameTh.search('40') != -1) {
+                    htmlCard += '<span class="avatar-title bg-success-lighten text-success border border-success rounded-circle h3 my-0">';
+                    htmlCard += '<i class="mdi mdi-circle-slice-8"></i>';
+                    htmlCard += '</span>';
+                }
+                else {
+                    htmlCard += '<span class="avatar-title bg-warning-lighten text-warning border border-warning rounded-circle h3 my-0">';
+                    htmlCard += ' <i class="mdi mdi-circle-slice-4"></i>';
+                    htmlCard += '</span>';
+
+                }
+
+
+                htmlCard += '</div>';
+                htmlCard += '</div>';
+                htmlCard += '<div class="flex-grow-1 ms-2">';
+                htmlCard += '<h4 class="mt-0 mb-1 font-16 fw-semibold">' + item.containerType.nameTh + '</h4>';
+                htmlCard += '<p class="mb-0 text-muted">' + item.preContainerNo + '</p> ';
+                htmlCard += '</div > ';
+                htmlCard += '<button  type="button" class="btn btn-sm btn-light"  onclick="addContainer(this,\'' + item.containerType.nameTh + '\',' + item.containerType.id + ');"> ';
+                htmlCard += '<i class="mdi mdi-plus"></i> ';
+                htmlCard += '</button>';
+                htmlCard += '</div> ';
+                htmlCard += '<hr> ';
+
+            });
+            $('#dvContainer').append(htmlCard);
+        }
+
+        function renderJobExpense(dataSource) {
+            $.ajaxSetup({
+                cache: false
+            });
+
+            const dataTableInstance = $('#tableJobExpense').DataTable({
+                "data": dataSource,
+                "columns": [{
+                    "data": "jobExpenseTypeNameTh",
+                }, {
+                    "data": "amount",
+                }],
+                "columnDefs": [{
+                    "targets": 0,
+                    "width": "120px"
+                }, {
+                    "targets": 1,
+                    data: 'amount',
+                    render: function (data, type, row, meta) {
+                        // เพิ่ม class และ data-row-index ให้ input field
+                        return '<input type="text" class="form-control form-control-sm job-expense-amount" data-row-index="' + meta.row + '" value="' + (data || 0) + '">';
+                    },
+                    "width": "120px"
+                }],
+                "bDestroy": true,
+                "bSort": false,
+                "paging": false,
+                "filter": false,
+                "info": false,
+                "dom": '<"html5buttons"B>lTfgitp',
+                "buttons": [],
+                "footerCallback": function (row, data, start, end, display) {
+                    var api = this.api();
+                    let totalAmount = 0;
+
+                    // วิธีการคำนวณผลรวมใหม่:
+                    // Loop ผ่านทุก input field ที่มี class 'job-expense-amount'
+                    // และดึงค่าจาก DOM โดยตรง
+                    $('#tableJobExpense').find('input.job-expense-amount').each(function () {
+                        const value = parseFloat($(this).val()) || 0;
+                        totalAmount += value;
+                    });
+
+                    // อัปเดต footer ของคอลัมน์ที่ 1 ด้วยผลรวม
+                    $(api.column(1).footer()).html(totalAmount.toFixed(2));
+                    // อัปเดต footer ของคอลัมน์ที่ 0 ด้วยข้อความ "ค่าใช้จ่ายรวม"
+                    $(api.column(0).footer()).html('<b>ค่าใช้จ่ายรวม</b>');
+                },
+                // ใช้ initComplete เพื่อเรียกการคำนวณครั้งแรกหลังจากตารางถูกวาด
+                "initComplete": function (settings, json) {
+                    // เรียกฟังก์ชันคำนวณและแสดงผลรวมทันทีที่ตารางโหลดเสร็จ
+                    // เราจะสร้างฟังก์ชันแยกออกมา เพื่อให้เรียกใช้ได้ทั้งตอนโหลดและตอนพิมพ์
+                    updateTotalExpenseDisplay();
+                }
+            });
+
+            // *** ฟังก์ชันใหม่สำหรับคำนวณและอัปเดตผลรวมใน footer โดยไม่ต้อง redraw ตาราง ***
+            function updateTotalExpenseDisplay() {
+                let totalAmount = 0;
+                // วนลูปผ่าน input fields ทั้งหมด
+                $('#tableJobExpense').find('input.job-expense-amount').each(function () {
+                    const value = parseFloat($(this).val()) || 0;
+                    totalAmount += value;
+                });
+
+                // อัปเดต HTML ของ footer cell โดยตรง
+                // ต้องตรวจสอบให้แน่ใจว่า element ของ footer นั้นมีอยู่จริงก่อนจะอัปเดต
+                const footerCell = $('#tableJobExpense tfoot tr th:eq(1)'); // เลือกช่องที่สองใน footer
+                if (footerCell.length) {
+                    footerCell.html(totalAmount.toFixed(2));
+                }
+                // ถ้าต้องการอัปเดตข้อความ "ค่าใช้จ่ายรวม" ด้วย
+                const footerLabelCell = $('#tableJobExpense tfoot tr th:eq(0)'); // เลือกช่องแรกใน footer
+                if (footerLabelCell.length) {
+                    footerLabelCell.html('<b>ค่าใช้จ่ายรวม</b>');
+                }
+            }
+
+
+            // *** Event Listener สำหรับการเปลี่ยนแปลงใน input field ***
+            // เปลี่ยนการทำงานของ Event Listener ไม่ให้เรียก draw()
+            $('#tableJobExpense').off('input', 'input.job-expense-amount'); // ป้องกันการผูก event ซ้ำ
+            $('#tableJobExpense').on('input', 'input.job-expense-amount', function () {
+                // เมื่อมีการพิมพ์ ให้เรียกฟังก์ชันอัปเดตผลรวมโดยตรง
+                updateTotalExpenseDisplay();
+            });
+        }
+
+
+
+        function modalContainer() {
+            //$("#searchCount").modal
+            $('#searchCont').modal('show');
+
+
+        }
+
+        function clearContainer() {
+            //$("#searchCount").modal
+
+            $("#txtConatainer1_1").val('');
+            $("hdConatainerId1_1").val('');
+            $("#txtConatainer1_2").val('');
+            $("hdConatainerId1_2").val('');
+            $("#hdContainerCount1").val(1);
+            SelectOrder($('#hddOrderId').val());
+        }
+
+
+        function addContainer(btn, con, id) {
+
+            if ($("#hdContainerCount1").val() <= 2) {
+                if (con.indexOf("20") >= 0) {
+
+                    var currentValue = parseInt($("#hdContainerCount1").val());
+                    if (isNaN(currentValue)) {
+                        currentValue = 0; // กำหนดค่าเริ่มต้นเป็น 0 หากไม่สามารถแปลงเป็นตัวเลขได้
+                    }
+
+                    $("#txtConatainer1_" + currentValue).val(con);
+                    $("hdConatainerId1_" + currentValue).val(id);
+
+                    currentValue = currentValue + 1;
+                    $("#hdContainerCount1").val(currentValue);
+                    btn.hidden = true;
+
+
+                }
+                else {
+                    if ($("#hdContainerCount1").val() != 2) {
+                        $("#txtConatainer1_1").val(con);
+                        $("hdConatainerId1_1").val(id);
+                        $("#hdContainerCount1").val(3);
+                        btn.hidden = true;
+
+                    }
+                }
+
+            }
+
+
+        }
+
+
     </script>
 
 </body>

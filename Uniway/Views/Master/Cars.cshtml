@@ -200,7 +200,8 @@
                                         <div class="row g-2">
                                             <div class="mb-3 col-md-6">
                                                 <label for="txtMStatus" class="form-label">พขร.</label>
-                                                <select class="form-select" id="floatingSelect" aria-label="ผู้ขับ">
+                                                <select class="form-select"  id="ddlDriver" name="ddlDriver" aria-label="ผู้ขับ">
+                                                    <option value="">-- เลือกผู้ขับ --</option>
                                                     <option value="1">นาย ก</option>
                                                     <option value="2">นาย ข</option>
                                                     <option value="3">นาย ค</option>
@@ -289,13 +290,17 @@
                     txtCarNo: "required",
                     txtCarRegis: "required",
                     txtBuyDate: "required",
-                    txtTaxDate: "required"
+                    txtTaxDate: "required",
+                    ddlDriver: { // Add this for your dropdown
+                        required: true
+                    }
                 },
                 messages: {
                     txtCarsname: "Please input CardNo",
-                    txtPassword: "Please input CarRegis",
-                    txtFirstname: "Please input BuyDate",
-                    txtLastname: "Please input TaxDate"
+                    txtCarRegis: "Please input CarRegis",
+                    txtBuyDate: "Please input BuyDate",
+                    txtTaxDate: "Please input TaxDate",
+                    ddlDriver: "กรุณาเลือกผู้ขับ"
 
                 }
             });
