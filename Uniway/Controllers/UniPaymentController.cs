@@ -2,57 +2,73 @@
 
 namespace Hyper.Controllers
 {
+       [Route("payment")]
     public class UniPaymentController : Controller
     {
-     
-        [Route("Payment/Payment-Trans-List")]
-        public IActionResult Payment_Trans_List()
-        {
-            return View();
-        }
-        [Route("Payment/Trans-Create")]
-        public IActionResult Payment_Trans_Create()
-        {
-            return View();
-        }
 
-        [Route("Payment/Payment-Comm-List")]
-        public IActionResult Payment_Comm_List()
+        [HttpGet("trans-list")]
+        public IActionResult TransList()
         {
-            return View();
+            return View("Payment_Trans_List");
+        }  
+
+        [HttpGet("trans-create")]
+        public IActionResult CreateTrans()
+        {
+            return  View("Payment_Trans_Create");
         }
 
-        [Route("Payment/Comm-Create")]
-        public IActionResult Payment_Comm_Create()
+        [HttpGet("comm-list")]
+        public IActionResult CommList()
         {
-            return View();
+            return View("Payment_Comm_List");
         }
 
-        [Route("Payment/Payment-Supp-List")]
-        public IActionResult Payment_Supp_List()
+        [HttpGet("comm-create")]
+        public IActionResult CreateComm()
         {
-            return View();
+            return View("Payment_Comm_Create");
         }
 
-        [Route("Payment/Supp-Create")]
-        public IActionResult Payment_Supp_Create()
-        {
-            return View();
+        [HttpGet("supp-list")]
+        public IActionResult SuppList()
+       {
+            return View("Payment_Supp_List");
         }
-
-        [Route("Payment/Payment-tv50-List")]
-        public IActionResult Payment_tv50_List()
+        [HttpGet("supp-create")]
+        public IActionResult CreateSupp()
         {
-            return View();
+            return  View("Payment_Supp_Create");
         }
-
-        [Route("Payment/tv50-Create")]
-        public IActionResult Payment_tv50_Create()
+        // แค่คืน View (ไม่ต้องดึง model ในฝั่ง Server)
+        [HttpGet("supp-edit/{id:int}")]
+        public IActionResult EditSupp(int id)
         {
-            return View();
+            // ส่ง id ลงใน View ผ่าน ViewData หรือฝังใน Tag (ดูข้อถัดไป)
+            ViewData["suppPaymentId"] = id;
+            return View("Payment_Supp_Create");
         }
+        //[HttpGet("supp-edit")]                    // จับ /payment/supp-edit
+        //public IActionResult EditSupp([FromQuery] int id)
+        //{
+        //    if (id <= 0) return BadRequest();
 
+        //    var model = _supplierService.GetById(id);
+        //    if (model == null) return NotFound();
 
+        //    return View("Payment_Supp_Create", model);
+        //}
+        [HttpGet("tv50-list")]
+        public IActionResult Tv50List()
+        {
+            return  View("Payment_tv50_List");
+        }
+        [HttpGet("tv50-create")]
+        public IActionResult CreateTv50()
+          {
+            return View("Payment_tv50_Create");
+        }
+    
 
     }
 }

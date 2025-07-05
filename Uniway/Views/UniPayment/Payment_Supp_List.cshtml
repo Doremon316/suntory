@@ -77,59 +77,56 @@
                                 <div class="card-body">
                                     <div class="row">
                                         <div class="col-lg-6">
-                                            <form>
-                                                <div class="form-floating mb-3">
-                                                    <input class="form-control" id="supplierName"
-                                                           placeholder="ลูกค้า" />
-                                                    <label for="supplierName">ชื่อผู้รับเงิน (ชื่อ-นามสกุล)</label>
-                                                </div>
-                                            </form>
+                                           <div class="form-floating mb-3">
+                                                    <input class="form-control" id="docNo" placeholder="ลูกค้า" />
+                                                    <label for="docNo">เลขที่เอกสาร</label>
+                                            </div>
                                         </div>
                                         <div class="col-lg-6">
-                                            <div class="col-lg-6">
-                                                <div class="form-floating mb-3 position-relative" id="datepicker2">
-                                                    <input type="text" id="docDate" class="form-control" data-provide="datepicker"
-                                                           data-date-container="#datepicker2" data-date-format="d-M-yyyy"
-                                                           data-date-autoclose="true">
-                                                    <label for="floatingInput">วันที่ใบสั่งงาน</label>
-                                                </div>
+                                            <div class="form-floating mb-3">
+                                                <select class="form-select" id="statusId" aria-label="สถานะใบเสร็จ">
+                                                    <option value="0" selected>ทั้งหมด</option>
+                                                    <option value="1">ชำระแล้ว</option>
+                                                    <option value="2">ยกเลิก</option>
+                                                </select>
+                                                <label for="statusId">สถานะเอกสาร</label>
                                             </div>
-
                                         </div>
                                     </div>
                                     <div class="row d-none" id="advSearchDiv">
                                         <div class="row">
                                             <div class="col-lg-6">
-                                                <form>
-                                                    <div class="form-floating mb-3">
-                                                        <input class="form-control" id="docNo" placeholder="ลูกค้า" />
-                                                        <label for="docNo">เลขที่ใบจ่าย</label>
-                                                    </div>
-                                                </form>
+                                                <div class="form-floating mb-3">
+                                                    <input class="form-control" id="supplierName" placeholder="ลูกค้า" />
+                                                    <label for="supplierName">ชื่อผู้รับเงิน</label>
+                                                </div>
                                             </div>
-                                            <div class="col-lg-6">
-                                                <form>
-                                                    <div class="form-floating mb-3">
-                                                        <select class="form-select" id="statusId"
-                                                                aria-label="สถานะใบเสร็จ">
-                                                            <option value="0" selected>ทั้งหมด</option>
-                                                            <option value="1">ชำระแล้ว</option>
-                                                            <option value="2">ยกเลิก</option>
-                                                        </select>
-                                                        <label for="statusId">สถานะใบจ่าย</label>
-                                                    </div>
-                                                </form>
+                                            <div class="col-lg-3">
+                                                <div class="form-floating mb-3 position-relative" id="datepicker2">
+                                                    <input type="text" id="docDateFrom" class="form-control"
+                                                        data-provide="datepicker" data-date-container="#datepicker2"
+                                                        data-date-format="d-M-yyyy" data-date-autoclose="true">
+                                                    <label for="floatingInput">วันที่เริ่มต้น</label>
+                                                </div>
+                                            </div>
+                                            <div class="col-lg-3">
+                                                <div class="form-floating mb-3 position-relative" id="datepicker2">
+                                                    <input type="text" id="docDateTo" class="form-control"
+                                                        data-provide="datepicker" data-date-container="#datepicker2"
+                                                        data-date-format="d-M-yyyy" data-date-autoclose="true">
+                                                    <label for="floatingInput">วันที่สิ้นสุด</label>
+                                                </div>
                                             </div>
                                         </div>
                                     </div>
+                               
 
-                                    <div class="row mb-2">
+                                <div class="row mb-2">
                                         <div class="col-xl-8">
                                             <form class="row gy-2 gx-2 align-items-center justify-content-xl-start justify-content-between">
                                                 <div class="col-auto">
                                                     <button type="button" id="btnSearch"
-                                                            class="btn btn-primary mb-2 me-2"
-                                                            onclick="searchSupplierPayments()">
+                                                            class="btn btn-primary mb-2 me-2">
                                                         <i class="mdi mdi-magnify me-1"></i> ค้นหา
                                                     </button>
                                                 </div>
@@ -157,159 +154,30 @@
                                                 @* <button type="button" class="btn btn-light mb-2">Export</button> *@
                                             </div>
                                         </div><!-- end col-->
-                                    </div>
+                                </div>
 
-                                    <div class="row ">
-                                        <div class="d-flex justify-content-between align-items-center">
-                                            <div>
-                                                <a href="javascript:void(0);" class="btn btn-light mb-2 me-1"
-                                                   data-bs-toggle="modal" data-bs-target="#pdfModal2" title="Print">
-                                                    <i class="uil uil-print"></i>
-                                                </a>
-                                                <a href="javascript:void(0);" class="btn btn-danger mb-2"
-                                                   data-bs-toggle="modal" data-bs-target="#printJobModal"
-                                                   title="Print"><i class="uil uil-trash"></i> </a>
-                                            </div>
-                                            @* <div id="selected-tab-title" style="text-align: center;" class="fw-bold text-primary mb-3 d-md-none px-2"></div> *@
+                                <div class="row ">
+                                    <div class="d-flex justify-content-between align-items-center">
+                                        <div>
+                                            <a href="javascript:void(0);" class="btn btn-light mb-2 me-1"
+                                                data-bs-toggle="modal" data-bs-target="#pdfModal2" title="Print">
+                                                <i class="uil uil-print"></i>
+                                            </a>
+                                            <a href="javascript:void(0);" class="btn btn-danger mb-2"
+                                                data-bs-toggle="modal" id="deleteSelectedBtn"
+                                                title="Delete"><i class="uil uil-trash"></i> </a>
                                         </div>
-
+                                        @* <div id="selected-tab-title" style="text-align: center;" class="fw-bold text-primary mb-3 d-md-none px-2"></div> *@
                                     </div>
-
+                                </div>
                                     <div class="tab-pane show active" id="basic-datatable-preview">
-
-                                        <div class="tab-pane show active" id="basic-datatable-preview">
-                                            <table id="basic-datatable" class="table dt-responsive nowrap w-100">
-                                                <thead class="table-light">
-                                                    <tr>
-                                                        <th style="width: 20px;">
-                                                            <div class="form-check">
-                                                                <input type="checkbox" class="form-check-input" id="selectAll">
-                                                                <label class="form-check-label" for="selectAll">&nbsp;</label>
-                                                            </div>
-                                                        </th>
-                                                        <th>เลขที่ใบจ่าย</th>
-                                                        <th>ชื่อ-นามสกุล</th>
-                                                        <th>วันที่จ่าย</th>
-                                                        <th>ยอดเงินรวม</th>
-                                                        <th>สถานะ</th>
-                                                        <th style="width: 125px;">Action</th>
-                                                    </tr>
-                                                </thead>
-                                                <tbody></tbody>
-                                            </table>
-                                        </div>
-
-                                        <script>
-                                            // เรียกฟังก์ชันนี้จาก searchSupplierPayments()
-                                            function renderTable(data) {
-                                              const tbody = $('#basic-datatable tbody');
-                                              tbody.empty();
-
-                                              if (!data || data.length === 0) {
-                                                tbody.append('<tr><td colspan="7" class="text-center">ไม่พบข้อมูล</td></tr>');
-                                                return;
-                                              }
-
-                                              data.forEach(item => {
-                                                // สร้าง ID สำหรับ checkbox เพื่อให้ unique
-                                                const cbId = 'chk_' + item.id;
-
-                                                // กำหนดสี badge ตาม statusId (ตัวอย่าง)
-                                                let badgeClass = 'badge-secondary';
-                                                if (item.statusId === 1) badgeClass = 'badge-success-lighten';    // ชำระแล้ว
-                                                else if (item.statusId === 2) badgeClass = 'badge-danger-lighten'; // ยกเลิก
-
-                                                const row = `
-                                                  <tr>
-                                                    <td>
-                                                      <div class="form-check">
-                                                        <input type="checkbox"
-                                                               class="form-check-input row-checkbox"
-                                                               id="${cbId}"
-                                                               data-id="${item.id}">
-                                                        <label class="form-check-label" for="${cbId}">&nbsp;</label>
-                                                      </div>
-                                                    </td>
-                                                    <td>
-                                                      <a href="/supplier-payments/edit/${item.id}"
-                                                         class="text-body fw-bold">${item.docNo || '-'}</a>
-                                                    </td>
-                                                    <td>${item.supplierName || '-'}</td>
-                                                    <td>${formatDate(item.paymentDate || item.docDate)}</td>
-                                                    <td>${formatMoney(item.grandTotal)}</td>
-                                                    <td>
-                                                      <h5 class="my-0">
-                                                        <span class="badge ${badgeClass}">
-                                                          ${item.statusName || '-'}
-                                                        </span>
-                                                      </h5>
-                                                    </td>
-                                                    <td>
-                                                      <a href="javascript:void(0);"
-                                                         class="font-18 text-primary me-2"
-                                                         data-bs-toggle="modal"
-                                                         data-bs-target="#pdfModal2"
-                                                         title="Print"><i class="uil uil-print"></i></a>
-
-                                                      <a href="/supplier-payments/edit/${item.id}"
-                                                         class="font-18 text-primary me-2"
-                                                         data-bs-toggle="tooltip"
-                                                         data-bs-placement="top"
-                                                         title="Edit"><i class="uil uil-pen"></i></a>
-
-                                                      <a href="javascript:void(0);"
-                                                         class="font-18 text-danger"
-                                                         data-bs-toggle="tooltip"
-                                                         data-bs-placement="top"
-                                                         title="Delete"
-                                                         onclick="deletePayment(${item.id})">
-                                                         <i class="uil uil-trash"></i>
-                                                      </a>
-                                                    </td>
-                                                  </tr>
-                                                `;
-                                                tbody.append(row);
-                                              });
-
-                                              // ถ้าอยากให้ checkbox header ควบคุมเลือกทั้งหมด
-                                              $('#selectAll').off('change').on('change', function() {
-                                                $('.row-checkbox').prop('checked', this.checked);
-                                              });
-                                            }
-
-                                            function formatDate(dateStr) {
-                                              if (!dateStr) return '-';
-                                              return new Date(dateStr).toLocaleDateString('th-TH');
-                                            }
-
-                                            function formatMoney(num) {
-                                              return parseFloat(num || 0)
-                                                .toLocaleString('en-US', { minimumFractionDigits: 2 });
-                                            }
-
-                                            function deletePayment(id) {
-                                              if (!confirm('คุณต้องการลบรายการนี้หรือไม่?')) return;
-                                              $.ajax({
-                                                url: `/api/supplier-payments/${id}`,
-                                                type: 'DELETE',
-                                                success: function() {
-                                                  searchSupplierPayments(); // เรียก refresh list
-                                                }
-                                              });
-                                            }
-                                        </script>
-
-
-                                        @* 
                                         <table id="basic-datatable" class="table dt-responsive nowrap w-100">
                                             <thead class="table-light">
                                                 <tr>
                                                     <th style="width: 20px;">
                                                         <div class="form-check">
-                                                            <input type="checkbox" class="form-check-input"
-                                                                   id="customCheck1">
-                                                            <label class="form-check-label"
-                                                                   for="customCheck1">&nbsp;</label>
+                                                            <input type="checkbox" class="form-check-input" id="selectAll">
+                                                            <label class="form-check-label" for="selectAll">&nbsp;</label>
                                                         </div>
                                                     </th>
                                                     <th>เลขที่ใบจ่าย</th>
@@ -320,122 +188,10 @@
                                                     <th style="width: 125px;">Action</th>
                                                 </tr>
                                             </thead>
-                                            <tbody>
-                                                <tr>
-                                                    <td>
-                                                        <div class="form-check">
-                                                            <input type="checkbox" class="form-check-input"
-                                                                   id="customCheck2">
-                                                            <label class="form-check-label"
-                                                                   for="customCheck2">&nbsp;</label>
-                                                        </div>
-                                                    </td>
-                                                    <td>
-                                                        <a href="" class="text-body fw-bold">PAY-T-250505-00001</a>
-                                                    </td>
-                                                    <td>นาย name surname001</td>
-                                                    <td>05/05/2025</td>
-                                                    <td>10,000.00</td>
-                                                    <td>
-                                                        <h5 class="my-0">
-                                                            <span class="badge badge-success-lighten">ชำระแล้ว</span>
-                                                        </h5>
-                                                    </td>
-                                                    <td>
-                                                        <a href="javascript:void(0);" class="font-18 text-primary me-2"
-                                                           data-bs-toggle="modal" data-bs-target="#pdfModal2"
-                                                           title="Print"><i class="uil uil-print"></i></a>
-                                                        <a href="@Url.Action("Supp-Create", "Payment")"
-                                                           class="font-18 text-primary me-2" data-bs-toggle="tooltip"
-                                                           data-bs-placement="top" title="Edit">
-                                                            <i class="uil uil-pen"></i>
-                                                        </a>
-                                                        <a href="javascript:void(0);" class="font-18 text-danger"
-                                                           data-bs-toggle="tooltip" data-bs-placement="top"
-                                                           title="Delete"><i class="uil uil-trash"></i></a>
-                                                    </td>
-                                                </tr>
-                                                <tr>
-                                                    <td>
-                                                        <div class="form-check">
-                                                            <input type="checkbox" class="form-check-input"
-                                                                   id="customCheck2">
-                                                            <label class="form-check-label"
-                                                                   for="customCheck2">&nbsp;</label>
-                                                        </div>
-                                                    </td>
-                                                    <td>
-                                                        <a href="" class="text-body fw-bold">PAY-T-250505-00002</a>
-                                                    </td>
-                                                    <td>นาย name surname001</td>
-                                                    <td>05/05/2025</td>
-                                                    <td>10,000.00</td>
-                                                    <td>
-                                                        <h5 class="my-0">
-                                                            <span class="badge badge-success-lighten">ชำระแล้ว</span>
-                                                        </h5>
-                                                    </td>
-                                                    <td>
-                                                        <a href="javascript:void(0);" class="font-18 text-primary me-2"
-                                                           data-bs-toggle="modal" data-bs-target="#pdfModal2"
-                                                           title="Print"><i class="uil uil-print"></i></a>
-                                                        <a href="@Url.Action("Supp-Create", "Payment")"
-                                                           class="font-18 text-primary me-2" data-bs-toggle="tooltip"
-                                                           data-bs-placement="top" title="Edit">
-                                                            <i class="uil uil-pen"></i>
-                                                        </a>
-                                                        <a href="javascript:void(0);" class="font-18 text-danger"
-                                                           data-bs-toggle="tooltip" data-bs-placement="top"
-                                                           title="Delete"><i class="uil uil-trash"></i></a>
-                                                    </td>
-                                                </tr>
-                                                <tr>
-                                                    <td>
-                                                        <div class="form-check">
-                                                            <input type="checkbox" class="form-check-input"
-                                                                   id="customCheck2">
-                                                            <label class="form-check-label"
-                                                                   for="customCheck2">&nbsp;</label>
-                                                        </div>
-                                                    </td>
-                                                    <td>
-                                                        <a href="" class="text-body fw-bold">PAY-T-250505-00003</a>
-                                                    </td>
-                                                    <td>นาย name surname001</td>
-                                                    <td>05/05/2025</td>
-                                                    <td>10,000.00</td>
-                                                    <td>
-                                                        <h5 class="my-0">
-                                                            <span class="badge badge-success-lighten">ชำระแล้ว</span>
-                                                        </h5>
-                                                    </td>
-                                                    <td>
-                                                        <a href="javascript:void(0);" class="font-18 text-primary me-2"
-                                                           data-bs-toggle="modal" data-bs-target="#pdfModal2"
-                                                           title="Print"><i class="uil uil-print"></i></a>
-                                                        <a href="@Url.Action("Supp-Create", "Payment")"
-                                                           class="font-18 text-primary me-2" data-bs-toggle="tooltip"
-                                                           data-bs-placement="top" title="Edit">
-                                                            <i class="uil uil-pen"></i>
-                                                        </a>
-                                                        <a href="javascript:void(0);" class="font-18 text-danger"
-                                                           data-bs-toggle="tooltip" data-bs-placement="top"
-                                                           title="Delete"><i class="uil uil-trash"></i></a>
-                                                    </td>
-                                                </tr>
-
-
-
-
-
-                                            </tbody>
+                                            <tbody></tbody>
                                         </table>
- *@
-
-
                                     </div>
-
-
+                                </div>
                                     <!-- Danger Header Modal -->
                                     <div id="danger-header-modal" class="modal fade" tabindex="-1" role="dialog"
                                          aria-labelledby="danger-header-modalLabel" aria-hidden="true">
@@ -625,35 +381,41 @@
             document.getElementById("advSearchDiv").classList.toggle("d-none");
         }
 
+        
+
+        let supplierTable;
+        $(function(){
+            // ผูกปุ่มค้นหาให้โหลดข้อมูลและวาดตาราง
+            $('#btnSearch').on('click', function(){
+                searchSupplierPayments();
+            });
+        });
 
         function searchSupplierPayments() {
 
             let tmpStatusId = document.getElementById('statusId').value;
             tmpStatusId = (tmpStatusId && tmpStatusId !== '0') ? tmpStatusId : null;
 
-             let tmpDocDateFrom = document.getElementById('docDate').value;
-            tmpDocDateFrom = (tmpDocDateFrom && tmpDocDateFrom !== '') ? tmpDocDateFrom : null;
-
-            let tmpDocDateTo = document.getElementById('docDate').value;
-            tmpDocDateTo = (tmpDocDateTo && tmpDocDateTo !== '') ? tmpDocDateTo : null;
+            let tmpDocDateFrom = $('#docDateFrom').val() || null;
+            let tmpDocDateTo   = $('#docDateTo').val()   || null;
 
             const filterData = {
-                 supplierName: document.getElementById('supplierName').value,
-                 docNo: document.getElementById('docNo').value,
-                 docDateFrom: tmpDocDateFrom,
-                 docDateTo: tmpDocDateTo,
-                 statusId: tmpStatusId
+                supplierName: document.getElementById('supplierName').value,
+                docNo: document.getElementById('docNo').value,
+                docDateFrom: tmpDocDateFrom ? toIsoDate(tmpDocDateFrom) : null,
+                docDateTo: tmpDocDateTo ? toIsoDate(tmpDocDateTo) : null,
+                statusId: tmpStatusId
             };
             console.log('🔍', filterData);
 
             $.ajax({
                 type: 'POST',
-                 url: AppConfig.ServiceBaseUrl + '/api/supplier-payments/filter',
+                url: AppConfig.ServiceBaseUrl + '/api/supplier-payments/filter',
                 contentType: "application/json; charset=utf-8",
                 data: JSON.stringify(filterData),
                 success: function (res) {
                     console.log('result', res);
-                    renderTable(res);
+                    renderPaymentsTable(res.data);
                 },
                 error: function (xhr) {
                     console.error('error');
@@ -661,83 +423,112 @@
                 }
             });
         }
-
-              function renderTable(data) {
-          const tbody = $('#basic-datatable tbody');
-          tbody.empty();
-
-          if (!data || data.length === 0) {
-            tbody.append('<tr><td colspan="7" class="text-center">ไม่พบข้อมูล</td></tr>');
-            return;
-          }
-
-          data.forEach(item => {
-            // สร้าง ID สำหรับ checkbox เพื่อให้ unique
-            const cbId = 'chk_' + item.id;
-
-            // กำหนดสี badge ตาม statusId (ตัวอย่าง)
-            let badgeClass = 'badge-secondary';
-            if (item.statusId === 1) badgeClass = 'badge-success-lighten';    // ชำระแล้ว
-            else if (item.statusId === 2) badgeClass = 'badge-danger-lighten'; // ยกเลิก
-
-            const row = `
-              <tr>
-                <td>
-                  <div class="form-check">
-                    <input type="checkbox"
-                           class="form-check-input row-checkbox"
-                           id="${cbId}"
-                           data-id="${item.id}">
-                    <label class="form-check-label" for="${cbId}">&nbsp;</label>
-                  </div>
-                </td>
-                <td>
-                  <a href="/supplier-payments/edit/${item.id}"
-                     class="text-body fw-bold">${item.docNo || '-'}</a>
-                </td>
-                <td>${item.supplierName || '-'}</td>
-                <td>${formatDate(item.paymentDate || item.docDate)}</td>
-                <td>${formatMoney(item.grandTotal)}</td>
-                <td>
-                  <h5 class="my-0">
-                    <span class="badge ${badgeClass}">
-                      ${item.statusName || '-'}
-                    </span>
-                  </h5>
-                </td>
-                <td>
-                  <a href="javascript:void(0);"
-                     class="font-18 text-primary me-2"
-                     data-bs-toggle="modal"
-                     data-bs-target="#pdfModal2"
-                     title="Print"><i class="uil uil-print"></i></a>
-
-                  <a href="/supplier-payments/edit/${item.id}"
-                     class="font-18 text-primary me-2"
-                     data-bs-toggle="tooltip"
-                     data-bs-placement="top"
-                     title="Edit"><i class="uil uil-pen"></i></a>
-
-                  <a href="javascript:void(0);"
-                     class="font-18 text-danger"
-                     data-bs-toggle="tooltip"
-                     data-bs-placement="top"
-                     title="Delete"
-                     onclick="deletePayment(${item.id})">
-                     <i class="uil uil-trash"></i>
-                  </a>
-                </td>
-              </tr>
-            `;
-            tbody.append(row);
-          });
-
-          // ถ้าอยากให้ checkbox header ควบคุมเลือกทั้งหมด
-          $('#selectAll').off('change').on('change', function() {
-            $('.row-checkbox').prop('checked', this.checked);
-          });
+        function toIsoDate(dmy) {
+            // สมมติ dmy = "25-06-2025"
+            const [d, m, y] = dmy.split('-');
+            return new Date(`${y}-${m}-${d}`).toISOString();
         }
 
+        function renderPaymentsTable(data) {
+            // 1) ถ้าไม่มีข้อมูลให้เคลียร์ตาราง (ถ้ามี) หรือแจ้งผู้ใช้
+            if (!data || data.length === 0) {
+                if (supplierTable) {
+                supplierTable.clear().draw();
+                }
+                //alert('ไม่พบข้อมูลที่ค้นหา');
+                return;
+            }
+            // 2) สร้าง DataTable ครั้งแรก
+          
+            console.log('กำลังสร้าง DataTable ใหม่');
+            supplierTable = $('#basic-datatable').DataTable({
+            destroy: true,    
+            data: data,
+            columns: [
+                // col 0: checkbox
+                {
+                    data: null,
+                    orderable: false,
+                    defaultContent: '',
+                    render: function(_data, _type, row) {
+                        return `
+                        <div class="form-check">
+                            <input type="checkbox"
+                                class="form-check-input row-select"
+                                data-id="${row.id}">
+                        </div>`;
+                    }
+                },
+                // col 1: เลขที่ใบจ่าย
+                { data: 'docNo' },
+                // col 2: ชื่อผู้รับเงิน
+                { data: 'supplierName' },
+                // col 3: วันที่จ่าย
+                {
+                    data: 'docDate',
+                    render: function(d) {
+                        return d
+                        ? new Date(d).toLocaleDateString('th-TH')
+                        : '-';
+                    }
+                },
+                // col 4: ยอดเงินรวม
+                {
+                    data: 'grandTotal',
+                    className: 'text-end',
+                    render: function(n) {
+                        return parseFloat(n)
+                        .toLocaleString('en-US', { minimumFractionDigits: 2 });
+                    }
+                },
+                // col 5: สถานะ (null → '-')
+                {
+                    data: 'statusName',
+                    render: function(statusName, type, row) {
+                        // กำหนดคลาสตาม statusId
+                        let badgeClass;
+                        switch (row.statusId) {
+                        case 1: // ชำระแล้ว
+                            badgeClass = 'badge badge-success-lighten';
+                            break;
+                        case 2: // ยกเลิก
+                            badgeClass = 'badge badge-danger-lighten';
+                            break;
+                        default:// รอดำเนินการ หรืออื่นๆ
+                            badgeClass = 'badge badge-info-lighten';
+                        }
+                        // ถ้า statusName เป็น null ให้ใช้ ข้อความ ‘-’
+                        const text = statusName || '-';
+                        return `<span class="${badgeClass}">${text}</span>`;
+                    }
+                },
+                // col 6: Action
+                {
+                    data: null,
+                    orderable: false,
+                    defaultContent: '',
+                    render: function(_data, _type, row) {
+                        return `
+                        <a href="javascript:void(0);" class="font-18 text-primary me-2" data-bs-toggle="modal"  data-bs-target="#pdfModal"  data-id="${row.id}"  title="Print"> 
+                            <i class="uil uil-print"></i>
+                        </a>
+                        <a href="/payment/supp-edit/${row.id}" class="font-18 text-primary me-2" data-bs-toggle="tooltip" data-bs-placement="top"  title="Edit">
+                            <i class="uil uil-pen"></i>
+                        </a>
+                        <a href="javascript:void(0);" class="font-18 text-danger delete-btn" onclick="deletePayment(${row.id});" data-id="${row.id}" data-bs-toggle="tooltip" data-bs-placement="top" title="Delete">
+                            <i class="uil uil-trash"></i>
+                        </a>`;
+                    }
+                }
+            ],
+            pageLength: 10,
+            lengthMenu: [ [10,25,50], [10,25,50] ],
+            responsive: true,
+            dom: 'lfrtip'  // show length, filter, table, info, pagination
+            });
+            
+           
+        }
         function formatDate(dateStr) {
           if (!dateStr) return '-';
           return new Date(dateStr).toLocaleDateString('th-TH');
@@ -748,15 +539,56 @@
             .toLocaleString('en-US', { minimumFractionDigits: 2 });
         }
 
+       
+
+        // Delete selected payments
+
         function deletePayment(id) {
-          if (!confirm('คุณต้องการลบรายการนี้หรือไม่?')) return;
-          $.ajax({
-            url: `/api/supplier-payments/${id}`,
-            type: 'DELETE',
-            success: function() {
-              searchSupplierPayments(); // เรียก refresh list
+            if (!confirm('คุณต้องการลบรายการนี้หรือไม่?')) return;
+            $.ajax({
+                url: AppConfig.ServiceBaseUrl + `/api/supplier-payments/${id}`,
+                type: 'DELETE',
+                success: function() {
+                searchSupplierPayments(); // เรียก refresh list
+                }
+            });
+        }
+
+        $('#deleteSelectedBtn').on('click', function(e) {
+            e.preventDefault();
+            deleteMultiPayment();
+        });
+
+        function deleteMultiPayment() {
+           
+            const ids = [];
+            $('#basic-datatable tbody')
+                .find('input.row-select:checked')
+                .each(function() {
+                ids.push($(this).data('id'));
+                });
+
+            if (ids.length === 0) {
+                return alert('กรุณาเลือกอย่างน้อยหนึ่งรายการเพื่อลบ');
             }
-          });
+
+            // 3. ยืนยันการลบ
+            if (!confirm(`คุณแน่ใจว่าต้องการลบ ${ids.length} รายการนี้หรือไม่?`)) {
+                return;
+            }
+
+            // 4. ส่งคำขอลบ (ตัวอย่างลบทีละรายการ)
+            //    หรือจะ batch delete ก็ทำได้ ถ้า API รองรับ
+            const promises = ids.map(id =>
+                $.ajax({
+                url: AppConfig.ServiceBaseUrl + `/api/supplier-payments/${id}`,
+                type: 'DELETE'
+                })
+            );
+
+            Promise.all(promises) .then(() => {
+                searchSupplierPayments(); // เรียก refresh list
+            });
         }
 
 
