@@ -1,8 +1,19 @@
 ﻿@{
-    ViewBag.Title = "Create Supplier Payment";
     ViewBag.subTitle = "Payment";
     Layout = null;
     var today = DateTime.Now.ToString("d-M-yyyy");
+    var suppPaymentId = ViewData["suppPaymentId"] ?? -1;
+    var mode = "Create";
+    if (suppPaymentId != null && suppPaymentId.ToString() != "-1")
+    {
+        ViewBag.Title = "Edit Supplier Payment";
+        mode = "Edit";
+    }
+    else
+    {
+        ViewBag.Title = "Create Supplier Payment";
+        mode = "Create";
+    }
 }
 
 @Html.Partial("~/Views/Shared/html.cshtml")
@@ -131,7 +142,7 @@
                                                             <div class="col-md-6">
                                                                 <div class="d-flex align-items-center">
                                                                     <label class="form-label fw-semibold me-2 mb-0">สถานะ:</label>
-                                                                    <span class="badge badge-info-lighten">ร่าง</span>
+                                                                    <span id="statusName" class="badge badge-info-lighten"></span>
                                                                 </div>
                                                             </div>
                                                         </div>
@@ -326,7 +337,7 @@
                                                 </div>
                                                 <div class="modal-footer">
                                                     <button type="button" class="btn btn-light" data-bs-dismiss="modal">ปิด</button>
-                                                    <button type="submit" id="btnSavePage" form="frmPayment" class="btn btn-primary" data-bs-toggle="modal">ยืนยัน</button>
+                                                    <button type="button" id="btnSavePage" form="frmPayment" class="btn btn-primary" data-bs-toggle="modal">ยืนยัน</button>
                                                 </div>
                                             </div><!-- /.modal-content -->
                                         </div><!-- /.modal-dialog -->
@@ -511,6 +522,8 @@
     <script>
 
         var validator; // จะเก็บ instance ของ validator ไว้ใช้ภายนอก
+        const suppPaymentId = @suppPaymentId;
+        const mode = '@mode'; // 'Create' หรือ 'Edit'
 
         function showInvoiceManageDiv() {
           document.getElementById("invoiceManageDiv").classList.remove("d-none");
@@ -522,8 +535,94 @@
         $(function(){
             // Code ชุเที่ทำงานหลัง Gen หน้าจอเสร็จ
             $(document).ready(function () {
-                GenerateDdl();
+                console.log("Document ready");
+
+                GenerateDdl().then(() => {
+                    if (suppPaymentId && suppPaymentId > 0) 
+                    {
+                        loadSupplierPaymentData(suppPaymentId);
+                    }else{
+                        setDocStatus('ร่าง', -1); // กำหนดสถานะเริ่มต้นเป็น "ร่าง"
+                    }
+                });
             });
+
+            
+
+            function GenerateDdl() {
+
+                console.log("GenerateDdl");
+
+                return new Promise(resolve => {
+                    // เริ่มต้น Select2 สำหรับ Supplier
+                    $('#ddlSupplier').select2({
+                    tags: true,
+                    theme: "bootstrap-5",
+                    placeholder: '', // Placeholder text for the dropdown
+
+                    ajax: {
+                        url: AppConfig.ServiceBaseUrl + '/api/suppliers/dropdown', // ตัวอย่าง: API ของ GitHub
+                        headers: { "Authorization": "Bearer " + window.localStorage.getItem("token") },
+                        dataType: 'json',
+                        delay: 250, // Debounce user input, preventing too many requests
+                        data: function (params) {
+                            return {
+                                searchTerm: params.term // Send the user's input as 'searchTerm' to the API
+                            };
+                        },
+                        processResults: function (data) {
+                            // Select2 expects results to be in 'data.results'
+                            const mappedResults = data.map(item => ({
+                                id: item.id,   // Replace 'YourLocationIDProperty' with the actual ID property name from your API
+                                text: item.supplierName // Replace 'YourLocationNameProperty' with the actual text property name from your API
+                            }));
+
+                            return {
+                                results: mappedResults
+                            };
+                        },
+                        cache: true // Cache results for faster subsequent searches
+                        },
+                        minimumInputLength: 0 // Allows showing results even with no input
+                    });
+                    $('#ddlSupplier').val('-1').trigger('change');
+                    $('#ddlBank').select2({
+                  tags: true,
+                  theme: "bootstrap-5",
+                  placeholder: '', // Placeholder text for the dropdown
+
+                  ajax: {
+                      url: AppConfig.ServiceBaseUrl + '/api/bank/dropdown', // ตัวอย่าง: API ของ GitHub
+                      headers: { "Authorization": "Bearer " + window.localStorage.getItem("token") },
+                      dataType: 'json',
+                      delay: 250, // Debounce user input, preventing too many requests
+                      data: function (params) {
+                          return {
+                              searchTerm: params.term // Send the user's input as 'searchTerm' to the API
+                          };
+                      },
+                      processResults: function (data) {
+                          // Select2 expects results to be in 'data.results'
+                        console.log("bank dropdown data :" + data)
+                        const mappedResults = data.map(item => ({
+                            id: item.id,   // Replace 'YourLocationIDProperty' with the actual ID property name from your API
+                            text: item.nameTh // Replace 'YourLocationNameProperty' with the actual text property name from your API
+                        }));
+
+                        return {
+                              results: mappedResults
+                        };
+                      },
+                      cache: true // Cache results for faster subsequent searches
+                    },
+                    minimumInputLength: 0 // Allows showing results even with no input
+                    });
+                    $('#ddlBank').val('-1').trigger('change');  // เริ่มต้นที่ -1
+
+                    // ถ้ามี preload อะไรเพิ่มเติม รอให้เสร็จตรงนี้
+                    resolve();
+                });
+            }
             function saveData() {
                 // 1. สร้างอ็อบเจ็กต์ payload ตาม DTO ที่ API ต้องการ
                 let supplierId = parseInt($('#ddlSupplier').val()) || 0;
@@ -535,15 +634,16 @@
                     supplierId:       supplierId,
                     docNo:            $('#docNo').val()               || '',
                     docDate:          $('#docDate').val()             ? new Date($('#docDate').val()).toISOString() : null,
-                    statusId:         parseInt($('#ddlStatus').val())   || 0,
+                    statusId:         '1', //default status
                     supplierName:     supplierName,
-                    supplierAddress:  $('#supplierAddress').val()     || '',
-                    supplierTaxId:    $('#supplierTaxId').val()       || '',
-                    supplierBranch:   $('#supplierBranch').val()      || '',
+                    supplierAddress:  '',// ถ้าไม่ใช้ฝั่ง client ก็เว้นว่าง
+                    supplierTaxId:    '',// ถ้าไม่ใช้ฝั่ง client ก็เว้นว่าง
+                    supplierBranch:   '',// ถ้าไม่ใช้ฝั่ง client ก็เว้นว่าง
                     description:      $('#description').val()         || '',
                     bankId:           bankId,
                     bankName:         bankName,
                     bankAccountNo:    $('#bankAccountNo').val()         || '',
+                    bankBranch:       $('#bankBranch').val()         || '',
                     chequeNo:         $('#chqNo').val()             || '',
                     paymentDate:      $('#payDate').val()         ? new Date($('#payDate').val()).toISOString() : null,
                     paymentMethodId:  parseInt($('input[name=radioPayType]:checked').val()) || 0,
@@ -577,7 +677,7 @@
 
                 // 3. ส่ง AJAX
                 $.ajax({
-                    url: 'https://localhost:7034/api/suppliers',
+                    url: AppConfig.ServiceBaseUrl + '/api/supplier-payments',
                     type: 'POST',
                     headers: {
                     'Authorization': 'Bearer ' + window.localStorage.getItem('token')
@@ -587,83 +687,87 @@
                     success: function(res) {
                     alert('บันทึกสำเร็จ!');
                         // ถ้าต้องการ redirect หรือ reset form ก็ตามสะดวก
+                        clearPage();
                     },
                     error: function(xhr) {
                     console.error('Error saving:', xhr.responseText);
                     alert('เกิดข้อผิดพลาด: ' + xhr.status);
                     }
                 });
-            } 
-
-            function GenerateDdl() {
-
-                console.log("GenerateDdl");
-
-                $('#ddlSupplier').select2({
-                    tags: true,
-                    theme: "bootstrap-5",
-                    placeholder: '', // Placeholder text for the dropdown
-
-                    ajax: {
-                        url: 'https://localhost:7034/api/suppliers/dropdown', // ตัวอย่าง: API ของ GitHub
-                        headers: { "Authorization": "Bearer " + window.localStorage.getItem("token") },
-                        dataType: 'json',
-                        delay: 250, // Debounce user input, preventing too many requests
-                        data: function (params) {
-                            return {
-                                searchTerm: params.term // Send the user's input as 'searchTerm' to the API
-                            };
-                        },
-                        processResults: function (data) {
-                            // Select2 expects results to be in 'data.results'
-                            const mappedResults = data.map(item => ({
-                                id: item.id,   // Replace 'YourLocationIDProperty' with the actual ID property name from your API
-                                text: item.supplierName // Replace 'YourLocationNameProperty' with the actual text property name from your API
-                            }));
-
-                            return {
-                                results: mappedResults
-                            };
-                        },
-                        cache: true // Cache results for faster subsequent searches
-                    },
-                    minimumInputLength: 0 // Allows showing results even with no input
-                });
-                $('#ddlSupplier').val('-1').trigger('change');
-
-                $('#ddlBank').select2({
-                  tags: true,
-                  theme: "bootstrap-5",
-                  placeholder: '', // Placeholder text for the dropdown
-
-                  ajax: {
-                      url: 'https://localhost:7034/api/bank/dropdown', // ตัวอย่าง: API ของ GitHub
-                      headers: { "Authorization": "Bearer " + window.localStorage.getItem("token") },
-                      dataType: 'json',
-                      delay: 250, // Debounce user input, preventing too many requests
-                      data: function (params) {
-                          return {
-                              searchTerm: params.term // Send the user's input as 'searchTerm' to the API
-                          };
-                      },
-                      processResults: function (data) {
-                          // Select2 expects results to be in 'data.results'
-                        console.log("bank dropdown data :" + data)
-                        const mappedResults = data.map(item => ({
-                            id: item.id,   // Replace 'YourLocationIDProperty' with the actual ID property name from your API
-                            text: item.nameTh // Replace 'YourLocationNameProperty' with the actual text property name from your API
-                        }));
-
-                        return {
-                              results: mappedResults
-                        };
-                      },
-                      cache: true // Cache results for faster subsequent searches
-                  },
-                  minimumInputLength: 0 // Allows showing results even with no input
-                });
-                $('#ddlBank').val('-1').trigger('change');  // เริ่มต้นที่ -1
             }
+            function updateData() {
+                // 1. สร้างอ็อบเจ็กต์ payload ตาม DTO ที่ API ต้องการ
+                let supplierId = parseInt($('#ddlSupplier').val()) || 0;
+                let supplierName = $('#ddlSupplier').select2('data')[0]?.text || '';
+                let bankName = $('#ddlBank').select2('data')[0]?.text || '';
+                let bankId = parseInt($('#ddlBank').val()) || 0;
+
+                const payload = {
+                    Id : suppPaymentId, // ใช้ ID เดิมเพื่ออัพเดต
+                    supplierId:       supplierId,
+                    docNo:            $('#docNo').val()               || '',
+                    docDate:          $('#docDate').val()             ? new Date($('#docDate').val()).toISOString() : null,
+                    statusId:         '1', //default status
+                    supplierName:     supplierName,
+                    supplierAddress:  '',// ถ้าไม่ใช้ฝั่ง client ก็เว้นว่าง
+                    supplierTaxId:    '',// ถ้าไม่ใช้ฝั่ง client ก็เว้นว่าง
+                    supplierBranch:   '',// ถ้าไม่ใช้ฝั่ง client ก็เว้นว่าง
+                    description:      $('#description').val()         || '',
+                    bankId:           bankId,
+                    bankName:         bankName,
+                    bankAccountNo:    $('#bankAccountNo').val()         || '',
+                    bankBranch:       $('#bankBranch').val()         || '',
+                    chequeNo:         $('#chqNo').val()             || '',
+                    paymentDate:      $('#payDate').val()         ? new Date($('#payDate').val()).toISOString() : null,
+                    paymentMethodId:  parseInt($('input[name=radioPayType]:checked').val()) || 0,
+                    totalAmount:      parseFloat($('#totalAmount').val().replace(/,/g,'')) || 0,
+                    totalVat:         parseFloat($('#vatAmount').val().replace(/,/g,''))     || 0,
+                    grandTotal:       parseFloat($('#grandTotal').val().replace(/,/g,''))   || 0,
+                    isVatable:        $('#vatCheck').is(':checked'),
+                    items:            [],   // จะเติม array ของ items ด้านล่าง
+                    statusName:       ''    // ถ้าไม่ใช้ฝั่ง client ก็เว้นว่าง
+                };
+
+                // 2. เติมรายการ items จากตาราง
+                $('#tableItemList tbody tr').not('.table-light') // ข้ามแถว VAT/Total
+                    .each(function(){
+
+                    const itemName  = $(this).find('.rowItemList').val()   || '';
+                    let rawAmt = $(this).find('.rowAmountInput').val() || '';
+                    const amount    = parseFloat(rawAmt.replace(/,/g,'')) || 0;
+                    const desc      = $(this).find('.rowItemDesc').val()   || '';
+
+                
+                    payload.items.push({
+                    supplierPaymentId: payload.supplierId,
+                    itemName:          itemName,
+                    totalAmount:       amount,
+                    description:       desc
+                    });
+                });
+
+                console.log('Payload to UPDATE:', payload);   
+
+                // 3. ส่ง AJAX
+                $.ajax({
+                    url: AppConfig.ServiceBaseUrl + '/api/supplier-payments/update',
+                    type: 'POST',
+                    headers: {
+                    'Authorization': 'Bearer ' + window.localStorage.getItem('token')
+                    },
+                    contentType: 'application/json',
+                    data: JSON.stringify(payload),
+                    success: function(res) {
+                    alert('บันทึกแก้ไขข้อมูล สำเร็จ!');
+                        // ถ้าต้องการ redirect หรือ reset form ก็ตามสะดวก
+                        loadSupplierPaymentData(suppPaymentId); // โหลดข้อมูลใหม่
+                    },
+                    error: function(xhr) {
+                    console.error('Error saving:', xhr.responseText);
+                    alert('เกิดข้อผิดพลาด: ' + xhr.status);
+                    }
+                });
+            }  
 
             $('#btnAddItemToTable').on('click', function(){ // เมื่อกดปุ่ม "Add Item"
                 addModalItemToRow(); // เพิ่มรายการใน modal ลงในตาราง
@@ -703,33 +807,7 @@
                 .find('.invalid-feedback')
                 .remove();
             }
-
-            function addModalItemToRow(){
-
-                let rowIdx = $('#tableItemList tbody tr').length - 3; 
-                if (rowIdx < 0) rowIdx = 0;
-                var desc   = $('#itemList').val() || '';
-                var amount = parseFloat($('#itemAmount').val().replace(/,/g,'')) || 0;
-                var note   = $('#itemDesc').val()    || '';
-
-                // สร้างแถวใหม่
-                var row = `
-                <tr>
-                    <td><input type="text" name="rowItemList[${rowIdx}]" class="rowItemList form-control form-control-sm" value="${desc}"></td>
-                    <td><input type="text" name="rowAmountInput[${rowIdx}]" class="rowAmountInput form-control form-control-sm amount-input text-end" value="${amount.toLocaleString('en-US',{minimumFractionDigits:2})}"></td>
-                    <td><input type="text" name="rowItemDesc[${rowIdx}]" class="rowItemDesc form-control form-control-sm" value="${note}"></td>
-                    <td class="text-end">
-                    <a href="javascript:void(0);" class="font-18 text-danger delete-row" title="Delete">
-                        <i class="uil uil-trash"></i>
-                    </a>
-                    </td>
-                </tr>`;
-
-                // แทรกก่อนแถว VAT (first .table-light in tbody)
-                var $tbody = $('#tableItemList tbody');
-                $tbody.find('tr.table-light').first().before(row);
-            }
-
+            
             
             $('#tableItemList').on('click', '.delete-row', function(){ // เมื่อคลิกปุ่มลบ ในตาราง
                 // ลบแถวที่ถูกคลิ
@@ -859,9 +937,20 @@
                 docNo: {   required: true,  minlength: 3   },
                 radioPayType: {  required: true    },
                 ddlBank: {
-                // ตรวจเฉพาะถ้าชำระแบบโอนบัญชี
-                required: function(){ return $("input[name=radioPayType]:checked").val() === "1"; // โอนผ่านบัญชี
-                }, valueNotEquals: "-1"  },
+                    required: {
+                        depends: function() {
+                        const payType = $("input[name='radioPayType']:checked").val();
+                        return payType === "1" || payType === "2";
+                        }
+                    },
+                    valueNotEquals: {
+                        param: "-1",
+                        depends: function() {
+                        const payType = $("input[name='radioPayType']:checked").val();
+                        return payType === "1" || payType === "2";
+                        }
+                    }
+                },
                 bankAccountNo: {
                 // ตรวจเฉพาะถ้าชำระแบบโอนบัญชี
                 required: function(){ return $("input[name=radioPayType]:checked").val() === "1"; // โอนผ่านบัญชี
@@ -900,11 +989,27 @@
             }
         });
         $('#btnSave').on('click', function(){
-                saveData();
+
+           
+              
         });
         $('#btnSavePage').on('click', function(){
              if( validator.form() ){
-                saveData();
+
+                //let bankId = parseInt($('#ddlBank').val()) || 0;
+                //const.log("btnSavePage clicked with bankId:", bankId);
+
+                console.log("btnSavePage clicked with mode:", mode);
+                if(mode === 'Edit'){
+                    updateData(); // ถ้าเป็นโหมดแก้ไข ให้เรียก EditData()
+                }
+                else if(mode === 'Create'){
+                    // ถ้าเป็นโหมดสร้างใหม่ ให้เรียก saveData() ตรงๆ
+                    saveData();
+                }else{
+                    alert('ไม่รู้จักโหมดนี้: ' + mode);
+                }
+
             } else {
                 alert('กรุณาตรวจสอบข้อมูลให้ครบถ้วนอีกครั้งอีกครั้ง');
             }
@@ -915,8 +1020,130 @@
         });
 
 
-      });
+        });
 
+        function addModalItemToRow(){
+
+            let rowIdx = $('#tableItemList tbody tr').length - 3; 
+            if (rowIdx < 0) rowIdx = 0;
+            var desc   = $('#itemList').val() || '';
+            var amount = parseFloat($('#itemAmount').val().replace(/,/g,'')) || 0;
+            var note   = $('#itemDesc').val()    || '';
+
+            addTableItemRow(rowIdx,desc,amount,note); // เรียกฟังก์ชันเพิ่มแถวในตาราง
+
+            
+        }
+        function addTableItemRow(rowIdx,desc,amount,note ){
+            // สร้างแถวใหม่
+            rowIdx = rowIdx || 0; // ถ้าไม่มี rowIdx ให้เริ่มที่ 0
+            desc = desc || '';  
+            amount = parseFloat(amount) || 0; // แปลงเป็นตัวเลข float ถ้าไม่ใช่ให้เป็น 0
+            note = note || ''; // ถ้าไม่มีหมายเหตุ ให้เป็นค่าว่าง
+
+            var row = `
+            <tr>
+                <td><input type="text" name="rowItemList[${rowIdx}]" class="rowItemList form-control form-control-sm" value="${desc}"></td>
+                <td><input type="text" name="rowAmountInput[${rowIdx}]" class="rowAmountInput form-control form-control-sm amount-input text-end" value="${amount.toLocaleString('en-US',{minimumFractionDigits:2})}"></td>
+                <td><input type="text" name="rowItemDesc[${rowIdx}]" class="rowItemDesc form-control form-control-sm" value="${note}"></td>
+                <td class="text-end">
+                <a href="javascript:void(0);" class="font-18 text-danger delete-row" title="Delete">
+                    <i class="uil uil-trash"></i>
+                </a>
+                </td>
+            </tr>`;
+
+            // แทรกก่อนแถว VAT (first .table-light in tbody)
+            var $tbody = $('#tableItemList tbody');
+            $tbody.find('tr.table-light').first().before(row);
+        }
+        function setDocStatus(name,id){
+            
+            $('#statusName').text(name)        // ถ้าไม่มี statusName ก็ใช้ 'ร่าง' เป็น default
+            .removeClass()                         // ลบคลาส default ออกก่อน (ถ้าต้องการเปลี่ยนสไตล์)
+            .addClass('badge ' + badgeClass(id)); // เพิ่มคลาส badge ตามสถานะ (ดูด้านล่าง)
+        }
+      
+        //Mode Edit Function
+        async function loadSupplierPaymentData(id) 
+        {
+            console.log("loadSupplierPaymentData called with id:", id);
+            try {
+                const res = await fetch(AppConfig.ServiceBaseUrl + `/api/supplier-payments/${id}`);
+                if (!res.ok) throw new Error("ไม่พบข้อมูลใบจ่ายที่ต้องการ");
+                const data = await res.json();
+
+                console.log("Supplier Payment Data:", data);
+                populatePaymentForm(data);
+             
+            } catch (err) {
+                console.error(err);
+                alert(err.message);
+            }
+        }
+        function populatePaymentForm(data) 
+        {
+            // 1. เลือก Supplier และเลขที่เอกสาร
+            //$('#ddlSupplier').val(data.supplierId);
+            setSelect2Value($('#ddlSupplier'), data.supplierId, data.supplierName);
+            $('#docNo').val(data.docNo);
+            $('#statusName').val(setDocStatus(data.statusName, data.statusId));
+
+            // 2. วันที่เอกสาร & วันที่จ่ายเงิน
+            $('#docDate').val(formatDateDDMMYYYY(data.docDate));
+            $('#payDate').val(formatDateDDMMYYYY(data.paymentDate));
+
+            // 3. สถานะการจ่าย (radio)
+            $(`input[name="radioPayType"][value="${data.paymentMethodId}"]`).prop('checked', true);
+
+            // 4. ธนาคาร / เลขที่บัญชี / สาขา
+            //$('#ddlBank').val(data.bankId);
+            setSelect2Value($('#ddlBank'),     data.bankId,       data.bankName);
+            $('#bankAccountNo').val(data.bankAccountNo || '');
+            $('#bankBranch').val(data.bankBranch || '');
+
+            // 5. เช็ค-โน้ต
+            $('#chqNo').val(data.chequeNo || '');
+            $('#description').val(data.description || '');
+
+            // 6. ยอดรวม, VAT, ยอดรวมทั้งหมด
+            $('#totalAmount').val(data.totalAmount.toLocaleString('en-US',{minimumFractionDigits:2}));
+            $('#vatCheck').prop('checked', data.isVatable);
+            $('#vatAmount').val(data.totalVat.toLocaleString('en-US',{minimumFractionDigits:2}));
+            $('#grandTotal').val(data.grandTotal.toLocaleString('en-US',{minimumFractionDigits:2}));
+
+            // 7. เติมรายการสินค้า
+            const $tbody = $('#tableItemList tbody');
+            // ลบแถวเดิม (except แถว .table-light)
+            $tbody.find('tr').not('.table-light').remove();
+
+            data.items.forEach((item, idx) => {
+                addTableItemRow(idx,item.itemName, item.totalAmount.toFixed(2), item.description);
+            });
+        }
+        // ฟังก์ชันช่วยแปลงรูปแบบวันจาก ISO มาเป็น dd/MM/yyyy
+        function formatDateDDMMYYYY(isoString) {
+            const d = new Date(isoString);
+            const day   = String(d.getDate()).padStart(2, '0');
+            const month = String(d.getMonth() + 1).padStart(2, '0');
+            const year  = d.getFullYear();
+            return `${day}/${month}/${year}`;
+        }
+        function badgeClass(data) {
+            switch (data) {
+                case -1: return 'badge-info-lighten';   // ร่าง / Draft
+                case 2: return 'badge-warning-lighten';// รอดำเนินการ / Pending
+                case 1: return 'badge-success-lighten';// ชำระแล้ว / Paid
+                case 4: return 'badge-danger-lighten'; // ยกเลิก / Cancelled
+                default: return 'badge-secondary-lighten';
+            }
+        }
+        function setSelect2Value($select, id, text) {
+            // สร้าง option ที่ selected ทั้ง value และ defaultSelected
+            const option = new Option(text, id, true, true);
+            // เพิ่มเข้าไปใน <select> แล้วบังคับให้ Select2 รีเฟรช
+            $select.append(option).trigger('change');
+        }
 
 
     </script>
