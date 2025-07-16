@@ -744,7 +744,7 @@
                     "targets": 11,
                     data: 'id',
                     render: function (data, type, row) {
-                        return ' <a href="Create/ '+ row.id +'" lass="action-icon"> <i class="mdi mdi-pencil"></i></a><a href="javascript: void(0);" onclick="DeleteOrder(' + row.id + ')" class="action-icon"> <i class="mdi mdi-delete"></i></a>';
+                        return ' <a href="Create?id=' + row.id + '" class="action-icon"> <i class="mdi mdi-pencil"></i></a><a href="javascript: void(0);" onclick="DeleteOrder(' + row.id + ')" class="action-icon"> <i class="mdi mdi-delete"></i></a>';
                     },
                     "className": "table-action",
 
@@ -859,7 +859,7 @@
                     "targets": 11,
                     data: 'id',
                     render: function (data, type, row) {
-                        return ' <a href="Create/ ' + row.id +'" lass="action-icon"> <i class="mdi mdi-pencil"></i></a><a href="javascript: void(0);" onclick="DeleteOrder(' + row.id + ')" class="action-icon"> <i class="mdi mdi-delete"></i></a>';
+                        return ' <a href="Create?id=' + row.id + '" class="action-icon"> <i class="mdi mdi-pencil"></i></a><a href="javascript: void(0);" onclick="DeleteOrder(' + row.id + ')" class="action-icon"> <i class="mdi mdi-delete"></i></a>';
                     },
                     "className": "table-action",
 

@@ -280,7 +280,7 @@
 
                                                                                                 <div class="input-group">
                                                                                                     <h6 class="font-14 me-2 mb-0">เลขที่ใบสั่งงาน</h6>
-                                                                                                    <input type="search" class="form-control dropdown-toggle" placeholder="" disabled="" id="top-search">
+                                                                                                    <input type="search" class="form-control dropdown-toggle" placeholder="" disabled="" id="txtJobId">
                                                                                                 </div>
 
                                                                                             </div>
@@ -442,7 +442,7 @@
 
                                                                                                 <div class="input-group">
                                                                                                     <h6 class="font-14 me-2 mb-0">เลขที่ใบสั่งงาน</h6>
-                                                                                                    <input type="search" class="form-control dropdown-toggle" placeholder="" disabled="" id="top-search">
+                                                                                                    <input type="search" class="form-control dropdown-toggle" placeholder="" disabled="" id="txtJobIdClose">
                                                                                                 </div>
 
                                                                                             </div>
@@ -888,13 +888,14 @@
             GenerateJobExpense();
 
             var jobId = getUrlParameter('id');
+            
             if (!jobId) {
                 $('#hdMode').val('add');
                 //alert('add');
             }
             else if (jobId != "") {
                 $('#hdMode').val('edit');
-                GenerateEditJob(jobId);
+                GenerateJobByJobId(jobId);
                 $('#hdJobId').val(jobId);
 
             }
@@ -1042,6 +1043,33 @@
 
 
 
+
+        }
+
+        function GenerateJobByJobId(jobId) {
+
+
+            $.ajax({
+                type: "POST",
+                url: AppConfig.ServiceBaseUrl + "/Transportservice/GetJosbByJobId?jobId=" + jobId,
+                // use token
+                headers: { "Authorization": "Bearer " + window.localStorage.getItem("token") },
+                //data: JSON.stringify({ name: 'test' }),
+                contentType: "application/json; charset=utf-8",
+                dataType: "json",
+                success: function (response) {
+                    console.log("renderJobs" + response.d);
+                    renderJob(response);
+                    
+                    $('#txtOrderDocNo').val(response.orders.docNo)
+                    SelectOrderByDocNo();
+
+                },
+                failure: function (response) {
+                    alert(response.d);
+                }
+
+            });
 
         }
 
@@ -1208,7 +1236,8 @@
                 success: function (result) {
                     document.getElementById("jobManageDiv").classList.remove("d-none");
                     console.log(result);
-
+                    $('#txtJobId').val(result.docNo);
+                    $('#txtJobIdClose').val(result.docNo);
                 
                     $('#txtJobDate').val(moment(result.docDate).format('D-MMM-YYYY')); // Assuming result.jobDate is a valid date string/object
                     // Employee (Driver)
