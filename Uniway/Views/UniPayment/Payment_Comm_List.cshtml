@@ -67,43 +67,46 @@
                                 <div class="card-body">
                                     <div class="row">
                                         <div class="col-lg-6">
-                                            <form>
-                                                <div class="form-floating mb-3">
-                                                    <input class="form-control" id="floatingInput" placeholder="ลูกค้า" />
-                                                    <label for="floatingInput">ลูกค้า (บริษัท)</label>
-                                                </div>
-                                            </form>
+                                            <div class="form-floating mb-3">
+                                                <input class="form-control" id="docNo" placeholder="เลขที่เอกสาร" />
+                                                <label for="docNo">เลขที่เอกสาร</label>
+                                            </div>
                                         </div>
                                         <div class="col-lg-6">
-                                            <form>
-                                                <div class="form-floating mb-3">
-                                                    <select class="form-select" id="floatingSelect" aria-label="สถานะใบจ่าย">
-                                                        <option selected>ทั้งหมด</option>
-                                                        <option value="2">ชำระแล้ว</option>
-                                                        <option value="3">ยกเลิก</option>
-                                                    </select>
-                                                    <label for="floatingSelect">สถานะใบจ่าย</label>
-                                                </div>
-                                            </form>
+                                            <div class="form-floating mb-3">
+                                                <select class="form-select" id="statusId" aria-label="สถานะเอกสาร">
+                                                    <option value="0" selected>ทั้งหมด</option>
+                                                    <option value="1">ชำระแล้ว</option>
+                                                    <option value="2">ยกเลิก</option>
+                                                </select>
+                                                <label for="statusId">สถานะเอกสาร</label>
+                                            </div>
                                         </div>
                                     </div>
                                     <div class="row d-none" id="advSearchDiv">
                                         <div class="row">
                                             <div class="col-lg-6">
-                                                <form>
-                                                    <div class="form-floating mb-3">
-                                                        <input class="form-control" id="floatingInput" placeholder="ลูกค้า" />
-                                                        <label for="floatingInput">เลขที่ใบจ่าย</label>
-                                                    </div>
-                                                </form>
-                                            </div>
-                                            <div class="col-lg-6">
-                                                <div class="form-floating mb-3 position-relative" id="datepicker2">
-                                                    <input type="text" class="form-control" data-provide="datepicker" data-date-container="#datepicker2" data-date-format="d-M-yyyy" data-date-autoclose="true">
-                                                    <label for="floatingInput">วันที่จ่าย</label>
+                                                <div class="form-floating mb-3">
+                                                    <input class="form-control" id="customerName" placeholder="ชื่อลูกค้า" />
+                                                    <label for="customerName">ชื่อลูกค้า</label>
                                                 </div>
                                             </div>
-                                           
+                                            <div class="col-lg-3">
+                                                <div class="form-floating mb-3 position-relative" id="datepicker2">
+                                                    <input type="text" id="docDateFrom" class="form-control"
+                                                           data-provide="datepicker" data-date-container="#datepicker2"
+                                                           data-date-format="d-M-yyyy" data-date-autoclose="true">
+                                                    <label for="floatingInput">วันที่เอกสาร เริ่มต้น</label>
+                                                </div>
+                                            </div>
+                                            <div class="col-lg-3">
+                                                <div class="form-floating mb-3 position-relative" id="datepicker2">
+                                                    <input type="text" id="docDateTo" class="form-control"
+                                                           data-provide="datepicker" data-date-container="#datepicker2"
+                                                           data-date-format="d-M-yyyy" data-date-autoclose="true">
+                                                    <label for="floatingInput">วันที่สิ้นสุด</label>
+                                                </div>
+                                            </div>
                                         </div>
                                     </div>
 
@@ -111,7 +114,7 @@
                                         <div class="col-xl-8">
                                             <form class="row gy-2 gx-2 align-items-center justify-content-xl-start justify-content-between">
                                                 <div class="col-auto">
-                                                    <button type="button" class="btn btn-primary mb-2 me-2"><i class="mdi mdi-magnify me-1"></i> ค้นหา</button>
+                                                    <button type="button" id="btnSearch" class="btn btn-primary mb-2 me-2"><i class="mdi mdi-magnify me-1"></i> ค้นหา</button>
                                                 </div>
                                                 <div class="col-auto">
                                                     <div class="form-check form-switch">
@@ -123,15 +126,10 @@
                                         </div>
                                         <div class="col-xl-4">
                                             <div class="text-xl-end mt-xl-0 mt-2">
-                                                @* <a href="/Payment/Trans-Create" class="btn btn-success mb-2 me-2">สร้างใบจ่าย</a> *@
-
-                                                <a href=" @Url.Action("Comm-Create", "Payment")" target="_blank" class="btn btn-success mb-2 me-2">
+                                                <a href=" @Url.Action("Comm-Create", "Payment")" target="_blank"
+                                                   class="btn btn-success mb-2 me-2">
                                                     <i class=""></i> สร้าง
                                                 </a>
-
-
-                                                @* <a href="javascript:void(0);" class="btn btn-light mb-2" data-bs-toggle="modal" data-bs-target="#pdfModal3" title="Print">Print</a> *@
-                                              
                                             </div>
                                         </div><!-- end col-->
                                     </div>
@@ -139,9 +137,8 @@
                                         <div class="d-flex justify-content-between align-items-center">
                                             <div>
                                                 <a href="javascript:void(0);" class="btn btn-light mb-2 me-1" data-bs-toggle="modal" data-bs-target="#pdfModal" title="Print"><i class="uil uil-print"></i> </a>
-                                                <a href="javascript:void(0);" class="btn btn-danger mb-2" data-bs-toggle="modal" data-bs-target="#printJobModal" title="Print"><i class="uil uil-trash"></i> </a>
+                                                <a href="javascript:void(0);" class="btn btn-danger mb-2" data-bs-toggle="modal" id="deleteSelectedBtn" title="delete"><i class="uil uil-trash"></i> </a>
                                             </div>
-                                            @* <div id="selected-tab-title" style="text-align: center;" class="fw-bold text-primary mb-3 d-md-none px-2"></div> *@
                                         </div>
 
                                     </div>
@@ -152,12 +149,13 @@
                                                 <tr>
                                                     <th style="width: 20px;">
                                                         <div class="form-check">
-                                                            <input type="checkbox" class="form-check-input" id="customCheck1">
-                                                            <label class="form-check-label" for="customCheck1">&nbsp;</label>
+                                                            <input type="checkbox" class="form-check-input" id="selectAll">
+                                                            <label class="form-check-label" for="selectAll">&nbsp;</label>
                                                         </div>
                                                     </th>
-                                                    <th>เลขที่ใบจ่าย</th>
-                                                    <th>ลูกค้า (บริษัท)</th>
+                                                    <th>เลขที่เอกสาร</th>
+                                                    <th>ชื่อลูกค้า</th>
+                                                    <th>วันที่เอกสาร</th>
                                                     <th>จำนวนใบเสร็จ</th>
                                                     <th>จำนวนรอบรวม</th>
                                                     <th>ยอด(Commission)</th>
@@ -166,74 +164,6 @@
                                                 </tr>
                                             </thead>
                                             <tbody>
-                                                <tr>
-                                                    <td>
-                                                        <div class="form-check">
-                                                            <input type="checkbox" class="form-check-input" id="customCheck2">
-                                                            <label class="form-check-label" for="customCheck2">&nbsp;</label>
-                                                        </div>
-                                                    </td>
-                                                    <td><a href="" class="text-body fw-bold">PAY-C-250505-00001</a> </td>
-                                                    <td>Customer name 001</td>
-                                                    <td>2</td>
-                                                    <td>40</td>
-                                                    <td><b>100,500.00</b></td>
-                                                    <td>
-                                                        <h5 class="my-0"><span class="badge badge-success-lighten">ชำระแล้ว</span></h5>
-                                                    </td>
-                                                    <td>
-                                                        <a href="javascript:void(0);" class="font-18 text-primary me-2" data-bs-toggle="modal" data-bs-target="#pdfModal" title="Print"><i class="uil uil-print"></i></a>
-                                                        <a href="@Url.Action("Comm-Create", "Payment")" class="font-18 text-primary me-2" data-bs-toggle="tooltip" data-bs-placement="top" title="Edit"><i class="uil uil-pen"></i></a>
-                                                        <a href="javascript:void(0);" class="font-18 text-danger" data-bs-toggle="tooltip" data-bs-placement="top" title="Delete"><i class="uil uil-trash"></i></a>
-                                                    </td>
-                                                </tr>
-
-                                                <tr>
-                                                    <td>
-                                                        <div class="form-check">
-                                                            <input type="checkbox" class="form-check-input" id="customCheck2">
-                                                            <label class="form-check-label" for="customCheck2">&nbsp;</label>
-                                                        </div>
-                                                    </td>
-                                                    <td><a href="" class="text-body fw-bold">PAY-C-250505-00002</a> </td>
-                                                    <td>Customer name 002</td>
-                                                    <td>3</td>
-                                                    <td>90</td>
-                                                    <td><b>180,500.00</b></td>
-                                                    <td>
-                                                        <h5 class="my-0"><span class="badge badge-success-lighten">ชำระแล้ว</span></h5>
-                                                    </td>
-                                                    <td>
-                                                        <a href="javascript:void(0);" class="font-18 text-primary me-2" data-bs-toggle="modal" data-bs-target="#pdfModal" title="Print"><i class="uil uil-print"></i></a>
-                                                        <a href="@Url.Action("Comm-Create", "Payment")" class="font-18 text-primary me-2" data-bs-toggle="tooltip" data-bs-placement="top" title="Edit"><i class="uil uil-pen"></i></a>
-                                                        <a href="javascript:void(0);" class="font-18 text-danger" data-bs-toggle="tooltip" data-bs-placement="top" title="Delete"><i class="uil uil-trash"></i></a>
-                                                    </td>
-                                                </tr>
-
-                                                <tr>
-                                                    <td>
-                                                        <div class="form-check">
-                                                            <input type="checkbox" class="form-check-input" id="customCheck2">
-                                                            <label class="form-check-label" for="customCheck2">&nbsp;</label>
-                                                        </div>
-                                                    </td>
-                                                    <td><a href="" class="text-body fw-bold">PAY-C-250505-00003</a> </td>
-                                                    <td>Customer name 003</td>
-                                                    <td>1</td>
-                                                    <td>200</td>
-                                                    <td><b>50,500.00</b></td>
-                                                    <td>
-                                                        <h5 class="my-0"><span class="badge badge-success-lighten">ชำระแล้ว</span></h5>
-                                                    </td>
-                                                    <td>
-                                                        <a href="javascript:void(0);" class="font-18 text-primary me-2" data-bs-toggle="modal" data-bs-target="#pdfModal" title="Print"><i class="uil uil-print"></i></a>
-                                                        <a href="@Url.Action("Comm-Create", "Payment")" class="font-18 text-primary me-2" data-bs-toggle="tooltip" data-bs-placement="top" title="Edit"><i class="uil uil-pen"></i></a>
-                                                        <a href="javascript:void(0);" class="font-18 text-danger" data-bs-toggle="tooltip" data-bs-placement="top" title="Delete"><i class="uil uil-trash"></i></a>
-                                                    </td>
-                                                </tr>
-                                                
-                                                
-                                                
                                             </tbody>
                                         </table>
 
@@ -242,20 +172,24 @@
                                     </div>
 
                                     <!-- Danger Header Modal -->
-                                    <div id="danger-header-modal" class="modal fade" tabindex="-1" role="dialog" aria-labelledby="danger-header-modalLabel" aria-hidden="true">
-                                        <div class="modal-dialog">
-                                            <div class="modal-content">
-                                                <div class="modal-header text-bg-danger border-0">
-                                                    <h4 class="modal-title" id="danger-header-modalLabel">ยืนยันลบออเดอร์</h4>
-                                                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
-                                                </div>
-                                                <div class="modal-footer">
-                                                    <button type="button" class="btn btn-light" data-bs-dismiss="modal">Close</button>
-                                                    <button type="button" class="btn btn-danger" data-bs-toggle="modal" data-bs-target="#success-alert-modal">ยืนยัน</button>
-                                                </div>
-                                            </div><!-- /.modal-content -->
-                                        </div><!-- /.modal-dialog -->
-                                    </div><!-- /.modal -->
+                            <div id="danger-header-modal" class="modal fade" tabindex="-1" role="dialog"
+                                aria-labelledby="danger-header-modalLabel" aria-hidden="true">
+                                <div class="modal-dialog">
+                                    <div class="modal-content">
+                                        <div class="modal-header text-bg-danger border-0">
+                                            <h4 class="modal-title" id="danger-header-modalLabel">ยืนยันลบออเดอร์</h4>
+                                            <button type="button" class="btn-close btn-close-white"
+                                                data-bs-dismiss="modal" aria-label="Close"></button>
+                                        </div>
+                                        <div class="modal-footer">
+                                            <button type="button" class="btn btn-light"
+                                                data-bs-dismiss="modal">Close</button>
+                                            <button type="button" class="btn btn-danger" data-bs-toggle="modal"
+                                                data-bs-target="#success-alert-modal">ยืนยัน</button>
+                                        </div>
+                                    </div><!-- /.modal-content -->
+                                </div><!-- /.modal-dialog -->
+                            </div><!-- /.modal -->
                                     <!-- Success Alert Modal -->
                                     <div id="success-alert-modal" class="modal fade" tabindex="-1" role="dialog" aria-hidden="true">
                                         <div class="modal-dialog modal-sm">
@@ -406,6 +340,232 @@
         function toggleAdvDiv() {
           document.getElementById("advSearchDiv").classList.toggle("d-none");
         }
+
+        let customerTable;
+        $(function(){
+            // ผูกปุ่มค้นหาให้โหลดข้อมูลและวาดตาราง
+            $('#btnSearch').on('click', function(){
+                searchCommissionPayments();
+            });
+        });
+
+        function searchCommissionPayments() {
+
+            let tmpStatusId = document.getElementById('statusId').value;
+            tmpStatusId = (tmpStatusId && tmpStatusId !== '0') ? tmpStatusId : null;
+
+            let tmpDocDateFrom = $('#docDateFrom').val() || null;
+            let tmpDocDateTo   = $('#docDateTo').val()   || null;
+
+            const filterData = {
+                customerName: document.getElementById('customerName').value,
+                docNo: document.getElementById('docNo').value,
+                docDateFrom: tmpDocDateFrom ? toIsoDate(tmpDocDateFrom) : null,
+                docDateTo: tmpDocDateTo ? toIsoDate(tmpDocDateTo) : null,
+                statusId: tmpStatusId
+            };
+            console.log('🔍', filterData);
+
+            $.ajax({
+                type: 'POST',
+                url: AppConfig.ServiceBaseUrl + '/api/commission-payments/filter',
+                contentType: "application/json; charset=utf-8",
+                data: JSON.stringify(filterData),
+                success: function (res) {
+                    console.log('result', res);
+                    renderListTable(res.data);
+                },
+                error: function (xhr) {
+                    console.error('error');
+                    alert('ค้นหาไม่สำเร็จ');
+                }
+            });
+        }
+
+        function renderListTable(data) {
+            // 1) ถ้าไม่มีข้อมูลให้เคลียร์ตาราง (ถ้ามี) หรือแจ้งผู้ใช้
+            if (!data || data.length === 0) {
+                if (customerTable) {
+                customerTable.clear().draw();
+                }
+                //alert('ไม่พบข้อมูลที่ค้นหา');
+                return;
+            }
+            // 2) สร้าง DataTable ครั้งแรก
+          
+            console.log('กำลังสร้าง DataTable ใหม่');
+            customerTable = $('#basic-datatable').DataTable({
+            destroy: true,    
+            data: data,
+            columns: [
+                // col 0: checkbox
+                {
+                    data: null,
+                    orderable: false,
+                    defaultContent: '',
+                    render: function(_data, _type, row) {
+                        return `
+                        <div class="form-check">
+                            <input type="checkbox"
+                                class="form-check-input row-select"
+                                data-id="${row.id}">
+                        </div>`;
+                    }
+                },
+                // col 1: เลขที่ใบจ่าย
+                { data: 'docNo' },
+                // col 2: ชื่อลูกค้า
+                { data: 'customerName' },
+                // col 3: วันที่จ่าย
+                {
+                    data: 'docDate',
+                    render: function(d) {
+                        return d
+                        ? new Date(d).toLocaleDateString('th-TH')
+                        : '-';
+                    }
+                },
+                // col 4: จำนวนใบเสร็จ
+                {
+                    data: 'receiptCount',
+                    className: 'text-end',
+                    render: function(n) {
+                        return n ? n.toLocaleString('en-US') : '-';
+                    }
+                },
+                 // col 5: จำนวนรอบรวม
+                {
+                    data: 'totalRound',
+                    className: 'text-end',
+                    render: function(n) {
+                        return n ? n.toLocaleString('en-US') : '-';
+                    }
+                },
+                // col 6: ยอดเงินรวม
+                {
+                    data: 'grandTotal',
+                    className: 'text-end',
+                    render: function(n) {
+                        return parseFloat(n)
+                        .toLocaleString('en-US', { minimumFractionDigits: 2 });
+                    }
+                },
+                // col 7: สถานะ (null → '-')
+                {
+                    data: 'statusName',
+                    render: function(statusName, type, row) {
+                        // กำหนดคลาสตาม statusId
+                        let badgeClass;
+                        switch (row.statusId) {
+                        case 1: // ชำระแล้ว
+                            badgeClass = 'badge badge-success-lighten';
+                            break;
+                        case 2: // ยกเลิก
+                            badgeClass = 'badge badge-danger-lighten';
+                            break;
+                        default:// รอดำเนินการ หรืออื่นๆ
+                            badgeClass = 'badge badge-info-lighten';
+                        }
+                        // ถ้า statusName เป็น null ให้ใช้ ข้อความ ‘-’
+                        const text = statusName || '-';
+                        return `<span class="${badgeClass}">${text}</span>`;
+                    }
+                },
+                // col 8: Action
+                {
+                    data: null,
+                    orderable: false,
+                    defaultContent: '',
+                    render: function(_data, _type, row) {
+                        return `
+                        <a href="javascript:void(0);" class="font-18 text-primary me-2" data-bs-toggle="modal"  data-bs-target="#pdfModal"  data-id="${row.id}"  title="Print"> 
+                            <i class="uil uil-print"></i>
+                        </a>
+                        <a href="/payment/comm-edit/${row.id}" class="font-18 text-primary me-2" data-bs-toggle="tooltip" data-bs-placement="top"  title="Edit">
+                            <i class="uil uil-pen"></i>
+                        </a>
+                        <a href="javascript:void(0);" class="font-18 text-danger delete-btn" onclick="deletePayment(${row.id});" data-id="${row.id}" data-bs-toggle="tooltip" data-bs-placement="top" title="Delete">
+                            <i class="uil uil-trash"></i>
+                        </a>`;
+                    }
+                }
+            ],
+            pageLength: 10,
+            lengthMenu: [ [10,25,50], [10,25,50] ],
+            responsive: true,
+            dom: 'lfrtip'  // show length, filter, table, info, pagination
+            });
+
+        }
+
+        // Delete selected payments
+
+        function deletePayment(id) {
+            if (!confirm('คุณต้องการลบรายการนี้หรือไม่?')) return;
+            $.ajax({
+                url: AppConfig.ServiceBaseUrl + `/api/commission-payments/${id}`,
+                type: 'DELETE',
+                success: function() {
+                searchCommissionPayments(); // เรียก refresh list
+                }
+            });
+        }
+
+        $('#deleteSelectedBtn').on('click', function(e) {
+            e.preventDefault();
+            deleteMultiPayment();
+        });
+
+        function deleteMultiPayment() {
+           
+            const ids = [];
+            $('#basic-datatable tbody')
+                .find('input.row-select:checked')
+                .each(function() {
+                ids.push($(this).data('id'));
+                });
+
+            if (ids.length === 0) {
+                return alert('กรุณาเลือกอย่างน้อยหนึ่งรายการเพื่อลบ');
+            }
+
+            // 3. ยืนยันการลบ
+            if (!confirm(`คุณแน่ใจว่าต้องการลบ ${ids.length} รายการนี้หรือไม่?`)) {
+                return;
+            }
+
+            // 4. ส่งคำขอลบ (ตัวอย่างลบทีละรายการ)
+            //    หรือจะ batch delete ก็ทำได้ ถ้า API รองรับ
+            const promises = ids.map(id =>
+                $.ajax({
+                url: AppConfig.ServiceBaseUrl + `/api/commission-payments/${id}`,
+                type: 'DELETE'
+                })
+            );
+
+            Promise.all(promises) .then(() => {
+                searchCommissionPayments(); // เรียก refresh list
+            });
+        }
+
+        //==========================================Utility Functions==========================================
+
+        function toIsoDate(dmy) {
+            // สมมติ dmy = "25-06-2025"
+            const [d, m, y] = dmy.split('-');
+            return new Date(`${y}-${m}-${d}`).toISOString();
+        }
+        function formatDate(dateStr) {
+          if (!dateStr) return '-';
+          return new Date(dateStr).toLocaleDateString('th-TH');
+        }
+
+        function formatMoney(num) {
+          return parseFloat(num || 0)
+            .toLocaleString('en-US', { minimumFractionDigits: 2 });
+        }
+
+
     </script>
 
 </body>

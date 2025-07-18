@@ -29,6 +29,14 @@ namespace Hyper.Controllers
         {
             return View("Payment_Comm_Create");
         }
+        // แค่คืน View (ไม่ต้องดึง model ในฝั่ง Server)
+        [HttpGet("comm-edit/{id:int}")]
+        public IActionResult EditComm(int id)
+        {
+            // ส่ง id ลงใน View ผ่าน ViewData หรือฝังใน Tag (ดูข้อถัดไป)
+            ViewData["commPaymentId"] = id;
+            return View("Payment_Comm_Create");
+        }
 
         [HttpGet("supp-list")]
         public IActionResult SuppList()
