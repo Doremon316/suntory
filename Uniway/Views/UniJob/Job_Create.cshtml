@@ -66,7 +66,7 @@
                                     @* section 1 *@
                                     <div class="row">
 
-                                        <div class="col-xxl-6">
+                                        <div class="col-xxl-12">
                                             <div class="card">
                                                 <div class="card-header d-flex justify-content-between align-items-center">
                                                     <h4 class="header-title">ข้อมูลออเดอร์</h4>
@@ -78,79 +78,76 @@
                                                         <div class="d-flex justify-content-between align-items-center">
                                                             <form>
                                                                 <div class="input-group">
-                                                                    <input type="search" class="form-control dropdown-toggle" placeholder="เลขที่ออเดอร์" id="top-search">
-                                                                    <button class="input-group-text btn btn-primary" type="button">โหลดข้อมูล</button>
+                                                                    <input type="search" class="form-control dropdown-toggle" placeholder="เลขที่ออเดอร์" id="txtOrderDocNo">
+                                                                    <button class="input-group-text btn btn-primary" type="button" onclick="SelectOrderByDocNo()">โหลดข้อมูล</button>
 
-                                                                    <a href="javascript:void(0);" class="input-group-text btn btn-primary me-2 mx-1" data-bs-toggle="modal" data-bs-target="#modalBrowseOrder" title="Delete"><i class="mdi mdi-magnify search-icon"></i></a>
+                                                                    <a href="javascript:void(0);" class="input-group-text btn btn-primary me-2 mx-1" data-bs-toggle="modal" data-bs-target="#modalBrowseOrder"><i class="mdi mdi-magnify search-icon"></i></a>
                                                                 </div>
                                                             </form>
                                                         </div>
                                                     </div>
-                                                    <div class="border border-light p-3 rounded mb-3">
+                                                    <div class="border border-light p-3 rounded mb-3" id="dvOrderDetail" style="display:none">
                                                         <div class="">
                                                             <div class="row">
-                                                                <div class="col-md-4">
+                                                                <div class="col-md-2">
                                                                     <input type="hidden" id="hddOrderId" />
                                                                     <h6 class="font-14">เลขออเดอร์</h6>
                                                                     <p class="text-sm lh-150" id="txtDocNo"></p>
                                                                 </div>
-                                                                <div class="col-md-4">
+                                                                <div class="col-md-2">
                                                                     <h6 class="font-14">วันที่ออเดอร์</h6>
                                                                     <p class="text-sm lh-150" id="txtDocDate"></p>
                                                                 </div>
-                                                                <div class="col-md-4">
+                                                                <div class="col-md-2">
                                                                     <h6 class="font-14">ประเภท</h6>
                                                                     <p class="text-sm lh-150" id="txtOrderType"></p>
                                                                 </div>
-                                                            </div>
-                                                            <div class="row">
-                                                                <div class="col-md-4">
+                                                                <div class="col-md-2">
                                                                     <h6 class="font-14">ลูกค้า</h6>
                                                                     <p class="text-sm lh-150" id="txtCustomerName"></p>
                                                                 </div>
-                                                                <div class="col-md-4">
+                                                                <div class="col-md-2">
                                                                     <h6 class="font-14">จำนวนตู้ทั้งหมด</h6>
                                                                     <p class="text-sm lh-150" id="txtContainerCount"></p>
                                                                 </div>
-                                                                <div class="col-md-4">
-                                                                    <h6 class="font-14">ออกใบสั่งงานแล้ว </h6>
+                                                                <div class="col-md-2">
+                                                                    <h6 class="font-14">จำนวนตู้ที่ออกแล้ว </h6>
                                                                     <p class="text-sm lh-150" id="txtJobCount"></p>
                                                                 </div>
                                                             </div>
                                                             <div class="row">
-                                                                <div class="col-md-4">
+                                                                <div class="col-md-2">
                                                                     <h6 class="font-14">สถานที่รับตู้</h6>
                                                                     <p class="text-sm lh-150" id="txtPickupLocation"></p>
                                                                 </div>
-                                                                <div class="col-md-4">
+                                                                <div class="col-md-2">
                                                                     <h6 class="font-14">วันที่รับตู้</h6>
                                                                     <p class="text-sm lh-150" id="txtPickupDate"></p>
                                                                 </div>
-                                                                <div class="col-md-4">
+                                                                <div class="col-md-2">
                                                                     <h6 class="font-14">ติดต่อ</h6>
                                                                     <p class="text-sm lh-150" id="txtPickupContact"></p>
                                                                 </div>
-                                                            </div>
-                                                            <div class="row">
-                                                                <div class="col-md-4">
+
+                                                                <div class="col-md-2">
                                                                     <h6 class="font-14">สถานที่รับตู้</h6>
                                                                     <p class="text-sm lh-150" id="txtReturnLocation"></p>
                                                                 </div>
-                                                                <div class="col-md-4">
+                                                                <div class="col-md-2">
                                                                     <h6 class="font-14">วันที่รับตู้</h6>
                                                                     <p class="text-sm lh-150" id="txtReturnDate"></p>
                                                                 </div>
-                                                                <div class="col-md-4">
+                                                                <div class="col-md-2">
                                                                     <h6 class="font-14">ติดต่อ</h6>
                                                                     <p class="text-sm lh-150" id="txtReturnContact"></p>
                                                                 </div>
                                                             </div>
                                                             <div class="row">
-                                                                <div class="col-md-4">
+                                                                <div class="col-md-2">
                                                                     <h6 class="font-14">เบอร์บุ้คกิ้ง 1</h6>
                                                                     <p class="text-sm lh-150" id="txtBooking1"></p>
                                                                 </div>
-                                                                <div class="col-md-4">
+                                                                <div class="col-md-2">
                                                                     <h6 class="font-14">เบอร์บุ้คกิ้ง 2</h6>
                                                                     <p class="text-sm lh-150" id="txtBooking2"></p>
                                                                 </div>
@@ -165,8 +162,8 @@
                                             </div>
                                         </div>
 
-                                        <div class="col-xxl-6">
-                                            <div class="card">
+                                        <div class="col-xxl-12">
+                                            <div class="card" id="dvJobDetail" style="display:none">
                                                 <div class="card-header d-flex justify-content-between align-items-center">
                                                     <h4 class="header-title mb-0">รายการใบสั่งงาน</h4>
                                                     <div class="text-xl-end mt-xl-0 mt-2 d-flex">
@@ -187,7 +184,7 @@
                                                     </div>
 
                                                     <div class="table-responsive">
-                                                        <table class="table table-sm table-centered mb-0 font-14">
+                                                        <table class="table dt-responsive nowrap w-100 font-14" id="tableJob">
                                                             <thead class="table-light">
                                                                 <tr>
                                                                     <th style="width: 20px;">
@@ -201,147 +198,35 @@
                                                                     <th scope="col">เบอร์ตู้</th>
                                                                     <th scope="col">คนขับ/รถ</th>
                                                                     <th scope="col">สถานะ</th>
-                                                                    <th scope="col" class="text-end">Action</th>
+                                                                    <th scope="col">Action</th>
                                                                 </tr>
                                                             </thead>
                                                             <tbody>
-                                                                <tr>
-                                                                    <td>
-                                                                        <div class="form-check">
-                                                                            <input type="checkbox" class="form-check-input" id="customCheck2">
-                                                                            <label class="form-check-label" for="customCheck2">&nbsp;</label>
-                                                                        </div>
-                                                                    </td>
-                                                                    <td>996800</td>
-                                                                    <td>40 a</td>
-                                                                    <td><p>66980-0001</p></td>
-                                                                    <td>
-                                                                        <p>นาย Driver A</p>
-                                                                        <p>ฤ๖-6689</p>
-                                                                    </td>
-                                                                    <td>  <h5 class="my-0"><span class="badge badge-warning-lighten">ระหว่างขนส่ง</span></h5></td>
 
-                                                                    <td class="text-end">
-                                                                        <a href="javascript:void(0);" class="font-18 text-primary me-2" data-bs-toggle="modal" data-bs-target="#pdfModal" title="Delete"><i class="uil uil-print"></i></a>
-                                                                        <a href="javascript:void(0);" class="font-18 text-primary me-2" onclick="showJobManageDiv()" data-bs-placement="top" title="Edit"><i class="uil uil-pen"></i></a>
-                                                                        <a href="javascript:void(0);" class="font-18 text-danger" data-bs-toggle="tooltip" data-bs-placement="top" title="Delete"><i class="uil uil-trash"></i></a>
-                                                                    </td>
-                                                                </tr> <!-- end tr -->
-                                                                <tr>
-                                                                    <td>
-                                                                        <div class="form-check">
-                                                                            <input type="checkbox" class="form-check-input" id="customCheck2">
-                                                                            <label class="form-check-label" for="customCheck2">&nbsp;</label>
-                                                                        </div>
-                                                                    </td>
-                                                                    <td>996801</td>
-                                                                    <td>40 a</td>
-                                                                    <td><p>66980-0002</p></td>
-                                                                    <td>
-                                                                        <p>นาย Driver B</p>
-                                                                        <p>69-649887</p>
-                                                                    </td>
-                                                                    <td>   <h5 class="my-0"><span class="badge badge-success-lighten">เสร็จสิ้น</span></h5> </td>
-                                                                    <td class="text-end">
-                                                                        <a href="javascript:void(0);" class="font-18 text-primary me-2" data-bs-toggle="modal" data-bs-target="#pdfModal" title="Delete"><i class="uil uil-print"></i></a>
-                                                                        <a href="javascript:void(0);" class="font-18 text-primary me-2" onclick="showJobManageDiv()" data-bs-toggle="tooltip" data-bs-placement="top" title="Edit"><i class="uil uil-pen"></i></a>
-                                                                        <a href="javascript:void(0);" class="font-18 text-danger" data-bs-toggle="tooltip" data-bs-placement="top" title="Delete"><i class="uil uil-trash"></i></a>
-                                                                    </td>
-                                                                </tr> <!-- end tr -->
-                                                                <tr>
-                                                                    <td>
-                                                                        <div class="form-check">
-                                                                            <input type="checkbox" class="form-check-input" id="customCheck2">
-                                                                            <label class="form-check-label" for="customCheck2">&nbsp;</label>
-                                                                        </div>
-                                                                    </td>
-                                                                    <td>996800</td>
-                                                                    <td>20 a</td>
-                                                                    <td>
-                                                                        <p>66980-0003</p>
-                                                                        <p>66980-0004</p>
-                                                                    </td>
-                                                                    <td>
-                                                                        <p>นาย Driver C</p>
-                                                                        <p>SA-1147</p>
-                                                                    </td>
-                                                                    <td>  <h5 class="my-0"><span class="badge badge-warning-lighten">ระหว่างขนส่ง</span></h5></td>
-                                                                    <td class="text-end">
-                                                                        <a href="javascript:void(0);" class="font-18 text-primary me-2" data-bs-toggle="modal" data-bs-target="#pdfModal" title="Delete"><i class="uil uil-print"></i></a>
-                                                                        <a href="javascript:void(0);" class="font-18 text-primary me-2" onclick="showJobManageDiv()" data-bs-toggle="tooltip" data-bs-placement="top" title="Edit"><i class="uil uil-pen"></i></a>
-                                                                        <a href="javascript:void(0);" class="font-18 text-danger" data-bs-toggle="tooltip" data-bs-placement="top" title="Delete"><i class="uil uil-trash"></i></a>
-                                                                    </td>
-                                                                </tr> <!-- end tr -->
-                                                                <tr>
-                                                                    <td>
-                                                                        <div class="form-check">
-                                                                            <input type="checkbox" class="form-check-input" id="customCheck2">
-                                                                            <label class="form-check-label" for="customCheck2">&nbsp;</label>
-                                                                        </div>
-                                                                    </td>
-                                                                    <td>996800</td>
-                                                                    <td>20 a</td>
-                                                                    <td>
-                                                                        <p>66980-0005</p>
-                                                                    </td>
-                                                                    <td>
-                                                                        <p>นาย Driver D</p>
-                                                                        <p>SA-8898s</p>
-                                                                    </td>
-                                                                    <td>  <h5 class="my-0"><span class="badge badge-warning-lighten">ระหว่างขนส่ง</span></h5></td>
-                                                                    <td class="text-end">
-                                                                        <a href="javascript:void(0);" class="font-18 text-primary me-2" data-bs-toggle="modal" data-bs-target="#pdfModal" title="Delete"><i class="uil uil-print"></i></a>
-                                                                        <a href="javascript:void(0);" class="font-18 text-primary me-2" onclick="showJobManageDiv()" data-bs-toggle="tooltip" data-bs-placement="top" title="Edit"><i class="uil uil-pen"></i></a>
-                                                                        <a href="javascript:void(0);" class="font-18 text-danger" data-bs-toggle="tooltip" data-bs-placement="top" title="Delete"><i class="uil uil-trash"></i></a>
-                                                                    </td>
-                                                                </tr> <!-- end tr -->
-                                                                <tr>
-                                                                    <td>
-                                                                        <div class="form-check">
-                                                                            <input type="checkbox" class="form-check-input" id="customCheck2">
-                                                                            <label class="form-check-label" for="customCheck2">&nbsp;</label>
-                                                                        </div>
-                                                                    </td>
-                                                                    <td>996800</td>
-                                                                    <td>20 a</td>
-                                                                    <td>
-                                                                        <p>66980-0005</p>
-                                                                    </td>
-                                                                    <td>
-                                                                        <p>นาย Driver D</p>
-                                                                        <p>SA-8898s</p>
-                                                                    </td>
-                                                                    <td>  <h5 class="my-0"><span class="badge badge-warning-lighten">ระหว่างขนส่ง</span></h5></td>
-                                                                    <td class="text-end">
-                                                                        <a href="javascript:void(0);" class="font-18 text-primary me-2" data-bs-toggle="modal" data-bs-target="#pdfModal" title="Delete"><i class="uil uil-print"></i></a>
-                                                                        <a href="javascript:void(0);" class="font-18 text-primary me-2" onclick="showJobManageDiv()" data-bs-toggle="tooltip" data-bs-placement="top" title="Edit"><i class="uil uil-pen"></i></a>
-                                                                        <a href="javascript:void(0);" class="font-18 text-danger" data-bs-toggle="tooltip" data-bs-placement="top" title="Delete"><i class="uil uil-trash"></i></a>
-                                                                    </td>
-                                                                </tr> <!-- end tr -->
-                                                                <tr>
-                                                                    <td>
-                                                                        <div class="form-check">
-                                                                            <input type="checkbox" class="form-check-input" id="customCheck2">
-                                                                            <label class="form-check-label" for="customCheck2">&nbsp;</label>
-                                                                        </div>
-                                                                    </td>
-                                                                    <td>996800</td>
-                                                                    <td>20 a</td>
-                                                                    <td>
-                                                                        <p>66980-0005</p>
-                                                                    </td>
-                                                                    <td>
-                                                                        <p>นาย Driver D</p>
-                                                                        <p>SA-8898s</p>
-                                                                    </td>
+                                                                @*<tr>
+                                                                        <td>
+                                                                            <div class="form-check">
+                                                                                <input type="checkbox" class="form-check-input" id="customCheck2">
+                                                                                <label class="form-check-label" for="customCheck2">&nbsp;</label>
+                                                                            </div>
+                                                                        </td>
+                                                                        <td>996800</td>
+                                                                        <td>20 a</td>
+                                                                        <td>
+                                                                            <p>66980-0005</p>
+                                                                        </td>
+                                                                        <td>
+                                                                            <p>นาย Driver D</p>
+                                                                            <p>SA-8898s</p>
+                                                                        </td>
 
-                                                                    <td>   <h5 class="my-0"><span class="badge badge-success-lighten">เสร็จสิ้น</span></h5> </td>
-                                                                    <td class="text-end">
-                                                                        <a href="javascript:void(0);" class="font-18 text-primary me-2" data-bs-toggle="modal" data-bs-target="#pdfModal" title="Delete"><i class="uil uil-print"></i></a>
-                                                                        <a href="javascript:void(0);" class="font-18 text-primary me-2" onclick="showJobManageDiv()" data-bs-toggle="tooltip" data-bs-placement="top" title="Edit"><i class="uil uil-pen"></i></a>
-                                                                        <a href="javascript:void(0);" class="font-18 text-danger" data-bs-toggle="tooltip" data-bs-placement="top" title="Delete"><i class="uil uil-trash"></i></a>
-                                                                    </td>
-                                                                </tr> <!-- end tr -->
+                                                                        <td>   <h5 class="my-0"><span class="badge badge-success-lighten">เสร็จสิ้น</span></h5> </td>
+                                                                        <td class="text-end">
+                                                                            <a href="javascript:void(0);" class="font-18 text-primary me-2" data-bs-toggle="modal" data-bs-target="#pdfModal" title="Delete"><i class="uil uil-print"></i></a>
+                                                                            <a href="javascript:void(0);" class="font-18 text-primary me-2" onclick="showJobManageDiv()" data-bs-toggle="tooltip" data-bs-placement="top" title="Edit"><i class="uil uil-pen"></i></a>
+                                                                            <a href="javascript:void(0);" class="font-18 text-danger" data-bs-toggle="tooltip" data-bs-placement="top" title="Delete"><i class="uil uil-trash"></i></a>
+                                                                        </td>
+                                                                    </tr>*@ <!-- end tr -->
                                                             </tbody>
                                                         </table>
                                                     </div>
@@ -350,348 +235,348 @@
                                         </div> <!-- end col -->
                                     </div> <!-- end section 1 -->
                                     @* section 2 *@
-                                <div class="row">
-                                    <input type="hidden" id="hdMode" />
-                                    <input type="hidden" id="hdJobId" />
-                                    <div class="col-xxl-12">
-                                        <div class="card">
+                                    <div class="row">
+                                        <input type="hidden" id="hdMode" />
+                                        <input type="hidden" id="hdJobId" />
+                                        <div class="col-xxl-12">
+                                            <div class="card">
 
-                                            <div class="card-body d-none" id="jobManageDiv">
-                                                <h4 class="header-title">จัดการใบสั่งงาน</h4>
-                                                <div class="tab-content">
-                                                    <div class="tab-pane show active" id="bordered-tabs-preview">
-                                                        <ul class="nav nav-tabs nav-bordered mb-3">
-                                                            <li class="nav-item">
-                                                                <a href="javascript:void(0);" data-bs-target="#home-b1" data-bs-toggle="tab" aria-expanded="false" class="nav-link active">
-                                                                    <i class="mdi mdi-home-variant d-md-none d-block"></i>
-                                                                    <span class="d-none d-md-block">สร้าง/แก้ไข</span>
-                                                                </a>
-                                                            </li>
-                                                            <li class="nav-item">
-                                                                <a href="javascript:void(0);" data-bs-target="#profile-b1" data-bs-toggle="tab" aria-expanded="true" class="nav-link ">
-                                                                    <i class="mdi mdi-account-circle d-md-none d-block"></i>
-                                                                    <span class="d-none d-md-block">ปิดงาน</span>
-                                                                </a>
-                                                            </li>
-                                                        </ul>
+                                                <div class="card-body d-none" id="jobManageDiv">
+                                                    <h4 class="header-title">จัดการใบสั่งงาน</h4>
+                                                    <div class="tab-content">
+                                                        <div class="tab-pane show active" id="bordered-tabs-preview">
+                                                            <ul class="nav nav-tabs nav-bordered mb-3">
+                                                                <li class="nav-item">
+                                                                    <a href="javascript:void(0);" data-bs-target="#home-b1" data-bs-toggle="tab" aria-expanded="false" class="nav-link active">
+                                                                        <i class="mdi mdi-home-variant d-md-none d-block"></i>
+                                                                        <span class="d-none d-md-block">สร้าง/แก้ไข</span>
+                                                                    </a>
+                                                                </li>
+                                                                <li class="nav-item">
+                                                                    <a href="javascript:void(0);" data-bs-target="#profile-b1" data-bs-toggle="tab" aria-expanded="true" class="nav-link ">
+                                                                        <i class="mdi mdi-account-circle d-md-none d-block"></i>
+                                                                        <span class="d-none d-md-block">ปิดงาน</span>
+                                                                    </a>
+                                                                </li>
+                                                            </ul>
 
-                                                        <div class="tab-content">
-                                                            @* Tab 1 Create *@
-                                                            <div class="tab-pane show active" id="home-b1">
-                                                                <div class="card">
-                                                                    <div class="card-body pt-0 mt-3" data-simplebar style=height: 410px; overflow-y: auto;">
-
-
-                                                                        <div class="row  mb-3" ">
+                                                            <div class="tab-content">
+                                                                @* Tab 1 Create *@
+                                                                <div class="tab-pane show active" id="home-b1">
+                                                                    <div class="card">
+                                                                        <div class="card-body pt-0 mt-3" data-simplebar style=height: 410px; overflow-y: auto;">
 
 
-                                                                            @*   Col 1 detail job *@
-                                                                            <div class="col-md-6">
-                                                                                <div class="border border-light p-3 rounded mx-1 ">
-
-                                                                                    <form>
-                                                                                        <div class="d-flex align-items-center">
+                                                                            <div class="row  mb-3" ">
 
 
-                                                                                            <div class="input-group">
-                                                                                                <h6 class="font-14 me-2 mb-0">เลขที่ใบสั่งงาน</h6>
-                                                                                                <input type="search" class="form-control dropdown-toggle" placeholder="" disabled="" id="top-search">
+                                                                                @*   Col 1 detail job *@
+                                                                                <div class="col-md-6">
+                                                                                    <div class="border border-light p-3 rounded mx-1 ">
+
+                                                                                        <form>
+                                                                                            <div class="d-flex align-items-center">
+
+
+                                                                                                <div class="input-group">
+                                                                                                    <h6 class="font-14 me-2 mb-0">เลขที่ใบสั่งงาน</h6>
+                                                                                                    <input type="search" class="form-control dropdown-toggle" placeholder="" disabled="" id="txtJobId">
+                                                                                                </div>
+
+                                                                                            </div>
+                                                                                            <div class="d-flex align-items-center">
+
+
+                                                                                                <div class="input-group">
+                                                                                                    <h6 class="font-14 me-2 mb-0">สถานะ</h6>
+                                                                                                    <h5 class=" me-2 mb-0 "><span class="badge badge-info-lighten">ร่าง</span></h5>
+                                                                                                </div>
+
                                                                                             </div>
 
-                                                                                        </div>
-                                                                                        <div class="d-flex align-items-center">
 
+                                                                                            <div class="row">
+                                                                                                <div class="col-md-6 mt-2">
+                                                                                                    <div class="form-floating mb-3 position-relative" id="datepicker2">
+                                                                                                        <input type="text" class="form-control" data-provide="datepicker" id="txtJobDate" data-date-container="#datepicker2" data-date-format="d-M-yyyy" data-date-autoclose="true">
+                                                                                                        <label for="floatingInput">วันที่ปฎิบัติงาน</label>
+                                                                                                    </div>
+                                                                                                </div>
 
-                                                                                            <div class="input-group">
-                                                                                                <h6 class="font-14 me-2 mb-0">สถานะ</h6>
-                                                                                                <h5 class=" me-2 mb-0 "><span class="badge badge-info-lighten">ร่าง</span></h5>
+                                                                                                @*<div class="col-md-6">
+                                                                                                        <h6 class="font-15 mt-2">สถานะตู้</h6>
+                                                                                                        <div class="d-flex">
+                                                                                                            <div class="form-check me-3">
+                                                                                                                <input type="radio" id="customRadio1" name="customRadio" class="form-check-input">
+                                                                                                                <label class="form-check-label" for="customRadio1">ตู้เปล่า</label>
+                                                                                                            </div>
+                                                                                                            <div class="form-check me-3">
+                                                                                                                <input type="radio" id="customRadio2" name="customRadio" class="form-check-input">
+                                                                                                                <label class="form-check-label" for="customRadio2">ตู้หนัก</label>
+                                                                                                            </div>
+                                                                                                        </div>
+                                                                                                    </div>*@
                                                                                             </div>
 
-                                                                                        </div>
+                                                                                            <div class="d-flex align-items-center mt-2">
+                                                                                                <div class="input-group">
+                                                                                                    <h6 class="font-14 me-2 mb-0">พนักงานขับ</h6>
+                                                                                                    <select class="form-select" id="ddlEmployee" aria-label="Example select with button addon"> </select>
 
-
-                                                                                        <div class="row">
-                                                                                            <div class="col-md-6 mt-2">
-                                                                                                <div class="form-floating mb-3 position-relative" id="datepicker2">
-                                                                                                    <input type="text" class="form-control" data-provide="datepicker" id="txtJobDate" data-date-container="#datepicker2" data-date-format="d-M-yyyy" data-date-autoclose="true">
-                                                                                                    <label for="floatingInput">วันที่ปฎิบัติงาน</label>
                                                                                                 </div>
                                                                                             </div>
-
-                                                                                            @*<div class="col-md-6">
-                                                                    <h6 class="font-15 mt-2">สถานะตู้</h6>
-                                                                    <div class="d-flex">
-                                                                        <div class="form-check me-3">
-                                                                            <input type="radio" id="customRadio1" name="customRadio" class="form-check-input">
-                                                                            <label class="form-check-label" for="customRadio1">ตู้เปล่า</label>
-                                                                        </div>
-                                                                        <div class="form-check me-3">
-                                                                            <input type="radio" id="customRadio2" name="customRadio" class="form-check-input">
-                                                                            <label class="form-check-label" for="customRadio2">ตู้หนัก</label>
-                                                                        </div>
-                                                                    </div>
-                                                                </div>*@
-                                                                                        </div>
-
-                                                                                        <div class="d-flex align-items-center mt-2">
-                                                                                            <div class="input-group">
-                                                                                                <h6 class="font-14 me-2 mb-0">พนักงานขับ</h6>
-                                                                                                <select class="form-select" id="ddlEmployee" aria-label="Example select with button addon"> </select>
-
-                                                                                            </div>
-                                                                                        </div>
-                                                                                        <div class="d-flex align-items-center">
-                                                                                            <div class="input-group">
-                                                                                                <h6 class="font-14 me-2 mb-0">รถหัวลาก</h6>
-                                                                                                <select class="form-select" id="ddlCars" aria-label="Example select with button addon"> </select>
-
-                                                                                            </div>
-                                                                                        </div>
-
-                                                                                        <div class="d-flex align-items-center mt-2">
-                                                                                            <div class="input-group">
-                                                                                                <h6 class="font-14 me-2 mb-0">แคร่หาง</h6>
-                                                                                                <select class="form-select" id="ddlCarTails" aria-label="Example select with button addon">
-                                                                                                </select>
-
-                                                                                            </div>
-                                                                                        </div>
-                                                                                        <div class="d-flex align-items-center mt-2">
-                                                                                            <div class="input-group">
-                                                                                                <h6 class="font-14 me-2 mb-0">ตู้ที่ 1</h6>
-                                                                                                <input type="text" class="form-control" placeholder="" disabled="" id="txtConatainer1_1" />
-                                                                                                <input type="hidden" id="hdConatainerId1_1" />
-
-                                                                                                <button type="button" class="input-group-text btn btn-primary me-2 mx-1" onclick="modalContainer()"><i class="mdi mdi-magnify search-icon"></i></button>
-                                                                                                <button type="button" class="input-group-text btn btn-danger mx-1" onclick="clearContainer()"><span class="mdi mdi-trash-can-outline search-icon"></span></button>
-
-                                                                                            </div>
-                                                                                        </div>
-                                                                                        <div class="d-flex align-items-center mt-2">
-                                                                                            <div class="input-group">
-                                                                                                <h6 class="font-14 me-2 mb-0">ตู้ที่ 2</h6>
-                                                                                                <input type="text" class="form-control" placeholder="" disabled="" id="txtConatainer1_2">
-                                                                                                <input type="hidden" id="hdConatainerId1_2" />
-                                                                                                <button type="button" class="input-group-text btn btn-primary me-2 mx-1" onclick="modalContainer()"><i class="mdi mdi-magnify search-icon"></i></button>
-                                                                                                <button type="button" class="input-group-text btn btn-danger mx-1" onclick="clearContainer()"><span class="mdi mdi-trash-can-outline search-icon"></span></button>
-                                                                                            </div>
-                                                                                        </div>
-                                                                                        <input type="hidden" id="hdContainer" />
-                                                                                        <input type="hidden" id="hdContainerCount1" value="1" />
-
-
-                                                                                    </form>
-
-                                                                                </div>
-                                                                            </div>
-
-                                                                            @*  Col 2 ค่าใช้จ่าย *@
-                                                                            <div class="col-md-6">
-
-                                                                                <div class="border border-light rounded p-3 mx-1">
-                                                                                    <div class="card-body pt-0" data-simplebar style="max-height: 450px;">
-
-                                                                                        <!-- หัวข้อ -->
-                                                                                        <div class="d-flex justify-content-between align-items-center mb-3">
-                                                                                            <h4 class="header-title mb-0">(เบิกล่วงหน้า)</h4>
-                                                                                        </div>
-
-                                                                                        <!-- ตาราง -->
-                                                                                        <div class="table-responsive">
-                                                                                            <table class="table table-sm table-centered font-14" id="tableJobExpense" width="450px">
-                                                                                                <thead class="table-light">
-                                                                                                    <tr>
-                                                                                                        <th>ค่าใช้จ่าย</th>
-                                                                                                        <th>จำนวนเงิน</th>
-                                                                                                        <th></th>
-                                                                                                    </tr>
-                                                                                                </thead>
-                                                                                                <tbody>
-                                                                                                </tbody>
-                                                                                                <tfoot>
-                                                                                                    <tr class="table-light">
-                                                                                                        <th><b>ค่าใช้จ่ายรวม</b></th>
-                                                                                                        <th></th>
-
-                                                                                                    </tr>
-                                                                                                </tfoot>
-                                                                                            </table>
-                                                                                        </div>
-                                                                                    </div>
-                                                                                </div>
-                                                                            </div>   <!-- end col 2 -->
-
-
-                                                                        </div>
-
-
-                                                                        <div class="sticky-bottom border border-light p-3 d-flex justify-content-center align-items-center gap-2">
-
-                                                                            <button type="button" class="btn btn btn-success" onclick="SaveJob()">บันทึกข้อมูล</button>
-                                                                            <button type="button" onclick="hideJobManageDiv()" class="btn btn btn-danger">ยกเลิก</button>
-                                                                            <a href="/Job/Job-List" class="btn btn btn-light">กลับ</a>
-
-                                                                        </div>
-
-                                                                    </div>
-                                                                </div>
-                                                            </div>
-
-                                                            @* Tab 2 Close job *@
-                                                            <div class="tab-pane " id="profile-b1">
-                                                                <div class="card">
-
-                                                                    <div class="card-body pt-0 mt-3" data-simplebar style=height: 410px; overflow-y: auto;">
-
-
-                                                                        <div class="row  mb-3" ">
-
-
-                                                                            @*   Col 1 detail job *@
-                                                                            <div class="col-md-6">
-                                                                                <div class="border border-light p-3 rounded mx-1 ">
-
-                                                                                    <form>
-                                                                                        <div class="d-flex align-items-center">
-
-
-                                                                                            <div class="input-group">
-                                                                                                <h6 class="font-14 me-2 mb-0">เลขที่ใบสั่งงาน</h6>
-                                                                                                <input type="search" class="form-control dropdown-toggle" placeholder="" disabled="" id="top-search">
-                                                                                            </div>
-
-                                                                                        </div>
-
-                                                                                        <div class="d-flex align-items-center">
-
-
-                                                                                            <div class="input-group">
-                                                                                                <h6 class="font-14 me-2 mb-0">สถานะ</h6>
-                                                                                                <h5 class=" me-2 mb-0 "><span class="badge badge-warning-lighten">ระหว่างขนส่ง</span></h5>
-                                                                                            </div>
-
-                                                                                        </div>
-
-
-                                                                                        <div class="row">
-                                                                                            <div class="col-md-6 mt-2">
+                                                                                            <div class="d-flex align-items-center">
                                                                                                 <div class="input-group">
-                                                                                                    <h6 class="font-14 me-2 mb-0">บันทึกหมายเลยตู้</h6>
+                                                                                                    <h6 class="font-14 me-2 mb-0">รถหัวลาก</h6>
+                                                                                                    <select class="form-select" id="ddlCars" aria-label="Example select with button addon"> </select>
+
                                                                                                 </div>
                                                                                             </div>
 
                                                                                             <div class="d-flex align-items-center mt-2">
                                                                                                 <div class="input-group">
+                                                                                                    <h6 class="font-14 me-2 mb-0">แคร่หาง</h6>
+                                                                                                    <select class="form-select" id="ddlCarTails" aria-label="Example select with button addon">
+                                                                                                    </select>
+
+                                                                                                </div>
+                                                                                            </div>
+                                                                                            <div class="d-flex align-items-center mt-2">
+                                                                                                <div class="input-group">
                                                                                                     <h6 class="font-14 me-2 mb-0">ตู้ที่ 1</h6>
-                                                                                                    <input type="text" class="form-control" placeholder="" disabled="" id="top-search">
-                                                                                                    <input type="text" class="form-control" placeholder="" id="top-search">
-                                                                                                    <button class="input-group-text btn btn-primary mx-1" type="button"><span class="mdi mdi-window-close search-icon"></span></button>
+                                                                                                    <input type="text" class="form-control" placeholder="" disabled="" id="txtConatainer1_1" />
+                                                                                                    <input type="hidden" id="hdConatainerId1_1" />
+
+                                                                                                    <button type="button" class="input-group-text btn btn-primary me-2 mx-1" onclick="modalContainer()"><i class="mdi mdi-magnify search-icon"></i></button>
+                                                                                                    <button type="button" class="input-group-text btn btn-danger mx-1" onclick="clearContainer()"><span class="mdi mdi-trash-can-outline search-icon"></span></button>
+
                                                                                                 </div>
                                                                                             </div>
                                                                                             <div class="d-flex align-items-center mt-2">
                                                                                                 <div class="input-group">
                                                                                                     <h6 class="font-14 me-2 mb-0">ตู้ที่ 2</h6>
-                                                                                                    <input type="search" class="form-control" placeholder="" disabled="" id="top-search">
-                                                                                                    <input type="search" class="form-control" placeholder="" id="top-search">
-                                                                                                    <button class="input-group-text btn btn-primary mx-1" type="button"><span class="mdi mdi-window-close search-icon"></span></button>
+                                                                                                    <input type="text" class="form-control" placeholder="" disabled="" id="txtConatainer1_2">
+                                                                                                    <input type="hidden" id="hdConatainerId1_2" />
+                                                                                                    <button type="button" class="input-group-text btn btn-primary me-2 mx-1" onclick="modalContainer()"><i class="mdi mdi-magnify search-icon"></i></button>
+                                                                                                    <button type="button" class="input-group-text btn btn-danger mx-1" onclick="clearContainer()"><span class="mdi mdi-trash-can-outline search-icon"></span></button>
                                                                                                 </div>
                                                                                             </div>
-
-                                                                                        </div>
-                                                                                        <div class="row">
-                                                                                            <div class="form-floating">
-                                                                                                <textarea class="form-control" placeholder="ข้อมูลเพิ่มเติม" id="floatingTextarea2" style="height: 100px"></textarea>
-                                                                                                <label for="floatingTextarea2">หมายเหตุ</label>
-                                                                                            </div>
-
-                                                                                        </div>
+                                                                                            <input type="hidden" id="hdContainer" />
+                                                                                            <input type="hidden" id="hdContainerCount1" value="1" />
 
 
-                                                                                    </form>
+                                                                                        </form>
 
-                                                                                </div>
-                                                                            </div>
-
-                                                                            @*  Col 2 ค่าใช้จ่าย *@
-                                                                            <div class="col-md-6">
-
-                                                                                <div class="border border-light rounded p-3 mx-1">
-                                                                                    <div class="card-body pt-0" data-simplebar style="max-height: 450px;">
-
-                                                                                        <!-- หัวข้อ -->
-                                                                                        <div class="d-flex justify-content-between align-items-center mb-3">
-                                                                                            <h4 class="header-title mb-0">(จ่ายจริง)</h4>
-                                                                                        </div>
-
-                                                                                        <!-- ตาราง -->
-                                                                                        <div class="table-responsive">
-                                                                                            <table class="table table-sm table-centered font-14">
-                                                                                                <thead class="table-light">
-                                                                                                    <tr>
-                                                                                                        <th>ค่าใช้จ่าย</th>
-                                                                                                        <th>จำนวนเงิน</th>
-                                                                                                    </tr>
-                                                                                                </thead>
-                                                                                                <tbody>
-                                                                                                    <!-- ใช้ class, ไม่ใช้ id ซ้ำ -->
-                                                                                                    <tr>
-                                                                                                        <td>ค่าทางด่วน</td>
-                                                                                                        <td><input type="text" class="form-control form-control-sm" placeholder="0" value="0"></td>
-                                                                                                    </tr>
-                                                                                                    <tr>
-                                                                                                        <td>ค่าเบี้ยเลี้ยง</td>
-                                                                                                        <td><input type="text" class="form-control form-control-sm" placeholder="0" value="0"></td>
-                                                                                                    </tr>
-                                                                                                    <tr>
-                                                                                                        <td>ค่าผ่านท่า</td>
-                                                                                                        <td><input type="text" class="form-control form-control-sm" placeholder="0" value="0"></td>
-                                                                                                    </tr>
-                                                                                                    <tr>
-                                                                                                        <td>ค่าน้ำมัน (สด)</td>
-                                                                                                        <td><input type="text" class="form-control form-control-sm" placeholder="0" value="0"></td>
-                                                                                                    </tr>
-                                                                                                    <tr>
-                                                                                                        <td>อื่นๆ</td>
-                                                                                                        <td><input type="text" class="form-control form-control-sm" placeholder="0" value="0"></td>
-                                                                                                    </tr>
-                                                                                                    <tr>
-                                                                                                        <td>ค่าน้ำมัน (แท็งค์)</td>
-                                                                                                        <td><input type="text" class="form-control form-control-sm" placeholder="0" value="0"></td>
-                                                                                                    </tr>
-                                                                                                    <tr class="table-light">
-                                                                                                        <td><b>ค่าใช้จ่ายรวม</b></td>
-                                                                                                        <td><input type="text" class="form-control form-control-sm" disabled value="0"></td>
-                                                                                                    </tr>
-                                                                                                </tbody>
-                                                                                            </table>
-                                                                                        </div>
                                                                                     </div>
                                                                                 </div>
-                                                                            </div>   <!-- end col 2 -->
+
+                                                                                @*  Col 2 ค่าใช้จ่าย *@
+                                                                                <div class="col-md-6">
+
+                                                                                    <div class="border border-light rounded p-3 mx-1">
+                                                                                        <div class="card-body pt-0" data-simplebar style="max-height: 450px;">
+
+                                                                                            <!-- หัวข้อ -->
+                                                                                            <div class="d-flex justify-content-between align-items-center mb-3">
+                                                                                                <h4 class="header-title mb-0">(เบิกล่วงหน้า)</h4>
+                                                                                            </div>
+
+                                                                                            <!-- ตาราง -->
+                                                                                            <div class="table-responsive">
+                                                                                                <table class="table table-sm table-centered font-14" id="tableJobExpense" width="450px">
+                                                                                                    <thead class="table-light">
+                                                                                                        <tr>
+                                                                                                            <th>ค่าใช้จ่าย</th>
+                                                                                                            <th>จำนวนเงิน</th>
+                                                                                                            <th></th>
+                                                                                                        </tr>
+                                                                                                    </thead>
+                                                                                                    <tbody>
+                                                                                                    </tbody>
+                                                                                                    <tfoot>
+                                                                                                        <tr class="table-light">
+                                                                                                            <th><b>ค่าใช้จ่ายรวม</b></th>
+                                                                                                            <th></th>
+
+                                                                                                        </tr>
+                                                                                                    </tfoot>
+                                                                                                </table>
+                                                                                            </div>
+                                                                                        </div>
+                                                                                    </div>
+                                                                                </div>   <!-- end col 2 -->
+
+
+                                                                            </div>
+
+
+                                                                            <div class="sticky-bottom border border-light p-3 d-flex justify-content-center align-items-center gap-2">
+
+                                                                                <button type="button" class="btn btn btn-success" onclick="SaveJob()">บันทึกข้อมูล</button>
+                                                                                <button type="button" onclick="hideJobManageDiv()" class="btn btn btn-danger">ยกเลิก</button>
+                                                                                <a href="/Job/Job-List" class="btn btn btn-light">กลับ</a>
+
+                                                                            </div>
 
                                                                         </div>
+                                                                    </div>
+                                                                </div>
 
-                                                                        <div class="sticky-bottom border border-light p-3 d-flex justify-content-center align-items-center gap-2">
+                                                                @* Tab 2 Close job *@
+                                                                <div class="tab-pane " id="profile-b1">
+                                                                    <div class="card">
 
-                                                                            <button type="button" class="btn btn btn-light">ก่อนหน้า</button>
-                                                                            <button type="button" class="btn btn btn-success" data-bs-toggle="modal" data-bs-target="#standard-modal">บันทึกข้อมูล</button>
-                                                                            <button type="button" class="btn btn btn-danger">ยกเลิก</button>
+                                                                        <div class="card-body pt-0 mt-3" data-simplebar style=height: 410px; overflow-y: auto;">
 
+
+                                                                            <div class="row  mb-3" ">
+
+
+                                                                                @*   Col 1 detail job *@
+                                                                                <div class="col-md-6">
+                                                                                    <div class="border border-light p-3 rounded mx-1 ">
+
+                                                                                        <form>
+                                                                                            <div class="d-flex align-items-center">
+
+
+                                                                                                <div class="input-group">
+                                                                                                    <h6 class="font-14 me-2 mb-0">เลขที่ใบสั่งงาน</h6>
+                                                                                                    <input type="search" class="form-control dropdown-toggle" placeholder="" disabled="" id="txtJobIdClose">
+                                                                                                </div>
+
+                                                                                            </div>
+
+                                                                                            <div class="d-flex align-items-center">
+
+
+                                                                                                <div class="input-group">
+                                                                                                    <h6 class="font-14 me-2 mb-0">สถานะ</h6>
+                                                                                                    <h5 class=" me-2 mb-0 "><span class="badge badge-warning-lighten">ระหว่างขนส่ง</span></h5>
+                                                                                                </div>
+
+                                                                                            </div>
+
+
+                                                                                            <div class="row">
+                                                                                                <div class="col-md-6 mt-2">
+                                                                                                    <div class="input-group">
+                                                                                                        <h6 class="font-14 me-2 mb-0">บันทึกหมายเลยตู้</h6>
+                                                                                                    </div>
+                                                                                                </div>
+
+                                                                                                <div class="d-flex align-items-center mt-2">
+                                                                                                    <div class="input-group">
+                                                                                                        <h6 class="font-14 me-2 mb-0">ตู้ที่ 1</h6>
+                                                                                                        <input type="text" class="form-control" placeholder="" disabled="" id="top-search">
+                                                                                                        <input type="text" class="form-control" placeholder="" id="top-search">
+                                                                                                        <button class="input-group-text btn btn-primary mx-1" type="button"><span class="mdi mdi-window-close search-icon"></span></button>
+                                                                                                    </div>
+                                                                                                </div>
+                                                                                                <div class="d-flex align-items-center mt-2">
+                                                                                                    <div class="input-group">
+                                                                                                        <h6 class="font-14 me-2 mb-0">ตู้ที่ 2</h6>
+                                                                                                        <input type="search" class="form-control" placeholder="" disabled="" id="top-search">
+                                                                                                        <input type="search" class="form-control" placeholder="" id="top-search">
+                                                                                                        <button class="input-group-text btn btn-primary mx-1" type="button"><span class="mdi mdi-window-close search-icon"></span></button>
+                                                                                                    </div>
+                                                                                                </div>
+
+                                                                                            </div>
+                                                                                            <div class="row">
+                                                                                                <div class="form-floating">
+                                                                                                    <textarea class="form-control" placeholder="ข้อมูลเพิ่มเติม" id="txtCloseDescription" style="height: 100px"></textarea>
+                                                                                                    <label for="txtCloseDescription">หมายเหตุ</label>
+                                                                                                </div>
+
+                                                                                            </div>
+
+
+                                                                                        </form>
+
+                                                                                    </div>
+                                                                                </div>
+
+                                                                                @*  Col 2 ค่าใช้จ่าย *@
+                                                                                <div class="col-md-6">
+
+                                                                                    <div class="border border-light rounded p-3 mx-1">
+                                                                                        <div class="card-body pt-0" data-simplebar style="max-height: 450px;">
+
+                                                                                            <!-- หัวข้อ -->
+                                                                                            <div class="d-flex justify-content-between align-items-center mb-3">
+                                                                                                <h4 class="header-title mb-0">(จ่ายจริง)</h4>
+                                                                                            </div>
+
+                                                                                            <!-- ตาราง -->
+                                                                                            <div class="table-responsive">
+                                                                                                <table class="table table-sm table-centered font-14">
+                                                                                                    <thead class="table-light">
+                                                                                                        <tr>
+                                                                                                            <th>ค่าใช้จ่าย</th>
+                                                                                                            <th>จำนวนเงิน</th>
+                                                                                                        </tr>
+                                                                                                    </thead>
+                                                                                                    <tbody>
+                                                                                                        <!-- ใช้ class, ไม่ใช้ id ซ้ำ -->
+                                                                                                        <tr>
+                                                                                                            <td>ค่าทางด่วน</td>
+                                                                                                            <td><input type="text" class="form-control form-control-sm" placeholder="0" value="0"></td>
+                                                                                                        </tr>
+                                                                                                        <tr>
+                                                                                                            <td>ค่าเบี้ยเลี้ยง</td>
+                                                                                                            <td><input type="text" class="form-control form-control-sm" placeholder="0" value="0"></td>
+                                                                                                        </tr>
+                                                                                                        <tr>
+                                                                                                            <td>ค่าผ่านท่า</td>
+                                                                                                            <td><input type="text" class="form-control form-control-sm" placeholder="0" value="0"></td>
+                                                                                                        </tr>
+                                                                                                        <tr>
+                                                                                                            <td>ค่าน้ำมัน (สด)</td>
+                                                                                                            <td><input type="text" class="form-control form-control-sm" placeholder="0" value="0"></td>
+                                                                                                        </tr>
+                                                                                                        <tr>
+                                                                                                            <td>อื่นๆ</td>
+                                                                                                            <td><input type="text" class="form-control form-control-sm" placeholder="0" value="0"></td>
+                                                                                                        </tr>
+                                                                                                        <tr>
+                                                                                                            <td>ค่าน้ำมัน (แท็งค์)</td>
+                                                                                                            <td><input type="text" class="form-control form-control-sm" placeholder="0" value="0"></td>
+                                                                                                        </tr>
+                                                                                                        <tr class="table-light">
+                                                                                                            <td><b>ค่าใช้จ่ายรวม</b></td>
+                                                                                                            <td><input type="text" class="form-control form-control-sm" disabled value="0"></td>
+                                                                                                        </tr>
+                                                                                                    </tbody>
+                                                                                                </table>
+                                                                                            </div>
+                                                                                        </div>
+                                                                                    </div>
+                                                                                </div>   <!-- end col 2 -->
+
+                                                                            </div>
+
+                                                                            <div class="sticky-bottom border border-light p-3 d-flex justify-content-center align-items-center gap-2">
+
+                                                                                <button type="button" class="btn btn btn-light">ก่อนหน้า</button>
+                                                                                <button type="button" class="btn btn btn-success" data-bs-toggle="modal" data-bs-target="#standard-modal">บันทึกข้อมูล</button>
+                                                                                <button type="button" class="btn btn btn-danger">ยกเลิก</button>
+
+
+                                                                            </div>
 
                                                                         </div>
-
                                                                     </div>
                                                                 </div>
                                                             </div>
-                                                        </div>
-                                                    </div> <!-- end preview-->
+                                                        </div> <!-- end preview-->
 
 
-                                                </div> <!-- end tab-content-->
+                                                    </div> <!-- end tab-content-->
+                                                </div>
                                             </div>
-                                        </div>
-                                    </div> <!-- end col -->
-                                </div> <!-- end section 2 -->
+                                        </div> <!-- end col -->
+                                    </div> <!-- end section 2 -->
                                     <!-- end row -->
                                     <!-- Modal Cf Save -->
                                     <div id="standard-modal" class="modal fade" tabindex="-1" role="dialog" aria-labelledby="standard-modalLabel" aria-hidden="true">
@@ -1003,17 +888,18 @@
             GenerateJobExpense();
 
             var jobId = getUrlParameter('id');
+            
             if (!jobId) {
                 $('#hdMode').val('add');
                 //alert('add');
             }
             else if (jobId != "") {
                 $('#hdMode').val('edit');
-                GenerateEditJob(jobId);
+                GenerateJobByJobId(jobId);
                 $('#hdJobId').val(jobId);
 
             }
-       
+
         });
 
         function GenerateOrder() {
@@ -1096,7 +982,7 @@
             $('#ddlCars').select2({
                 tags: true,
                 theme: "bootstrap-5",
-                placeholder: 'สถานที่คืนตู้', // Placeholder text for the dropdown
+                placeholder: 'รถหัวลาก', // Placeholder text for the dropdown
 
                 ajax: {
                     url: 'https://localhost:7034/Masterservice/GetCarForSelect', // ตัวอย่าง: API ของ GitHub
@@ -1127,7 +1013,7 @@
             $('#ddlCarTails').select2({
                 tags: true,
                 theme: "bootstrap-5",
-                placeholder: 'สถานที่คืนตู้', // Placeholder text for the dropdown
+                placeholder: 'แคร่หาง', // Placeholder text for the dropdown
 
                 ajax: {
                     url: 'https://localhost:7034/Masterservice/GetCarForSelect', // ตัวอย่าง: API ของ GitHub
@@ -1157,6 +1043,57 @@
 
 
 
+
+        }
+
+        function GenerateJobByJobId(jobId) {
+
+
+            $.ajax({
+                type: "POST",
+                url: AppConfig.ServiceBaseUrl + "/Transportservice/GetJosbByJobId?jobId=" + jobId,
+                // use token
+                headers: { "Authorization": "Bearer " + window.localStorage.getItem("token") },
+                //data: JSON.stringify({ name: 'test' }),
+                contentType: "application/json; charset=utf-8",
+                dataType: "json",
+                success: function (response) {
+                    console.log("renderJobs" + response.d);
+                    renderJob(response);
+                    
+                    $('#txtOrderDocNo').val(response.orders.docNo)
+                    SelectOrderByDocNo();
+
+                },
+                failure: function (response) {
+                    alert(response.d);
+                }
+
+            });
+
+        }
+
+        function GenerateJobByOrderId(orderId) {
+
+
+            $.ajax({
+                type: "POST",
+                url: AppConfig.ServiceBaseUrl + "/Transportservice/GetJosbListByOrderId?OrderId=" + orderId,
+                // use token
+                headers: { "Authorization": "Bearer " + window.localStorage.getItem("token") },
+                //data: JSON.stringify({ name: 'test' }),
+                contentType: "application/json; charset=utf-8",
+                dataType: "json",
+                success: function (response) {
+                    console.log("renderJobs" + response.d);
+                    renderJob(response);
+
+                },
+                failure: function (response) {
+                    alert(response.d);
+                }
+
+            });
 
         }
 
@@ -1196,11 +1133,18 @@
                     console.log(result);
                     $('#hddOrderId').val(result.id);
                     $('#txtDocNo').text(result.docNo || '');
+                    $('#txtOrderDocNo').val(result.docNo || '');
                     $('#txtDocDate').text(formatDate(result.docDate) || '');
-                    $('#txtOrderType').text(result.orderType || '');
+                    if (result.orderTypeId == 1) {
+                        $('#txtOrderType').text('Export');
+                    }
+                    else {
+                        $('#txtOrderType').text('Import');
+                    }
+
                     $('#txtCustomerName').text(result.customer.customers_name || '');
-                    $('#txtContainerCount').text(result.containers.length || '0');
-                    $('#txtJobCount').text('0/0');
+                    $('#txtContainerCount').text(result.orderContainer.length || '0');
+                    $('#txtJobCount').text(result.containerHaveJob || '0');
                     $('#txtPickupLocation').text(result.pickupLocation.locationsName || '');
                     $('#txtPickupDate').text(formatDate(result.pickupDate) || '');
                     $('#txtPickupContact').text(result.pickupContact || '');
@@ -1211,6 +1155,143 @@
                     $('#txtBooking2').text(result.bookingNo2 || '');
                     renderContainer(result.orderContainer);
                     $('#btnAddJob').css("display", "block");
+                    GenerateJobByOrderId(result.id);
+                    if ($('#txtOrderDocNo').val() != "") {
+                        $('#dvOrderDetail').css("display", "block");
+                        $('#dvJobDetail').css("display", "block");
+                    }
+                },
+                error: function () {
+                    alert('Failed to receive the Data');
+                    console.log('Failed ');
+                }
+            });
+
+        }
+
+        function SelectOrderByDocNo() {
+
+            if ($('#txtOrderDocNo').val() != "") {
+
+                var docNo = $('#txtOrderDocNo').val();
+                $.ajax({
+                    type: 'POST',
+                    headers: { "Authorization": "Bearer " + window.localStorage.getItem("token") },
+                    url: AppConfig.ServiceBaseUrl + "/Transportservice/GetOrdersByDocNo?docno=" + docNo,
+                    contentType: "application/json; charset=utf-8",
+                    success: function (result) {
+                        $('#modalBrowseOrder').modal('hide');
+                        console.log(result);
+                        $('#hddOrderId').val(result.id);
+                        $('#txtDocNo').text(result.docNo || '');
+                        $('#txtOrderDocNo').val(result.docNo || '');
+                        $('#txtDocDate').text(formatDate(result.docDate) || '');
+                        if (result.orderTypeId == 1) {
+                            $('#txtOrderType').text('Export');
+                        }
+                        else {
+                            $('#txtOrderType').text('Import');
+                        }
+                        $('#txtCustomerName').text(result.customer.customers_name || '');
+                        $('#txtContainerCount').text(result.orderContainer.length || '0');
+                        let jobCount = 0;
+                        if (result.orderContainer && Array.isArray(result.orderContainer)) {
+                            // กรองเฉพาะ container ที่มี jobId และ jobId ไม่เท่ากับ 0
+                            jobCount = result.orderContainer.filter(container =>
+                                container.jobId != null && container.jobId !== 0
+                            ).length;
+                        }
+                        $('#txtJobCount').text(jobCount || '0');
+                        $('#txtPickupLocation').text(result.pickupLocation.locationsName || '');
+                        $('#txtPickupDate').text(formatDate(result.pickupDate) || '');
+                        $('#txtPickupContact').text(result.pickupContact || '');
+                        $('#txtReturnLocation').text(result.returnLocation.locationsName || '');
+                        $('#txtReturnDate').text(formatDate(result.returnDate) || '');
+                        $('#txtReturnContact').text(result.returnContact || '');
+                        $('#txtBooking1').text(result.bookingNo1 || '');
+                        $('#txtBooking2').text(result.bookingNo2 || '');
+                        renderContainer(result.orderContainer);
+                        $('#btnAddJob').css("display", "block");
+                        GenerateJobByOrderId(result.id);
+                        if ($('#txtOrderDocNo').val() != "") {
+                            $('#dvOrderDetail').css("display", "block");
+                            $('#dvJobDetail').css("display", "block");
+                        }
+                    },
+                    error: function () {
+                        alert('Failed to receive the Data');
+                        console.log('Failed ');
+                    }
+                });
+            }
+        }
+
+        function SelectJobEdit(id) {
+
+            $.ajax({
+                type: 'POST',
+                headers: { "Authorization": "Bearer " + window.localStorage.getItem("token") },
+                url: AppConfig.ServiceBaseUrl + "/Transportservice/GetJosbByJobId?jobId=" + id,
+                contentType: "application/json; charset=utf-8",
+                success: function (result) {
+                    document.getElementById("jobManageDiv").classList.remove("d-none");
+                    console.log(result);
+                    $('#txtJobId').val(result.docNo);
+                    $('#txtJobIdClose').val(result.docNo);
+                
+                    $('#txtJobDate').val(moment(result.docDate).format('D-MMM-YYYY')); // Assuming result.jobDate is a valid date string/object
+                    // Employee (Driver)
+
+                    if (result.empId) {
+                        var newOption = new Option(result.employee.employeeCode + ' ' + result.employee.firstname + ' ' + result.employee.lastname , result.employee.empId, true, true);
+                        $('#ddlEmployee').append(newOption).trigger('change');
+                    }
+
+
+                    if (result.carId) {
+                        var newOption = new Option(result.cars.carCode + ' - ' + result.cars.carRegis , result.cars.id, true, true);
+                        $('#ddlCars').append(newOption).trigger('change');
+         
+                    }
+
+                    if (result.tailId) {
+                        var newOption = new Option(result.cars.carCode + ' - ' + result.cars.carRegis, result.cars.id, true, true);
+                        $('#ddlCarTails').append(newOption).trigger('change');
+                        //$('#ddlCarTails').append(newOption).trigger('change');
+                    }
+
+                    // Container 1
+                    if (result.orderContainer && result.orderContainer.length > 0) {
+                        $('#txtConatainer1_1').val(result.orderContainer[0].containerType.nameTh);
+                        $('#hdConatainerId1_1').val(result.orderContainer[0].id);
+                    } else {
+                        $('#txtConatainer1_1').val('');
+                        $('#hdConatainerId1_1').val('');
+                    }
+
+                    // Container 2
+                    if (result.orderContainer && result.orderContainer.length > 1) {
+                        $('#txtConatainer1_2').val(result.orderContainer[1].containerType.nameTh);
+                        $('#hdConatainerId1_2').val(result.orderContainer[1].id);
+                    } else {
+                        $('#txtConatainer1_2').val('');
+                        $('#hdConatainerId1_2').val('');
+                    }
+
+                    if (result.orderContainer && result.orderContainer.length > 0) {
+                        $('#profile-b1 .input-group input[type="text"]:eq(1)').val(result.orderContainer[0].containerNo); // This is highly dependent on structure
+                    }
+                    // Container 2 (Close Job tab) - assuming the fourth input with class 'form-control'
+                    if (result.orderContainer && result.orderContainer.length > 1) {
+                        $('#profile-b1 .input-group input[type="text"]:eq(3)').val(result.orderContainer[1].containerNo); // This is highly dependent on structure
+                    }
+
+                    // Remarks
+                    $('#floatingTextarea2').val(result.note); // Assuming 'note' is the field for remarks in your Job object
+
+
+             
+                   
                 },
                 error: function () {
                     alert('Failed to receive the Data');
@@ -1320,6 +1401,105 @@
 
             });
             $('#dvContainer').append(htmlCard);
+        }
+
+        function renderJob(dataSource) {
+            $.ajaxSetup({
+                cache: false
+            });
+
+            const dataTableInstance = $('#tableJob').DataTable({
+                "data": dataSource,
+                "columns": [{
+                    "data": "id",
+                }, {
+                    "data": "docNo",
+                }, {
+                    "data": "orderContainer",
+                }, {
+                    "data": "orderContainer",
+                }, {
+                    "data": "employee.firstname",
+                }, {
+                    "data": "jobStatus.nameTh",
+                }, {
+                    "data": "id",
+                }],
+                "columnDefs": [{
+                    "targets": 0,
+                    data: 'id',
+                    render: function (data, type, row) {
+                        return '<input style="width:20px;height:20px;"  value="' + row.id + '" type="checkbox" id="chk_' + row.id + '">';
+                    },
+                    "width": "30px",
+                    "className": "text-center",
+
+                }, {
+                    "targets": 2, // คอลัมน์สำหรับ containerType.nameTh
+                    render: function (data, type, row) {
+                        if (row.orderContainer && Array.isArray(row.orderContainer)) {
+                            const containerNames = row.orderContainer.map(container => {
+                                if (container && container.containerType && container.containerType.code) {
+                                    return container.containerType.code;
+                                }
+                                return '';
+                            }).filter(Boolean);
+
+                            // เปลี่ยนจาก .join(', ') เป็น .join('<br>')
+                            return containerNames.join('<br>');
+                        }
+                        return '';
+                    },
+                }, {
+                    "targets": 3, // คอลัมน์สำหรับ preContainerNo
+                    render: function (data, type, row) {
+                        if (row.orderContainer && Array.isArray(row.orderContainer)) {
+                            const preContainerNumbers = row.orderContainer.map(container => {
+                                if (container && container.preContainerNo) {
+                                    const value = container.preContainerNo;
+                                    if (!isNaN(value) && value !== null && value !== '') {
+                                        return Number(value).toLocaleString();
+                                    }
+                                    return value;
+                                }
+                                return '';
+                            }).filter(Boolean);
+
+                            // เปลี่ยนจาก .join(', ') เป็น .join('<br>')
+                            return preContainerNumbers.join('<br>');
+                        }
+                        return '';
+                    },
+                }, {
+                    "targets": 4, // นี่คือคอลัมน์สำหรับ employee.firstname
+                    render: function (data, type, row) {
+                        // ตรวจสอบว่า employee และ firstname/lastname มีอยู่หรือไม่ เพื่อป้องกัน error
+                        if (row.employee && row.employee.firstname && row.employee.lastname && row.cars.carRegis) {
+                            return row.employee.firstname + ' ' + row.employee.lastname + ' / ' + row.cars.carRegis;
+                        }
+                        return ''; // คืนค่าว่างถ้าไม่มีข้อมูล
+                    },
+                },
+                {
+                    "targets": 6,
+                    data: 'id',
+                    render: function (data, type, row) {
+                        return ' <a href="javascript:void(0);" class="font-18 text-primary me-2" data-bs-toggle="modal" data-bs-target="#pdfModal" title="Delete"><i class="uil uil-print"></i></a><a href="javascript: void(0);" onclick="SelectJobEdit(' + row.id + ');" lass="action-icon"> <i class="mdi mdi-pencil"></i></a><a href="javascript: void(0);" onclick="DeleteEmployee(' + row.id + ')" class="action-icon"> <i class="mdi mdi-delete"></i></a>';
+                    },
+                    "className": "table-action",
+
+                }],
+                "bDestroy": true,
+                "bSort": false,
+                "paging": false,
+                "filter": false,
+                "info": false,
+                "dom": '<"html5buttons"B>lTfgitp',
+                "buttons": [],
+
+            });
+
+
         }
 
         function renderJobExpense(dataSource) {
@@ -1541,7 +1721,7 @@
                 },
                 JobStatusExpense: [] // Initialize the array for expenses
             };
-           
+
 
             const jobStatusExpense = [];
             const dataTable = $('#tableJobExpense').DataTable(); // Get the DataTable instance
@@ -1555,7 +1735,7 @@
 
                 const jobExpenseIdInput = $(rowNode).find('input[type="hidden"]');
                 const jobExpenseId = parseInt(jobExpenseIdInput.val()) || null;
-               
+
 
                 if (amount > 0) {
                     jobStatusExpense.push({
@@ -1565,7 +1745,7 @@
                 }
             });
 
-            dataToSend.JobStatusExpense = jobStatusExpense; 
+            dataToSend.JobStatusExpense = jobStatusExpense;
 
 
 

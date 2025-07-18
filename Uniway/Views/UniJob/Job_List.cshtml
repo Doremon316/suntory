@@ -194,19 +194,19 @@
 
                                     <ul class="nav nav-tabs nav-pills bg-nav-pills mb-3">
                                         <li class="nav-item">
-                                            <a href="#orderlist" data-bs-toggle="tab" aria-expanded="false" class="nav-link">
+                                            <a href="#orderlist" data-bs-toggle="tab" aria-expanded="false" class="nav-link  active">
                                                 <i class="mdi mdi-file-document-outline d-md-none d-block"></i>
-                                                <span class="d-none d-md-block">รายการออเดอร์ที่ยังออกใบสั่งงานไม่ครบ (10)</span>
+                                                <span class="d-none d-md-block">รายการออเดอร์ที่ยังออกใบสั่งงานไม่ครบ</span>
                                             </a>
                                         </li>
                                         <li class="nav-item">
-                                            <a href="#joblistclose" data-bs-toggle="tab" aria-expanded="true" class="nav-link">
+                                            <a href="#orderlistFull" data-bs-toggle="tab" aria-expanded="true" class="nav-link">
                                                 <i class="mdi mdi-file-document-outline d-md-none d-block"></i>
-                                                <span class="d-none d-md-block">รายการรอปิดงาน (4)</span>
+                                                <span class="d-none d-md-block">รายการออเดอร์ที่รอปิดงาน</span>
                                             </a>
                                         </li>
                                         <li class="nav-item">
-                                            <a href="#joblist" data-bs-toggle="tab" aria-expanded="true" class="nav-link active">
+                                            <a href="#joblist" data-bs-toggle="tab" aria-expanded="true" class="nav-link">
                                                 <i class="mdi mdi-file-document-outline d-md-none d-block"></i>
                                                 <span class="d-none d-md-block">รายการใบสั่งงานทั้งหมด</span>
                                             </a>
@@ -218,7 +218,7 @@
                                             <div>
                                                 <a href="javascript:void(0);" class="btn btn-light mb-2 me-1" data-bs-toggle="modal" data-bs-target="#pdfModal" title="Print"><i class="uil uil-print"></i> </a>
                                                 <a href="javascript:void(0);" class="btn btn-danger mb-2" data-bs-toggle="modal" data-bs-target="#" title="Print"><i class="uil uil-trash"></i> </a>
-                                            </div> 
+                                            </div>
                                             <div id="selected-tab-title" style="text-align: center;" class="fw-bold text-primary mb-3 d-md-none px-2"></div>
                                         </div>
 
@@ -227,12 +227,12 @@
 
 
                                     <div class="tab-content">
-                                        <div class="tab-pane" id="orderlist">
+                                        <div class="tab-pane show active" id="orderlist">
                                             <div class="tab-pane show active" id="basic-datatable-preview-order">
 
 
 
-                                                <table id="basic-datatable-order" class="table dt-responsive nowrap w-100">
+                                                <table id="tableOrder" class="table dt-responsive nowrap w-100">
                                                     <thead class="table-light">
                                                         <tr>
                                                             <th style="width: 20px;">
@@ -256,104 +256,49 @@
                                                     </thead>
 
                                                     <tbody>
-                                                        <tr>
-                                                            <td>
-                                                                <div class="form-check">
-                                                                    <input type="checkbox" class="form-check-input" id="customCheck2">
-                                                                    <label class="form-check-label" for="customCheck2">&nbsp;</label>
-                                                                </div>
-                                                            </td>
-                                                            <td><a href="" class="text-body fw-bold">69881</a> </td>
-                                                            <td>03/02/2025</td>
-                                                            <td>SWIRE</td>
-                                                            <td>
-                                                                <p class="mb-0 txt-muted">#booking no1</p>
-                                                                <p class="mb-0 txt-muted">#booking no2</p>
-                                                            </td>
-                                                            <td>04/03/2025</td>
-                                                            <td>Location A</td>
-                                                            <td>05/03/2025</td>
-                                                            <td>Location B</td>
-                                                            <td>
-                                                                <h5 class="my-0"><span class="badge badge-success-lighten">ออเดอร์ใหม่</span></h5>
-                                                            </td>
-                                                            <td>0/10</td>
-                                                            <td>
-                                                                @* <a href="javascript:void(0);" class="font-18 text-danger me-2" data-bs-toggle="modal" data-bs-target="#pdfModal" title="Delete"><i class="uil uil-print"></i></a> *@
-                                                                <a href="@Url.Action("Create", "Job")" class="font-18 text-primary me-2" data-bs-toggle="tooltip" data-bs-placement="top" title="Edit"><i class="uil uil-pen"></i></a>
-                                                                <a href="javascript:void(0);" class="font-18 text-danger" data-bs-toggle="tooltip" data-bs-placement="top" title="Delete"><i class="uil uil-trash"></i></a>
-                                                            </td>
-                                                        </tr>
-                                                        <tr>
-                                                            <td>
-                                                                <div class="form-check">
-                                                                    <input type="checkbox" class="form-check-input" id="customCheck2">
-                                                                    <label class="form-check-label" for="customCheck2">&nbsp;</label>
-                                                                </div>
-                                                            </td>
-                                                            <td><a href="" class="text-body fw-bold">69882</a> </td>
-                                                            <td>04/02/2025</td>
-                                                            <td>SWIRE</td>
-
-                                                            <td>
-                                                                <p class="mb-0 txt-muted">#booking no1</p>
-                                                                <p class="mb-0 txt-muted">#booking no2</p>
-                                                            </td>
-                                                            <td>04/03/2025</td>
-                                                            <td>Location A</td>
-                                                            <td>05/03/2025</td>
-                                                            <td>Location C</td>
-                                                            <td>
-                                                                <h5 class="my-0"><span class="badge badge-warning-lighten">อยู่ระหว่างขนส่ง</span></h5>
-                                                            </td>
-                                                            <td>7/20</td>
-                                                            <td>
-
-                                                                @*  <a href="javascript:void(0);" class="font-18 text-danger me-2" data-bs-toggle="modal" data-bs-target="#pdfModal" title="Delete"><i class="uil uil-print"></i></a> *@
-                                                                <a href="@Url.Action("Create", "Job")" class="font-18 text-primary me-2" data-bs-toggle="tooltip" data-bs-placement="top" title="Edit"><i class="uil uil-pen"></i></a>
-                                                                <a href="javascript:void(0);" class="font-18 text-danger" data-bs-toggle="tooltip" data-bs-placement="top" title="Delete"><i class="uil uil-trash"></i></a>
-                                                            </td>
-                                                        </tr>
-
-                                                        <tr>
-                                                            <td>
-                                                                <div class="form-check">
-                                                                    <input type="checkbox" class="form-check-input" id="customCheck2">
-                                                                    <label class="form-check-label" for="customCheck2">&nbsp;</label>
-                                                                </div>
-                                                            </td>
-                                                            <td><a href="" class="text-body fw-bold">69983</a> </td>
-                                                            <td>04/02/2025</td>
-                                                            <td>SWIRE</td>
-
-                                                            <td>
-                                                                <p class="mb-0 txt-muted">#booking no1</p>
-                                                                <p class="mb-0 txt-muted">#booking no2</p>
-                                                            </td>
-                                                            <td>04/03/2025</td>
-                                                            <td>Location C</td>
-                                                            <td>05/03/2025</td>
-                                                            <td>Location B</td>
-                                                            <td>
-                                                                <h5 class="my-0"><span class="badge badge-warning-lighten">อยู่ระหว่างขนส่ง</span></h5>
-                                                            </td>
-                                                            <td>14/15</td>
-                                                            <td>
-
-                                                                @* <a href="javascript:void(0);" class="font-18 text-danger me-2" data-bs-toggle="modal" data-bs-target="#pdfModal" title="Delete"><i class="uil uil-print"></i></a> *@
-                                                                <a href="@Url.Action("Create", "Job")" class="font-18 text-primary me-2" data-bs-toggle="tooltip" data-bs-placement="top" title="Edit"><i class="uil uil-pen"></i></a>
-                                                                <a href="javascript:void(0);" class="font-18 text-danger" data-bs-toggle="tooltip" data-bs-placement="top" title="Delete"><i class="uil uil-trash"></i></a>
-                                                            </td>
-                                                        </tr>
                                                     </tbody>
                                                 </table>
                                             </div>
                                         </div>
-                                        <div class="tab-pane" id="joblistclose">
 
-                                            <div class="tab-pane show active" id="basic-datatable-preview-jobclose">
+                                        <div class="tab-pane show" id="orderlistFull">
+                                            <div class="tab-pane show" id="basic-datatable-preview-order">
 
-                                                <table id="basic-datatable-jobclose" class="table dt-responsive nowrap w-100">
+
+
+                                                <table id="tableOrderFull" class="table dt-responsive nowrap w-100">
+                                                    <thead class="table-light">
+                                                        <tr>
+                                                            <th style="width: 20px;">
+                                                                <div class="form-check">
+                                                                    <input type="checkbox" class="form-check-input" id="customCheck1">
+                                                                    <label class="form-check-label" for="customCheck1">&nbsp;</label>
+                                                                </div>
+                                                            </th>
+                                                            <th>เลขที่ออเดอร์</th>
+                                                            <th>วันที่ออเดอร์</th>
+                                                            <th>ลูกค้า</th>
+                                                            <th>เบอร์บุคกิ้ง</th>
+                                                            <th>วันที่รับตู้</th>
+                                                            <th>สถานที่รับตู้</th>
+                                                            <th>วันที่ส่งตู้</th>
+                                                            <th>สถานที่ส่งตู้</th>
+                                                            <th>สถานะออเดอร์</th>
+                                                            <th>การออกใบสั่งงาน</th>
+                                                            <th style="width: 125px;">Action</th>
+                                                        </tr>
+                                                    </thead>
+
+                                                    <tbody>
+                                                    </tbody>
+                                                </table>
+                                            </div>
+                                        </div>
+                                        <div class="tab-pane" id="joblist">
+
+                                            <div class="tab-pane" id="basic-datatable-preview-jobclose">
+
+                                                <table id="tableJob" class="table dt-responsive nowrap w-100">
                                                     <thead class="table-light">
                                                         <tr>
                                                             <th style="width: 20px;">
@@ -368,7 +313,7 @@
                                                             <th>เลขที่ออเดอร์</th>
                                                             <th>เบอร์บุคกิ้ง</th>
                                                             <th>ขนาดตู้</th>
-                                                            <th>จำนวนตู้</th>
+
                                                             <th>เบอร์ตู้</th>
                                                             <th>สถานที่รับ - ส่งตู้</th>
                                                             <th>วันที่นัดส่งตู้</th>
@@ -380,142 +325,40 @@
 
 
                                                     <tbody>
-                                                        <tr>
-                                                            <td>
-                                                                <div class="form-check">
-                                                                    <input type="checkbox" class="form-check-input" id="customCheck2">
-                                                                    <label class="form-check-label" for="customCheck2">&nbsp;</label>
-                                                                </div>
-                                                            </td>
-                                                            <td><a href="" class="text-body fw-bold">69881</a> </td>
-                                                            <td>03/02/2025</td>
-                                                            <td>SWIRE</td>
-                                                            <td>550699</td>
-                                                            <td>
-                                                                <p class="mb-0 txt-muted">#booking no1</p>
-                                                                <p class="mb-0 txt-muted">#booking no2</p>
-                                                            </td>
-                                                            <td>40A</td>
-                                                            <td>1</td>
-                                                            <td></td>
-                                                            <td>
-                                                                <p class="mb-0 txt-muted">Location A</p>
-                                                                <p class="mb-0 txt-muted">Location B</p>
-                                                            </td>
-                                                            <td>03/02/2025</td>
-                                                            <td>500</td>
-                                                            <td>
-                                                                <h5 class="my-0"><span class="badge badge-warning-lighten">รอปิดงาน</span></h5>
-                                                            </td>
-                                                            <td>
-                                                                <a href="javascript:void(0);" class="font-18 text-primary me-2" data-bs-toggle="modal" data-bs-target="#pdfModal" title="Delete"><i class="uil uil-print"></i></a>
-                                                                <a href="@Url.Action("Create", "Job")" class="font-18 text-primary me-2" data-bs-toggle="tooltip" data-bs-placement="top" title="Edit"><i class="uil uil-pen"></i></a>
-                                                                <a href="javascript:void(0);" class="font-18 text-danger" data-bs-toggle="tooltip" data-bs-placement="top" title="Delete"><i class="uil uil-trash"></i></a>
-                                                            </td>
-                                                        </tr>
-                                                        <tr>
-                                                            <td>
-                                                                <div class="form-check">
-                                                                    <input type="checkbox" class="form-check-input" id="customCheck2">
-                                                                    <label class="form-check-label" for="customCheck2">&nbsp;</label>
-                                                                </div>
-                                                            </td>
-                                                            <td><a href="" class="text-body fw-bold">69881</a> </td>
-                                                            <td>03/02/2025</td>
-                                                            <td>SWIRE</td>
-                                                            <td>550670</td>
-                                                            <td>
-                                                                <p class="mb-0 txt-muted">#booking no1</p>
-                                                                <p class="mb-0 txt-muted">#booking no2</p>
-                                                            </td>
-                                                            <td>20A</td>
-                                                            <td>2</td>
-                                                            <td>
-                                                            </td>
-                                                            <td>
-                                                                <p class="mb-0 txt-muted">Location A</p>
-                                                                <p class="mb-0 txt-muted">Location B</p>
-                                                            </td>
-                                                            <td>03/02/2025</td>
-                                                            <td>550</td>
-                                                            <td>
-                                                                <h5 class="my-0"><span class="badge badge-warning-lighten">รอปิดงาน</span></h5>
-                                                            </td>
-                                                            <td>
-                                                                <a href="javascript:void(0);" class="font-18 text-primary me-2" data-bs-toggle="modal" data-bs-target="#pdfModal" title="Delete"><i class="uil uil-print"></i></a>
-                                                                <a href="@Url.Action("Create", "Job")" class="font-18 text-primary me-2" data-bs-toggle="tooltip" data-bs-placement="top" title="Edit"><i class="uil uil-pen"></i></a>
-                                                                <a href="javascript:void(0);" class="font-18 text-danger" data-bs-toggle="tooltip" data-bs-placement="top" title="Delete"><i class="uil uil-trash"></i></a>
-                                                            </td>
-                                                        </tr>
-                                                        <tr>
-                                                            <td>
-                                                                <div class="form-check">
-                                                                    <input type="checkbox" class="form-check-input" id="customCheck2">
-                                                                    <label class="form-check-label" for="customCheck2">&nbsp;</label>
-                                                                </div>
-                                                            </td>
-                                                            <td><a href="" class="text-body fw-bold">69881</a> </td>
-                                                            <td>03/02/2025</td>
-                                                            <td>SWIRE</td>
-                                                            <td>550660</td>
-                                                            <td>
-                                                                <p class="mb-0 txt-muted">#booking no1</p>
-                                                                <p class="mb-0 txt-muted">#booking no2</p>
-                                                            </td>
-                                                            <td>40A</td>
-                                                            <td>1</td>
-                                                            <td>CONT-001</td>
-                                                            <td>
-                                                                <p class="mb-0 txt-muted">Location A</p>
-                                                                <p class="mb-0 txt-muted">Location B</p>
-                                                            </td>
-                                                            <td>03/02/2025</td>
-                                                            <td>500</td>
-                                                            <td>
-                                                                <h5 class="my-0"><span class="badge badge-warning-lighten">รอปิดงาน</span></h5>
-                                                            </td>
-                                                            <td>
-                                                                <a href="javascript:void(0);" class="font-18 text-primary me-2" data-bs-toggle="modal" data-bs-target="#pdfModal" title="Delete"><i class="uil uil-print"></i></a>
-                                                                <a href="@Url.Action("Create", "Job")" class="font-18 text-primary me-2" data-bs-toggle="tooltip" data-bs-placement="top" title="Edit"><i class="uil uil-pen"></i></a>
-                                                                <a href="javascript:void(0);" class="font-18 text-danger" data-bs-toggle="tooltip" data-bs-placement="top" title="Delete"><i class="uil uil-trash"></i></a>
-                                                            </td>
-                                                        </tr>
-                                                        <tr>
-                                                            <td>
-                                                                <div class="form-check">
-                                                                    <input type="checkbox" class="form-check-input" id="customCheck2">
-                                                                    <label class="form-check-label" for="customCheck2">&nbsp;</label>
-                                                                </div>
-                                                            </td>
-                                                            <td><a href="" class="text-body fw-bold">69881</a> </td>
-                                                            <td>03/02/2025</td>
-                                                            <td>SWIRE</td>
-                                                            <td>550899</td>
-                                                            <td>
-                                                                <p class="mb-0 txt-muted">#booking no1</p>
-                                                                <p class="mb-0 txt-muted">#booking no2</p>
-                                                            </td>
-                                                            <td>20A</td>
-                                                            <td>2</td>
-                                                            <td>
-                                                                <p class="mb-0 txt-muted">CONT-001</p>
-                                                                <p class="mb-0 txt-muted">CONT-002</p>
-                                                            </td>
-                                                            <td>
-                                                                <p class="mb-0 txt-muted">Location A</p>
-                                                                <p class="mb-0 txt-muted">Location B</p>
-                                                            </td>
-                                                            <td>03/02/2025</td>
-                                                            <td>550</td>
-                                                            <td>
-                                                                <h5 class="my-0"><span class="badge badge-warning-lighten">ระหว่างขนส่ง</span></h5>
-                                                            </td>
-                                                            <td>
-                                                                <a href="javascript:void(0);" class="font-18 text-primary me-2" data-bs-toggle="modal" data-bs-target="#pdfModal" title="Delete"><i class="uil uil-print"></i></a>
-                                                                <a href="@Url.Action("Create", "Job")" class="font-18 text-primary me-2" data-bs-toggle="tooltip" data-bs-placement="top" title="Edit"><i class="uil uil-pen"></i></a>
-                                                                <a href="javascript:void(0);" class="font-18 text-danger" data-bs-toggle="tooltip" data-bs-placement="top" title="Delete"><i class="uil uil-trash"></i></a>
-                                                            </td>
-                                                        </tr>
+                                                        @*<tr>
+                                                                <td>
+                                                                    <div class="form-check">
+                                                                        <input type="checkbox" class="form-check-input" id="customCheck2">
+                                                                        <label class="form-check-label" for="customCheck2">&nbsp;</label>
+                                                                    </div>
+                                                                </td>
+                                                                <td><a href="" class="text-body fw-bold">69881</a> </td>
+                                                                <td>03/02/2025</td>
+                                                                <td>SWIRE</td>
+                                                                <td>550699</td>
+                                                                <td>
+                                                                    <p class="mb-0 txt-muted">#booking no1</p>
+                                                                    <p class="mb-0 txt-muted">#booking no2</p>
+                                                                </td>
+                                                                <td>40A</td>
+                                                                <td>1</td>
+                                                                <td></td>
+                                                                <td>
+                                                                    <p class="mb-0 txt-muted">Location A</p>
+                                                                    <p class="mb-0 txt-muted">Location B</p>
+                                                                </td>
+                                                                <td>03/02/2025</td>
+                                                                <td>500</td>
+                                                                <td>
+                                                                    <h5 class="my-0"><span class="badge badge-warning-lighten">รอปิดงาน</span></h5>
+                                                                </td>
+                                                                <td>
+                                                                    <a href="javascript:void(0);" class="font-18 text-primary me-2" data-bs-toggle="modal" data-bs-target="#pdfModal" title="Delete"><i class="uil uil-print"></i></a>
+                                                                    <a href="@Url.Action("Create", "Job")" class="font-18 text-primary me-2" data-bs-toggle="tooltip" data-bs-placement="top" title="Edit"><i class="uil uil-pen"></i></a>
+                                                                    <a href="javascript:void(0);" class="font-18 text-danger" data-bs-toggle="tooltip" data-bs-placement="top" title="Delete"><i class="uil uil-trash"></i></a>
+                                                                </td>
+                                                            </tr>*@
+
 
                                                     </tbody>
                                                 </table>
@@ -523,179 +366,6 @@
                                             </div>
                                         </div>
 
-                                        <div class="tab-pane show active" id="joblist">
-
-                                            <div class="tab-pane show active" id="basic-datatable-preview-job">
-
-                                                <table id="basic-datatable-job" class="table dt-responsive nowrap w-100">
-                                                    <thead class="table-light">
-                                                        <tr>
-                                                            <th style="width: 20px;">
-                                                                <div class="form-check">
-                                                                    <input type="checkbox" class="form-check-input" id="customCheck1">
-                                                                    <label class="form-check-label" for="customCheck1">&nbsp;</label>
-                                                                </div>
-                                                            </th>
-                                                            <th>เลขที่ใบสั่งงาน</th>
-                                                            <th>วันที่ใบสั่งงาน</th>
-                                                            <th>ลูกค้า</th>
-                                                            <th>เลขที่ออเดอร์</th>
-                                                            <th>เบอร์บุคกิ้ง</th>
-                                                            <th>ขนาดตู้</th>
-                                                            <th>จำนวนตู้</th>
-                                                            <th>เบอร์ตู้</th>
-                                                            <th>สถานที่รับ - ส่งตู้</th>
-                                                            <th>วันที่นัดส่งตู้</th>
-                                                            <th>ค่าใช่จ่ายรวม</th>
-                                                            <th>สถานะใบสั่งงาน</th>
-                                                            <th style="width: 125px;">Action</th>
-                                                        </tr>
-                                                    </thead>
-
-
-                                                    <tbody>
-                                                        <tr>
-                                                            <td>
-                                                                <div class="form-check">
-                                                                    <input type="checkbox" class="form-check-input" id="customCheck2">
-                                                                    <label class="form-check-label" for="customCheck2">&nbsp;</label>
-                                                                </div>
-                                                            </td>
-                                                            <td><a href="" class="text-body fw-bold">69881</a> </td>
-                                                            <td>03/02/2025</td>
-                                                            <td>SWIRE</td>
-                                                            <td>550699</td>
-                                                            <td>
-                                                                <p class="mb-0 txt-muted">#booking no1</p>
-                                                                <p class="mb-0 txt-muted">#booking no2</p>
-                                                            </td>
-                                                            <td>40A</td>
-                                                            <td>1</td>
-                                                            <td></td>
-                                                            <td>
-                                                                <p class="mb-0 txt-muted">Location A</p>
-                                                                <p class="mb-0 txt-muted">Location B</p>
-                                                            </td>
-                                                            <td>03/02/2025</td>
-                                                            <td>500</td>
-                                                            <td>
-                                                                <h5 class="my-0"><span class="badge badge-warning-lighten">ระหว่างขนส่ง</span></h5>
-                                                            </td>
-                                                            <td>
-                                                                <a href="javascript:void(0);" class="font-18 text-primary me-2" data-bs-toggle="modal" data-bs-target="#pdfModal" title="Delete"><i class="uil uil-print"></i></a>
-                                                                <a href="@Url.Action("Create", "Job")" class="font-18 text-primary me-2" data-bs-toggle="tooltip" data-bs-placement="top" title="Edit"><i class="uil uil-pen"></i></a>
-                                                                <a href="javascript:void(0);" class="font-18 text-danger" data-bs-toggle="tooltip" data-bs-placement="top" title="Delete"><i class="uil uil-trash"></i></a>
-                                                            </td>
-                                                        </tr>
-                                                        <tr>
-                                                            <td>
-                                                                <div class="form-check">
-                                                                    <input type="checkbox" class="form-check-input" id="customCheck2">
-                                                                    <label class="form-check-label" for="customCheck2">&nbsp;</label>
-                                                                </div>
-                                                            </td>
-                                                            <td><a href="" class="text-body fw-bold">69881</a> </td>
-                                                            <td>03/02/2025</td>
-                                                            <td>SWIRE</td>
-                                                            <td>550670</td>
-                                                            <td>
-                                                                <p class="mb-0 txt-muted">#booking no1</p>
-                                                                <p class="mb-0 txt-muted">#booking no2</p>
-                                                            </td>
-                                                            <td>20A</td>
-                                                            <td>2</td>
-                                                            <td>
-                                                            </td>
-                                                            <td>
-                                                                <p class="mb-0 txt-muted">Location A</p>
-                                                                <p class="mb-0 txt-muted">Location B</p>
-                                                            </td>
-                                                            <td>03/02/2025</td>
-                                                            <td>550</td>
-                                                            <td>
-                                                                <h5 class="my-0"><span class="badge badge-warning-lighten">ระหว่างขนส่ง</span></h5>
-                                                            </td>
-                                                            <td>
-                                                                <a href="javascript:void(0);" class="font-18 text-primary me-2" data-bs-toggle="modal" data-bs-target="#pdfModal" title="Delete"><i class="uil uil-print"></i></a>
-                                                                <a href="@Url.Action("Create", "Job")" class="font-18 text-primary me-2" data-bs-toggle="tooltip" data-bs-placement="top" title="Edit"><i class="uil uil-pen"></i></a>
-                                                                <a href="javascript:void(0);" class="font-18 text-danger" data-bs-toggle="tooltip" data-bs-placement="top" title="Delete"><i class="uil uil-trash"></i></a>
-                                                            </td>
-                                                        </tr>
-                                                        <tr>
-                                                            <td>
-                                                                <div class="form-check">
-                                                                    <input type="checkbox" class="form-check-input" id="customCheck2">
-                                                                    <label class="form-check-label" for="customCheck2">&nbsp;</label>
-                                                                </div>
-                                                            </td>
-                                                            <td><a href="" class="text-body fw-bold">69881</a> </td>
-                                                            <td>03/02/2025</td>
-                                                            <td>SWIRE</td>
-                                                            <td>550660</td>
-                                                            <td>
-                                                                <p class="mb-0 txt-muted">#booking no1</p>
-                                                                <p class="mb-0 txt-muted">#booking no2</p>
-                                                            </td>
-                                                            <td>40A</td>
-                                                            <td>1</td>
-                                                            <td>CONT-001</td>
-                                                            <td>
-                                                                <p class="mb-0 txt-muted">Location A</p>
-                                                                <p class="mb-0 txt-muted">Location B</p>
-                                                            </td>
-                                                            <td>03/02/2025</td>
-                                                            <td>500</td>
-                                                            <td>
-                                                                <h5 class="my-0"><span class="badge badge-success-lighten">เสร็จสิ้น</span></h5>
-                                                            </td>
-                                                            <td>
-                                                                <a href="javascript:void(0);" class="font-18 text-primary me-2" data-bs-toggle="modal" data-bs-target="#pdfModal" title="Delete"><i class="uil uil-print"></i></a>
-                                                                <a href="@Url.Action("Create", "Job")" class="font-18 text-primary me-2" data-bs-toggle="tooltip" data-bs-placement="top" title="Edit"><i class="uil uil-pen"></i></a>
-                                                                <a href="javascript:void(0);" class="font-18 text-danger" data-bs-toggle="tooltip" data-bs-placement="top" title="Delete"><i class="uil uil-trash"></i></a>
-                                                            </td>
-                                                        </tr>
-                                                        <tr>
-                                                            <td>
-                                                                <div class="form-check">
-                                                                    <input type="checkbox" class="form-check-input" id="customCheck2">
-                                                                    <label class="form-check-label" for="customCheck2">&nbsp;</label>
-                                                                </div>
-                                                            </td>
-                                                            <td><a href="" class="text-body fw-bold">69881</a> </td>
-                                                            <td>03/02/2025</td>
-                                                            <td>SWIRE</td>
-                                                            <td>550899</td>
-                                                            <td>
-                                                                <p class="mb-0 txt-muted">#booking no1</p>
-                                                                <p class="mb-0 txt-muted">#booking no2</p>
-                                                            </td>
-                                                            <td>20A</td>
-                                                            <td>2</td>
-                                                            <td>
-                                                                <p class="mb-0 txt-muted">CONT-001</p>
-                                                                <p class="mb-0 txt-muted">CONT-002</p>
-                                                            </td>
-                                                            <td>
-                                                                <p class="mb-0 txt-muted">Location A</p>
-                                                                <p class="mb-0 txt-muted">Location B</p>
-                                                            </td>
-                                                            <td>03/02/2025</td>
-                                                            <td>550</td>
-                                                            <td>
-                                                                <h5 class="my-0"><span class="badge badge-warning-lighten">ระหว่างขนส่ง</span></h5>
-                                                            </td>
-                                                            <td>
-                                                                <a href="javascript:void(0);" class="font-18 text-primary me-2" data-bs-toggle="modal" data-bs-target="#pdfModal" title="Delete"><i class="uil uil-print"></i></a>
-                                                                <a href="@Url.Action("Create", "Job")" class="font-18 text-primary me-2" data-bs-toggle="tooltip" data-bs-placement="top" title="Edit"><i class="uil uil-pen"></i></a>
-                                                                <a href="javascript:void(0);" class="font-18 text-danger" data-bs-toggle="tooltip" data-bs-placement="top" title="Delete"><i class="uil uil-trash"></i></a>
-                                                            </td>
-                                                        </tr>
-
-                                                    </tbody>
-                                                </table>
-
-                                            </div>
-                                        </div>
                                     </div>
 
                                     <!-- Moda add invoice list -->
@@ -890,28 +560,481 @@
     <script>
 
         function toggleAdvDiv() {
-          document.getElementById("advSearchDiv").classList.toggle("d-none");
+            document.getElementById("advSearchDiv").classList.toggle("d-none");
         }
 
-        $(document).ready(function() {
-            $('#basic-datatable-order').DataTable();
-            $('#basic-datatable-job').DataTable();
-            $('#basic-datatable-jobclose').DataTable();
+        $(document).ready(function () {
+            GenerateTableOrder();
+            GenerateTableOrderFull();
+            GenerateTableJob();
+
+
+            var activeTab = $('.nav-link.active').text();
+            $('#selected-tab-title').text(activeTab);
         });
 
 
 
-               // เมื่อเปลี่ยนแท็บ
+        function GenerateTableOrder() {
+
+
+            $.ajax({
+                type: "POST",
+                url: AppConfig.ServiceBaseUrl + "/Transportservice/GetOrdersJobList",
+                // use token
+                headers: { "Authorization": "Bearer " + window.localStorage.getItem("token") },
+                //data: JSON.stringify({ name: 'test' }),
+                contentType: "application/json; charset=utf-8",
+                dataType: "json",
+                success: function (response) {
+                    console.log("renderOrder" + response);
+                    renderOrder(response);
+
+                },
+                failure: function (response) {
+                    alert(response.d);
+                }
+
+            });
+
+        }
+
+        function GenerateTableOrderFull() {
+
+
+            $.ajax({
+                type: "POST",
+                url: AppConfig.ServiceBaseUrl + "/Transportservice/GetOrdersJobListFull",
+                // use token
+                headers: { "Authorization": "Bearer " + window.localStorage.getItem("token") },
+                //data: JSON.stringify({ name: 'test' }),
+                contentType: "application/json; charset=utf-8",
+                dataType: "json",
+                success: function (response) {
+                    console.log("renderOrder" + response);
+                    renderOrderFull(response);
+
+                },
+                failure: function (response) {
+                    alert(response.d);
+                }
+
+            });
+
+        }
+
+
+        function GenerateTableJob() {
+
+
+            $.ajax({
+                type: "POST",
+                url: AppConfig.ServiceBaseUrl + "/Transportservice/GetJobList",
+                // use token
+                headers: { "Authorization": "Bearer " + window.localStorage.getItem("token") },
+                //data: JSON.stringify({ name: 'test' }),
+                contentType: "application/json; charset=utf-8",
+                dataType: "json",
+                success: function (response) {
+                    console.log("renderJob" + response);
+                    renderJob(response);
+
+                },
+                failure: function (response) {
+                    alert(response.d);
+                }
+
+            });
+
+        }
+
+        function renderOrder(dataSource) {
+
+            $.ajaxSetup({
+                cache: false
+            });
+
+            $('#tableOrder').dataTable({
+                "data": dataSource,
+                "columns": [{
+                    "data": "id",
+                }, {
+                    "data": "docNo",
+                }, {
+                    "data": "docDate",
+                    // Add a render function for docDate
+                    "render": function (data, type, row) {
+                        if (data) {
+                            var date = new Date(data);
+                            var day = String(date.getDate()).padStart(2, '0');
+                            var month = String(date.getMonth() + 1).padStart(2, '0'); // Months are 0-indexed
+                            var year = date.getFullYear();
+                            return day + '/' + month + '/' + year;
+                        }
+                        return '';
+                    }
+                }, {
+                    "data": "customer.customers_name",
+                }, {
+                    "data": "bookingNo1",
+                    "render": function (data, type, row) {
+                        let displayValue = data || ''; // Start with bookingNo1, default to empty string if null
+                        if (row.bookingNo2) { // Only add bookingNo2 if it exists
+                            displayValue += '<br>' + row.bookingNo2; // Add a line break and bookingNo2
+                        }
+                        return displayValue;
+                    }
+                }, {
+                    "data": "pickupDate",
+                    "render": function (data, type, row) {
+                        if (data) {
+                            var date = new Date(data);
+                            var day = String(date.getDate()).padStart(2, '0');
+                            var month = String(date.getMonth() + 1).padStart(2, '0'); // Months are 0-indexed
+                            var year = date.getFullYear();
+                            return day + '/' + month + '/' + year;
+                        }
+                        return '';
+                    }
+                }, {
+                    "data": "pickupLocation.locationsName",
+                }, {
+                    "data": "returnDate",
+                    "render": function (data, type, row) {
+                        if (data) {
+                            var date = new Date(data);
+                            var day = String(date.getDate()).padStart(2, '0');
+                            var month = String(date.getMonth() + 1).padStart(2, '0'); // Months are 0-indexed
+                            var year = date.getFullYear();
+                            return day + '/' + month + '/' + year;
+                        }
+                        return '';
+                    }
+                }, {
+                    "data": "returnLocation.locationsName",
+                }, {
+                    "data": "status.nameTh",
+                    render: function (data, type, row) {
+                        return '<span class="badge badge-info-lighten">' + row.status.nameTh + '</span>';
+                    },
+                }, {
+                    "data": "orderContainer", // อ้างอิงถึง property OrderContainer
+                    "render": function (data, type, row) {
+                        if (data && Array.isArray(data)) { // ตรวจสอบว่า OrderContainer เป็น array หรือไม่
+                            const totalContainers = data.length; // จำนวน OrderContainer ทั้งหมด
+                            const zeroJobIdCount = data.filter(container => container.jobId === 0).length; // นับจำนวนที่มี jobId เป็น 0
+
+                            return `${totalContainers - zeroJobIdCount}/${totalContainers}`;
+                        }
+                        return '0/0'; // ถ้าไม่มี OrderContainer หรือไม่ถูกต้อง ให้แสดง 0/0
+                    }
+                }, {
+                    "data": "id",
+                },],
+                "columnDefs": [{
+                    "targets": 0,
+                    data: 'id',
+                    render: function (data, type, row) {
+                        return '<input style="width:20px;height:20px;"  value="' + row.id + '" type="checkbox" id="chk_' + row.id + '">';
+                    },
+                    "width": "30px",
+                    "className": "text-center",
+
+                }, {
+                    "targets": 11,
+                    data: 'id',
+                    render: function (data, type, row) {
+                        return ' <a href="Create?id=' + row.id + '" class="action-icon"> <i class="mdi mdi-pencil"></i></a><a href="javascript: void(0);" onclick="DeleteOrder(' + row.id + ')" class="action-icon"> <i class="mdi mdi-delete"></i></a>';
+                    },
+                    "className": "table-action",
+
+                }],
+                "bDestroy": true,
+                "bSort": true,
+                "paging": true,
+                "filter": true,
+                "info": false,
+                "dom": 'Zlfrtip',
+                "colResize": {
+                    "tableWidthFixed": false
+                },
+                "dom": '<"html5buttons"B>lTfgitp',
+                "buttons": []
+            });
+        }
+
+        function renderOrderFull(dataSource) {
+
+            $.ajaxSetup({
+                cache: false
+            });
+
+            $('#tableOrderFull').dataTable({
+                "data": dataSource,
+                "columns": [{
+                    "data": "id",
+                }, {
+                    "data": "docNo",
+                }, {
+                    "data": "docDate",
+                    // Add a render function for docDate
+                    "render": function (data, type, row) {
+                        if (data) {
+                            var date = new Date(data);
+                            var day = String(date.getDate()).padStart(2, '0');
+                            var month = String(date.getMonth() + 1).padStart(2, '0'); // Months are 0-indexed
+                            var year = date.getFullYear();
+                            return day + '/' + month + '/' + year;
+                        }
+                        return '';
+                    }
+                }, {
+                    "data": "customer.customers_name",
+                }, {
+                    "data": "bookingNo1",
+                    "render": function (data, type, row) {
+                        let displayValue = data || ''; // Start with bookingNo1, default to empty string if null
+                        if (row.bookingNo2) { // Only add bookingNo2 if it exists
+                            displayValue += '<br>' + row.bookingNo2; // Add a line break and bookingNo2
+                        }
+                        return displayValue;
+                    }
+                }, {
+                    "data": "pickupDate",
+                    "render": function (data, type, row) {
+                        if (data) {
+                            var date = new Date(data);
+                            var day = String(date.getDate()).padStart(2, '0');
+                            var month = String(date.getMonth() + 1).padStart(2, '0'); // Months are 0-indexed
+                            var year = date.getFullYear();
+                            return day + '/' + month + '/' + year;
+                        }
+                        return '';
+                    }
+                }, {
+                    "data": "pickupLocation.locationsName",
+                }, {
+                    "data": "returnDate",
+                    "render": function (data, type, row) {
+                        if (data) {
+                            var date = new Date(data);
+                            var day = String(date.getDate()).padStart(2, '0');
+                            var month = String(date.getMonth() + 1).padStart(2, '0'); // Months are 0-indexed
+                            var year = date.getFullYear();
+                            return day + '/' + month + '/' + year;
+                        }
+                        return '';
+                    }
+                }, {
+                    "data": "returnLocation.locationsName",
+                }, {
+                    "data": "status.nameTh",
+                    render: function (data, type, row) {
+                        return '<span class="badge badge-info-lighten">' + row.status.nameTh + '</span>';
+                    },
+                }, {
+                    "data": "orderContainer", // อ้างอิงถึง property OrderContainer
+                    "render": function (data, type, row) {
+                        if (data && Array.isArray(data)) { // ตรวจสอบว่า OrderContainer เป็น array หรือไม่
+                            const totalContainers = data.length; // จำนวน OrderContainer ทั้งหมด
+                            const zeroJobIdCount = data.filter(container => container.jobId === 0).length; // นับจำนวนที่มี jobId เป็น 0
+
+                            return `${totalContainers - zeroJobIdCount}/${totalContainers}`;
+                        }
+                        return '0/0'; // ถ้าไม่มี OrderContainer หรือไม่ถูกต้อง ให้แสดง 0/0
+                    }
+                }, {
+                    "data": "id",
+                },],
+                "columnDefs": [{
+                    "targets": 0,
+                    data: 'id',
+                    render: function (data, type, row) {
+                        return '<input style="width:20px;height:20px;"  value="' + row.id + '" type="checkbox" id="chk_' + row.id + '">';
+                    },
+                    "width": "30px",
+                    "className": "text-center",
+
+                }, {
+                    "targets": 11,
+                    data: 'id',
+                    render: function (data, type, row) {
+                        return ' <a href="Create?id=' + row.id + '" class="action-icon"> <i class="mdi mdi-pencil"></i></a><a href="javascript: void(0);" onclick="DeleteOrder(' + row.id + ')" class="action-icon"> <i class="mdi mdi-delete"></i></a>';
+                    },
+                    "className": "table-action",
+
+                }],
+                "bDestroy": true,
+                "bSort": true,
+                "paging": true,
+                "filter": true,
+                "info": false,
+                "dom": 'Zlfrtip',
+                "colResize": {
+                    "tableWidthFixed": false
+                },
+                "dom": '<"html5buttons"B>lTfgitp',
+                "buttons": []
+            });
+        }
+
+
+        function renderJob(dataSource) {
+            $.ajaxSetup({
+                cache: false
+            });
+
+            const dataTableInstance = $('#tableJob').DataTable({
+                "data": dataSource,
+                "columns": [{
+                    "data": "id",
+                }, {
+                    "data": "docNo",
+                }, {
+                    "data": "docDate",
+                    "render": function (data, type, row) {
+                        if (data) {
+                            var date = new Date(data);
+                            var day = String(date.getDate()).padStart(2, '0');
+                            var month = String(date.getMonth() + 1).padStart(2, '0'); // Months are 0-indexed
+                            var year = date.getFullYear();
+                            return day + '/' + month + '/' + year;
+                        }
+                        return '';
+                    }
+                }, {
+                    "data": "employee.employeeCode",
+                }, {
+                    "data": "orders.docNo",
+                }, {
+                    "data": "orders.bookingNo1",
+                }, {
+                    "data": "orderContainer",
+                }, {
+                    "data": "orderContainer",
+                }, {
+                    "data": "orders.pickupLocation.locationsName",
+                }, {
+                    "data": "orders.pickupDate",
+                }, {
+                    "data": "totalAdvanceAmount",
+                }, {
+                    "data": "statusId",
+                }, {
+                    "data": "id",
+                }],
+                "columnDefs": [{
+                    "targets": 0,
+                    data: 'id',
+                    render: function (data, type, row) {
+                        return '<input style="width:20px;height:20px;"  value="' + row.id + '" type="checkbox" id="chk_' + row.id + '">';
+                    },
+                    "width": "30px",
+                    "className": "text-center",
+
+                }, {
+                    "targets": 6, // คอลัมน์สำหรับ containerType.nameTh
+                    render: function (data, type, row) {
+                        if (row.orderContainer && Array.isArray(row.orderContainer)) {
+                            const containerNames = row.orderContainer.map(container => {
+                                if (container && container.containerType && container.containerType.code) {
+                                    return container.containerType.code;
+                                }
+                                return '';
+                            }).filter(Boolean);
+
+                            // เปลี่ยนจาก .join(', ') เป็น .join('<br>')
+                            return containerNames.join('<br>');
+                        }
+                        return '';
+                    },
+                }, {
+                    "targets": 7, // คอลัมน์สำหรับ preContainerNo
+                    render: function (data, type, row) {
+                        if (row.orderContainer && Array.isArray(row.orderContainer)) {
+                            const preContainerNumbers = row.orderContainer.map(container => {
+                                if (container && container.preContainerNo) {
+                                    const value = container.preContainerNo;
+                                    if (!isNaN(value) && value !== null && value !== '') {
+                                        return Number(value).toLocaleString();
+                                    }
+                                    return value;
+                                }
+                                return '';
+                            }).filter(Boolean);
+
+                            // เปลี่ยนจาก .join(', ') เป็น .join('<br>')
+                            return preContainerNumbers.join('<br>');
+                        }
+                        return '';
+                    },
+                }, {
+                    "targets": 8, // คอลัมน์สำหรับรวม PickupLocation และ ReturnLocation (อยู่ที่เดิม)
+                    "render": function (data, type, row) {
+                        let pickupLocation = '';
+                        let returnLocation = '';
+                        pickupLocation = row.orders.pickupLocation.locationsName;
+                        returnLocation = row.orders.returnLocation.locationsName;
+                        if (pickupLocation && returnLocation) {
+                            return `${pickupLocation}<br>${returnLocation}`;
+                        } else if (pickupLocation) {
+                            return pickupLocation;
+                        } else if (returnLocation) {
+                            return returnLocation;
+                        }
+                        return '';
+                    }
+                }, {
+                    "targets": 9, // คอลัมน์สำหรับรวม PickupLocation และ ReturnLocation (อยู่ที่เดิม)
+                    "render": function (data, type, row) {
+                        let pickupDate = '';
+                        let returnDate = '';
+
+
+                        const date = new Date(row.orders.pickupDate);
+                        pickupDate = `${String(date.getDate()).padStart(2, '0')}/${String(date.getMonth() + 1).padStart(2, '0')}/${date.getFullYear()}`;
+                        const date1 = new Date(row.orders.returnDate);
+                        returnDate = `${String(date1.getDate()).padStart(2, '0')}/${String(date1.getMonth() + 1).padStart(2, '0')}/${date1.getFullYear()}`;
+
+                        if (pickupDate && returnDate) {
+                            return `${pickupDate}<br>${returnDate}`;
+                        } else if (pickupDate) {
+                            return pickupDate;
+                        } else if (returnDate) {
+                            return returnDate;
+                        }
+                        return '';
+                    }
+                }, {
+                    "targets": 12,
+                    data: 'id',
+                    render: function (data, type, row) {
+                        return ' <a href="javascript:void(0);" class="font-18 text-primary me-2" data-bs-toggle="modal" data-bs-target="#pdfModal" title="Delete"><i class="uil uil-print"></i></a><a href="javascript: void(0);" onclick="ShowJobEdit(' + row.id + ');" lass="action-icon"> <i class="mdi mdi-pencil"></i></a><a href="javascript: void(0);" onclick="DeleteEmployee(' + row.id + ')" class="action-icon"> <i class="mdi mdi-delete"></i></a>';
+                    },
+                    "className": "table-action",
+
+                }],
+                "bDestroy": true,
+                "bSort": false,
+                "paging": false,
+                "filter": false,
+                "info": false,
+                "dom": '<"html5buttons"B>lTfgitp',
+                "buttons": [],
+
+            });
+
+
+        }
+
+
+        // เมื่อเปลี่ยนแท็บ
         $('a[data-bs-toggle="tab"]').on('shown.bs.tab', function (e) {
-          var selectedTabText = $(e.target).text(); // ชื่อของแท็บที่ถูกเลือก
-          $('#selected-tab-title').text(selectedTabText); // แสดงชื่อในช่องสีแดง
+            var selectedTabText = $(e.target).text(); // ชื่อของแท็บที่ถูกเลือก
+            $('#selected-tab-title').text(selectedTabText); // แสดงชื่อในช่องสีแดง
         });
 
-        // แสดงชื่อแท็บแรกตอนโหลด
-        $(document).ready(function() {
-          var activeTab = $('.nav-link.active').text();
-          $('#selected-tab-title').text(activeTab);
-        });
+
     </script>
 
 </body>
