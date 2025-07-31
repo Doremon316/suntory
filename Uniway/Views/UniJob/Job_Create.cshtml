@@ -267,7 +267,7 @@
                                                                         <div class="card-body pt-0 mt-3" data-simplebar style=height: 410px; overflow-y: auto;">
 
 
-                                                                            <div class="row  mb-3" ">
+                                                                            <div class="row mb-3">
 
 
                                                                                 @*   Col 1 detail job *@
@@ -344,21 +344,34 @@
                                                                                             <div class="d-flex align-items-center mt-2">
                                                                                                 <div class="input-group">
                                                                                                     <h6 class="font-14 me-2 mb-0">ตู้ที่ 1</h6>
-                                                                                                    <input type="text" class="form-control" placeholder="" disabled="" id="txtConatainer1_1" />
-                                                                                                    <input type="hidden" id="hdConatainerId1_1" />
+                                                                                                    <input type="text" class="form-control" placeholder="" disabled="" id="txtContainer1_1" />
+                                                                                                    <input type="hidden" id="hdContainerId1_1" />
 
-                                                                                                    <button type="button" class="input-group-text btn btn-primary me-2 mx-1" onclick="modalContainer()"><i class="mdi mdi-magnify search-icon"></i></button>
+                                                                                                    <button type="button" class="input-group-text btn btn-primary me-2 mx-1" onclick="modalContainer(1)"><i class="mdi mdi-magnify search-icon"></i></button>
                                                                                                     <button type="button" class="input-group-text btn btn-danger mx-1" onclick="clearContainer()"><span class="mdi mdi-trash-can-outline search-icon"></span></button>
 
                                                                                                 </div>
                                                                                             </div>
                                                                                             <div class="d-flex align-items-center mt-2">
                                                                                                 <div class="input-group">
+                                                                                                    <h6 class="font-14 mb-0" style="margin-right: 45px;"></h6>
+                                                                                                    <label id="txtContainerCode1_1" class="font-14 me-2 mb-0"></label>
+
+                                                                                                </div>
+                                                                                            </div>
+                                                                                            <div class="d-flex align-items-center mt-2">
+                                                                                                <div class="input-group">
                                                                                                     <h6 class="font-14 me-2 mb-0">ตู้ที่ 2</h6>
-                                                                                                    <input type="text" class="form-control" placeholder="" disabled="" id="txtConatainer1_2">
-                                                                                                    <input type="hidden" id="hdConatainerId1_2" />
-                                                                                                    <button type="button" class="input-group-text btn btn-primary me-2 mx-1" onclick="modalContainer()"><i class="mdi mdi-magnify search-icon"></i></button>
+                                                                                                    <input type="text" class="form-control" placeholder="" disabled="" id="txtContainer1_2">
+                                                                                                    <input type="hidden" id="hdContainerId1_2" />
+                                                                                                    <button type="button" class="input-group-text btn btn-primary me-2 mx-1" onclick="modalContainer(2)"><i class="mdi mdi-magnify search-icon"></i></button>
                                                                                                     <button type="button" class="input-group-text btn btn-danger mx-1" onclick="clearContainer()"><span class="mdi mdi-trash-can-outline search-icon"></span></button>
+                                                                                                </div>
+                                                                                            </div>
+                                                                                            <div class="d-flex align-items-center mt-2">
+                                                                                                <div class="input-group">
+                                                                                                    <h6 class="font-14 mb-0" style="margin-right: 45px;"></h6>
+                                                                                                    <label id="txtContainerCode1_2" class="font-14 me-2 mb-0"></label>
                                                                                                 </div>
                                                                                             </div>
                                                                                             <input type="hidden" id="hdContainer" />
@@ -412,7 +425,7 @@
 
                                                                             <div class="sticky-bottom border border-light p-3 d-flex justify-content-center align-items-center gap-2">
 
-                                                                                <button type="button" class="btn btn btn-success" onclick="SaveJob()">บันทึกข้อมูล</button>
+                                                                                <button type="button" class="btn btn btn-success" onclick="SaveJob('1')">บันทึกข้อมูล</button>
                                                                                 <button type="button" onclick="hideJobManageDiv()" class="btn btn btn-danger">ยกเลิก</button>
                                                                                 <a href="/Job/Job-List" class="btn btn btn-light">กลับ</a>
 
@@ -468,20 +481,33 @@
                                                                                                 <div class="d-flex align-items-center mt-2">
                                                                                                     <div class="input-group">
                                                                                                         <h6 class="font-14 me-2 mb-0">ตู้ที่ 1</h6>
-                                                                                                        <input type="text" class="form-control" placeholder="" disabled="" id="top-search">
-                                                                                                        <input type="text" class="form-control" placeholder="" id="top-search">
+                                                                                                        <input type="text" class="form-control" placeholder="" disabled="" id="txtContainer2_1">
+                                                                                                        <input type="text" class="form-control" id="txtContainer2_2">
                                                                                                         <button class="input-group-text btn btn-primary mx-1" type="button"><span class="mdi mdi-window-close search-icon"></span></button>
                                                                                                     </div>
                                                                                                 </div>
                                                                                                 <div class="d-flex align-items-center mt-2">
                                                                                                     <div class="input-group">
+                                                                                                        <h6 class="font-14 mb-0" style="margin-right: 45px;"></h6>
+                                                                                                        <label id="txtContainerCode2_1" class="font-14 me-2 mb-0"></label>
+
+                                                                                                    </div>
+                                                                                                </div>
+                                                                                                <div class="d-flex align-items-center mt-2">
+                                                                                                    <div class="input-group">
                                                                                                         <h6 class="font-14 me-2 mb-0">ตู้ที่ 2</h6>
-                                                                                                        <input type="search" class="form-control" placeholder="" disabled="" id="top-search">
-                                                                                                        <input type="search" class="form-control" placeholder="" id="top-search">
+                                                                                                        <input type="search" class="form-control" placeholder="" disabled="" id="txtContainer2_3">
+                                                                                                        <input type="search" class="form-control" placeholder="" id="txtContainer2_4">
                                                                                                         <button class="input-group-text btn btn-primary mx-1" type="button"><span class="mdi mdi-window-close search-icon"></span></button>
                                                                                                     </div>
                                                                                                 </div>
+                                                                                                <div class="d-flex align-items-center mt-2">
+                                                                                                    <div class="input-group">
+                                                                                                        <h6 class="font-14 mb-0" style="margin-right: 45px;"></h6>
+                                                                                                        <label id="txtContainerCode2_2" class="font-14 me-2 mb-0"></label>
 
+                                                                                                    </div>
+                                                                                                </div>
                                                                                             </div>
                                                                                             <div class="row">
                                                                                                 <div class="form-floating">
@@ -510,45 +536,28 @@
 
                                                                                             <!-- ตาราง -->
                                                                                             <div class="table-responsive">
-                                                                                                <table class="table table-sm table-centered font-14">
-                                                                                                    <thead class="table-light">
-                                                                                                        <tr>
-                                                                                                            <th>ค่าใช้จ่าย</th>
-                                                                                                            <th>จำนวนเงิน</th>
-                                                                                                        </tr>
-                                                                                                    </thead>
-                                                                                                    <tbody>
-                                                                                                        <!-- ใช้ class, ไม่ใช้ id ซ้ำ -->
-                                                                                                        <tr>
-                                                                                                            <td>ค่าทางด่วน</td>
-                                                                                                            <td><input type="text" class="form-control form-control-sm" placeholder="0" value="0"></td>
-                                                                                                        </tr>
-                                                                                                        <tr>
-                                                                                                            <td>ค่าเบี้ยเลี้ยง</td>
-                                                                                                            <td><input type="text" class="form-control form-control-sm" placeholder="0" value="0"></td>
-                                                                                                        </tr>
-                                                                                                        <tr>
-                                                                                                            <td>ค่าผ่านท่า</td>
-                                                                                                            <td><input type="text" class="form-control form-control-sm" placeholder="0" value="0"></td>
-                                                                                                        </tr>
-                                                                                                        <tr>
-                                                                                                            <td>ค่าน้ำมัน (สด)</td>
-                                                                                                            <td><input type="text" class="form-control form-control-sm" placeholder="0" value="0"></td>
-                                                                                                        </tr>
-                                                                                                        <tr>
-                                                                                                            <td>อื่นๆ</td>
-                                                                                                            <td><input type="text" class="form-control form-control-sm" placeholder="0" value="0"></td>
-                                                                                                        </tr>
-                                                                                                        <tr>
-                                                                                                            <td>ค่าน้ำมัน (แท็งค์)</td>
-                                                                                                            <td><input type="text" class="form-control form-control-sm" placeholder="0" value="0"></td>
-                                                                                                        </tr>
-                                                                                                        <tr class="table-light">
-                                                                                                            <td><b>ค่าใช้จ่ายรวม</b></td>
-                                                                                                            <td><input type="text" class="form-control form-control-sm" disabled value="0"></td>
-                                                                                                        </tr>
-                                                                                                    </tbody>
-                                                                                                </table>
+                                                                                                <!-- ตาราง -->
+                                                                                                <div class="table-responsive">
+                                                                                                    <table class="table table-sm table-centered font-14" id="tableJobExpenseReal" width="450px">
+                                                                                                        <thead class="table-light">
+                                                                                                            <tr>
+                                                                                                                <th>ค่าใช้จ่าย</th>
+                                                                                                                <th>จำนวนเงิน</th>
+                                                                                                                <th></th>
+                                                                                                            </tr>
+                                                                                                        </thead>
+                                                                                                        <tbody>
+                                                                                                        </tbody>
+                                                                                                        <tfoot>
+                                                                                                            <tr class="table-light">
+                                                                                                                <th><b>ค่าใช้จ่ายรวม</b></th>
+                                                                                                                <th></th>
+
+                                                                                                            </tr>
+                                                                                                        </tfoot>
+                                                                                                    </table>
+                                                                                                </div>
+                                                                                                </div>
                                                                                             </div>
                                                                                         </div>
                                                                                     </div>
@@ -559,7 +568,7 @@
                                                                             <div class="sticky-bottom border border-light p-3 d-flex justify-content-center align-items-center gap-2">
 
                                                                                 <button type="button" class="btn btn btn-light">ก่อนหน้า</button>
-                                                                                <button type="button" class="btn btn btn-success" data-bs-toggle="modal" data-bs-target="#standard-modal">บันทึกข้อมูล</button>
+                                                                                <button type="button" class="btn btn btn-success"  onclick="SaveJob('2')">ปิดงาน</button>
                                                                                 <button type="button" class="btn btn btn-danger">ยกเลิก</button>
 
 
@@ -739,7 +748,7 @@
                                     <!-- Moda Contailner -->
                                     <div class="modal fade" id="searchCont" tabindex="-1" aria-labelledby="searchContLabel" aria-hidden="true">
                                         <div class="modal-dialog modal-lg">
-
+                                            <input type="hidden" id="hdContainerKey" />
                                             <div class="modal-content">
                                                 @* head *@
                                                 <div class="modal-header">
@@ -758,22 +767,6 @@
                                                         <div class="card-body pt-0 mb-2" data-simplebar style="max-height: 450px;" id="dvContainer">
 
 
-                                                            <div class="d-flex align-items-center">
-                                                                <div class="flex-shrink-0">
-                                                                    <div class="avatar-sm rounded">
-                                                                        <span class="avatar-title bg-warning-lighten text-warning border border-warning rounded-circle h3 my-0">
-                                                                            <i class="mdi mdi-circle-slice-4"></i>
-                                                                        </span>
-                                                                    </div>
-                                                                </div>
-                                                                <div class="flex-grow-1 ms-2">
-                                                                    <h4 class="mt-0 mb-1 font-16 fw-semibold">20 A</h4>
-                                                                    <p class="mb-0 text-muted">66980-0018</p>
-                                                                </div>
-                                                                <a href="javascript:void(0);" class="btn btn-sm btn-light">
-                                                                    <i class="mdi mdi-plus"></i>
-                                                                </a>
-                                                            </div>
 
                                                         </div>
                                                     </div>
@@ -878,17 +871,107 @@
 
         function showJobManageDiv() {
             document.getElementById("jobManageDiv").classList.remove("d-none");
+
+            document.getElementById('txtJobId').value = ''; // Clear "เลขที่ใบสั่งงาน"
+            document.getElementById('txtJobDate').value = ''; // Clear "วันที่ปฏิบัติงาน"
+            //document.getElementById('ddlEmployee').selectedIndex = 0
+            $("#ddlEmployee").val('').trigger('change')
+            $("#ddlCars").val('').trigger('change')
+            $("#ddlCarTails").val('').trigger('change')
+            document.getElementById('txtContainer1_1').value = ''; // Clear "ตู้ที่ 1" display
+            document.getElementById('hdContainerId1_1').value = ''; // Clear hidden ID for "ตู้ที่ 1"
+            document.getElementById('txtContainerCode1_1').innerText = ''; // Clear "ตู้ที่ 1" code display
+            document.getElementById('txtContainer1_2').value = ''; // Clear "ตู้ที่ 2" display
+            document.getElementById('hdContainerId1_2').value = ''; // Clear hidden ID for "ตู้ที่ 2"
+            document.getElementById('txtContainerCode1_2').innerText = ''; // Clear "ตู้ที่ 2" code display
+            document.getElementById('hdContainer').value = ''; // Clear hidden container data
+            document.getElementById('hdContainerCount1').value = '1'; // Reset container count if applicable
+
+            document.getElementById('txtContainer2_1').value = ''; 
+            document.getElementById('txtContainer2_2').value = ''; 
+            document.getElementById('txtContainer2_3').value = ''; 
+            document.getElementById('txtContainer2_4').value = ''; 
+
+
+            $('#hdMode').val('add'); 
+            // รีเซ็ตค่าในตารางค่าใช้จ่าย (เบิกล่วงหน้า)
+            const tableJobExpenseBody = document.querySelector('#tableJobExpense tbody');
+            if (tableJobExpenseBody) {
+                tableJobExpenseBody.innerHTML = ''; // ลบแถวทั้งหมดในตารางค่าใช้จ่าย
+                // คุณอาจจะต้องเพิ่มแถวเริ่มต้นกลับเข้าไปใหม่ หากมีค่าใช้จ่ายเริ่มต้นที่ควรแสดง
+                // ตัวอย่าง: tableJobExpenseBody.innerHTML = '<tr><td>ค่าทางด่วน</td><td><input type="text" class="form-control form-control-sm" placeholder="0" value="0"></td><td></td></tr>';
+            }
+
+
+            // รีเซ็ตค่าใน Tab "ปิดงาน" (ถ้ามีการเปิด Tab นี้)
+            document.getElementById('txtJobIdClose').value = ''; // Clear "เลขที่ใบสั่งงาน"
+            document.getElementById('txtCloseDescription').value = ''; // Clear "หมายเหตุ"
+
+            // รีเซ็ตค่าในตารางค่าใช้จ่าย (จ่ายจริง) ใน Tab "ปิดงาน"
+            // เนื่องจาก input field ใน tab "ปิดงาน" มี id ซ้ำกับ tab "สร้าง/แก้ไข" และใช้ class เดียวกัน
+            // คุณอาจจะต้องเลือกโดยใช้ parent div เพื่อความแม่นยำ
+            const closeJobInputs = document.querySelectorAll('#profile-b1 .table input[type="text"]');
+            closeJobInputs.forEach(input => {
+                input.value = '0'; // Set all expense inputs to '0'
+            });
+
+            // ตรวจสอบให้แน่ใจว่า Tab "สร้าง/แก้ไข" ถูกเลือกเป็น active
+            document.querySelector('a[data-bs-target="#home-b1"]').classList.add('active');
+            document.querySelector('a[data-bs-target="#profile-b1"]').classList.remove('active');
+            document.getElementById('home-b1').classList.add('show', 'active');
+            document.getElementById('profile-b1').classList.remove('show', 'active');
+            GenerateJobExpense();
+
         }
         function hideJobManageDiv() {
             document.getElementById("jobManageDiv").classList.add("d-none");
         }
 
+        function updateTotalExpenseDisplay() {
+            let totalAmount = 0;
+            // Iterate through all input fields that have class 'job-expense-amount'
+            $('#tableJobExpense').find('input.job-expense-amount').each(function () {
+                const value = parseFloat($(this).val()) || 0;
+                totalAmount += value;
+            });
+
+            // Update the HTML of the footer cell directly
+            const footerCell = $('#tableJobExpense tfoot tr th:eq(1)'); // Select the second cell in the footer
+            if (footerCell.length) {
+                footerCell.html(totalAmount.toFixed(2));
+            }
+            const footerLabelCell = $('#tableJobExpense tfoot tr th:eq(0)'); // Select the first cell in the footer
+            if (footerLabelCell.length) {
+                footerLabelCell.html('<b>ค่าใช้จ่ายรวม</b>');
+            }
+        }
+
+        function updateTotalExpenseRealDisplay() {
+            let totalAmount = 0;
+            // Iterate through all input fields that have class 'job-expense-amount'
+            $('#tableJobExpenseReal').find('input.job-expense-amount').each(function () {
+                const value = parseFloat($(this).val()) || 0;
+                totalAmount += value;
+            });
+
+            // Update the HTML of the footer cell directly
+            const footerCell = $('#tableJobExpenseReal tfoot tr th:eq(1)'); // Select the second cell in the footer
+            if (footerCell.length) {
+                footerCell.html(totalAmount.toFixed(2));
+            }
+            const footerLabelCell = $('#tableJobExpenseReal tfoot tr th:eq(0)'); // Select the first cell in the footer
+            if (footerLabelCell.length) {
+                footerLabelCell.html('<b>ค่าใช้จ่ายรวม</b>');
+            }
+        }
+
+
         $(document).ready(function () {
             GenerateDdl();
             GenerateJobExpense();
-
+        
             var jobId = getUrlParameter('id');
-            
+
             if (!jobId) {
                 $('#hdMode').val('add');
                 //alert('add');
@@ -899,6 +982,16 @@
                 $('#hdJobId').val(jobId);
 
             }
+
+            $('#tableJobExpense').off('input', 'input.job-expense-amount'); // Prevent duplicate event listeners
+            $('#tableJobExpense').on('input', 'input.job-expense-amount', function () {
+                updateTotalExpenseDisplay();
+            });
+
+            $('#tableJobExpenseReal').off('input', 'input.job-expense-amount'); // Prevent duplicate event listeners
+            $('#tableJobExpenseReal').on('input', 'input.job-expense-amount', function () {
+                updateTotalExpenseDisplayReal();
+            });
 
         });
 
@@ -1060,7 +1153,7 @@
                 success: function (response) {
                     console.log("renderJobs" + response.d);
                     renderJob(response);
-                    
+
                     $('#txtOrderDocNo').val(response.orders.docNo)
                     SelectOrderByDocNo();
 
@@ -1111,6 +1204,7 @@
                 success: function (response) {
                     console.log("renderUnit" + response.d);
                     renderJobExpense(response);
+                    renderJobExpenseReal(response);
 
                 },
                 failure: function (response) {
@@ -1236,22 +1330,23 @@
                 success: function (result) {
                     document.getElementById("jobManageDiv").classList.remove("d-none");
                     console.log(result);
+
+                    $('#hdJobId').val(result.id);
                     $('#txtJobId').val(result.docNo);
                     $('#txtJobIdClose').val(result.docNo);
-                
                     $('#txtJobDate').val(moment(result.docDate).format('D-MMM-YYYY')); // Assuming result.jobDate is a valid date string/object
                     // Employee (Driver)
 
                     if (result.empId) {
-                        var newOption = new Option(result.employee.employeeCode + ' ' + result.employee.firstname + ' ' + result.employee.lastname , result.employee.empId, true, true);
+                        var newOption = new Option(result.employee.employeeCode + ' ' + result.employee.firstname + ' ' + result.employee.lastname, result.employee.empId, true, true);
                         $('#ddlEmployee').append(newOption).trigger('change');
                     }
 
 
                     if (result.carId) {
-                        var newOption = new Option(result.cars.carCode + ' - ' + result.cars.carRegis , result.cars.id, true, true);
+                        var newOption = new Option(result.cars.carCode + ' - ' + result.cars.carRegis, result.cars.id, true, true);
                         $('#ddlCars').append(newOption).trigger('change');
-         
+
                     }
 
                     if (result.tailId) {
@@ -1262,36 +1357,131 @@
 
                     // Container 1
                     if (result.orderContainer && result.orderContainer.length > 0) {
-                        $('#txtConatainer1_1').val(result.orderContainer[0].containerType.nameTh);
-                        $('#hdConatainerId1_1').val(result.orderContainer[0].id);
+                        $('#txtContainer1_1').val(result.orderContainer[0].preContainerNo);
+                        $('#hdContainerId1_1').val(result.orderContainer[0].id);
+                        $('#txtContainerCode1_1').text(result.orderContainer[0].containerType.nameTh);
+                        $('#txtContainer2_1').val(result.orderContainer[0].preContainerNo);
+                        $('#txtContainer2_2').val(result.orderContainer[0].actualContainerNo);
+                       
+          
+                        $('#txtContainerCode2_1').text(result.orderContainer[0].containerType.nameTh);
                     } else {
-                        $('#txtConatainer1_1').val('');
-                        $('#hdConatainerId1_1').val('');
+                        $('#txtContainer1_1').val('');
+                        $('#hdContainerId1_1').val('');
+                    }
+
+                    if (result.orderContainer[0].containerType.nameTh.indexOf("20") >= 0) {
+                        $("#hdContainerCount1").val(1);
+                    }
+                    else {
+                        $("#hdContainerCount1").val(2);
                     }
 
                     // Container 2
                     if (result.orderContainer && result.orderContainer.length > 1) {
-                        $('#txtConatainer1_2').val(result.orderContainer[1].containerType.nameTh);
-                        $('#hdConatainerId1_2').val(result.orderContainer[1].id);
+                        $('#txtContainer1_2').val(result.orderContainer[1].preContainerNo);
+                        $('#hdContainerId1_2').val(result.orderContainer[1].id);
+                        $('#txtContainerCode1_2').text(result.orderContainer[1].containerType.nameTh);
+                        $('#txtContainer2_3').val(result.orderContainer[1].preContainerNo);
+                        $('#txtContainer2_4').val(result.orderContainer[1].actualContainerNo);
+                        $('#txtContainerCode2_2').text(result.orderContainer[1].containerType.nameTh);
                     } else {
-                        $('#txtConatainer1_2').val('');
-                        $('#hdConatainerId1_2').val('');
+                        $('#txtContainer1_2').val('');
+                        $('#hdContainerId1_2').val('');
                     }
 
                     if (result.orderContainer && result.orderContainer.length > 0) {
-                        $('#profile-b1 .input-group input[type="text"]:eq(1)').val(result.orderContainer[0].containerNo); // This is highly dependent on structure
+                        //$('#profile-b1 .input-group input[type="text"]:eq(1)').val(result.orderContainer[0].containerNo); // This is highly dependent on structure
                     }
                     // Container 2 (Close Job tab) - assuming the fourth input with class 'form-control'
                     if (result.orderContainer && result.orderContainer.length > 1) {
-                        $('#profile-b1 .input-group input[type="text"]:eq(3)').val(result.orderContainer[1].containerNo); // This is highly dependent on structure
+                       // $('#profile-b1 .input-group input[type="text"]:eq(3)').val(result.orderContainer[1].containerNo); // This is highly dependent on structure
                     }
 
                     // Remarks
                     $('#floatingTextarea2').val(result.note); // Assuming 'note' is the field for remarks in your Job object
 
+                    // --- IMPORTANT: Update existing Job Expenses in the table ---
+                    // สร้าง Map สำหรับค้นหาข้อมูล JobExpense ที่มีอยู่แล้วด้วย expensesTypeId
+                    // --- IMPORTANT: Update existing Job Expenses in the table ---
+                    // สร้าง Map สำหรับค้นหาข้อมูล JobExpense ที่มีอยู่แล้วด้วย expensesTypeId
+                    const existingJobExpensesMap = new Map();
+                    if (result.jobExpenses && result.jobExpenses.length > 0) {
+                        result.jobExpenses.forEach(expense => {
+                            if (expense.expensesTypeId) {
+                                existingJobExpensesMap.set(expense.expensesTypeId, expense);
+                            }
+                        });
+                    }
 
-             
-                   
+                    // วนลูปผ่านแต่ละแถวใน DataTables และอัปเดตค่า input
+                    $('#tableJobExpense tbody tr').each(function () {
+                        const $row = $(this);
+                        const $amountInput = $row.find('input.job-expense-amount'); // input แสดงจำนวนเงิน
+
+                        // ดึง hidden input ที่มี class 'job-expense-type-hidden-id' ในแถวปัจจุบัน
+                        const $hiddenJobExpenseTypeIdInRow = $row.find('input.job-expense-type-hidden-id');
+
+                        if ($hiddenJobExpenseTypeIdInRow.length > 0 && $hiddenJobExpenseTypeIdInRow.val()) {
+                            const expenseTypeIdInRow = parseInt($hiddenJobExpenseTypeIdInRow.val());
+
+                            if (existingJobExpensesMap.has(expenseTypeIdInRow)) {
+                                const expenseData = existingJobExpensesMap.get(expenseTypeIdInRow);
+                                // ******** ตรงนี้คือจุดที่เปลี่ยนแปลง *********
+                                // ใช้ advanceAmount แทน actualExpense
+                                const amountToSet = expenseData.advanceAmount !== undefined && expenseData.advanceAmount !== null ? expenseData.advanceAmount : 0;
+
+                                $amountInput.val(amountToSet.toFixed(2)); // ตั้งค่าจำนวนเงิน
+                                // อัปเดต data-job-expense-id บน input ตัวที่แสดงผล
+                                // นี่คือ ID ของ JobExpense record นั้นๆ (ถ้ามีการบันทึกแล้ว)
+                                $amountInput.attr('data-job-expense-id', expenseData.id);
+
+                            } else {
+                                // ถ้าไม่มีค่าใช้จ่ายนี้ใน Job นี้ ให้ตั้งค่าเป็น 0 และลบ ID ของ JobExpense Record ออก
+                                $amountInput.val('0.00');
+                                // ลบ data-job-expense-id บน input ตัวที่แสดงผล
+                                $amountInput.attr('data-job-expense-id', '');
+                            }
+                        }
+                    });
+
+                    // หลังจากอัปเดตค่าในทุก input field แล้ว ให้อัปเดตรวมท้ายตาราง
+                    updateTotalExpenseDisplay();
+
+
+                    $('#tableJobExpenseReal tbody tr').each(function () {
+                        const $row = $(this);
+                        const $amountInput = $row.find('input.job-expense-amount'); // input แสดงจำนวนเงิน
+
+                        // ดึง hidden input ที่มี class 'job-expense-type-hidden-id' ในแถวปัจจุบัน
+                        const $hiddenJobExpenseTypeIdInRow = $row.find('input.job-expense-type-hidden-id');
+
+                        if ($hiddenJobExpenseTypeIdInRow.length > 0 && $hiddenJobExpenseTypeIdInRow.val()) {
+                            const expenseTypeIdInRow = parseInt($hiddenJobExpenseTypeIdInRow.val());
+
+                            if (existingJobExpensesMap.has(expenseTypeIdInRow)) {
+                                const expenseData = existingJobExpensesMap.get(expenseTypeIdInRow);
+                                // ******** ตรงนี้คือจุดที่เปลี่ยนแปลง *********
+                                // ใช้ advanceAmount แทน actualExpense
+                                const amountToSet = expenseData.actualExpense !== undefined && expenseData.actualExpense !== null ? expenseData.actualExpense : 0;
+
+                                $amountInput.val(amountToSet.toFixed(2)); // ตั้งค่าจำนวนเงิน
+                                // อัปเดต data-job-expense-id บน input ตัวที่แสดงผล
+                                // นี่คือ ID ของ JobExpense record นั้นๆ (ถ้ามีการบันทึกแล้ว)
+                                $amountInput.attr('data-job-expense-id', expenseData.id);
+
+                            } else {
+                                // ถ้าไม่มีค่าใช้จ่ายนี้ใน Job นี้ ให้ตั้งค่าเป็น 0 และลบ ID ของ JobExpense Record ออก
+                                $amountInput.val('0.00');
+                                // ลบ data-job-expense-id บน input ตัวที่แสดงผล
+                                $amountInput.attr('data-job-expense-id', '');
+                            }
+                        }
+                    });
+
+                    // หลังจากอัปเดตค่าในทุก input field แล้ว ให้อัปเดตรวมท้ายตาราง
+                    updateTotalExpenseDisplayReal();
+
                 },
                 error: function () {
                     alert('Failed to receive the Data');
@@ -1372,28 +1562,28 @@
 
                 htmlCard += '<div class="d-flex align-items-center">';
                 htmlCard += '<div class="flex-shrink-0">';
-                htmlCard += '<div class="avatar-sm rounded">';
+                //htmlCard += '<div class="avatar-sm rounded">';
 
-                if (item.containerType.nameTh.search('40') != -1) {
-                    htmlCard += '<span class="avatar-title bg-success-lighten text-success border border-success rounded-circle h3 my-0">';
-                    htmlCard += '<i class="mdi mdi-circle-slice-8"></i>';
-                    htmlCard += '</span>';
-                }
-                else {
-                    htmlCard += '<span class="avatar-title bg-warning-lighten text-warning border border-warning rounded-circle h3 my-0">';
-                    htmlCard += ' <i class="mdi mdi-circle-slice-4"></i>';
-                    htmlCard += '</span>';
+                //if (item.containerType.nameTh.search('40') != -1) {
+                //    htmlCard += '<span class="avatar-title bg-success-lighten text-success border border-success rounded-circle h3 my-0">';
+                //    htmlCard += '<i class="mdi mdi-circle-slice-8"></i>';
+                //    htmlCard += '</span>';
+                //}
+                //else {
+                //    htmlCard += '<span class="avatar-title bg-warning-lighten text-warning border border-warning rounded-circle h3 my-0">';
+                //    htmlCard += ' <i class="mdi mdi-circle-slice-4"></i>';
+                //    htmlCard += '</span>';
 
-                }
+                //}
 
 
-                htmlCard += '</div>';
+                //htmlCard += '</div>';
                 htmlCard += '</div>';
                 htmlCard += '<div class="flex-grow-1 ms-2">';
                 htmlCard += '<h4 class="mt-0 mb-1 font-16 fw-semibold">' + item.containerType.nameTh + '</h4>';
                 htmlCard += '<p class="mb-0 text-muted">' + item.preContainerNo + '</p> ';
                 htmlCard += '</div > ';
-                htmlCard += '<button  type="button" class="btn btn-sm btn-light"  onclick="addContainer(this,\'' + item.containerType.nameTh + '\',' + item.id + ');"> ';
+                htmlCard += '<button  type="button" class="btn btn-sm btn-light"  onclick="addContainer(this,\'' + item.containerType.nameTh + '\',' + item.id + ',\'' + item.preContainerNo + '\');"> ';
                 htmlCard += '<i class="mdi mdi-plus"></i> ';
                 htmlCard += '</button>';
                 htmlCard += '</div> ';
@@ -1531,7 +1721,7 @@
                     "targets": 2,
                     data: 'id',
                     render: function (data, type, row) {
-                        return '<input  type="hidden" value=' + row.jobExpenseId + '>';
+                        return '<input  type="hidden" class="job-expense-type-hidden-id" value=' + row.jobExpenseId + '>';
                     }
                 }],
                 "bDestroy": true,
@@ -1567,26 +1757,7 @@
             });
 
             // *** ฟังก์ชันใหม่สำหรับคำนวณและอัปเดตผลรวมใน footer โดยไม่ต้อง redraw ตาราง ***
-            function updateTotalExpenseDisplay() {
-                let totalAmount = 0;
-                // วนลูปผ่าน input fields ทั้งหมด
-                $('#tableJobExpense').find('input.job-expense-amount').each(function () {
-                    const value = parseFloat($(this).val()) || 0;
-                    totalAmount += value;
-                });
-
-                // อัปเดต HTML ของ footer cell โดยตรง
-                // ต้องตรวจสอบให้แน่ใจว่า element ของ footer นั้นมีอยู่จริงก่อนจะอัปเดต
-                const footerCell = $('#tableJobExpense tfoot tr th:eq(1)'); // เลือกช่องที่สองใน footer
-                if (footerCell.length) {
-                    footerCell.html(totalAmount.toFixed(2));
-                }
-                // ถ้าต้องการอัปเดตข้อความ "ค่าใช้จ่ายรวม" ด้วย
-                const footerLabelCell = $('#tableJobExpense tfoot tr th:eq(0)'); // เลือกช่องแรกใน footer
-                if (footerLabelCell.length) {
-                    footerLabelCell.html('<b>ค่าใช้จ่ายรวม</b>');
-                }
-            }
+          
 
 
             // *** Event Listener สำหรับการเปลี่ยนแปลงใน input field ***
@@ -1598,62 +1769,253 @@
             });
         }
 
-        function modalContainer() {
+        function renderJobExpenseReal(dataSource) {
+            $.ajaxSetup({
+                cache: false
+            });
+
+            const dataTableInstance = $('#tableJobExpenseReal').DataTable({
+                "data": dataSource,
+                "columns": [{
+                    "data": "jobExpenseTypeNameTh",
+                }, {
+                    "data": "amount",
+                }, {
+                    "data": "jobExpenseId",
+                }],
+                "columnDefs": [{
+                    "targets": 0,
+                    "width": "120px"
+                }, {
+                    "targets": 1,
+                    data: 'amount',
+                    render: function (data, type, row, meta) {
+                        // เพิ่ม class และ data-row-index ให้ input field
+                        return '<input type="text" class="form-control form-control-sm job-expense-amount" data-row-index="' + meta.row + '" value="' + (data || 0) + '">';
+                    },
+                    "width": "120px"
+                }, {
+                    "targets": 2,
+                    data: 'id',
+                    render: function (data, type, row) {
+                        return '<input  type="hidden" class="job-expense-type-hidden-id" value=' + row.jobExpenseId + '>';
+                    }
+                }],
+                "bDestroy": true,
+                "bSort": false,
+                "paging": false,
+                "filter": false,
+                "info": false,
+                "dom": '<"html5buttons"B>lTfgitp',
+                "buttons": [],
+                "footerCallback": function (row, data, start, end, display) {
+                    var api = this.api();
+                    let totalAmount = 0;
+
+                    // วิธีการคำนวณผลรวมใหม่:
+                    // Loop ผ่านทุก input field ที่มี class 'job-expense-amount'
+                    // และดึงค่าจาก DOM โดยตรง
+                    $('#tableJobExpenseReal').find('input.job-expense-amount').each(function () {
+                        const value = parseFloat($(this).val()) || 0;
+                        totalAmount += value;
+                    });
+
+                    // อัปเดต footer ของคอลัมน์ที่ 1 ด้วยผลรวม
+                    $(api.column(1).footer()).html(totalAmount.toFixed(2));
+                    // อัปเดต footer ของคอลัมน์ที่ 0 ด้วยข้อความ "ค่าใช้จ่ายรวม"
+                    $(api.column(0).footer()).html('<b>ค่าใช้จ่ายรวม</b>');
+                },
+                // ใช้ initComplete เพื่อเรียกการคำนวณครั้งแรกหลังจากตารางถูกวาด
+                "initComplete": function (settings, json) {
+                    // เรียกฟังก์ชันคำนวณและแสดงผลรวมทันทีที่ตารางโหลดเสร็จ
+                    // เราจะสร้างฟังก์ชันแยกออกมา เพื่อให้เรียกใช้ได้ทั้งตอนโหลดและตอนพิมพ์
+                    updateTotalExpenseDisplayReal();
+                }
+            });
+
+          
+
+
+            // *** Event Listener สำหรับการเปลี่ยนแปลงใน input field ***
+            // เปลี่ยนการทำงานของ Event Listener ไม่ให้เรียก draw()
+            $('#tableJobExpenseReal').off('input', 'input.job-expense-amount'); // ป้องกันการผูก event ซ้ำ
+            $('#tableJobExpenseReal').on('input', 'input.job-expense-amount', function () {
+                // เมื่อมีการพิมพ์ ให้เรียกฟังก์ชันอัปเดตผลรวมโดยตรง
+                updateTotalExpenseDisplayReal();
+            });
+        }
+
+        function updateTotalExpenseDisplay() {
+            let totalAmount = 0;
+            // วนลูปผ่าน input fields ทั้งหมด
+            $('#tableJobExpense').find('input.job-expense-amount').each(function () {
+                const value = parseFloat($(this).val()) || 0;
+                totalAmount += value;
+            });
+
+            // อัปเดต HTML ของ footer cell โดยตรง
+            // ต้องตรวจสอบให้แน่ใจว่า element ของ footer นั้นมีอยู่จริงก่อนจะอัปเดต
+            const footerCell = $('#tableJobExpense tfoot tr th:eq(1)'); // เลือกช่องที่สองใน footer
+            if (footerCell.length) {
+                footerCell.html(totalAmount.toFixed(2));
+            }
+            // ถ้าต้องการอัปเดตข้อความ "ค่าใช้จ่ายรวม" ด้วย
+            const footerLabelCell = $('#tableJobExpense tfoot tr th:eq(0)'); // เลือกช่องแรกใน footer
+            if (footerLabelCell.length) {
+                footerLabelCell.html('<b>ค่าใช้จ่ายรวม</b>');
+            }
+        }
+
+        // *** ฟังก์ชันใหม่สำหรับคำนวณและอัปเดตผลรวมใน footer โดยไม่ต้อง redraw ตาราง ***
+        function updateTotalExpenseDisplayReal() {
+            let totalAmount = 0;
+            // วนลูปผ่าน input fields ทั้งหมด
+            $('#tableJobExpenseReal').find('input.job-expense-amount').each(function () {
+                const value = parseFloat($(this).val()) || 0;
+                totalAmount += value;
+            });
+
+            // อัปเดต HTML ของ footer cell โดยตรง
+            // ต้องตรวจสอบให้แน่ใจว่า element ของ footer นั้นมีอยู่จริงก่อนจะอัปเดต
+            const footerCell = $('#tableJobExpenseReal tfoot tr th:eq(1)'); // เลือกช่องที่สองใน footer
+            if (footerCell.length) {
+                footerCell.html(totalAmount.toFixed(2));
+            }
+            // ถ้าต้องการอัปเดตข้อความ "ค่าใช้จ่ายรวม" ด้วย
+            const footerLabelCell = $('#tableJobExpenseReal tfoot tr th:eq(0)'); // เลือกช่องแรกใน footer
+            if (footerLabelCell.length) {
+                footerLabelCell.html('<b>ค่าใช้จ่ายรวม</b>');
+            }
+        }
+
+        function modalContainer(i) {
             //$("#searchCount").modal
             $('#searchCont').modal('show');
-
+            $('#hdContainerKey').val(i);
 
         }
 
         function clearContainer() {
             //$("#searchCount").modal
 
-            $("#txtConatainer1_1").val('');
-            $("hdConatainerId1_1").val('');
-            $("#txtConatainer1_2").val('');
-            $("hdConatainerId1_2").val('');
-            $("#hdContainerCount1").val(1);
+            $("#txtContainer1_1").val('');
+            $("hdContainerId1_1").val('');
+            $("#txtContainer1_2").val('');
+            $("hdContainerId1_2").val('');
+            $('#txtContainerCode1_1').text('');
+            $('#txtContainerCode1_2').text('');
+            $("#hdContainerCount1").val('');
             SelectOrder($('#hddOrderId').val());
         }
 
-        function addContainer(btn, con, id) {
+        function addContainer(btn, con, id, no) {
 
-            if ($("#hdContainerCount1").val() <= 2) {
+            var conName = "";
+            var conNo = "";
+            var conId = "";
+
+            if ($("#hdContainerKey").val() == 1) {
+
+                conNo = $('#txtContainer1_1').text();
+                conName = $("#txtContainerCode1_1").val();
+                conId = $("#hdContainerId1_1").val();
+
                 if (con.indexOf("20") >= 0) {
 
-                    var currentValue = parseInt($("#hdContainerCount1").val());
-                    if (isNaN(currentValue)) {
-                        currentValue = 0; // กำหนดค่าเริ่มต้นเป็น 0 หากไม่สามารถแปลงเป็นตัวเลขได้
+                    $("#hdContainerCount1").val(1);
+                    $("#txtContainer1_1").val(no);
+                    $("#hdContainerId1_1").val(id);
+                    $('#txtContainerCode1_1').text(con);
+                    $('#txtContainer2_1').val(no);
+                    $('#txtContainerCode2_1').text(con);
+
+                    $('#searchCont').modal('hide');
+                    if (conName != "") {
+                        //$('#dvContainer').html($('#dvContainer').html().replace(con, conName));
+                        //$('#dvContainer').html($('#dvContainer').html().replace(conNo, no));
+                        //$('#dvContainer').html($('#dvContainer').html().replace(id, conId));
+                        const $clickedCard = $(btn).closest('.d-flex.align-items-center'); // หา div ที่เป็น card ทั้งหมด
+                        // 1. เปลี่ยนข้อความใน h4 (containerType.nameTh)
+                        $clickedCard.find('h4.fw-semibold').text(conName); // เพิ่ม "Selected" และเครื่องหมายถูก
+                        // 2. เปลี่ยนข้อความใน p (preContainerNo)
+                        $clickedCard.find('p.mb-0.text-muted').text(conNo);
+                        $(btn).attr('onclick', 'addContainer(this,\'' + conName + '\',' + conId + ',\'' + conNo + '\');');
+
+
+
+
                     }
-
-                    $("#txtConatainer1_" + currentValue).val(con);
-                    $("#hdConatainerId1_" + currentValue).val(id);
-
-                    currentValue = currentValue + 1;
-                    $("#hdContainerCount1").val(currentValue);
-                    btn.hidden = true;
+                    else {
+                        btn.hidden = true;
+                    }
 
 
                 }
                 else {
-                    if ($("#hdContainerCount1").val() != 2) {
-                        $("#txtConatainer1_1").val(con);
-                        $("#hdConatainerId1_1").val(id);
-                        $("#hdContainerCount1").val(3);
-                        btn.hidden = true;
 
+                    $("#txtContainer1_1").val(no);
+                    $("#hdContainerId1_1").val(id);
+                    $("#hdContainerCount1").val(2);
+                    $('#txtContainerCode1_1').text(con);
+                    $('#txtContainer2_1').val(no);
+                    $('#txtContainerCode2_1').text(con);
+
+                    $('#searchCont').modal('hide');
+                    if (conName != "") {
+                        //$('#dvContainer').html($('#dvContainer').html().replace(con, conName));
+                        //$('#dvContainer').html($('#dvContainer').html().replace(conNo, no));
+                        //$('#dvContainer').html($('#dvContainer').html().replace(id, conId));
+                        const $clickedCard = $(btn).closest('.d-flex.align-items-center'); // หา div ที่เป็น card ทั้งหมด
+                        // 1. เปลี่ยนข้อความใน h4 (containerType.nameTh)
+                        $clickedCard.find('h4.fw-semibold').text(conName); // เพิ่ม "Selected" และเครื่องหมายถูก
+                        // 2. เปลี่ยนข้อความใน p (preContainerNo)
+                        $clickedCard.find('p.mb-0.text-muted').text(conNo);
+                        $(btn).attr('onclick', 'addContainer(this,\'' + conName + '\',' + conId + ',\'' + conNo + '\');');
                     }
+                    else {
+                        btn.hidden = true;
+                    }
+
                 }
 
             }
+            else {
+
+                conNo = $("#txtContainer1_2").val();
+                conName = $('#txtContainerCode1_2').text();
+                conId = $("#hdContainerId1_2").val();
+
+                if ($("#hdContainerCount1").val() != 2) {
+                    $("#txtContainer1_2").val(no);
+                    $("#hdContainerId1_2").val(id);
+                    $('#txtContainerCode1_2').text(con);
+                    $('#txtContainer2_3').val(no);
+                    $('#txtContainerCode2_2').text(con);
+
+                    $('#searchCont').modal('hide');
+                    if (conName != "") {
+                        //$('#dvContainer').html($('#dvContainer').html().replace(con, conName));
+                        //$('#dvContainer').html($('#dvContainer').html().replace(conNo, no));
+                        //$('#dvContainer').html($('#dvContainer').html().replace(id, conId));
+                        const $clickedCard = $(btn).closest('.d-flex.align-items-center'); // หา div ที่เป็น card ทั้งหมด
+                        // 1. เปลี่ยนข้อความใน h4 (containerType.nameTh)
+                        $clickedCard.find('h4.fw-semibold').text(conName); // เพิ่ม "Selected" และเครื่องหมายถูก
+                        // 2. เปลี่ยนข้อความใน p (preContainerNo)
+                        $clickedCard.find('p.mb-0.text-muted').text(conNo);
+                        $(btn).attr('onclick', 'addContainer(this,\'' + conName + '\',' + conId + ',\'' + conNo + '\');');
+                    }
+                    else {
+                        btn.hidden = true;
+                    }
+                }
+            }
+
 
 
         }
 
-        function SaveJob() {
 
-
-
+        function SaveJob(status) {
             var d = new Date();
             var month = d.getMonth() + 1;
             var day = d.getDate();
@@ -1671,83 +2033,92 @@
                 id = $('#hdJobId').val();
             }
 
-
-            var status = "1";
-
-
             const empId = document.getElementById('ddlEmployee').value;
             const carId = document.getElementById('ddlCars').value;
             const tailId = document.getElementById('ddlCarTails').value;
             const orderId = document.getElementById('hddOrderId').value;
-            const container1Id = document.getElementById('hdConatainerId1_1').value;
-            const container2Id = document.getElementById('hdConatainerId1_2').value;
+            const container1Id = document.getElementById('hdContainerId1_1').value;
+            const container2Id = document.getElementById('hdContainerId1_2').value;
+            const containerCode1 = document.getElementById('txtContainer2_2').value; // Note: You're sending container1Id for ContainerCode1 in dataToSend
+            const containerCode2 = document.getElementById('txtContainer2_4').value; // Note: You're sending container2Id for ContainerCode2 in dataToSend
             const docDateString = document.getElementById('txtJobDate').value;
 
-            let formattedDocDate = null; // Initialize as null for nullable DateTime?
+            let formattedDocDate = null;
             if (docDateString) {
-                // Attempt to create a Date object from the input string
-                // For YYYY-MM-DD format, this often works well.
-                // For other formats (e.g., DD/MM/YYYY), you might need more robust parsing.
                 const dateObject = new Date(docDateString);
-
-                // Check if the dateObject is valid (e.g., not "Invalid Date")
-                if (!isNaN(dateObject.getTime())) { // Check if date is valid
-                    formattedDocDate = dateObject.toISOString(); // Convert to ISO 8601
+                if (!isNaN(dateObject.getTime())) {
+                    formattedDocDate = dateObject.toISOString();
                 } else {
                     console.warn("Invalid date format from txtJobDate:", docDateString);
-                    // You might want to show an error to the user or stop the save process here
-                    // For now, it will send null, which your DateTime? can handle.
                 }
             }
 
             var update_by = window.localStorage.getItem("userId");
 
-
-            const dataToSend = { // Renamed for clarity to avoid confusion with jobStatusExpenseData in your original code
-                Container1: container1Id,
-                Container2: container2Id,
-                Job: { // Directly include jobData here as a nested object
-                    // Id: 0, // Id should generally not be sent for new records unless specifically required by API
-                    OrderId: orderId,
-                    DocDate: formattedDocDate,
-                    StatusId: parseInt(status), // Ensure status is an integer
-                    EmpId: empId ? parseInt(empId) : null,
-                    CarId: carId ? parseInt(carId) : null,
-                    TailId: tailId ? parseInt(tailId) : null,
-                    UpdateDate: new Date().toISOString(),
-                    UpdateBy: update_by,
-                    IsDeleted: false,
-                    // TotalAdvanceAmount and TotalActualExpense will default to 0 in C# model if not sent
-                },
-                JobStatusExpense: [] // Initialize the array for expenses
-            };
-
+            // Initialize total amounts
+            let totalAdvanceAmount = 0;
+            let totalActualExpense = 0;
 
             const jobStatusExpense = [];
-            const dataTable = $('#tableJobExpense').DataTable(); // Get the DataTable instance
+            const dataTable = $('#tableJobExpense').DataTable();
 
-            // Iterate through all rows in the DataTable (including hidden ones if 'onlySelected' is active)
             dataTable.rows().every(function () {
                 const rowNode = this.node();
-
                 const amountInput = $(rowNode).find('input.job-expense-amount');
                 const amount = parseFloat(amountInput.val()) || 0;
-
                 const jobExpenseIdInput = $(rowNode).find('input[type="hidden"]');
                 const jobExpenseId = parseInt(jobExpenseIdInput.val()) || null;
-
 
                 if (amount > 0) {
                     jobStatusExpense.push({
                         Amount: amount,
                         JobExpenseId: jobExpenseId,
                     });
+                    totalAdvanceAmount += amount; // Accumulate for TotalAdvanceAmount
                 }
             });
 
-            dataToSend.JobStatusExpense = jobStatusExpense;
+            const jobStatusExpenseReal = [];
+            const dataTableReal = $('#tableJobExpenseReal').DataTable();
 
+            dataTableReal.rows().every(function () {
+                const rowNodeReal = this.node();
+                const amountInputReal = $(rowNodeReal).find('input.job-expense-amount');
+                const amountReal = parseFloat(amountInputReal.val()) || 0;
+                const jobExpenseRealIdInput = $(rowNodeReal).find('input[type="hidden"]');
+                const jobExpenseRealId = parseInt(jobExpenseRealIdInput.val()) || null;
 
+                if (amountReal > 0) {
+                    jobStatusExpenseReal.push({
+                        Amount: amountReal,
+                        JobExpenseId: jobExpenseRealId,
+                    });
+                    totalActualExpense += amountReal; // Accumulate for TotalActualExpense
+                }
+            });
+
+            const dataToSend = {
+                Container1: container1Id,
+                Container2: container2Id,
+                ContainerCode1: containerCode1, // Use the actual container code input
+                ContainerCode2: containerCode2, // Use the actual container code input
+                Job: {
+                    Id: id,
+                    OrderId: orderId,
+                    DocDate: formattedDocDate,
+                    StatusId: parseInt(status),
+                    EmpId: empId ? parseInt(empId) : null,
+                    CarId: carId ? parseInt(carId) : null,
+                    TailId: tailId ? parseInt(tailId) : null,
+                    UpdateDate: new Date().toISOString(),
+                    UpdateBy: update_by,
+                    IsDeleted: false,
+                    TotalAdvanceAmount: totalAdvanceAmount, // Add TotalAdvanceAmount
+                    TotalActualExpense: totalActualExpense, // Add TotalActualExpense
+                },
+                JobStatusExpense: jobStatusExpense,
+                JobStatusExpenseReal: jobStatusExpenseReal
+            };
 
             $.ajax({
                 type: 'POST',
@@ -1756,7 +2127,6 @@
                 contentType: "application/json; charset=utf-8",
                 data: JSON.stringify(dataToSend),
                 success: function (result) {
-
                     console.log(result);
                     location.reload();
                 },
@@ -1764,7 +2134,6 @@
                     alert('Failed to receive the Data');
                     console.log('Failed Save');
                 }
-
             });
         }
 
