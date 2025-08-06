@@ -1085,8 +1085,6 @@
             } else {
                 
            }
-                
-             
 
             // 1. เลือก Supplier และเลขที่เอกสาร
             //$('#ddlSupplier').val(data.supplierId);
@@ -1106,7 +1104,7 @@
 
             // 4. ธนาคาร / เลขที่บัญชี / สาขา
             //$('#ddlBank').val(data.bankId);
-            const bankId = data.bankId || -1;
+            //const bankId = data.bankId || -1;
             if (bankId === -1) {
                 setSelect2Value($('#ddlBank'), bankId, '-- กรุณาเลือกธนาคาร --');
             } else {

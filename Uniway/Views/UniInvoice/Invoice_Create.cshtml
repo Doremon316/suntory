@@ -1,7 +1,24 @@
 ﻿@{
-    ViewBag.Title = "Create Invoice";
+    ViewBag.Title = "Manage Invoice";
     ViewBag.subTitle = "Invoice";
     Layout = null;
+
+    var today = DateTime.Now.ToString("d-M-yyyy");
+    var orderId = ViewData["orderId"] ?? -1;
+    var loadInvoicetId = ViewData["editInvoiceId"] ?? -1;
+    var mode = "Create";
+    var modeThai = "สร้าง";
+
+    if (loadInvoicetId != null && loadInvoicetId.ToString() != "-1")
+    {
+        //ViewBag.Title = "Edit Commission Payment";
+        modeThai = "สร้าง";
+    }
+    else
+    {
+        //ViewBag.Title = "Create Commission Payment";
+        modeThai = "แก้ไข";
+    }
 }
 
 @Html.Partial("~/Views/Shared/html.cshtml")
@@ -38,6 +55,36 @@
     <link href="~/assets/vendor/flatpickr/flatpickr.min.css" rel="stylesheet" type="text/css" />
 
     @Html.Partial("~/Views/Shared/head-css.cshtml")
+    <style type="text/css">
+        .error {
+            color: red;
+        }
+
+        .select2-selection__clear {
+            display: none;
+        }
+
+        .form-floating .select2-container--bootstrap-5 .select2-selection {
+            height: calc(2.5rem + 20px); /* หรือค่าที่เหมาะสมกับ form-floating-height ของคุณ */
+            padding: 1rem 0.75rem; /* หรือค่าที่เหมาะสม */
+        }
+
+        .form-floating .select2-container--bootstrap-5 .select2-selection__rendered {
+            margin-top: 0.6rem; /* ปรับเพื่อเลื่อนข้อความที่เลือกให้ต่ำลง */
+            margin-left: 0.25rem; /* ปรับระยะห่างด้านซ้าย */
+        }
+
+        /* สำหรับ multiple select อาจต้องปรับ min-height แทน height */
+        .form-floating .select2-container--bootstrap-5 .select2-selection--multiple {
+            min-height: calc(3.5rem + 2px); /* ปรับ min-height */
+            padding-top: 1.25rem; /* อาจต้องปรับให้สูงขึ้นเพื่อรองรับ label */
+        }
+
+        .select2-container--bootstrap .select2-selection.is-invalid {
+            border-color: #dc3545;
+            box-shadow: 0 0 0 0.2rem rgba(220,53,69,.25);
+        }
+    </style>
 </head>
 
 <body>
@@ -66,7 +113,7 @@
                                     @* section 1 *@
                                     <div class="row">
 
-                                        <div class="col-xxl-6">
+                                        <div class="col-xxl-5">
                                             <div class="card">
                                                 <div class="card-header d-flex justify-content-between align-items-center">
                                                     <h4 class="header-title">ข้อมูลออเดอร์</h4>
@@ -78,75 +125,73 @@
                                                         <div class="d-flex justify-content-between align-items-center">
                                                             <form>
                                                                 <div class="input-group">
-                                                                    <input type="search" class="form-control dropdown-toggle" placeholder="เลขที่ออเดอร์" id="top-search">
-                                                                    <button class="input-group-text btn btn-primary" type="button">โหลดข้อมูล</button>
+                                                                    <input type="search" id="orderSearch" data-order-id="" class="form-control dropdown-toggle" placeholder="เลขที่ออเดอร์">
+                                                                    <button class="input-group-text btn btn-primary" id="btnLoadOrderInvoice" type="button">โหลดข้อมูล</button>
 
-                                                                    <a href="javascript:void(0);" class="input-group-text btn btn-primary me-2 mx-1" data-bs-toggle="modal" data-bs-target="#exampleModalFullscreenLg" title="Delete"><i class="mdi mdi-magnify search-icon"></i></a>
+                                                                    <a href="javascript:void(0);" class="input-group-text btn btn-primary me-2 mx-1" data-bs-toggle="modal" data-bs-target="#search-order-modal" title="Delete"><i class="mdi mdi-magnify search-icon"></i></a>
                                                                 </div>
                                                             </form>
                                                         </div>
                                                     </div>
+
                                                     <div class="border border-light p-3 rounded mb-3">
-                                                        <div class="">
-                                                            <div class="row">
+                                                        <div>
+                                                            <div class="row mb-3">
                                                                 <div class="col-md-4">
                                                                     <h6 class="font-14">เลขออเดอร์</h6>
-                                                                    <p class="text-sm lh-150">66980</p>
+                                                                    <span id="orderNumber" class="text-sm lh-150 ">-</span>
                                                                 </div>
                                                                 <div class="col-md-4">
                                                                     <h6 class="font-14">วันที่ออเดอร์</h6>
-                                                                    <p class="text-sm lh-150">05/03/2025</p>
+                                                                    <span id="orderDate" class="text-sm lh-150 ">-</span>
                                                                 </div>
                                                                 <div class="col-md-4">
                                                                     <h6 class="font-14">จำนวนตู้ทั้งหมด</h6>
-                                                                    <p class="text-sm lh-150">20</p>
+                                                                    <span id="totalContainer" class="text-sm lh-150 d-block">-</span>
                                                                 </div>
                                                             </div>
-                                                            <div class="row">
+                                                            <div class="row mb-3">
                                                                 <div class="col-md-4">
                                                                     <h6 class="font-14">ลูกค้า</h6>
-                                                                    <p class="text-sm lh-150">Custoner name 001</p>
+                                                                    <span id="customerName" class="text-sm lh-150 d-block">-</span>
                                                                 </div>
                                                                 <div class="col-md-4">
                                                                     <h6 class="font-14">เบอร์บุ้คกิ้ง 1</h6>
-                                                                    <p class="text-sm lh-150">Bookno01</p>
+                                                                    <span id="bookingNo1" class="text-sm lh-150 d-block">-</span>
                                                                 </div>
                                                                 <div class="col-md-4">
                                                                     <h6 class="font-14">เบอร์บุ้คกิ้ง 2</h6>
-                                                                    <p class="text-sm lh-150">Bookno02</p>
+                                                                    <span id="bookingNo2" class="text-sm lh-150 d-block">-</span>
                                                                 </div>
-
                                                             </div>
                                                             <div class="row">
                                                                 <div class="col-md-4">
                                                                     <h6 class="font-14">วันที่ไป</h6>
-                                                                    <p class="text-sm lh-150">03/05/2025</p>
+                                                                    <span id="departureDate" class="text-sm lh-150 d-block">-</span>
                                                                 </div>
                                                                 <div class="col-md-4">
                                                                     <h6 class="font-14">วันที่กลับ</h6>
-                                                                    <p class="text-sm lh-150">05/05/2025</p>
+                                                                    <span id="returnDate" class="text-sm lh-150 d-block">-</span>
                                                                 </div>
-
                                                             </div>
-
                                                         </div>
                                                     </div>
 
 
                                                 </div>
                                             </div>
-                                        </div>
-
-                                        <div class="col-xxl-6">
+                                        </div>      
+                                        <div class="col-xxl-7">
                                             <div class="card">
                                                 <div class="card-header d-flex justify-content-between align-items-center">
                                                     <h4 class="header-title mb-0">รายการใบกำกับภาษี</h4>
                                                     <div class="text-xl-end mt-xl-0 mt-2 d-flex">
-                                                        <select class="form-select form-select-sm me-2  " aria-label=".form-select-sm example">
+                                                         <!-- <select class="form-select form-select-sm me-2  " aria-label=".form-select-sm example">
                                                             <option selected>ทั้งหมด</option>
                                                             <option value="1">เสร็จ</option>
                                                             <option value="2">ยกเลิก</option>
-                                                        </select>
+                                                        </select>-->
+                                                        <button type="button" id="btnNewInvoice" disabled class="btn btn-sm btn-primary me-2">เพิ่มใบกำกับภาษี</button>
                                                         <button type="button" data-bs-toggle="modal" data-bs-target="#pdfModal" class="btn btn-sm btn-light me-2 uil uil-print"><i class=""></i></button>
                                                     </div>
                                                 </div>
@@ -155,11 +200,11 @@
 
                                                     <div class="d-flex justify-content-between align-items-center mb-2">
                                                         <div class="text-xl-end mt-xl-0 mt-2 d-flex">
-                                                            <button type="button" onclick="showInvoiceManageDiv()" class="btn btn-sm btn-primary me-2">เพิ่มใบกำกับภาษี</button>
+                                                            
                                                         </div>
                                                     </div>
                                                     <div class="table-responsive">
-                                                        <table class="table table-sm table-centered mb-0 font-14">
+                                                        <table id="tblInvoiceList" class="table table-sm table-centered mb-0 font-14">
                                                             <thead class="table-light">
                                                                 <tr>
                                                                     <th style="width: 20px;">
@@ -168,81 +213,16 @@
                                                                             <label class="form-check-label" for="customCheck1">&nbsp;</label>
                                                                         </div>
                                                                     </th>
-                                                                    <th scope="col">เลขที่ใบกำกับภาษี</th>
+                                                                    <th scope="col">เลขใบกำกับภาษี</th>
                                                                     <th scope="col">วันที่</th>
                                                                     <th scope="col">ลูกค้า(ออกในนาม)</th>
                                                                     <th scope="col">ยอดเงินสุทธิ</th>
                                                                     <th scope="col">จำนวนตู้</th>
                                                                     <th scope="col">ประเภท</th>
-                                                                    <th scope="col">สถานะ</th>
                                                                     <th scope="col" class="text-end">Action</th>
                                                                 </tr>
                                                             </thead>
                                                             <tbody>
-                                                                <tr>
-                                                                    <td>
-                                                                        <div class="form-check">
-                                                                            <input type="checkbox" class="form-check-input" id="customCheck2">
-                                                                            <label class="form-check-label" for="customCheck2">&nbsp;</label>
-                                                                        </div>
-                                                                    </td>
-                                                                    <td>INV-2505001</td>
-                                                                    <td>10/05/2025</td>
-                                                                    <td><p>Customer A Name</p></td>
-                                                                    <td>35,000</td>
-                                                                    <td>10</td>
-                                                                    <td>ค่าขนส่ง</td>
-                                                                    <td>  <h5 class="my-0"><span class="badge badge-success-lighten">เสร็จ</span></h5></td>
-
-                                                                    <td class="text-end">
-                                                                        <a href="javascript:void(0);" class="font-18 text-primary me-2" data-bs-toggle="modal" data-bs-target="#pdfModal" title="Delete"><i class="uil uil-print"></i></a>
-                                                                        <a href="javascript:void(0);" onclick="showInvoiceManageDiv()" class="font-18 text-primary me-2" data-bs-toggle="tooltip" data-bs-placement="top" title="Edit"><i class="uil uil-pen"></i></a>
-                                                                        <a href="javascript:void(0);" class="font-18 text-danger" data-bs-toggle="tooltip" data-bs-placement="top" title="Delete"><i class="uil uil-trash"></i></a>
-                                                                    </td>
-                                                                </tr> <!-- end tr -->
-                                                                <tr>
-                                                                    <td>
-                                                                        <div class="form-check">
-                                                                            <input type="checkbox" class="form-check-input" id="customCheck2">
-                                                                            <label class="form-check-label" for="customCheck2">&nbsp;</label>
-                                                                        </div>
-                                                                    </td>
-                                                                    <td>INV-2505002</td>
-                                                                    <td>10/05/2025</td>
-                                                                    <td><p>Customer A Name</p></td>
-                                                                    <td>35,000</td>
-                                                                    <td>10</td>
-                                                                    <td>ค่าขนส่ง</td>
-                                                                    <td>  <h5 class="my-0"><span class="badge badge-success-lighten">เสร็จ</span></h5></td>
-
-                                                                    <td class="text-end">
-                                                                        <a href="javascript:void(0);" class="font-18 text-primary me-2" data-bs-toggle="modal" data-bs-target="#pdfModal" title="Delete"><i class="uil uil-print"></i></a>
-                                                                        <a href="javascript:void(0);" onclick="showInvoiceManageDiv()" class="font-18 text-primary me-2" data-bs-toggle="tooltip" data-bs-placement="top" title="Edit"><i class="uil uil-pen"></i></a>
-                                                                        <a href="javascript:void(0);" class="font-18 text-danger" data-bs-toggle="tooltip" data-bs-placement="top" title="Delete"><i class="uil uil-trash"></i></a>
-                                                                    </td>
-                                                                </tr> <!-- end tr -->
-                                                                <tr>
-                                                                    <td>
-                                                                        <div class="form-check">
-                                                                            <input type="checkbox" class="form-check-input" id="customCheck2">
-                                                                            <label class="form-check-label" for="customCheck2">&nbsp;</label>
-                                                                        </div>
-                                                                    </td>
-                                                                    <td>INV-2505003</td>
-                                                                    <td>10/05/2025</td>
-                                                                    <td><p>Customer A Name</p></td>
-                                                                    <td>3,000</td>
-                                                                    <td>20</td>
-                                                                    <td>ค่าผ่านท่า</td>
-                                                                    <td>  <h5 class="my-0"><span class="badge badge-success-lighten">เสร็จ</span></h5></td>
-
-                                                                    <td class="text-end">
-                                                                        <a href="javascript:void(0);" class="font-18 text-primary me-2" data-bs-toggle="modal" data-bs-target="#pdfModal" title="Delete"><i class="uil uil-print"></i></a>
-                                                                        <a href="javascript:void(0);" onclick="showInvoiceManageDiv()" class="font-18 text-primary me-2" data-bs-toggle="tooltip" data-bs-placement="top" title="Edit"><i class="uil uil-pen"></i></a>
-                                                                        <a href="javascript:void(0);" class="font-18 text-danger" data-bs-toggle="tooltip" data-bs-placement="top" title="Delete"><i class="uil uil-trash"></i></a>
-                                                                    </td>
-                                                                </tr> <!-- end tr -->
-
                                                             </tbody>
                                                         </table>
                                                     </div>
@@ -253,245 +233,180 @@
 
                                     @* section 2 *@
                                     <div class="row ">
-
                                         <div class="col-xxl-12">
                                             <div class="card">
                                                 <div class="d-none" id="invoiceManageDiv">
-                                                    <div class="card-body pt-0 mt-3" data-simplebar style="max-height: 700px;" overflow-y: auto;">
 
-                                                        <h4 class="header-title">จัดการใบกำกับภาษี</h4>
-                                                        <div class="row  mb-3" ">
+                                                    <form id="frmManageInvoice">
+                                                        <div class="card-body pt-0 mt-3" data-simplebar style="" overflow-y: auto;">
 
+                                                            <h4 class="header-title" id="manageInvoiceSubject">จัดการใบกำกับภาษี</h4>
 
-                                                        @*   Col 1 detail invoice *@
-                                                            <div class="col-md-6">
-                                                                <div class="border border-light p-3 rounded mx-1">
+                                                            <div class="row  mb-3">
 
-                                                                    <div class="row">
-                                                                        <!-- วันที่ใบกำกับ -->
-                                                                        <div class="col-md-6 mt-2">
-                                                                            <div class="form-floating position-relative" id="datepicker2">
-                                                                                <input type="text" class="form-control" data-provide="datepicker" data-date-container="#datepicker2" data-date-format="d-M-yyyy" data-date-autoclose="true">
-                                                                                <label for="floatingInput">วันที่ใบกำกับภาษี</label>
-                                                                            </div>
-                                                                        </div>
+                                                                <div class="col-md-5">
+                                                                    <div class="border border-light p-3 rounded mx-1">
 
-                                                                        <!-- ประเภท -->
-                                                                        <div class="col-md-6 mt-2">
-                                                                            <div class="form-floating ">
-                                                                                <select class="form-select form-select-sm" id="floatingSelect" aria-label="Example select with button addon">
-                                                                                    <option value="1">รวม</option>
-                                                                                    <option value="2" selected>ค่าขนส่ง</option>
-                                                                                    <option value="3" selected>ค่าผ่านท่า</option>
-                                                                                    <option value="4">อื่นๆ</option>
-                                                                                </select>
-                                                                                <label for="floatingSelect">ประเภท</label>
-                                                                            </div>
-
-                                                                        </div>
-                                                                    </div>
-
-                                                                    <div class="row d-flex align-items-center mt-2">
-                                                                        <!-- input + label -->
-                                                                        <div class="col-md-8">
-                                                                            <div class="d-flex align-items-center">
-                                                                                <label class="form-label fw-semibold me-2 mb-0">เลขที่ใบกำกับภาษี</label>
-                                                                                <input type="text" class="form-control" disabled placeholder="ระบบจะสร้างอัตโนมัติ">
-                                                                            </div>
-                                                                        </div>
-
-                                                                        <!-- badge สถานะ -->
-                                                                        <div class="col-md-4">
-                                                                            <div class="d-flex align-items-center">
-                                                                                <label class="form-label fw-semibold me-2 mb-0">สถานะ:</label>
-                                                                                <span class="badge bg-info text-dark">ร่าง</span>
-                                                                            </div>
-                                                                        </div>
-                                                                    </div>
-
-                                                                    <!-- ออกในนาม -->
-                                                                    <div class="d-flex align-items-center mt-2">
-                                                                        <div class="input-group">
-                                                                            <h6 class="font-14 me-2 mb-0">ออกในนาม</h6>
-                                                                            <select class="form-select" id="inputGroupSelect04" aria-label="Example select with button addon">
-                                                                                <option selected>Customer name 001</option>
-                                                                                <option value="1">One</option>
-                                                                                <option value="2">Two</option>
-                                                                                <option value="3">Three</option>
-                                                                            </select>
-                                                                            <button class="input-group-text btn btn-primary mx-1" type="button"><span class="mdi mdi-magnify search-icon"></span></button>
-                                                                        </div>
-
-                                                                    </div>
-                                                                    <div class="row d-flex align-items-center mt-2">
-                                                                        <div class="row d-flex align-items-center">
-                                                                            <!-- input + label -->
-                                                                            <div class="col-md-6">
-                                                                                <div class="form-floating">
-                                                                                    <input class="form-control" id="floatingInput1" placeholder="เลขประจำตัวผู้เสียภาษี" />
-                                                                                    <label for="floatingInput1">เลขประจำตัวผู้เสียภาษี</label>
+                                                                        <div class="row">
+                                                                            <div class="row d-flex align-items-center">
+                                                                                <div class="col-md-12  mt-2">
+                                                                                    <div class="form-floating">
+                                                                                        <select class="form-select" id="ddlCustomer" name="ddlCustomer">
+                                                                                            <option value="-1">-- กรุณาเลือก ลูกค้า -- </option>
+                                                                                        </select>
+                                                                                        <label for="ddlCustomer">ลูกค้า(ออกในนาม)</label>
+                                                                                    </div>
                                                                                 </div>
                                                                             </div>
-                                                                            <div class="col-md-6 ">
-                                                                                <div class="form-floating">
-                                                                                    <input class="form-control" id="floatingInput2" placeholder="สำนักงานใหญ่" />
-                                                                                    <label for="floatingInput2">สาขา</label>
+                                                                            <div class="row mt-2">
+                                                                                <!-- วันที่ใบกำกับ -->
+                                                                                <div class="col-md-6 ">
+                                                                                    <div class="form-floating position-relative" id="datepicker2">
+                                                                                            <input type="text" value="@today" id="docDate" name="docDate" class="form-control form-control-sm" data-provide="datepicker" placeholder="dd/MM/yyyy" data-date-container="#datepicker2" data-date-format="d-M-yyyy" data-date-autoclose="true">
+                                                                                        <label for="docDate">วันที่</label>
+                                                                                    </div>
+                                                                                </div>
+                                                                                <!-- Duedate -->
+                                                                                <div class="col-md-6">
+                                                                                    <div class="form-floating">
+                                                                                            <input class="form-control form-control-sm" id="docNo" name="docNo" disabled value="ระบบจะสร้างอัตโนมัติ" placeholder="" />
+                                                                                        <label for="floatingInput1">เลขที่</label>
+                                                                                    </div>
                                                                                 </div>
                                                                             </div>
+                                                                            <!-- ประเภท -->
+                                                                            <div class="row  mt-2">
+                                                                                <div class="col-md-6">
+                                                                                    <div class="form-floating ">
+                                                                                        <select class="form-select form-select-sm" id="ddlInvoiceType" aria-label="Example select with button addon">
+                                                                                            <option value="0" selected>รวม</option>
+                                                                                            <option value="1" >ค่าขนส่ง</option>
+                                                                                            <option value="2" >ค่าผ่านท่า</option>
+                                                                                            <option value="3">อื่นๆ</option>
+                                                                                        </select>
+                                                                                        <label for="ddlInvoiceType">ประเภท</label>
+                                                                                    </div>
+                                                                                </div>
+                                                                                <!-- badge สถานะ -->
+                                                                                <div class="col-md-6">
+                                                                                    <div class="d-flex align-items-center">
+                                                                                        <label class="form-label fw-semibold me-2 mb-0">สถานะ:</label>
+                                                                                        <span id="statusName" class="badge badge-info-lighten"></span>
+                                                                                    </div>
+                                                                                </div>
+                                                                                
+                                                                            </div>
+                                                                        </div>
+                                                                        
+                                                                        <div class="row d-flex align-items-center mt-2">
+                                                                            <div class="row d-flex align-items-center">
+                                                                                <!-- input + label -->
+                                                                                <div class="col-md-6">
+                                                                                    <div class="form-floating">
+                                                                                        <input class="form-control" id="customerTaxId" placeholder="เลขประจำตัวผู้เสียภาษี" />
+                                                                                        <label for="customerTaxId">เลขประจำตัวผู้เสียภาษี</label>
+                                                                                    </div>
+                                                                                </div>
+                                                                                <div class="col-md-6 ">
+                                                                                    <div class="form-floating">
+                                                                                        <input class="form-control" id="customerBranch" placeholder="สาขา" />
+                                                                                        <label for="customerBranch">สาขา</label>
+                                                                                    </div>
+                                                                                </div>
+                                                                            </div>
+                                                                        </div>
+                                                                        <div class="form-floating mt-2">
+                                                                            <div class="form-floating">
+                                                                                <textarea id="customerAddress" class="form-control form-control-sm" placeholder="ที่อยู่" style="height: 75px"></textarea>
+                                                                                <label for="customerAddress">ที่อยู่</label>
+                                                                            </div>
+                                                                        </div>
+                                                                        <div class="form-floating mt-2">
+                                                                            <div class="form-floating">
+                                                                                <textarea id="invoiceDescription" class="form-control form-control-sm" placeholder="ข้อมูลเพิ่มเติม" style="height: 75px"></textarea>
+                                                                                <label for="invoiceDescription">ข้อมูลเพิ่มเติม</label>
+                                                                            </div>
+                                                                        </div>
+                                                                    </div>
+
+                                                                </div>
+                                                            
+                                                                <div class="col-md-7">
+                                                                    <div class="border border-light p-3 rounded mx-1">
+                                                                        <div class=" d-flex justify-content-between align-items-center mb-2">
+                                                                            <h4 class="header-title mb-0">รายการ</h4>
+                                                                            <div class="text-xl-end mt-xl-0 mt-2 d-flex">
+                                                                                <button type="button" data-bs-toggle="modal" data-bs-target="#add-invoice-list-modal" class="btn btn-sm btn-primary me-2">เพิ่มรายการ</button>
+                                                                            </div>
+                                                                        </div>
+                                                                        <div class="table-responsive">
+                                                                            <table class="table table-sm table-centered font-14" id="tblInvoiceItemList">
+                                                                                <thead class="table-light">
+                                                                                    <tr>
+                                                                                        <th class="text-center">ประเภท</th>
+                                                                                        <th class="text-center">ประเภทตู้</th>
+                                                                                        <th class="text-center">จำนวนตู้</th>
+                                                                                        <th class="text-center">ราคาต่อหน่วย</th>
+                                                                                        <th class="text-center">ยอดรวม</th>
+                                                                                        <th class="text-center">ข้อมูลเพิ่มเติม</th>
+                                                                                        <th>Action</th>
+                                                                                    </tr>
+                                                                                </thead>
+                                                                                <tbody>
+                                                                                  
+                                                                                    <tr class="table-light">
+                                                                                        <td>   </td>
+                                                                                        <td>   </td>
+                                                                                        <td>   </td>
+                                                                                        <td><b>ยอดรวม</b></td>
+                                                                                        <td><input type="text" class="form-control form-control-sm text-end" disabled="" id="itemTotalAmount" placeholder="0" value="0.00"></td>
+                                                                                        <td class="text-end"></td>
+                                                                                        <td>   </td>
+                                                                                    </tr>
+                                                                                    <tr class="table-light">
+                                                                                        <td>   </td>
+                                                                                        <td>   </td>
+                                                                                        <td>   </td>
+                                                                                        <td>
+                                                                                            <div class="form-check form-check-inline">
+                                                                                                <input type="checkbox" class="form-check-input " id="vatCheck" checked>
+                                                                                                <label class="form-check-label" for="vatCheck"><b>ภาษีมูลค่าเพิ่ม (VAT) </b></label>
+                                                                                            </div>
+                                                                                        </td>
+                                                                                        <td><input type="text" class="form-control form-control-sm text-end" id="itemVatAmount" disabled="" placeholder="0" value="0.00"></td>
+                                                                                        <td class="text-end"></td>
+                                                                                        <td>   </td>
+                                                                                    </tr>
+                                                                                    <tr class="table-light">
+                                                                                        <td>   </td>
+                                                                                        <td>   </td>
+                                                                                        <td>   </td>
+                                                                                        <td><b>ยอดรวมทั้งหมด</b></td>
+                                                                                        <td><input type="text" class="form-control form-control-sm text-end" disabled="" id="itemGrandTotal" placeholder="0" value="0.00"></td>
+                                                                                        <td class="text-end"></td>
+                                                                                        <td>   </td>
+                                                                                    </tr>
+                                                                                </tbody>
+                                                                            </table>
                                                                         </div>
                                                                     </div>
                                                                 </div>
 
                                                             </div>
-                                                        @* col 2 address *@
-                                                            <div class="col-md-6">
-                                                                <div class="border border-light p-3 rounded mx-1">
+                                                        </div>
+                                                        
+                                                        <div class="sticky-bottom bg-white border border-light p-3 d-flex justify-content-center align-items-center gap-2">
 
-                                                                    <div class="form-floating">
-                                                                        <textarea class="form-control" placeholder="ที่อยู่" id="floatingTextarea" style="height: 100px"></textarea>
-                                                                        <label for="floatingTextarea">ที่อยู่</label>
-                                                                    </div>
-                                                                    <div class="form-floating mt-2">
-                                                                        <textarea class="form-control" placeholder="ข้อมูลเพิ่มเติม" id="floatingTextarea2" style="height: 100px"></textarea>
-                                                                        <label for="floatingTextarea2">ข้อมูลเพิ่มเติม</label>
-                                                                    </div>
-                                                                    
-                                                                </div>
+                                                            <button type="button" class="btn btn btn-success" data-bs-toggle="modal" data-bs-target="#confirm-save-modal">บันทึกข้อมูล</button>
+                                                            <!--  <button type="button" id="btnTestValidate" class="btn btn btn-success" >Validate Check</button> 
+                                                            <button type="button" id="btnTestClear" class="btn btn btn-success" >Test Clear</button>-->
+                                                            <button type="button" id="btnResetForm" class="btn btn btn-light">Reset</button>
+                                                            <a href="/Invoice/Invoice-List" class="btn btn btn-light">กลับ</a>
 
-                                                            </div>
+
 
                                                         </div>
-                                                    </div>
-
-                                                    <div class="row  mb-3">
-
-                                                        @* รายการ *@
-                                                        <div class="col-md-12">
-
-                                                            <div class="border border-light rounded p-3 mx-1">
-                                                                <div class=" d-flex justify-content-between align-items-center mb-2">
-                                                                    <h4 class="header-title mb-0">รายการ</h4>
-                                                                    <div class="text-xl-end mt-xl-0 mt-2 d-flex">
-                                                                        <button type="button" data-bs-toggle="modal" data-bs-target="#addInvoiceList" class="btn btn-sm btn-primary me-2">เพิ่มรายการ</button>
-                                                                    </div>
-                                                                </div>
-                                                                <div class="card-body pt-0" data-simplebar style="max-height: 450px;">
-                                                                    <!-- ตาราง -->
-                                                                    <div class="table-responsive">
-                                                                        <table class="table table-sm table-centered font-14">
-                                                                            <thead class="table-light">
-                                                                                <tr>
-                                                                                    <th>ประเภทรายได้</th>
-                                                                                    <th>ประเภทตู้</th>
-                                                                                    <th>รายละเอียด</th>
-                                                                                    <th>QTY</th>
-                                                                                    <th>Unit Price</th>
-                                                                                    <th>Amount</th>
-                                                                                    <th>Action</th>
-                                                                                </tr>
-                                                                            </thead>
-                                                                            <tbody>
-                                                                                <tr>
-                                                                                    <td>
-                                                                                        <select class="form-select form-select-sm" id="inputGroupSelect04" disabled="" aria-label="Example select with button addon">
-                                                                                            <option selected>ค่าขนส่ง</option>
-                                                                                            <option value="ค่าผ่านท่า">ค่าผ่านท่า</option>
-                                                                                            <option value="อื่นๆ">อื่นๆ</option>
-                                                                                        </select>
-                                                                                    </td>
-                                                                                    <td><input type="text" class="form-control form-control-sm" disabled="" placeholder="0" value="20RF"></td>
-                                                                                    <td><input type="text" class="form-control form-control-sm" placeholder="0" value=""></td>
-                                                                                    <td><input type="text" class="form-control form-control-sm" disabled="" placeholder="0" value="5"></td>
-                                                                                    <td><input type="text" class="form-control form-control-sm" placeholder="0" value="500.00"></td>
-                                                                                    <td><input type="text" class="form-control form-control-sm" disabled="" placeholder="0" value="2,500.00"></td>
-                                                                                    <td class="text-end">
-                                                                                        <a href="javascript:void(0);" class="font-18 text-primary me-2" data-bs-toggle="tooltip" data-bs-placement="top" title="Edit"><i class="uil uil-pen"></i></a>
-                                                                                        <a href="javascript:void(0);" class="font-18 text-danger" data-bs-toggle="tooltip" data-bs-placement="top" title="Delete"><i class="uil uil-trash"></i></a>
-                                                                                    </td>
-                                                                                </tr>
-                                                                                <tr>
-                                                                                    <td>
-                                                                                        <select class="form-select form-select-sm" id="inputGroupSelect04" disabled="" aria-label="Example select with button addon">
-                                                                                            <option selected>ค่าขนส่ง</option>
-                                                                                            <option value="ค่าผ่านท่า">ค่าผ่านท่า</option>
-                                                                                            <option value="อื่นๆ">อื่นๆ</option>
-                                                                                        </select>
-                                                                                    </td>
-                                                                                    <td><input type="text" class="form-control form-control-sm" disabled="" placeholder="0" value="40RF"></td>
-                                                                                    <td><input type="text" class="form-control form-control-sm" placeholder="0" value=""></td>
-                                                                                    <td><input type="text" class="form-control form-control-sm" disabled="" placeholder="0" value="5"></td>
-                                                                                    <td><input type="text" class="form-control form-control-sm" placeholder="0" value="500.00"></td>
-                                                                                    <td><input type="text" class="form-control form-control-sm" disabled="" placeholder="0" value="2,500.00"></td>
-                                                                                    <td class="text-end">
-                                                                                        <a href="javascript:void(0);" class="font-18 text-primary me-2" data-bs-toggle="tooltip" data-bs-placement="top" title="Edit"><i class="uil uil-pen"></i></a>
-                                                                                        <a href="javascript:void(0);" class="font-18 text-danger" data-bs-toggle="tooltip" data-bs-placement="top" title="Delete"><i class="uil uil-trash"></i></a>
-                                                                                    </td>
-                                                                                </tr>
-                                                                                <tr>
-                                                                                    <td>
-                                                                                        <select class="form-select form-select-sm" id="inputGroupSelect04" disabled="" aria-label="Example select with button addon">
-                                                                                            <option selected>ค่าขนส่ง</option>
-                                                                                            <option value="ค่าผ่านท่า">ค่าผ่านท่า</option>
-                                                                                            <option value="อื่นๆ">อื่นๆ</option>
-                                                                                        </select>
-                                                                                    </td>
-                                                                                    <td><input type="text" class="form-control form-control-sm" disabled="" placeholder="0" value="40RF"></td>
-                                                                                    <td><input type="text" class="form-control form-control-sm" placeholder="0" value=""></td>
-                                                                                    <td><input type="text" class="form-control form-control-sm" disabled="" placeholder="0" value="5"></td>
-                                                                                    <td><input type="text" class="form-control form-control-sm" placeholder="0" value="500.00"></td>
-                                                                                    <td><input type="text" class="form-control form-control-sm" disabled="" placeholder="0" value="2,500.00"></td>
-                                                                                    <td class="text-end">
-                                                                                        <a href="javascript:void(0);" class="font-18 text-primary me-2" data-bs-toggle="tooltip" data-bs-placement="top" title="Edit"><i class="uil uil-pen"></i></a>
-                                                                                        <a href="javascript:void(0);" class="font-18 text-danger" data-bs-toggle="tooltip" data-bs-placement="top" title="Delete"><i class="uil uil-trash"></i></a>
-                                                                                    </td>
-                                                                                </tr>
-                                                                                <tr class="table-light">
-                                                                                    <td>   </td>
-                                                                                    <td>   </td>
-                                                                                    <td>   </td>
-                                                                                    <td>   </td>
-                                                                                    <td>
-                                                                                        <div class="form-check form-check-inline">
-                                                                                            <input type="checkbox" class="form-check-input " id="customCheck3" checked>
-                                                                                            <label class="form-check-label" for="customCheck3"><b>ภาษีมูลค่าเพิ่ม (VAT) </b></label>
-                                                                                        </div>
-                                                                                    </td>
-                                                                                    <td><input type="text" class="form-control form-control-sm" disabled="" placeholder="0" value="350.00"></td>
-                                                                                    <td class="text-end">
-                                                                                    </td>
-                                                                                </tr>
-                                                                                <tr class="table-light">
-                                                                                    <td>   </td>
-                                                                                    <td>   </td>
-                                                                                    <td>   </td>
-                                                                                    <td>   </td>
-                                                                                    <td><b>ยอดสุทธิ</b></td>
-                                                                                    <td><input type="text" class="form-control form-control-sm" disabled="" placeholder="0" value="5,350.00"></td>
-                                                                                    <td class="text-end">
-                                                                                    </td>
-                                                                                </tr>
-                                                                            </tbody>
-                                                                        </table>
-                                                                    </div>
-                                                                </div>
-                                                            </div>
-
-                                                        </div>   <!-- end col 2 -->
-
-
-                                                    </div>
-
-
-                                                    <div class="sticky-bottom bg-white border border-light p-3 d-flex justify-content-center align-items-center gap-2">
-
-                                                        <button type="button" class="btn btn btn-success" data-bs-toggle="modal" data-bs-target="#standard-modal">บันทึกข้อมูล</button>
-                                                        <button type="button" class="btn btn btn-light">เริ่มใหม่</button>
-                                                        <button type="button" onclick="hideInvoiceManageDiv()" class="btn btn btn-light">ยกเลิก</button>
-                                                        <a href="/Invoice/Invoice-List" class="btn btn btn-light">กลับ</a>
-
-
-
-                                                    </div>
+                                                    </form>
 
                                                 </div>
                                             </div>
@@ -500,7 +415,7 @@
                                     </div> <!-- end section 2 -->
                                     <!-- end row -->
                                     <!-- Modal Cf Save -->
-                                    <div id="standard-modal" class="modal fade" tabindex="-1" role="dialog" aria-labelledby="standard-modalLabel" aria-hidden="true">
+                                    <div id="confirm-save-modal" class="modal fade" tabindex="-1" role="dialog" aria-labelledby="standard-modalLabel" aria-hidden="true">
                                         <div class="modal-dialog">
                                             <div class="modal-content">
                                                 <div class="modal-header">
@@ -509,41 +424,11 @@
                                                 </div>
                                                 <div class="modal-footer">
                                                     <button type="button" class="btn btn-light" data-bs-dismiss="modal">ปิด</button>
-                                                    <button type="button" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#success-alert-modal">ยืนยัน</button>
+                                                    <button type="button" id="btnSavePage" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="">ยืนยัน</button>
                                                 </div>
                                             </div><!-- /.modal-content -->
                                         </div><!-- /.modal-dialog -->
                                     </div><!-- /.modal -->
-                                    <!-- Modal Cf close job -->
-                                    <div id="standard-modal" class="modal fade" tabindex="-1" role="dialog" aria-labelledby="standard-modalLabel" aria-hidden="true">
-                                        <div class="modal-dialog">
-                                            <div class="modal-content">
-                                                <div class="modal-header">
-                                                    <h4 class="modal-title" id="standard-modalLabel">ยืนยันบันทึกข้อมูล</h4>
-                                                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
-                                                </div>
-                                                <div class="modal-footer">
-                                                    <button type="button" class="btn btn-light" data-bs-dismiss="modal">ปิด</button>
-                                                    <button type="button" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#success-alert-modal">ยืนยัน</button>
-                                                </div>
-                                            </div><!-- /.modal-content -->
-                                        </div><!-- /.modal-dialog -->
-                                    </div><!-- /.modal -->
-                                    <!-- Success Alert Modal -->
-                                    <div id="success-alert-modal" class="modal fade" tabindex="-1" role="dialog" aria-hidden="true">
-                                        <div class="modal-dialog modal-sm">
-                                            <div class="modal-content modal-filled bg-success">
-                                                <div class="modal-body p-4">
-                                                    <div class="text-center">
-                                                        <i class="ri-check-line h1"></i>
-                                                        <h4 class="mt-2">สำเร็จ!</h4>
-                                                        <button type="button" class="btn btn-light my-2" data-bs-dismiss="modal">ปิด</button>
-                                                    </div>
-                                                </div>
-                                            </div><!-- /.modal-content -->
-                                        </div><!-- /.modal-dialog -->
-                                    </div><!-- /.modal -->
-
                                     <div class="modal fade" id="pdfModal" tabindex="-1" aria-labelledby="pdfModalLabel" aria-hidden="true">
                                         <div class="modal-dialog modal-xl">
                                             <!-- modal-xl = ใหญ่ -->
@@ -558,26 +443,9 @@
                                             </div>
                                         </div>
                                     </div>
-
-                                    <div class="modal fade" id="searchOrder" tabindex="-1" aria-labelledby="pdfModalLabel" aria-hidden="true">
-                                        <div class="modal-dialog modal-xl">
-                                            <!-- modal-xl = ใหญ่ -->
-                                            <div class="modal-content">
-                                                <div class="modal-header">
-                                                    <h5 class="modal-title" id="pdfModalLabel">Preview PDF</h5>
-                                                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="ปิด"></button>
-                                                </div>
-                                                <div class="modal-body" style="height:80vh;">
-                                                    <iframe src="/pdf/uniway-job-ใบสั่งลากตู้.pdf" width="100%" height="100%" frameborder="0"></iframe>
-                                                </div>
-                                            </div>
-                                        </div>
-                                    </div>
-
                                     <!-- Moda add invoice list -->
-                                    <div class="modal fade" id="addInvoiceList" tabindex="-1" aria-labelledby="addInvoiceListLabel" aria-hidden="true">
+                                    <div class="modal fade" id="add-invoice-list-modal" tabindex="-1" aria-labelledby="addInvoiceListLabel" aria-hidden="true">
                                         <div class="modal-dialog modal-md">
-
                                             <div class="modal-content">
                                                     @* head *@
                                                 <div class="modal-header">
@@ -590,180 +458,247 @@
                                                     <div class="row">
                                                         <div class="col-lg-12">
                                                             <div class="form-floating mb-3">
-                                                                <select class="form-select form-select-sm" id="floatingSelect" aria-label="ประเภทรายได้">
-                                                                    <option selected value="2">ค่าขนส่ง</option>
-                                                                    <option value="3">ค่าผ่านท่า</option>
-                                                                    <option value="4">อื่นๆ</option>
+                                                                <select class="form-select form-select-sm" id="ddlInvoiceItemType" aria-label="ประเภทรายได้">
+                                                                    <option value="1" selected>ค่าขนส่ง</option>
+                                                                    <option value="2">ค่าผ่านท่า</option>
+                                                                    <option value="3">อื่นๆ</option>
                                                                 </select>
-                                                                <label for="floatingSelect">ประเภท</label>
+                                                                <label for="ddlInvoiceItemType">ประเภท</label>
                                                             </div>
                                                         </div>
                                                     </div>
-                                                    <div class="row">
-                                                        <div class="col-lg-12">
-                                                            <div class="form-floating mb-3">
-                                                                <select class="form-select form-select-sm" id="floatingSelect" aria-label="ประเภทตู้">
-                                                                    <option selected value="2">40 A</option>
-                                                                    <option value="3">40 B</option>
-                                                                    <option value="4">40 C</option>
-                                                                    <option value="5">20 A</option>
-                                                                    <option value="6">20 B</option>
-                                                                    <option value="1">20 C</option>
-                                                                </select>
-                                                                <label for="floatingSelect">ประเภท</label>
+
+                                                    <div class="inputs-group" data-type="1">
+                                                        <div class="row">
+                                                            <div class="col-lg-12">
+                                                                <div class="form-floating mb-3">
+                                                                    <select class="form-select form-select-sm" id="ddlInvoiceItemContType" aria-label="ประเภทตู้">
+                                                                    </select>
+                                                                    <label for="ddlInvoiceItemContType">ประเภท</label>
+                                                                </div>
                                                             </div>
                                                         </div>
-                                                    </div>
-                                                    <div class="row ">
-                                                        <div class="col-lg-12">
-                                                            <div class="form-floating mb-3">
-                                                                <input class="form-control form-control-sm" id="floatingInput" placeholder="จำนวนตู้" />
-                                                                <label for="floatingInput">จำนวนตู้ (สูงสุด 20 ตู้)</label>
-                                                            </div>
+                                                        <div class="row ">
+                                                            <div class="col-lg-12">
+                                                                <div class="form-floating mb-3">
+                                                                    <input type="number" value="0" class="form-control form-control-sm" id="invoiceItemContCount" placeholder="จำนวนตู้" />
+                                                                    <label id="invoiceItemContCountLabel" for="invoiceItemContCount">จำนวนตู้ (สูงสุด 0 ตู้)</label>
+                                                                </div>
 
-                                                        </div>
-                                                    </div>
-                                                    <div class="row">
-                                                        <div class="col-lg-12">
-                                                            <div class="form-floating mb-3">
-                                                                <input class="form-control form-control-sm" id="floatingInput" placeholder="Unit Price" />
-                                                                <label for="floatingInput">Unit Price</label>
-                                                            </div>
-
-                                                        </div>
-                                                    </div>
-                                                </div>
-                                                    @* foot *@
-                                                <div class="modal-footer">
-                                                    <a href="javascript:void(0);" class="btn btn-primary me-2" data-bs-dismiss="modal">เพิ่มรายกาย</a>
-
-                                                    <a href="javascript:void(0);" class="btn btn-light" data-bs-dismiss="modal">Close</a>
-                                                </div>
-                                            </div>
-                                        </div>
-                                    </div>
-
-                                    <!-- Moda Search Order -->
-                                    <div class="modal fade" id="exampleModalFullscreenLg" tabindex="-1" aria-labelledby="exampleModalFullscreenLgLabel" aria-hidden="true">
-                                        <div class="modal-dialog modal-xl">
-
-                                            <div class="modal-content">
-                                                    @* head *@
-                                                <div class="modal-header">
-                                                    <h5 class="modal-title" id="exampleModalFullscreenLgLabel">ค้นหาออเดอร์</h5>
-                                                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
-                                                </div>
-                                                    @* body *@
-                                                <div class="modal-body">
-                                                        @* search *@
-                                                    <div class="row">
-                                                        <div class="col-lg-6">
-
-                                                            <div class="form-floating mb-3">
-                                                                <input class="form-control form-control-sm" id="floatingInput" placeholder="เลขที่ออเดอร์" />
-                                                                <label for="floatingInput">เลขที่ออเดอร์</label>
-                                                            </div>
-
-                                                        </div>
-                                                        <div class="col-lg-6">
-
-                                                            <div class="form-floating mb-3">
-                                                                <select class="form-select form-select-sm" id="floatingSelect" aria-label="สถานะออเดอร์">
-                                                                    <option>ทั้งหมด</option>
-                                                                    <option selected value="2">กำลังดำเนินการ</option>
-                                                                    <option value="3">เสร็จสิ้น</option>
-                                                                </select>
-                                                                <label for="floatingSelect">สถานะออเดอร์</label>
-                                                            </div>
-
-                                                        </div>
-                                                    </div>
-                                                    <div class="row">
-                                                        <div class="col-lg-6">
-
-                                                            <div class="form-floating mb-3">
-                                                                <input class="form-control form-control-sm" id="floatingInput" placeholder="ลูกค้า" />
-                                                                <label for="floatingInput">ลูกค้า</label>
-                                                            </div>
-
-                                                        </div>
-                                                        <div class="col-lg-6">
-                                                            <div class="form-floating mb-3 position-relative" id="datepicker2">
-                                                                <input type="text" class="form-control form-control-sm" data-provide="datepicker" data-date-container="#datepicker2" data-date-format="d-M-yyyy" data-date-autoclose="true">
-                                                                <label for="floatingInput">วันที่ออเดอร์</label>
                                                             </div>
                                                         </div>
-                                                    </div>
-                                                    <div class="row mb-2">
-                                                        <div class="col-xl-8">
-                                                            <div class="row gy-2 gx-2 align-items-center justify-content-xl-start justify-content-between">
-                                                                <div class="col-auto">
-                                                                    <button type="button" class="btn btn-primary mb-2 me-2"><i class="mdi mdi-magnify me-1"></i> ค้นหา</button>
+                                                        <div class="row">
+                                                            <div class="col-lg-12">
+                                                                <div class="form-floating mb-3">
+                                                                    <input type="number"  value="0" class="form-control form-control-sm" id="invoiceItemPrice" placeholder="Unit Price" />
+                                                                    <label for="floatingInput">ราคาต่อหน่วย</label>
+                                                                </div>
+
+                                                            </div>
+                                                        </div>
+                                                        <div class="row ">
+                                                            <div class="col-lg-12">
+                                                                <div class="form-floating mb-3">
+                                                                    <input class="form-control form-control-sm" id="invoiceItemDesc" placeholder="ข้อมูลเพิ่มเติม" />
+                                                                    <label for="invoiceItemDesc">ข้อมูลเพิ่มเติม</label>
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                                    </div>     
+                                                    <div class="inputs-group" data-type="2,3">
+                                                        <div class="row">
+                                                            <div class="col-lg-12">
+                                                                <div class="form-floating mb-3">
+                                                                    <input type="number"  value="0"  class="form-control form-control-sm" id="invoiceItemAmt" placeholder="ยอดรวม" />
+                                                                    <label for="invoiceItemAmt">ยอดรวม</label>
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                                        <div class="row ">
+                                                            <div class="col-lg-12">
+                                                                <div class="form-floating mb-3">
+                                                                    <input class="form-control form-control-sm" id="invoiceItemDesc2" placeholder="ข้อมูลเพิ่มเติม" />
+                                                                    <label for="invoiceItemDesc2">ข้อมูลเพิ่มเติม</label>
                                                                 </div>
                                                             </div>
                                                         </div>
                                                     </div>
-                                                        @* table *@
-                                                    <table id="basic-datatable" class="table dt-responsive nowrap w-100">
-                                                        <thead class="table-light">
-                                                            <tr>
-
-                                                                <th>เลขที่ออเดอร์</th>
-                                                                <th>วันที่ออเดอร์</th>
-                                                                <th>ลูกค้า</th>
-                                                                <th style="width: 125px;">Action</th>
-                                                            </tr>
-                                                        </thead>
-                                                        <tbody>
-                                                            <tr>
-
-                                                                <td><a href="" class="text-body fw-bold">69881</a> </td>
-                                                                <td>03/02/2025</td>
-                                                                <td>Customer 001</td>
-                                                                <td>
-                                                                    <a href="javascript:void(0);" class="font-18 text-info" data-bs-toggle="tooltip" data-bs-placement="top" title="Pick"><i class="mdi mdi-hand-pointing-left"></i></a>
-                                                                </td>
-                                                            </tr>
-                                                            <tr>
-
-                                                                <td><a href="" class="text-body fw-bold">69882</a> </td>
-                                                                <td>04/02/2025</td>
-                                                                <td>Customer 002</td>
-                                                                <td>
-                                                                    <a href="javascript:void(0);" class="font-18 text-info" data-bs-toggle="tooltip" data-bs-placement="top" title="Pick"><i class="mdi mdi-hand-pointing-left"></i></a>
-                                                                </td>
-                                                            </tr>
-                                                            <tr>
-
-                                                                <td><a href="" class="text-body fw-bold">69883</a> </td>
-                                                                <td>05/02/2025</td>
-                                                                <td>Customer 003</td>
-                                                                <td>
-                                                                    <a href="javascript:void(0);" class="font-18 text-info" data-bs-toggle="tooltip" data-bs-placement="top" title="Pick"><i class="mdi mdi-hand-pointing-left"></i></a>
-                                                                </td>
-                                                            </tr>
-                                                            <tr>
-
-                                                                <td><a href="" class="text-body fw-bold">69884</a> </td>
-                                                                <td>06/02/2025</td>
-                                                                <td>Customer 004</td>
-                                                                <td>
-                                                                    <a href="javascript:void(0);" class="font-18 text-info" data-bs-toggle="tooltip" data-bs-placement="top" title="Pick"><i class="mdi mdi-hand-pointing-left"></i></a>
-                                                                </td>
-                                                            </tr>
-                                                        </tbody>
-                                                    </table>
                                                 </div>
                                                     @* foot *@
                                                 <div class="modal-footer">
-                                                    <a href="javascript:void(0);" class="btn btn-light" data-bs-dismiss="modal">Close</a>
+                                                    <button type="button" id="btnAddInvoiceItem" class="btn btn-primary me-2 btnAddInvoiceItem"><i class=""></i> เพิมรายการ</button>
+
+                                                    <a href="javascript:void(0);" class="btn btn-light" data-bs-dismiss="modal">ปิด</a>
                                                 </div>
                                             </div>
                                         </div>
                                     </div>
 
+                                    <!-- Modal Search Order -->
+                                    <div class="modal fade" id="search-order-modal" tabindex="-1" aria-labelledby="searchOrderModalLabel" aria-hidden="true">
+                                        <div class="modal-dialog modal-xl">
+                                            <div class="modal-content">
+                                            <!-- header -->
+                                            <div class="modal-header">
+                                                <h5 class="modal-title" id="searchOrderModalLabel">ค้นหาออเดอร์</h5>
+                                                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="ปิด"></button>
+                                            </div>
+                                            <!-- body -->
+                                            <div class="modal-body">
+                                                <form id="frmSearchOrder" class="row g-2">
+                                                <!-- เลขที่ออเดอร์ -->
+                                                <div class="col-lg-6">
+                                                    <div class="form-floating mb-3">
+                                                    <input type="text"
+                                                            class="form-control form-control-sm"
+                                                            id="txtOrderNo"
+                                                            placeholder="เลขที่ออเดอร์">
+                                                    <label for="txtOrderNo">เลขที่ออเดอร์</label>
+                                                    </div>
+                                                </div>
+                                                <!-- ชื่อลูกค้า -->
+                                                <div class="col-lg-6">
+                                                    <div class="form-floating mb-3">
+                                                    <input type="text"
+                                                            class="form-control form-control-sm"
+                                                            id="txtCustomerName"
+                                                            placeholder="ลูกค้า">
+                                                    <label for="txtCustomerName">ลูกค้า</label>
+                                                    </div>
+                                                </div>
+                                                <!-- วันที่เอกสาร เริ่มต้น -->
+                                                <div class="col-lg-6">
+                                                    <div class="form-floating position-relative mb-3" id="dpOrderFrom">
+                                                    <input type="text"
+                                                            class="form-control form-control-sm"
+                                                            id="dtpOrderDateFrom"
+                                                            data-provide="datepicker"
+                                                            data-date-container="#dpOrderFrom"
+                                                            data-date-format="d-M-yyyy"
+                                                            data-date-autoclose="true">
+                                                    <label for="dtpOrderDateFrom">วันที่เอกสาร เริ่มต้น</label>
+                                                    </div>
+                                                </div>
+                                                <!-- วันที่เอกสาร สิ้นสุด -->
+                                                <div class="col-lg-6">
+                                                    <div class="form-floating position-relative mb-3" id="dpOrderTo">
+                                                    <input type="text"
+                                                            class="form-control form-control-sm"
+                                                            id="dtpOrderDateTo"
+                                                            data-provide="datepicker"
+                                                            data-date-container="#dpOrderTo"
+                                                            data-date-format="d-M-yyyy"
+                                                            data-date-autoclose="true">
+                                                    <label for="dtpOrderDateTo">วันที่สิ้นสุด</label>
+                                                    </div>
+                                                </div>
+                                                <!-- ปุ่มค้นหา -->
+                                                <div class="col-12 text-end">
+                                                    <button type="button"
+                                                            id="btnSearchOrder"
+                                                            class="btn btn-primary">
+                                                    <i class="mdi mdi-magnify me-1"></i> ค้นหา
+                                                    </button>
+                                                </div>
+                                                </form>
+
+                                                <!-- ตารางผลลัพธ์ -->
+                                                <div class="table-responsive mt-3">
+                                                <table id="tblSearchOrder" class="table table-sm table-centered font-14 w-100">
+                                                    <thead class="table-light">
+                                                    <tr>
+                                                        <th>เลขที่ออเดอร์</th>
+                                                        <th>วันที่ออเดอร์</th>
+                                                        <th>ลูกค้า</th>
+                                                        <th style="width: 125px;">Action</th>
+                                                    </tr>
+                                                    </thead>
+                                                    <tbody>
+                                                    <!-- เติมข้อมูลด้วย JS -->
+                                                    </tbody>
+                                                </table>
+                                                </div>
+                                            </div>
+                                            <!-- footer -->
+                                            <div class="modal-footer">
+                                                <button type="button"
+                                                        id="btnCloseSearchOrder"
+                                                        class="btn btn-light"
+                                                        data-bs-dismiss="modal">
+                                                Close
+                                                </button>
+                                            </div>
+                                            </div>
+                                        </div>
+                                    </div>
+
+
+                                    <!-- Modal เลือก Container -->
+                                    <div class="modal fade" id="search-cont-modal" tabindex="-1" aria-labelledby="searchContLabel" aria-hidden="true">
+                                        <div class="modal-dialog modal-xl">
+                                            <div class="modal-content">
+                                            <!-- Header -->
+                                            <div class="modal-header">
+                                                <h5 class="modal-title" id="searchContLabel">เลือก Container สำหรับออก Invoice</h5>
+                                                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                                            </div>
+
+                                            <!-- Body -->
+                                            <div class="modal-body">
+                                                <div class="d-flex justify-content-between align-items-center mb-3">
+                                                <!-- แสดงจำนวนสูงสุด และ ปุ่มเลือกอัตโนมัติ -->
+                                                <div>
+                                                    <strong>เลือกได้สูงสุด:</strong>
+                                                    <span id="max-containers">5</span> ตู้
+                                                </div>
+                                                <div>
+                                                   <!--  <button type="button" class="btn btn-sm btn-primary" id="btnAutoSelect">
+                                                    เลือกอัตโนมัติ <span id="auto-count"></span> 
+                                                    </button>-->
+                                                </div>
+                                                </div>
+
+                                                <div class="row">
+                                                <!-- ตารางตู้ทั้งหมด -->
+                                                <div class="col-12">
+                                                    <div class="table-responsive" style="max-height:400px;overflow:auto">
+                                                    <table class="table table-sm" id="tblContainers">
+                                                        <thead class="table-light sticky-top">
+                                                        <tr>
+                                                            <th><input id="chkAllConts" type="checkbox"></th>
+                                                            <th>Container No.</th>
+                                                            <th>เลขที่ใบสั่งงาน</th>
+                                                            <th>วันที่ใบสั่งงาน</th>
+                                                        </tr>
+                                                        </thead>
+                                                        <tbody>
+                                                        <!-- จะแทรก rows ด้วย JS -->
+                                                        </tbody>
+                                                    </table>
+                                                    </div>
+                                                </div>
+                                                </div>
+
+                                                <!-- Footer บอกจำนวนที่เลือก -->
+                                                <div class="mt-3">
+                                                <span>เลือกแล้ว: </span>
+                                                <span id="selectedCount">0</span> / <span id="max-containers-2">5</span> ตู้
+                                                </div>
+                                            </div>
+
+                                            <!-- Footer ปุ่มยืนยัน -->
+                                            <div class="modal-footer">
+                                                <button type="button" class="btn btn-secondary me-auto" data-bs-dismiss="modal">ยกเลิก</button>
+                                                <button type="button" class="btn btn-primary" id="btnApplyContainers">ยืนยัน</button>
+                                            </div>
+
+                                            </div>
+                                        </div>
+                                    </div>
+
+
                                     <!-- Moda Contailner -->
-                                    <div class="modal fade" id="searchCont" tabindex="-1" aria-labelledby="searchContLabel" aria-hidden="true">
+                                    <div class="modal fade" id="search-cont-modal2" tabindex="-1" aria-labelledby="searchContLabel" aria-hidden="true">
                                         <div class="modal-dialog modal-lg">
 
                                             <div class="modal-content">
@@ -820,123 +755,6 @@
                                                                     <i class="mdi mdi-plus"></i>
                                                                 </a>
                                                             </div>
-
-                                                            <hr>
-
-                                                            <div class="d-flex align-items-center">
-                                                                <div class="flex-shrink-0">
-                                                                    <div class="avatar-sm rounded">
-                                                                        <span class="avatar-title bg-success-lighten text-success border border-success rounded-circle h3 my-0">
-                                                                            <i class="mdi mdi-circle-slice-8"></i>
-                                                                        </span>
-                                                                    </div>
-                                                                </div>
-                                                                <div class="flex-grow-1 ms-2">
-                                                                    <h4 class="mt-0 mb-1 font-16 fw-semibold">40 A</h4>
-                                                                    <p class="mb-0 text-muted">66980-0012</p>
-                                                                </div>
-                                                                <a href="javascript:void(0);" class="btn btn-sm btn-light">
-                                                                    <i class="mdi mdi-plus"></i>
-                                                                </a>
-                                                            </div>
-
-                                                            <hr>
-
-                                                            <div class="d-flex align-items-center">
-                                                                <div class="flex-shrink-0">
-                                                                    <div class="avatar-sm rounded">
-                                                                        <span class="avatar-title bg-success-lighten text-success border border-success rounded-circle h3 my-0">
-                                                                            <i class="mdi mdi-circle-slice-8"></i>
-                                                                        </span>
-                                                                    </div>
-                                                                </div>
-                                                                <div class="flex-grow-1 ms-2">
-                                                                    <h4 class="mt-0 mb-1 font-16 fw-semibold">40 A</h4>
-                                                                    <p class="mb-0 text-muted">66980-0013</p>
-                                                                </div>
-                                                                <a href="javascript:void(0);" class="btn btn-sm btn-light">
-                                                                    <i class="mdi mdi-plus"></i>
-                                                                </a>
-                                                            </div>
-
-                                                            <hr>
-
-                                                            <div class="d-flex align-items-center">
-                                                                <div class="flex-shrink-0">
-                                                                    <div class="avatar-sm rounded">
-                                                                        <span class="avatar-title bg-warning-lighten text-warning border border-warning rounded-circle h3 my-0">
-                                                                            <i class="mdi mdi-circle-slice-4"></i>
-                                                                        </span>
-                                                                    </div>
-                                                                </div>
-                                                                <div class="flex-grow-1 ms-2">
-                                                                    <h4 class="mt-0 mb-1 font-16 fw-semibold">20 A</h4>
-                                                                    <p class="mb-0 text-muted">66980-0014</p>
-                                                                </div>
-                                                                <a href="javascript:void(0);" class="btn btn-sm btn-light">
-                                                                    <i class="mdi mdi-plus"></i>
-                                                                </a>
-                                                            </div>
-
-                                                            <hr>
-
-
-                                                            <div class="d-flex align-items-center">
-                                                                <div class="flex-shrink-0">
-                                                                    <div class="avatar-sm rounded">
-                                                                        <span class="avatar-title bg-warning-lighten text-warning border border-warning rounded-circle h3 my-0">
-                                                                            <i class="mdi mdi-circle-slice-4"></i>
-                                                                        </span>
-                                                                    </div>
-                                                                </div>
-                                                                <div class="flex-grow-1 ms-2">
-                                                                    <h4 class="mt-0 mb-1 font-16 fw-semibold">20 A</h4>
-                                                                    <p class="mb-0 text-muted">66980-0015</p>
-                                                                </div>
-                                                                <a href="javascript:void(0);" class="btn btn-sm btn-light">
-                                                                    <i class="mdi mdi-plus"></i>
-                                                                </a>
-                                                            </div>
-
-                                                            <hr>
-
-                                                            <div class="d-flex align-items-center">
-                                                                <div class="flex-shrink-0">
-                                                                    <div class="avatar-sm rounded">
-                                                                        <span class="avatar-title bg-warning-lighten text-warning border border-warning rounded-circle h3 my-0">
-                                                                            <i class="mdi mdi-circle-slice-4"></i>
-                                                                        </span>
-                                                                    </div>
-                                                                </div>
-                                                                <div class="flex-grow-1 ms-2">
-                                                                    <h4 class="mt-0 mb-1 font-16 fw-semibold">20 A</h4>
-                                                                    <p class="mb-0 text-muted">66980-0016</p>
-                                                                </div>
-                                                                <a href="javascript:void(0);" class="btn btn-sm btn-light">
-                                                                    <i class="mdi mdi-plus"></i>
-                                                                </a>
-                                                            </div>
-
-                                                            <hr>
-
-
-                                                            <div class="d-flex align-items-center">
-                                                                <div class="flex-shrink-0">
-                                                                    <div class="avatar-sm rounded">
-                                                                        <span class="avatar-title bg-warning-lighten text-warning border border-warning rounded-circle h3 my-0">
-                                                                            <i class="mdi mdi-circle-slice-4"></i>
-                                                                        </span>
-                                                                    </div>
-                                                                </div>
-                                                                <div class="flex-grow-1 ms-2">
-                                                                    <h4 class="mt-0 mb-1 font-16 fw-semibold">20 A</h4>
-                                                                    <p class="mb-0 text-muted">66980-0017</p>
-                                                                </div>
-                                                                <a href="javascript:void(0);" class="btn btn-sm btn-light">
-                                                                    <i class="mdi mdi-plus"></i>
-                                                                </a>
-                                                            </div>
-
                                                             <hr>
 
                                                             <div class="d-flex align-items-center">
@@ -1052,16 +870,1746 @@
     <!-- Datatable Demo Aapp js -->
     <script src="~/assets/js/pages/demo.datatable-init.js"></script>
 
+    <!-- Validate -->
+    <script src="~/assets/js/validate/jquery.validate.min.js"></script>
+
     <!-- App js -->
     <script src="~/assets/js/app.min.js"></script>
 
     <script>
+        var validator; // จะเก็บ instance ของ validator ไว้ใช้ภายนอก
+        const pageId = @loadInvoicetId;
+        let mode = '@mode'; // 'Create' หรือ 'Edit'
+
         function showInvoiceManageDiv() {
           document.getElementById("invoiceManageDiv").classList.remove("d-none");
         }
-         function hideInvoiceManageDiv() {
+        function hideInvoiceManageDiv() {
           document.getElementById("invoiceManageDiv").classList.add("d-none");
         }
+        
+
+        
+        // ตัวอย่าง: assignedContainers[rowKey] = [1,5,20];
+        let currentRowKey = null;
+        let currentInvoiceRowKey = null;
+        const allContainers = [];  // โหลดจาก API หรือกำหนดไว้ล่วงหน้า
+        const assignedContainers = {};    // เก็บ containerId ที่แต่ละแถวเลือกไปแล้ว
+
+        function clearAssignedContainers() {
+            for (let key in assignedContainers) {
+                delete assignedContainers[key];
+            }
+        }
+
+        $(function(){
+            $(document).ready(function () {
+                console.log("Document ready");
+                console.log("mode:", mode,pageId);
+
+                GenerateDdl();
+
+                //GenerateDdl().then(() => {
+                //if (pageId && pageId > 0) 
+               //{
+                    //loadCommissionPaymentData(pageId);
+               // }else{
+                //    setDocStatus('ร่าง', -1); // กำหนดสถานะเริ่มต้นเป็น "ร่าง"
+               // }
+                //});
+
+                //ตั้งค่า datepicker value ให้ผ่าน validate
+               // $('#payDate').datepicker().datepicker('update', $('#payDate').val());
+               // $('#docDate').datepicker().datepicker('update', $('#docDate').val());
+            });
+
+            //======================== Generate DDL =================
+            function GenerateDdl() {
+
+                console.log("GenerateDdl");
+
+                 
+
+                return new Promise(resolve => {
+                  
+                    // // เริ่มต้น Select2 สำหรับ Supplier
+                    $('#ddlCustomer').select2({
+                    tags: true,
+                    theme: "bootstrap-5",
+                    placeholder: '', // Placeholder text for the dropdown
+
+                    ajax: {
+                        url: AppConfig.ServiceBaseUrl + '/api/customer/dropdown', // ตัวอย่าง: API ของ GitHub
+                        headers: { "Authorization": "Bearer " + window.localStorage.getItem("token") },
+                        dataType: 'json',
+                        delay: 250, // Debounce user input, preventing too many requests
+                        data: function (params) {
+                            return {
+                                searchTerm: params.term // Send the user's input as 'searchTerm' to the API
+                            };
+                        },
+                        processResults: function (data) {
+                            // Select2 expects results to be in 'data.results'
+                            console.log("customer dropdown data :" + data)
+                            const mappedResults = data.map(item => ({
+                                id: item.id,   // Replace 'YourLocationIDProperty' with the actual ID property name from your API
+                                text: item.customerName // Replace 'YourLocationNameProperty' with the actual text property name from your API
+                            }));
+
+                            return {
+                                results: mappedResults
+                            };
+                        },
+                        cache: true // Cache results for faster subsequent searches
+                        },
+                        minimumInputLength: 0 // Allows showing results even with no input
+                    });
+                    
+                    $('#ddlCustomer').val('-1').trigger('change');
+                    // ถ้ามี preload อะไรเพิ่มเติม รอให้เสร็จตรงนี้
+                    resolve();
+                });
+            }
+            //======================= Add new Invoice Manage Panel ETC
+            $('#btnNewInvoice').on('click', function(){
+                mode = 'Create';
+                manageInvoiceSubject.textContent = "สร้างใบกำกับภาษีใหม่";
+                //Clear Form
+                clearManageInvoiceForm();
+                //Enable Panal
+                showInvoiceManageDiv();
+                //Set Mode
+             
+            });
+            $('#btnResetForm').on('click', function(){
+                manageInvoiceSubject.textContent = "จัดการใบกำกับภาษี"
+                //Enable Panal
+                hideInvoiceManageDiv();
+                 //Clear Form
+                clearManageInvoiceForm();
+                //Set Mode
+             
+            });
+
+
+            //============================= เชื่อม Invoice Type หลักกับ Modalss ============================
+            // เก็บชุด option เดิมของ ddlInvoiceItemType
+            const $itemType = $('#ddlInvoiceItemType');
+            const allOptions = $itemType.find('option').clone();
+
+            // ผูกเหตุการณ์เมื่อ ddlInvoiceType เปลี่ยน
+            $('#ddlInvoiceType').on('change', function(){
+            const typeVal = $(this).val();
+            // ล้างก่อน
+            $itemType.empty();
+
+            if (typeVal === '0') {
+                // ถ้าเลือก "รวม" ให้แสดงทุก option
+                $itemType.append(allOptions);
+            } else {
+                // กรองเอาเฉพาะ option ที่ value ตรงกับ ddlInvoiceType
+                const filtered = allOptions.filter(function(){
+                return $(this).val() === typeVal;
+                });
+                $itemType.append(filtered);
+            }
+
+            // ถ้าอยากให้ auto-select แรกเสมอ
+            $itemType.prop('selectedIndex', 0);
+            });
+
+            // เรียก trigger หนึ่งครั้งตอน page load เผื่อมีการตั้ง default ไว้
+            $('#ddlInvoiceType').trigger('change');
+            //============================= Modal Choose Container Control ============================
+            const max = parseInt($('#max-containers').text(), 10);
+
+           
+            // อัปเดตตัวนับ
+            function updateCount(){
+                //console.log("updateCount");
+                const max = parseInt($('#max-containers').text(), 10);
+              
+                // เอาเฉพาะ checkbox ที่ยังเลือกได้ (ยังไม่ other-disabled)
+                const $available = $('.cont-checkbox').not('.other-disabled');
+
+                // ในกลุ่ม available นั้น นับว่ามีติ๊กไปกี่อัน
+                const cnt = $available.filter(':checked').length;
+                $('#selectedCount').text(cnt);
+
+                // ถ้าถึง max แล้ว ให้ disable เฉพาะ available ที่ยังไม่ถูกติ๊ก
+                $available.not(':checked').prop('disabled', cnt >= max);
+                
+            }
+
+            // ติ๊ก/แก้ไขแต่ละแถว
+            $('#tblContainers').on('change', '.cont-checkbox', updateContainerCount);
+
+            // เลือกทั้งหมดในหน้า (respect max)
+            $('#chkAllConts').on('change', function(){
+
+                /*
+                const max1 = parseInt($('#max-containers').text(), 10);
+                console.log(max1);
+
+                const checkAll = $(this).is(':checked');
+                if(checkAll){
+                // ติ๊กแค่ n แรก
+                $('.cont-checkbox').slice(0, max1).prop('checked', true);
+                } else {
+                $('.cont-checkbox').prop('checked', false);
+                }
+                */
+
+                const max = parseInt($('#max-containers').text(), 10);
+                // เลือกเฉพาะ checkbox ที่ยังไม่ other-disabled
+                const $available = $('.cont-checkbox').not('.other-disabled');
+
+                if (this.checked) {
+                    // อันแรก uncheck ให้เรียบร้อยก่อน แล้ว slice เอา n ตัวแรกมา check
+                    $available.prop('checked', false)
+                            .slice(0, max)
+                            .prop('checked', true);
+                } else {
+                    // ยกเลิกการติ๊กเฉพาะอันที่ติ๊กได้
+                    $available.prop('checked', false);
+                }
+
+
+                //updateCount();
+                updateContainerCount();
+            });
+
+            // ปุ่มเลือกอัตโนมัติ n ตัว
+            $('#btnAutoSelect').on('click', function(){
+               
+                
+                const max = parseInt($('#max-containers').text(), 10);
+                const $available = $('.cont-checkbox').not('.other-disabled');
+
+                // ก่อนอื่น clear ทั้งหมด
+                $available.prop('checked', false)
+                // แล้วติ๊กแค่ n ตัวแรก
+                .slice(0, max)
+                .prop('checked', true);
+                
+                
+
+               // updateCount();
+                updateContainerCount();
+            });
+
+            // เมื่อเปิด modal ให้โหลดใหม่ (ใส่ data จริงเข้าไป)
+            $('#search-cont-modal').on('shown.bs.modal', function(){
+                // ตัวอย่าง dummy data
+             
+            });
+
+            // ปุ่มยืนยัน → ดึง id ของตู้ที่เลือก แล้วปิด modal
+            $('#btnApplyContainers').on('click', function(){
+             
+                const sel = $('.cont-checkbox:checked')
+                .map((_,cb)=> $(cb).data('id'))
+                .get();
+                assignedContainers[currentRowKey] = sel;
+                $('#search-cont-modal').modal('hide');
+
+                // ถ้าอยากแสดงผลที่ row หลัก เช่นในช่อง .item-desc
+            
+                console.log('btnApplyContainers');
+                console.log('currentRowKey : ',currentRowKey);
+                console.log('assignedContainers : ',assignedContainers);
+
+                recalcInvoiceTotals(); // ถ้ามีการคำนวณยอดรวมต่อหลังเลือกตู้
+            });
+
+            // คลิกแว่นในแต่ละ row
+            $('#tblInvoiceItemList').on('click', '.btn-open-cont-modal', function(){
+                console.log("btn-open-cont-modal ");
+
+                const $tr = $(this).closest('tr');
+
+                //load Containner by type
+                const ctTypeNo = $tr.find('.cont-type-no').text().trim();  
+                console.log("load CTno : " + ctTypeNo);
+                dto = window.currentOrderData;
+
+                currentRowKey = $tr.data('row-key');   // ต้องตั้ง attribute นี้ตอนสร้าง row
+                console.log("currentRowKey " ,currentRowKey );
+
+                // ระบุ key ให้แต่ละ row (เช่น index)
+                //currentRowKey = $tr.index();
+                // จำนวนตู้สูงสุดจาก input ของ row นั้น
+                const max = parseInt($tr.find('.item-cont-count').val(),10) || 0;
+
+                console.log("max : " ,max);
+                $('#max-containers, #max-containers-2').text(max);
+                $('#selectedCount').text((assignedContainers[currentRowKey] || []).length );
+                // โหลด/รีเฟรชตาราง Container ใน modal
+                let loadUseCont = extractAllUsedContainers(dto);
+                let avatarsss = assignedContainers;
+                console.log("use con / assign",loadUseCont,avatarsss);
+                loadAvailableContainers(dto.containers, loadUseCont,ctTypeNo,currentRowKey);    
+
+                // แสดง modal
+                $('#search-cont-modal').modal('show');
+            });
+
+            $('#tblContainers').on('change','.cont-checkbox', updateContainerCount);
+
+            $('#btnApplyContainers').on('click', function(){
+
+
+                const sel = $('.cont-checkbox:checked')
+                    .map((_,cb)=>$(cb).data('id')).get();
+
+                console.log("btnApplyContainers");
+                console.log(sel);
+                console.log("currentRowKey : ",currentRowKey);
+
+                assignedContainers[currentRowKey] = sel;
+
+                // (ถ้าต้องเอามาแสดงใน row หลัก)
+                // $(`tr[data-row-key="${currentInvoiceRowKey}"]`).find('.item-desc').val(`Container: ${sel.join(',')}`);
+
+                // อัปเดตราคา/แถวหลัก ถ้าต้องการ…
+                $('#search-cont-modal').modal('hide');
+            });
+
+            
+            //============================ Modal Add Invoice Item Control ============================
+            const sel = document.getElementById('ddlInvoiceItemType');
+            const groups = document.querySelectorAll('.inputs-group');
+
+            function toggleInputs(){
+                const val = sel.value;
+                groups.forEach(div => {
+                        // อ่าน attribute แล้วแยกเป็น array
+                        const types = div.getAttribute('data-type').split(',');
+                        // ถ้าค่า dropdown อยู่ใน array ก็แสดง otherwise ซ่อน
+                        if (types.includes(val)) {
+                        div.style.display = 'block';
+                        } else {
+                        div.style.display = 'none';
+                        }
+                    });
+            }
+            sel.addEventListener('change', toggleInputs);
+
+            // ถ้าอยู่ใน modal ของ Bootstrap อยากให้เช็กตอนเปิด modal ด้วย
+            const modal = document.getElementById('add-invoice-list-modal');
+            if (modal) {
+                modal.addEventListener('shown.bs.modal', toggleInputs);
+            }
+            // เรียกครั้งแรกเพื่อซ่อน/แสดงให้ถูกต้องตั้งแต่โหลดหน้า
+            toggleInputs();
+
+            function addInvoiceItemRow()
+            {
+                const typeVal = $('#ddlInvoiceItemType').val();
+                const typeText = $('#ddlInvoiceItemType option:selected').text();
+
+                let contTypeText = '';
+                let contTypeId =  '';
+                let count = 0;
+                let unitPrice = 0;
+                let amount = 0;
+                 let desc = '';
+                const rowKey = makeRandomKey();
+
+                if (typeVal === '1') {
+                // กรณีประเภทตู้
+                contTypeText = $('#ddlInvoiceItemContType option:selected').text();
+                contTypeId = $('#ddlInvoiceItemContType').val();
+                count        = $('#invoiceItemContCount').val() || 0;
+                unitPrice    = $('#invoiceItemPrice').val()    || 0;
+                desc         = $('#invoiceItemDesc').val()     || '';
+                amount       = parseFloat(count) * parseFloat(unitPrice);
+                } else {
+                // ประเภทอื่นๆ
+                contTypeText = '-';
+                count        = '-';
+                unitPrice    = '-';
+                amount       = $('#invoiceItemAmt').val() || 0;
+                desc         = $('#invoiceItemDesc2').val() || '';
+                }
+
+                console.log(contTypeText,count,unitPrice,amount,desc);
+
+                // สร้างแถวใหม่
+                // ของค่าส่งตู้
+                const row = `
+                <tr data-item-id="new" data-row-key="${rowKey}" invoice-id="new" type-id="${typeVal}">
+                    <td class="text-center">${typeText}</td>
+                    <td class="text-cente cont-type-no " type-id="${contTypeId}">${contTypeText}</td>
+                    <td class="text-center">
+                        <div class="input-group input-group-sm">
+                            <input readonly type="number" type="text" class="form-control item-cont-count text-end" value="${count}" min="0">
+                            <button class="input-group-text btn btn-primary btn-open-cont-modal" type="button"><i class="mdi mdi-magnify search-icon"></i></button>
+                        </div>
+                    </td>
+                    <td class="text-end">
+                        <input  type="text" class="form-control item-price text-end" value=" ${unitPrice!='-'?formatNumber(unitPrice):'-'}" min="0">
+                        
+                    </td>
+                    <td class="text-end">
+                    <input readonly  type="text" class="form-control item-total-amt text-end" value="${formatNumber(amount)}" min="0">
+                    </td>
+                    <td>
+                    <input type="text" class="form-control item-desc text-end" value="${desc}">
+                    </td>
+                    <td class="text-center">
+                    <a href="javascript:void(0);" class="btn btn-sm btn-danger delete-invoice-item-row">
+                        <i class="uil uil-trash"></i>
+                    </a>
+                    </td>
+                </tr>`;
+
+                const row2 = `
+                <tr data-item-id="new"  data-row-key="${rowKey}"  invoice-id="new" type-id="${typeVal} ">
+                    <td class="text-center" >${typeText}</td>
+                    <td class="text-center">-</td>
+                    <td class="text-end">-</td>
+                    <td class="text-end">-</td>
+                    <td class="text-end">
+                        <input type="text" class="form-control item-total-amt text-end" value="${formatNumber(amount)}" min="0">
+                    </td>
+                    <td>
+                    <input type="text" class="form-control item-desc text-end" value="${desc}">
+                    </td>
+                    <td class="text-center">
+                    <a href="javascript:void(0);" class="btn btn-sm btn-danger delete-invoice-item-row">
+                        <i class="uil uil-trash"></i>
+                    </a>
+                    </td>
+                </tr>`;
+
+                // สร้าง rowKey
+                currentInvoiceRowKey = Date.now().toString(); 
+                // reset assigned for this row
+                assignedContainers[currentInvoiceRowKey] = [];
+
+
+
+                if (typeVal === '1') {
+                    // แทรกก่อนแถว VAT (แถว .table-light แรก)
+                    $('#tblInvoiceItemList tbody')
+                    .find('tr.table-light')
+                    .first()
+                    .before(row);
+
+                    // ปิด Modal
+                    $('#add-invoice-list-modal').modal('hide');
+
+                    // **เตรียม modal เลือกตู้**  
+                    $('#max-containers, #max-containers-2').text(count);
+                    $('#selectedCount').text(0);
+
+                    // โหลดตารางตู้ (ตามตัวอย่างก่อนหน้า)
+                    //load Containner by type
+                    console.log("load CTno : " + contTypeText);
+                    dto = window.currentOrderData;
+
+                    let loadUseCont = extractAllUsedContainers(dto);
+                    let avatarsss = assignedContainers;
+                    currentRowKey = rowKey; //set row key ไว้ใช้งาน
+                    console.log("use con / assign",loadUseCont,avatarsss);
+                    console.log("currentRowKey",currentRowKey);
+                    loadAvailableContainers(dto.containers, loadUseCont,contTypeText,currentRowKey);    
+                    //loadAvailableContainers(dto.containers, extractAllUsedContainers(dto),contTypeText);    
+                    $('#search-cont-modal').modal('show');
+
+                }else{
+                    // แทรกก่อนแถว VAT (แถว .table-light แรก)
+                    $('#tblInvoiceItemList tbody')
+                    .find('tr.table-light')
+                    .first()
+                    .before(row2);
+                    
+                    // ปิด Modal
+                    $('#add-invoice-list-modal').modal('hide');
+                }
+            }
+
+            function addRowToTableInvoiceItem(typeVal,typeText,contTypeText,contTypeId,count,unitPrice,amount,desc,containers,mode) {
+                /*let typeVal = '';
+                let typeText = '';
+
+                let contTypeText = '';
+                let contTypeId =  '';
+                let count = 0;
+                let unitPrice = 0;
+                let amount = 0;
+                let desc = '';*/
+                const rowKey = makeRandomKey();
+
+                console.log("addRowToTableInvoiceItem : ",typeVal,typeText,contTypeText,contTypeId,count,unitPrice,amount,desc,containers,mode);
+
+
+                // สร้างแถวใหม่
+                // ของค่าส่งตู้
+                const row = `
+                <tr data-item-id="new" data-row-key="${rowKey}" invoice-id="new" type-id="${typeVal}">
+                    <td class="text-center">${typeText}</td>
+                    <td class="text-cente cont-type-no " type-id="${contTypeId}">${contTypeText}</td>
+                    <td class="text-center">
+                        <div class="input-group input-group-sm">
+                            <input readonly type="number" type="text" class="form-control item-cont-count text-end" value="${count}" min="0">
+                            <button class="input-group-text btn btn-primary btn-open-cont-modal" type="button"><i class="mdi mdi-magnify search-icon"></i></button>
+                        </div>
+                    </td>
+                    <td class="text-end">
+                        <input  type="text" class="form-control item-price text-end" value=" ${unitPrice!='-'?formatNumber(unitPrice):'-'}" min="0">
+                        
+                    </td>
+                    <td class="text-end">
+                    <input readonly  type="text" class="form-control item-total-amt text-end" value="${formatNumber(amount)}" min="0">
+                    </td>
+                    <td>
+                    <input type="text" class="form-control item-desc text-end" value="${desc}">
+                    </td>
+                    <td class="text-center">
+                    <a href="javascript:void(0);" class="btn btn-sm btn-danger delete-invoice-item-row">
+                        <i class="uil uil-trash"></i>
+                    </a>
+                    </td>
+                </tr>`;
+
+                const row2 = `
+                <tr data-item-id="new"  data-row-key="${rowKey}"  invoice-id="new" type-id="${typeVal} ">
+                    <td class="text-center" >${typeText}</td>
+                    <td class="text-center">-</td>
+                    <td class="text-end">-</td>
+                    <td class="text-end">-</td>
+                    <td class="text-end">
+                        <input type="text" class="form-control item-total-amt text-end" value="${formatNumber(amount)}" min="0">
+                    </td>
+                    <td>
+                    <input type="text" class="form-control item-desc text-end" value="${desc}">
+                    </td>
+                    <td class="text-center">
+                    <a href="javascript:void(0);" class="btn btn-sm btn-danger delete-invoice-item-row">
+                        <i class="uil uil-trash"></i>
+                    </a>
+                    </td>
+                </tr>`;
+
+                // สร้าง rowKey
+                currentInvoiceRowKey = Date.now().toString(); 
+                // reset assigned for this row
+                assignedContainers[currentInvoiceRowKey] = [];
+
+                console.log("row : ",row);
+                console.log("row2 : ",row2);
+                console.log("typeVal : ",typeVal);
+
+
+                if (String(typeVal)  === '1') {
+                    console.log("typeVal === '1'");
+                    // แทรกก่อนแถว VAT (แถว .table-light แรก)
+                    $('#tblInvoiceItemList tbody')
+                    .find('tr.table-light')
+                    .first()
+                    .before(row);
+
+                    // ปิด Modal
+                    $('#add-invoice-list-modal').modal('hide');
+
+                    // **เตรียม modal เลือกตู้**  
+                    $('#max-containers, #max-containers-2').text(count);
+                    $('#selectedCount').text(0);
+
+                    // โหลดตารางตู้ (ตามตัวอย่างก่อนหน้า)
+                    //load Containner by type
+                    console.log("load CTno : " + contTypeText);
+                    dto = window.currentOrderData;
+
+                    let loadUseCont = extractAllUsedContainers(dto);
+                    let avatarsss = assignedContainers;
+                    currentRowKey = rowKey; //set row key ไว้ใช้งาน
+                    console.log("use con / assign",loadUseCont,avatarsss);
+                    console.log("currentRowKey",currentRowKey);
+                    if(mode === 'Edit'){
+                         assignedContainers[currentRowKey] = containers; // ถ้าเป็นโหมดแก้ไข ให้เก็บตู้ที่เลือกไว้
+                    }else{
+                        // addMode เปิด Modal เลือกตู้ใหม่
+                        loadAvailableContainers(dto.containers, loadUseCont,contTypeText,currentRowKey);    
+                        $('#search-cont-modal').modal('show');
+                    }
+
+                 
+
+                }else{
+                    console.log("typeVal !== '1'");
+                    // แทรกก่อนแถว VAT (แถว .table-light แรก)
+                    $('#tblInvoiceItemList tbody')
+                    .find('tr.table-light')
+                    .first()
+                    .before(row2);
+                    
+                    if(mode === 'Edit'){
+                       
+                    }else{
+                        // ปิด Modal
+                        $('#add-invoice-list-modal').modal('hide');
+                    }
+
+                }
+            }
+            
+            $('#add-invoice-list-modal .modal-footer .btnAddInvoiceItem').on('click', function(){
+             
+                const ddlInvoiceItemType = document.getElementById("ddlInvoiceItemType");
+                const invoiceItemContCount = document.getElementById("invoiceItemContCount");
+
+                console.log("btnAddInvoiceItem click ");
+                console.log("ddlInvoiceItemType : ",ddlInvoiceItemType);
+                console.log("invoiceItemContCount : ",invoiceItemContCount);
+
+                if (ddlInvoiceItemType && ddlInvoiceItemType.value === "1") {
+                    const count = parseInt(invoiceItemContCount.value, 10) || 0;
+
+                    if (count <= 0) {
+                        alert("กรุณาระบุจำนวนตู้ให้มากกว่า 0");
+                        invoiceItemContCount.focus();
+                        return false; // หยุดไม่ให้ดำเนินการต่อ
+                    }
+                }
+
+                // เมื่อกดปุ่ม "เพิ่มรายการ" ใน Modal
+                addInvoiceItemRow();
+                // คำนวณ VAT/ยอดสุทธิใหม่
+                recalcInvoiceTotals();  
+            });
+             // ลบแถวเมื่อคลิกปุ่มลบ และ recalc ใหม่
+            $('#tblInvoiceItemList').on('click', '.delete-invoice-item-row', function(){
+                //Clear AssignContainner
+                console.log("assignedContainers : ",assignedContainers);
+                const $tr = $(this).closest('tr');
+                const rowKey = $tr.data('row-key');
+
+                // 1) ลบ entry ใน assignedContainers
+                if (rowKey != null) {
+                    delete assignedContainers[rowKey];
+                }
+
+
+              // 2) เอาแถวออกจาก DOM
+                $tr.remove();
+
+                // 3) คำนวนยอดใหม่
+                recalcInvoiceTotals();
+
+            });
+            // บน document ready หรือหลังโหลดตารางแล้ว
+            $('#tblInvoiceItemList').on('input', '.item-price', function() {
+                let $inp = $(this);
+                let v = $inp.val().toString();
+
+                // กรองไม่ให้มีตัวอักษรที่ไม่ใช่ตัวเลขหรือจุด
+                // และให้มีจุดแค่ตัวเดียว
+                let cleaned = v
+                    .replace(/[^0-9\.]/g, '')               // เอาอักขระอื่นออก
+                    .replace(/^(\d*\.\d*)\./g, '$1');       // ถ้ามีจุดหลายตัว ให้เก็บแค่ตัวแรก
+
+                if (cleaned !== v) {
+                    $inp.val(cleaned);
+                }
+                // สุดท้ายค่อยคำนวณ VAT + Grand Total ใหม่ทั้งหมด
+                recalcInvoiceTotals();
+            });
+             $('#tblInvoiceItemList').on('input', '.item-total-amt', function() {
+                let $inp = $(this);
+                let v = $inp.val().toString();
+
+                // กรองไม่ให้มีตัวอักษรที่ไม่ใช่ตัวเลขหรือจุด
+                // และให้มีจุดแค่ตัวเดียว
+                let cleaned = v
+                    .replace(/[^0-9\.]/g, '')               // เอาอักขระอื่นออก
+                    .replace(/^(\d*\.\d*)\./g, '$1');       // ถ้ามีจุดหลายตัว ให้เก็บแค่ตัวแรก
+
+                if (cleaned !== v) {
+                    $inp.val(cleaned);
+                }
+                // สุดท้ายค่อยคำนวณ VAT + Grand Total ใหม่ทั้งหมด
+                recalcInvoiceTotals();
+            });
+
+            // เมื่อเปลี่ยนประเภทสินค้า ให้สลับฟิลด์ใน Modal
+            $('#ddlInvoiceItemType').on('change', function(){
+                const type = this.value; // "1","2","3"
+                $('.inputs-group').hide();
+                // แต่ละ container group มี data-type attribute เป็น "1" หรือ "2,3"
+                $('.inputs-group').filter(function(){
+                const types = $(this).data('type').toString().split(',');
+                return types.includes(type);
+                }).show();
+            }).trigger('change');
+
+            // ฟังก์ชันคำนวณ VAT และ ยอดสุทธิ
+            function recalcInvoiceTotals() {
+
+                //console.log("recalcInvoiceTotals");
+                let sum = 0;
+
+                $('#tblInvoiceItemList tbody tr')
+                    .not('.table-light') // ข้ามแถว VAT/Total
+                    .each(function() {
+
+                     //console.log("in row");    
+
+                    const $tr = $(this);
+                    const typeId = $tr.attr('type-id'); // อ่าน attribute type-id
+                     //console.log("typeId,",typeId);   
+
+                    if (typeId == 1) {
+                        // ถ้าเป็นค่าขนส่ง ให้คำนวน item-total-amt = item-price * item-cont-count
+                        const cnt = parseFloat($tr.find('.item-cont-count').val()) || 0;
+                        const price = parseFloat(
+                        $tr.find('.item-price').val().replace(/,/g,'')
+                        ) || 0;
+                        const total = cnt * price;
+                        //console.log("total ,",total);
+
+                        // อัพเดตฟิลด์ยอดรวม
+                        $tr.find('.item-total-amt')
+                        .val(formatNumber(total));
+                        sum += total;
+                       // console.log("sum ,",sum);
+                    } else {
+                        // ถ้าไม่ใช่ ก็อ่านยอดรวมเดิม (อาจจะเป็น number input)
+                        const amt = parseFloat(
+                        $tr.find('.item-total-amt').val().replace(/,/g,'')
+                        ) || 0;
+                        sum += amt;
+                    }
+                });
+
+                // VAT 7%
+                var vatRate = $('#vatCheck').is(':checked') ? 0.07 : 0; // 7% VAT
+                var tot  = sum; // ยอดรวมก่อน VAT
+                var vat  = sum * vatRate;  // คำนวณ VAT ถ้า VAT ถูกเลือก
+                var grandtt  = sum + vat; // ยอดรวมทั้งหมด
+
+               // console.log(vatRate,tot,vat,grandtt);
+
+                // อัปเดต input ใน VAT row และ Total row
+                var $light = $('#tblInvoiceItemList tbody tr.table-light');
+                $('#itemTotalAmount').val(tot.toLocaleString('en-US',{minimumFractionDigits:2}));
+                $('#itemVatAmount').val(vat.toLocaleString('en-US',{minimumFractionDigits:2}));
+                $('#itemGrandTotal').val(grandtt.toLocaleString('en-US',{minimumFractionDigits:2}));
+
+            }
+
+
+            $('#vatCheck').on('change', recalcInvoiceTotals); // เมื่อเปลี่ยนสถานะ VAT  toggle VAT
+
+
+
+            //======================= ส่วนโหลดข้อมูล Order + Invoice จาก Order ที่เลือก =======================
+            // load Order Details และ Invoice List
+            function loadOrderInvoiceInfo(key){
+
+                if(!key) {
+                alert('กรุณาระบุ Order ID หรือ Order No ก่อน');
+
+                $('#orderSearch').val("").attr('data-order-id', -1);
+                return;
+                }
+                hideInvoiceManageDiv(); // ซ่อนฟอร์มจัดการ Invoice ก่อน
+                clearManageInvoiceForm(); // ล้างข้อมูลในฟอร์มจัดการ Invoice ก่อน
+
+                $.ajax({
+                    type: 'GET',
+                    url: `${AppConfig.ServiceBaseUrl}/api/invoices/order/${encodeURIComponent(key)}`,
+                    headers: {
+                    'Authorization': 'Bearer ' + window.localStorage.getItem('token')
+                    },
+                    success: function(dto) {
+                    // dto ควรมี structure ตาม OrderInvoiceDto
+                    console.log('โหลดข้อมูลออเดอร์:', dto);
+                    console.log(dto.customerName);
+
+                    // 1) แสดงข้อมูล header
+                    $('#orderNumber').text(dto.docNo || '-');
+                    $('#orderDate').text(dto.docDate ? formatDateDDMMYYYY(dto.docDate) : '-');
+                    $('#totalContainer').text(dto.containers?.length ?? 0);
+
+                    $('#customerName').text(dto.customerName || '-');
+                    $('#bookingNo1').text(dto.bookingNo1 || '-');
+                    $('#bookingNo2').text(dto.bookingNo2 || '-');
+                    $('#departureDate').text(dto.pickupDate ? formatDateDDMMYYYY(dto.pickupDate) : '-');
+                    $('#returnDate').text(dto.returnDate ? formatDateDDMMYYYY(dto.returnDate) : '-');
+
+                    //set sear order input
+                    $('#orderSearch').val(dto.docNo).attr('data-order-id', dto.id);
+
+                    // เก็บ global
+                    window.currentOrderData = dto;   
+                     // เติม dropdown container-type
+                    populateContTypeOptions();
+
+                    // 2.3 แสดงตาราง Invoice ปัจจุบัน
+                    populateInvoiceList(dto.invoiceDto);
+
+                    //4 Enabke Create invoicer botton
+                    updateNewInvoiceButtonState();
+
+                    },
+                    error: function(xhr) {
+                    console.error(xhr);
+                    alert('ไม่สามารถโหลดข้อมูลได้ ('+xhr.status+')');
+                    }
+                });
+
+            }
+
+
+            // เมื่อคลิกปุ่มโหลดข้อมูล
+            $('#btnLoadOrderInvoice').on('click', function(){
+                // อ่าน key ที่จะส่งใน URL
+                // ถ้ามี data-order-id ให้ใช้ ถ้าไม่มีก็ใช้ค่าที่กรอกใน input
+                let key = $('#orderSearch').data('order-id') 
+                            || $('#orderSearch').val().trim();
+
+                loadOrderInvoiceInfo(key);  
+
+            });
+
+            // ─────────── Helpers for loadAvailableContainers ───────────
+            function extractAllUsedContainers(dto) {
+                // ดึง id container ที่ใช้ไปแล้วในทุก InvoiceItem ยกเว้นของรายการปัจจุบัน
+                let used = [];
+                dto.invoiceDto.forEach(inv => {
+                inv.items.forEach(it => {
+                    it.containers.forEach(ic => used.push(ic.orderContainerId));
+                });
+                });
+                return used;
+            }
+
+            function loadAvailableContainers(allContainers, usedContainerIds,containerTypeName,rowKey) {
+
+                const usedByOthers = Object.entries(assignedContainers)
+                // เอาเฉพาะของ row อื่น
+                .filter(([rk, ids]) => rk !== rowKey)
+                .flatMap(([_, ids]) => ids);
+
+                // ตู้ที่ Item ปัจจุบันเคยเลือก (ถ้ามี)
+                const selectedForThis = assignedContainers[rowKey] || [];
+
+                console.log("loadAvailableContainers");
+                console.log("usedByOthers : " ,usedByOthers);
+               // console.log("usedContainerIds : " ,usedContainerIds);
+                console.log("selectedForThis : " ,selectedForThis);
+                
+
+                const $tb = $('#tblContainers tbody').empty();
+
+                // ถ้ามีการส่ง containerTypeName มา ให้กรองก่อน + กับ ให้ isUsedByOtherInvoice = false
+               let filtered = [];
+
+            if (mode === 'Edit') {
+                const currentInvoice = window.currentOrderData?.invoiceDto?.find(inv => inv.id === window.currentInvoiceId);
+
+                console.log("Edit currentInvoice : ",currentInvoice);
+                
+                // รวบรวม orderContainerId ทั้งหมดที่ถูกเลือกไว้ใน invoice ปัจจุบัน
+                const keepIds = currentInvoice?.items
+                    .flatMap(item => item.containers || [])
+                    .map(c => c.orderContainerId);
+
+                // ✅ กรอง: isUsedByOtherInvoice = false หรือ อยู่ใน keepIds (ของ invoice ปัจจุบัน)
+                filtered = containerTypeName
+                    ? allContainers.filter(c =>
+                        c.containerTypeName === containerTypeName &&
+                        (!c.isUsedByOtherInvoice || keepIds?.includes(c.id))
+                    )
+                    : allContainers.filter(c =>
+                        !c.isUsedByOtherInvoice || keepIds?.includes(c.id)
+                    );
+                } else {
+                    // mode Create ปกติ
+                    filtered = containerTypeName
+                        ? allContainers.filter(c => c.containerTypeName === containerTypeName && !c.isUsedByOtherInvoice)
+                        : allContainers.filter(c => !c.isUsedByOtherInvoice);
+                }
+
+
+                filtered.forEach(c => {
+               // const disabled = usedContainerIds.includes(c.id) ? 'disabled' : '';
+                const isSelected   = selectedForThis.includes(c.id);
+                const isUsedByOther = usedByOthers.includes(c.id);
+                // ถ้าเป็นของตัวเอง (isSelected) → อย่า disable
+                // ถ้าไม่ใช่ของตัวเอง แต่ถูกใช้งานโดยอื่น → disable
+                const disabledAttr = (!isSelected && isUsedByOther) ? 'disabled="disabled"  ' : '';
+                const disabledOtherClass = (!isSelected && isUsedByOther) ? ' other-disabled ' : '';
+                const checkedAttr  = isSelected                       ? 'checked="checked"'  : '';
+
+                console.log(`container ${c.id}: disabled=${isUsedByOther}, checked=${isSelected}`);
+
+                $tb.append(`
+                    <tr>
+                    <td><input type="checkbox" class="cont-checkbox ${disabledOtherClass}" 
+                    data-id="${c.id}" 
+                    ${disabledAttr}
+                    ${checkedAttr}
+                    ></td>
+                    <td>${c.containerNo}</td>
+                    <td>${c.jobNo}</td>
+                    <td>${formatDateDDMMYYYY(c.jobDate)}</td>
+                   
+                    </tr>`);
+                });
+
+                updateContainerCount();
+            }
+            function updateContainerCount(){
+                const max = parseInt($('#max-containers').text(),10);
+                const cnt = $('.cont-checkbox:checked').length;
+
+                $('#selectedCount').text(cnt);
+
+                //$('.cont-checkbox').not(':checked').prop('disabled', cnt>=max );
+
+                $('.cont-checkbox').not(':checked').each(function(){
+                    const $cb = $(this);
+                    // ถ้าเป็น other-disabled ให้ล็อคไว้ตลอด มิฉะนั้น disable
+                    if ($cb.hasClass('other-disabled')) {
+                        $cb.prop('disabled', true);
+                    } else {
+                        $cb.prop('disabled', cnt >= max);
+                    }
+                });
+            }
+
+            $('#tblContainers').on('change','.cont-checkbox', updateContainerCount);
+
+            $('#btnAutoSelect').on('click',function(){
+                const max = parseInt($('#max-containers').text(),10);
+                $('.cont-checkbox').prop('checked',false)
+                .slice(0, max).prop('checked',true);
+                updateContainerCount();
+            });
+
+            // ─────────── 3. สร้าง / แก้ไข Invoice ───────────
+            $('#btnSavePage').on('click', function(){
+                 if( validator.form() ){
+                  
+                    console.log("btnSavePage clicked with mode:", mode);
+                    if(mode === 'Edit'){
+
+                        updateData(window.currentInvoiceId); // ถ้าเป็นโหมดแก้ไข ให้เรียก EditData()
+                    }
+                    else if(mode === 'Create'){
+                        // ถ้าเป็นโหมดสร้างใหม่ ให้เรียก saveData() ตรงๆ
+                        saveData();
+                    }else{
+                        alert('ไม่รู้จักโหมดนี้: ' + mode);
+                    }
+                } else {
+                alert('กรุณาตรวจสอบข้อมูลให้ครบถ้วนอีกครั้งอีกครั้ง');
+            } 
+            });
+            function updateData(invoiceId) {
+                console.log("updateData");
+                const payload = buildInvoiceDto();
+                const url = AppConfig.ServiceBaseUrl+ '/api/invoices/' + invoiceId;
+
+               
+
+                $.ajax({
+                url,
+                type: 'PUT',
+                headers: {
+                    'Authorization': 'Bearer ' + window.localStorage.getItem('token')
+                },
+                contentType: 'application/json',
+                data: JSON.stringify(payload),
+                success: function(res) {
+                    alert('บันทึกสำเร็จ! เลขที่ใบกำกับ: ' + res.docNo);
+                    // if you want to switch into “edit” mode:
+                    window.currentInvoiceId = res.id;
+                    window.currentInvoiceData = res;
+
+                     //reload paage
+                    reloadOrderInvoiceInfo();
+                },
+                error: function(xhr) {
+                    console.error('Error saving:', xhr.responseText);
+                    alert('เกิดข้อผิดพลาด: ' + xhr.status);
+                }
+                });
+            }
+            function saveData() {
+                console.log("saveData");
+                const payload = buildInvoiceDto();
+                const url = AppConfig.ServiceBaseUrl + '/api/invoices';
+
+               // return;
+
+                $.ajax({
+                url,
+                type: 'POST',
+                headers: {
+                    'Authorization': 'Bearer ' + window.localStorage.getItem('token')
+                },
+                contentType: 'application/json',
+                data: JSON.stringify(payload),
+                success: function(res) {
+                    alert('บันทึกสำเร็จ! เลขที่ใบกำกับ: ' + res.docNo);
+                    // if you want to switch into “edit” mode:
+                    window.currentInvoiceId = res.id;
+                    window.currentInvoiceData = res;
+
+                    //reload paage
+                    reloadOrderInvoiceInfo();
+                },
+                error: function(xhr) {
+                    console.error('Error saving:', xhr.responseText);
+                    alert('เกิดข้อผิดพลาด: ' + xhr.status);
+                }
+                });
+            }
+            function reloadOrderInvoiceInfo() {
+                const currentOrderID = safeInt(window.currentOrderData.id);
+                    if (currentOrderID > 0) {
+                        
+                        loadOrderInvoiceInfo(currentOrderID);
+                        hideInvoiceManageDiv(); // ซ่อนฟอร์มจัดการ Invoice ก่อน
+                        clearManageInvoiceForm(); // ล้างข้อมูลในฟอร์มจัดการ Invoice ก่อน
+
+                    } else {
+                        alert('ไม่พบ Order ID ที่เกี่ยวข้อง');
+                    }   
+            }
+            function buildInvoiceDto() {
+
+                console.log("buildInvoiceDto");
+
+               const dto = {
+                id:  safeInt(window.currentInvoiceId),
+                orderId: safeInt(window.currentOrderData?.id || 0),
+                docNo: $('#docNo').val(),
+                docDate: $('#docDate').val()
+                    ? new Date($('#docDate').val()).toISOString()
+                    : null,
+                // assuming you want this tied to the Invoice-type dropdown
+                revenueTypeId: safeInt($('#ddlInvoiceType').val()),
+                statusId: window.currentInvoiceData?.statusId || 1,
+                customerId: safeInt($('#ddlCustomer').val()),
+                customerName: $('#ddlCustomer option:selected').text().trim(),
+                customerAddress: $('#customerAddress').val().trim(),
+                customerTaxId: $('#customerTaxId').val().trim(),
+                customerBranch: $('#customerBranch').val().trim(),
+                description: $('#invoiceDescription').val().trim(),
+                chequeNo: '',            // no UI for these—set blank or hook up as needed
+                paymentDueDate: null,
+                paymentMethodId: 0,
+                totalAmount: safeFloat($('#itemTotalAmount').val()),
+                totalVat:    safeFloat($('#itemVatAmount').val()),
+                grandTotal:  safeFloat($('#itemGrandTotal').val()),
+                isVatable:   $('#vatCheck').is(':checked'),
+                items: []
+                };
+
+                // walk each non-light row and build its item DTO
+                $('#tblInvoiceItemList tbody tr')
+                .not('.table-light')
+                .each(function() {
+                    const $tr = $(this);
+                    const rowKey = $tr.data('row-key');
+                    const typeId = safeInt($tr.attr('type-id'));
+                    const contTypeId = safeInt($tr.find('.cont-type-no').attr('type-id'));
+                    const qty  = safeFloat($tr.find('.item-cont-count').val());
+                    const price = safeFloat($tr.find('.item-price').val());
+                    const amt   = safeFloat( $tr.find('.item-total-amt').val());
+
+                    const desc  = $tr.find('.item-desc').val().trim();
+                    const containers = (assignedContainers[rowKey] || [])
+                    .map(c => ({
+                        id: 0,
+                        orderContainerId: c.orderContainerId // ✅ c คือ id ของตู้
+                    }));
+
+                    dto.items.push({
+
+                    id: safeInt($tr.data('item-id')),
+                    invoiceId: dto.id,
+                    containerTypesId: contTypeId,
+                    revenueTypeId: typeId,
+                    description: desc,
+                    quantity: qty,
+                    unitPrice: price,
+                    amount: amt,
+                    date: dto.docDate,
+                    containers
+                    });
+                });
+
+                console.log(dto);
+
+                return dto;
+            }
+
+            /*
+            $('#tblInvoiceItems tbody tr.data-row').each(function(){
+                const $tr = $(this);
+                const item = {
+                    id:               +$tr.data('item-id') || 0,
+                    containerTypesId: +$tr.find('.col-cont-type').data('cont-type-id'),
+                    revenueTypeId:    +$tr.find('.col-rev-type').data('rev-type-id'),
+                    quantity:         +$tr.find('.col-qty').text(),
+                    unitPrice:        parseFloat($tr.find('.col-unit-price').text().replace(/,/g,'')),
+                    amount:           parseFloat($tr.find('.col-amt').text().replace(/,/g,'')),
+                    date:             toIsoDate($tr.find('.col-date').text()),
+                    description:      $tr.find('.col-desc').text(),
+                    containers:       $tr.find('.col-cont-list').data('container-ids') || []
+                };
+                header.items.push(item);
+                });
+                return header;
+            }*/
+            // ─────────── 4. Populate existing invoices ───────────
+            function populateInvoiceList(invoices) {
+                console.log("populateInvoiceList");
+
+                const $tb = $('#tblInvoiceList tbody').empty();
+                invoices.forEach(inv => {
+                    
+                    const rowKey = `item-${inv.id}`;
+                    let contQty = 0;
+
+                    inv.items.forEach(it => {
+                       
+                        const containersText = it.containers.map(c=>c.containerNo).join(',');
+                        contQty = it.quantity + contQty;
+                      
+                    });
+
+                    $tb.append(`
+                    <tr class="data-row" data-item-id="${inv.id}">
+                        <td><div class="form-check"> <input type="checkbox" class="form-check-input"> </div> </td>
+                        <td>${inv.docNo}</td>
+                        <td>${formatDateDDMMYYYY(inv.docDate)}</td>
+                        <td>${inv.customerName}</td>
+                        <td class="col-amt">${formatNumber(inv.grandTotal)}</td>
+                        <td class="col-qty">${contQty}</td>
+                        <td class="col-rev-type" data-rev-type-id="${inv.revenueTypeId}">${inv.revenueTypeName}</td>
+                        <td class="text-end">
+                        <a href="javascript:void(0);" class="font-18 text-primary me-2" data-bs-toggle="modal" data-bs-target="#pdfModal" title="Delete"><i class="uil uil-print"></i></a>
+                        <a href="javascript:void(0);" class="font-18 text-primary me-2 btn-edit-item" data-bs-toggle="tooltip"  data-row-key="${rowKey}" data-bs-placement="top" title="Edit"><i class="uil uil-pen"></i></a>
+                        <a href="javascript:void(0);" class="font-18 text-danger  btn-del-item" data-bs-toggle="tooltip" data-bs-placement="top" title="Delete"><i class="uil uil-trash"></i></a>
+                        </td>
+                    </tr>`);
+                });
+            }
+
+            //============================== ส่วนจัดการ Search Order Modal ============================
+            $('#btnSearchOrder').on('click', function(){
+                // อ่านค่าจากฟิลด์ค้นหา
+                const filter = {
+                    orderNo:         $('#txtOrderNo').val()         || null,
+                    customerName:    $('#txtCustomerName').val()    || null,
+                    orderDateFrom:   $('#dtpOrderDateFrom').val()   ? new Date($('#dtpOrderDateFrom').val()).toISOString() : null,
+                    orderDateTo:     $('#dtpOrderDateTo').val()     ? new Date($('#dtpOrderDateTo').val()).toISOString()   : null
+                };
+
+                // เรียก POST ไปยัง API
+                $.ajax({
+                    url: AppConfig.ServiceBaseUrl + '/api/invoices/orders/filter',
+                    type: 'POST',
+                    contentType: 'application/json',
+                    data: JSON.stringify(filter),
+                    success: function(res) {
+                    const $tbody = $('#tblSearchOrder tbody');
+                    $tbody.empty();
+
+                    if (!res || !res.length) {
+                        $tbody.append(`
+                        <tr>
+                            <td colspan="4" class="text-center">ไม่พบข้อมูล</td>
+                        </tr>
+                        `);
+                        return;
+                    }
+
+                    // วนลูปผลลัพธ์มาเติมลงตาราง
+                    res.forEach(item => {
+                        const row = `
+                        <tr data-order-id="${item.orderId}">
+                            <td>${item.orderNo}</td>
+                            <td>${formatDateDDMMYYYY(item.orderDate)}</td>
+                            <td>${item.customerName}</td>
+                            <td class="text-center">
+                            <button type="button"
+                            class="btn btn-sm btn-primary btn-pick-order"
+                            data-order-id="${item.orderId}"
+                            data-order-no="${item.orderNo}"
+                            data-customer-id="${item.customerID}"
+                            data-customer-name="${item.customerName}">
+                            เลือก
+                            </button>
+                            </td>
+                        </tr>`;
+                        $tbody.append(row);
+                    });
+                    },
+                    error: function(xhr) {
+                    console.error('ค้นหาออเดอร์ไม่สำเร็จ:', xhr);
+                    alert('เกิดข้อผิดพลาดในการค้นหา');
+                    }
+                });
+            });
+
+            // ถ้าต้องการจับเหตุการณ์คลิกปุ่ม Pick ในแต่ละแถว
+            $('#tblSearchOrder').on('click', '.btn-pick-order', function(){
+                const $btn        = $(this);
+                const orderId     = $btn.data('order-id');
+                const orderNo     = $btn.data('order-no');
+                const customerName= $btn.data('customer-name');
+
+                $('#orderSearch')
+                .val(orderNo)
+                .attr('data-order-id', orderId);
+
+                $('#search-order-modal').modal('hide');
+                loadOrderInvoiceInfo(orderId); // โหลดข้อมูลออเดอร์ที่เลือก   
+                
+            });    
+
+            //ลบ invoice
+            $(document).on('click', '.btn-del-item', function () {
+
+                const $row = $(this).closest('tr');
+                const invoiceId = $row.data('item-id');
+
+                if (!invoiceId) {
+                    alert("ไม่พบข้อมูล Invoice ID ที่จะลบ");
+                    return;
+                }
+
+                // แสดง confirm ด้วย window.confirm (หรือใช้ SweetAlert ก็ได้)
+                if (confirm("คุณต้องการลบใบกำกับภาษีนี้ใช่หรือไม่?")) {
+                    // เรียก API ลบ
+                    $.ajax({
+                        url: AppConfig.ServiceBaseUrl + '/api/invoices/' + invoiceId, 
+                        type: 'DELETE',
+                        success: function () {
+                           
+                            //$row.remove();
+                            alert("ลบใบกำกับภาษีเรียบร้อยแล้ว");
+                            //reload paage
+                            reloadOrderInvoiceInfo() 
+                        },
+                        error: function (xhr) {
+                            if (xhr.status === 404) {
+                                alert("ไม่พบใบแจ้งหนี้นี้ (อาจถูกลบไปแล้ว)");
+                            } else {
+                                alert("เกิดข้อผิดพลาดขณะลบใบกำกับภาษี");
+                                console.error(xhr.responseText);
+                            }
+                        }
+                    });
+                }
+            });
+
+            function clearManageInvoiceForm() {
+                // 1) คืนค่า dropdowns / select2
+                $('#ddlCustomer').val('-1').trigger('change');             // ลูกค้า
+                $('#ddlInvoiceType').val('0');                             // รวม
+                $('#statusName').text('').removeClass().addClass('badge'); // สถานะ
+
+                // 2) คืนค่า fields ทั่วไป
+                $('#customerTaxID').val('');
+                $('#floatingInput2').val('');
+                $('#customerAddress').val('');
+                $('#invoiceDescription').val('');
+
+                // 3) รีเซ็ตวันที่ให้เป็นวันนี้ (format ของ datepicker: d-M-yyyy)
+                const now = new Date();
+                const d = String(now.getDate()).padStart(2,'0');
+                const m = String(now.getMonth()+1).padStart(2,'0');
+                const y = now.getFullYear();
+                const todayStr = `${d}-${m}-${y}`;
+                $('#docDate').datepicker('update', todayStr);
+
+                // 4) เลขที่เอกสาร ให้แสดงข้อความภายใน input
+                $('#docNo').prop('disabled', true).val('ระบบจะสร้างอัตโนมัติ');
+
+                // 5) ล้างตารางรายการ (ยกเลิกแถว data-row ทั้งหมด)
+                $('#tblInvoiceItemList tbody')
+                .find('tr.data-row').remove()
+                .end()
+                // ตรวจสอบให้เหลือเฉพาะแถว .table-light (VAT + Total)
+                .find('tr:not(.table-light)').remove();
+
+                // 6) รีเซ็ต row-key counters ถ้ามีเก็บไว้
+                window.currentInvoiceRowKey = null;
+                clearAssignedContainers();
+
+                // 7) คืนค่า input ซ่อน เก็บ ID หรือ mode (ถ้ามี)
+                $('#invoiceId').val('');  // ถ้าเก็บ invoiceId ไว้ใน hidden field
+
+                // 8) รีคัล์คตาราง VAT/ยอดสุทธิ ให้เป็น 0.00
+                $('#tblInvoiceItemList tbody tr.table-light').each(function(idx) {
+                const $inp = $(this).find('input');
+                if (idx === 0 || idx === 1|| idx === 2) $inp.val('0.00');
+                });
+
+
+            }
+            //Load CustomerInfo Onchange
+            $('#ddlCustomer').on('change', function(){
+
+                const $sel = $(this);
+                const custId = +$(this).val();
+
+                prevCustomerId = custId; // อัพเดตค่าใหม่
+                if (custId > 0) {
+                    loadCustomerData(custId);
+                }
+
+            });
+            function loadCustomerData(customerId) {
+                console.log("loadCustomerData for customerId:", customerId);
+
+                $.ajax({
+                    url: AppConfig.ServiceBaseUrl + '/api/commission-payments/receipts',
+                    type: 'POST',
+                    headers: {
+                    'Authorization': 'Bearer ' + window.localStorage.getItem('token')
+                    },
+                    contentType: 'application/json',
+                    data: JSON.stringify({ customerId }),
+                    success: function(res) {
+                        console.log('response:', res);
+                        // set ค่าใน input
+                        $('#customerTaxId').val(res.customerTaxId || '');
+                        $('#customerAddress').val(res.customerAddress || '');
+                        $('#customerBranch').val(res.customerBranch || '');
+                    },
+                    error: function(xhr) {
+                        console.error('Error loading customer:', xhr.responseText);
+                        alert('เกิดข้อผิดพลาด: ' + xhr.status);
+                    }
+                });
+            }
+
+
+            /**
+            * คำนวณ max ที่เหลือสำหรับ container type ตัวนั้น
+            */
+            function getRemainingCountForType(typeId,typeNo, currentItemId = null) {
+
+                console.log("getRemainingCountForType : ",typeId,typeNo,currentItemId);
+                //console.log("typeId, currentItemId :",typeId, currentItemId );
+                //console.log(window.currentOrderData);
+
+                // ถ้าไม่มี currentOrderData หรือ containers ไม่ใช่ array ให้ใช้ [] แทน
+                const containers = Array.isArray(window.currentOrderData?.containers)
+                    ? window.currentOrderData.containers
+                    : [];
+
+                // ทั้งหมดใน Order
+                const totalOfType = containers.filter(c => c.containerTypeId == typeId).length;
+                const usedByOthers = sumContainersByType(typeNo);   
+                const max = Math.max(0, totalOfType - usedByOthers);
+
+                console.log("totalOfType : " , totalOfType);
+                console.log("usedByOthers : " , usedByOthers);
+                console.log("max : " , max);
+
+                return max;
+            }
+            function sumContainersByType(typeNo) {
+                let total = 0;
+                $('#tblInvoiceItemList tbody tr')
+                    .not('.table-light')      // ข้าม VAT/Total row
+                    .filter(function() {
+                    // หาเฉพาะแถวที่ประเภทตู้อยู่ในคอลัมน์ index 1
+                    return $(this).find('td').eq(1).text().trim() === typeNo;
+                    })
+                    .each(function() {
+                    // ดึงค่าจำนวนตู้จาก input
+                    const qty = parseInt(
+                        $(this).find('input.item-cont-count').val(), 10
+                    ) || 0;
+                    total += qty;
+                    });
+                return total;
+            }
+
+            // อัพเดต attribute max & default value of invoiceItemContCount
+            function updateContCountMax(currentItemId = null) {
+
+                console.log("updateContCountMax");                
+                const typeId = $('#ddlInvoiceItemContType').val();
+                const typeNo = $('#ddlInvoiceItemContType').find('option:selected').text();
+
+                const max = getRemainingCountForType(typeId,typeNo, currentItemId);
+
+                console.log("max :",max);  
+                console.log("จำนวนตู้ (สูงสุด "+ max +" ตู้)");  
+                $('#invoiceItemContCountLabel').text('จำนวนตู้ (สูงสุด '+ max +' ตู้)');
+
+                const $count = $('#invoiceItemContCount');
+                $count.attr('max', max);
+                $count.val(max);               // default เป็น max
+                }
+
+               
+
+                // 1) เมื่อเปลี่ยน dropdown ประเภทตู้
+                $('#ddlInvoiceItemContType').on('change', function(){
+                // currentItemId ถ้ามี ต้องส่งมาจากกรณีแก้ไข; สำหรับ Create ใหม่ ก็ null
+                updateContCountMax( window.currentEditingItemId || null );
+            });
+
+            // 2) ป้องกันไม่ให้กรอกเกิน max
+            $('#invoiceItemContCount').on('input', function(){
+                const $this = $(this);
+                const max = parseInt($this.attr('max'), 10) || 0;
+                let val = parseInt($this.val(), 10) || 0;
+                if (val > max) {
+                    alert(`จำนวนตู้สูงสุดของประเภทนี้คือ ${max} ตู้`);
+                    $this.val(max);
+                }
+            });
+            function populateContTypeOptions() {
+                
+                //กรอกก่อนว่าไม่ได้โดนโนใช้ที่อื่นมา
+                const containers = window.currentOrderData?.containers.filter(c => !c.isUsedByOtherInvoice) || [];
+                // สร้าง map เก็บให้ unique
+                const typeMap = containers.reduce((acc, c) => {
+                    acc[c.containerTypeId] = c.containerTypeName;
+                    return acc;
+                }, {});
+
+                const $ddl = $('#ddlInvoiceItemContType').empty();
+                // เพิ่ม option ใหม่
+                Object.entries(typeMap).forEach(([typeId, typeName]) => {
+                    $ddl.append(
+                    $('<option>').val(typeId).text(typeName)
+                    );
+                });
+
+                // อัปเดต max & default เลข count หลังจากมี option
+                updateContCountMax(window.currentEditingItemId || null);
+            }
+
+            // 3) ตอนเปิด Modal ครั้งแรก ให้อิงตาม dropdown ตัวแรก
+            $('#add-invoice-list-modal').on('shown.bs.modal', function(){
+                // ถ้าเป็นแก้ไข กำหนด window.currentEditingItemId = id ของ item นั้น
+                // ถ้าเป็น create ใหม่ ให้เป็น null
+                updateContCountMax( window.currentEditingItemId || null );
+            });
+
+            
+            //================================== Form Validate ==================================
+            // กำหนด validate rules
+            $.validator.addMethod(
+                "valueNotEquals",
+                function(value, element, arg) {
+                // this.optional(element) คือถ้า field ไม่ได้ required ก็จะผ่าน
+                return this.optional(element) || value !== arg;
+                },
+                "กรุณาเลือกข้อมูล"
+            );
+
+            // 2) ตั้งค่า validate บน form
+            var validator = $("#frmManageInvoice").validate({
+                errorClass: "is-invalid",
+                validClass: "is-valid",
+                errorElement: "div",
+
+                // วางข้อความ error ให้สวยกับ Bootstrap
+                errorPlacement: function(error, el) {
+                    error.addClass("invalid-feedback");
+                    // แยกกรณี Select2 vs <select> ธรรมดา vs input/textarea
+                    if (el.hasClass("select2-hidden-accessible")) {
+                        el.next(".select2-container").after(error);
+                    }
+                    else if (el.prop("tagName") === "SELECT") {
+                        el.closest(".form-floating, .form-group").after(error);
+                    }
+                    else {
+                        el.after(error);
+                    }
+                },
+                // ใส่กรอบแดงเมื่อผิด
+                highlight: function(element) {
+                    var $el = $(element);
+                    // กรณี Select2
+                    if ($el.hasClass("select2-hidden-accessible")) {
+                    // หา container ของ Select2 แล้วใส่ is-invalid ไปที่ .select2-selection
+                    $el.next(".select2-container")
+                        .find(".select2-selection")
+                        .addClass("is-invalid");
+                    } else {
+                    // กรณี input ธรรมดา
+                    $el.addClass("is-invalid");
+                    }
+                },
+                unhighlight: function(element) {
+                    var $el = $(element);
+                    
+                    if ($el.hasClass("select2-hidden-accessible")) {
+                    $el.next(".select2-container")
+                        .find(".select2-selection")
+                        .removeClass("is-invalid");
+                    } else {
+                    $el.removeClass("is-invalid");
+                    }
+                },
+
+                // กฎการตรวจ
+                rules: {
+                    ddlCustomer: {  valueNotEquals: "-1"  },
+                    docDate: {  required: true,    date: true    },
+                    docNo: {   required: true,  minlength: 3   },
+                    customerTaxId: {   required: true ,  minlength: 13  },
+                    customerBranch: {   required: true ,  minlength: 1   },
+                    customerAddress: {   required: true ,  minlength: 1  }
+                    
+                },
+                messages: { // ข้อความที่จะแสดง
+                    ddlCustomer: { valueNotEquals: "กรุณาเลือก Supplier" },
+                    docDate: {  required: "กรุณาระบุวันที่", date: "วันที่ไม่ถูกต้อง" },
+                    docNo: {   required: "กรุณากรอกเลขที่เอกสาร",   minlength: "อย่างน้อย 3 ตัวอักษร"   },
+                    customerTaxId: {   required: "กรุณากรอกเลขประจำตัวผู้เสียภาษี",   minlength: "อย่างน้อย 13 ตัวอักษร"  },
+                    customerBranch: {   required: "กรุณากรอกสาขา",   minlength: "กรุณากรอกสาขา"  },
+                    customerAddress: {   required: "กรุณากรอกที่อยู่",   minlength: "กรุณากรอกที่อยู่"  }
+                }, 
+                submitHandler: function(form) {
+                    // ถ้าผ่านทุกอย่าง จะมาที่นี่
+                    form.submit();
+                }
+            });
+
+            $('#btnTestValidate').on('click', function(){
+                console.log("btnTestValidate click ")
+                // validator.form() จะ return true/false และ highlight fields ให้
+                if( validator.form() ){
+                    alert('ทุกฟิลด์ถูกต้อง ดีแล้วครับ 😊');
+                } else {
+                    alert('มีฟิลด์ที่ยังไม่ถูกต้อง กรุณาตรวจสอบกรอบแดงอีกครั้ง');
+                }
+            });
+
+            $('#btnTestClear').on('click', function(){
+
+                console.log("btnTestClear click ")
+                clearManageInvoiceForm();
+            });
+
+
+            //กรอง Row ตาม type
+            // เก็บค่าเดิมของ ddlInvoiceType
+            let prevInvoiceType = $('#ddlInvoiceType').val();
+
+            $('#ddlInvoiceType').on('change', function() {
+                console.log("ddlInvoiceType change ");
+
+                const newType = $(this).val();
+                // ถ้าเลือก “รวม” (0) ไม่ต้องตรวจ
+                if (newType === '0') {
+                    prevInvoiceType = newType;
+                    return;
+                }
+
+                    // หาแถวที่ไม่ตรงกับประเภทใหม่
+                const $mismatchRows = $('#tblInvoiceItemList tbody tr')
+                    .not('.table-light')
+                    .filter(function() {
+                    // data attribute ชื่อ type-id
+                    return $(this).attr('type-id') !== newType;
+                    });
+
+                if ($mismatchRows.length) {
+                    const msg = 'มีรายการไม่ตรงกับประเภทที่เลือก (' 
+                    + $('#ddlInvoiceType option:selected').text()
+                    + ') ต้องการลบออกจากรายการหรือไม่?';
+                    if (!confirm(msg)) {
+                    // ยกเลิก → กลับไปค่าเดิม
+                    $(this).val(prevInvoiceType).trigger('change');
+                    return;
+                    }
+                    // ถ้ายืนยัน ให้ลบแถวและ assignedContainers ด้วย
+                    $mismatchRows.each(function() {
+                    const rowKey = $(this).data('row-key');
+                    // ลบ entry ใน assignedContainers
+                    delete assignedContainers[rowKey];
+                    // ลบแถวจากตาราง
+                    $(this).remove();
+                    });
+                    // รีคอลค่ายอดใหม่
+                    recalcInvoiceTotals();
+                }
+
+                // อัปเดตค่าเดิม
+                prevInvoiceType = newType;
+            }); 
+
+            // ─────────── load edit invoice data ───────────
+           function loadEditInvoice(invoiceId) {
+                const invoice = window.currentOrderData?.invoiceDto?.find(inv => inv.id === invoiceId);
+
+                if (!invoice) {
+                    alert("ไม่พบข้อมูลใบแจ้งหนี้");
+                    return;
+                }
+                clearManageInvoiceForm();
+
+                window.currentInvoiceId = invoice.id; // เก็บ ID ของ Invoice ที่จะแก้ไข
+
+                // ✅ 1. SET ค่าลงในฟอร์ม
+                $('#frmManageInvoice input[name="docNo"]').val(invoice.docNo);
+                $('#frmManageInvoice input[name="docDate"]').val(invoice.docDate?.split('T')[0]);
+                //$('#frmManageInvoice select[name="customerId"]').val(invoice.customerId).trigger('change');
+                //$('#frmManageInvoice input[name="customerName"]').val(invoice.customerName);
+                 setSelect2Value($('#ddlCustomer'), invoice.customerId, invoice.customerName);
+
+                $('#frmManageInvoice input[name="customerTaxId"]').val(invoice.customerTaxId);
+                $('#frmManageInvoice input[name="customerAddress"]').val(invoice.customerAddress);
+                $('#frmManageInvoice input[name="customerBranch"]').val(invoice.customerBranch);
+                $('#frmManageInvoice input[name="chequeNo"]').val(invoice.chequeNo);
+                $('#frmManageInvoice select[name="revenueTypeId"]').val(invoice.revenueTypeId).trigger('change');
+                $('#frmManageInvoice input[name="description"]').val(invoice.description);
+                $('#frmManageInvoice input[name="totalAmount"]').val(invoice.totalAmount);
+                $('#frmManageInvoice input[name="totalVat"]').val(invoice.totalVat);
+                $('#frmManageInvoice input[name="grandTotal"]').val(invoice.grandTotal);
+                $('#frmManageInvoice input[name="isVatable"]').prop('checked', invoice.isVatable);
+
+            
+                // ✅ 2. เพิ่มรายการสินค้าใหม่โดยใช้ addRowToTableInvoiceItem
+                if (invoice.items && invoice.items.length > 0) {
+                    for (const item of invoice.items) {
+                        const typeVal = item.revenueTypeId;
+                        const typeText = item.revenueTypeName || '-';
+                        const contTypeId = item.containerTypesId;
+                        const contTypeText = item.containerTypesName || '-';
+                        const count = item.quantity || 0;
+                        const unitPrice = item.unitPrice || 0;
+                        const amount = item.amount || 0;
+                        const desc = item.description || '';
+                        const containers = item.containers || [];
+
+                        addRowToTableInvoiceItem(
+                            typeVal,
+                            typeText,
+                            contTypeText,
+                            contTypeId,
+                            count,
+                            unitPrice,
+                            amount,
+                            desc,
+                            containers,
+                            'Edit' // 🟢 mode แก้ไข
+                        );
+                    }
+                }
+
+                // ✅ 4. เปิดฟอร์มแก้ไข
+                showInvoiceManageDiv();
+            }
+                
+
+            //Edit invoice ๗าก Taable
+            $(document).on('click', '.btn-edit-item', function () {
+                // หา <tr> แม่ของปุ่มนี้
+                const $row = $(this).closest('tr');
+
+                // ดึงค่า invoiceId จาก data-item-id
+                const invoiceId = $row.data('item-id');
+
+                if (!invoiceId) {
+                    alert("ไม่พบรหัสใบแจ้งหนี้ที่จะแก้ไข");
+                    return;
+                }
+
+                // เรียกฟังก์ชันโหลดข้อมูล invoice
+                
+                manageInvoiceSubject.textContent = "แก้ไขใบกำกับภาษี";
+               mode = 'Edit'; 
+                loadEditInvoice(invoiceId);
+            });
+
+
+
+
+        }); //Close function
+        
+        document.addEventListener('DOMContentLoaded', function(){
+           
+        });
+
+        
+
+        
+        //================================== utility function ==================================
+        function setSelect2Value($select, id, text) {
+            // สร้าง option ที่ selected ทั้ง value และ defaultSelected
+
+            console.log("Setting Select2 value:", id, text);
+            const option = new Option(text, id, true, true);
+            // เพิ่มเข้าไปใน <select> แล้วบังคับให้ Select2 รีเฟรช
+            $select.append(option).trigger('change');
+        }
+        function toIsoDate(str) {
+            // สมมติ str = "dd/MM/yyyy"
+            const [d,m,y] = str.split('/');
+            return new Date(`${y}-${m}-${d}T00:00:00Z`).toISOString();
+        }
+        function badgeClass(data) {
+            switch (data) {
+                case -1: return 'badge-info-lighten';   // ร่าง / Draft
+                case 2: return 'badge-warning-lighten';// รอดำเนินการ / Pending
+                case 1: return 'badge-success-lighten';// ชำระแล้ว / Paid
+                case 4: return 'badge-danger-lighten'; // ยกเลิก / Cancelled
+                default: return 'badge-secondary-lighten';
+            }
+        }
+        // ฟังก์ชันช่วยแปลงรูปแบบวันจาก ISO มาเป็น dd/MM/yyyy
+        function formatDateDDMMYYYY(iso) {
+            const d = new Date(iso);
+            return [d.getDate(), d.getMonth()+1, d.getFullYear()]
+            .map(v=>String(v).padStart(2,'0')).join('/');
+        }       
+         // ช่วยแปลงตัวเลขให้มี comma+2 ตำแหน่ง
+        function formatNumber(n) {
+            return parseFloat(n||0)
+            .toLocaleString('en-US',{ minimumFractionDigits:2, maximumFractionDigits:2 });
+        }
+        function setDocStatus(name,id){
+            
+            $('#statusName').text(name)        // ถ้าไม่มี statusName ก็ใช้ 'ร่าง' เป็น default
+            .removeClass()                         // ลบคลาส default ออกก่อน (ถ้าต้องการเปลี่ยนสไตล์)
+            .addClass('badge ' + badgeClass(id)); // เพิ่มคลาส badge ตามสถานะ (ดูด้านล่าง)
+        }
+        function safeInt(str) {
+            const n = parseInt(str?.toString().replace(/[^0-9\-]/g,''),10);
+            return isNaN(n) ? 0 : n;
+        }
+        function safeFloat(str) {
+            const f = parseFloat(str?.toString().replace(/,/g,'')) ;
+            return isNaN(f) ? 0 : f;
+        }
+        // ฟังก์ชันเช็คสถานะปุ่ม
+        function updateNewInvoiceButtonState() {
+            console.log("updateNewInvoiceButtonState");
+           
+
+            const orderId = +$('#orderSearch').attr('data-order-id') || 0;
+
+            console.log("orderId : " + orderId);
+
+            $('#btnNewInvoice').prop('disabled', orderId <= 0);
+        }
+        function makeRandomKey() {
+            return Math.random().toString(36).substring(2, 10);
+        }
+
+
     </script>
 
 </body>
