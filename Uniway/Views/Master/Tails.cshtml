@@ -1,0 +1,420 @@
+﻿@{
+    ViewBag.Title = "Tails";
+    ViewBag.subTitle = "Master";
+    Layout = null;
+}
+
+@Html.Partial("~/Views/Shared/html.cshtml")
+
+<head>
+    @Html.Partial("~/Views/Shared/title-meta.cshtml")
+
+    <!-- Datatables css -->
+    <link href="~/assets/vendor/datatables.net-bs5/css/dataTables.bootstrap5.min.css" rel="stylesheet" type="text/css" />
+    <link href="~/assets/vendor/datatables.net-responsive-bs5/css/responsive.bootstrap5.min.css" rel="stylesheet" type="text/css" />
+    <link href="~/assets/vendor/datatables.net-fixedcolumns-bs5/css/fixedColumns.bootstrap5.min.css" rel="stylesheet" type="text/css" />
+    <link href="~/assets/vendor/datatables.net-fixedheader-bs5/css/fixedHeader.bootstrap5.min.css" rel="stylesheet" type="text/css" />
+    <link href="~/assets/vendor/datatables.net-buttons-bs5/css/buttons.bootstrap5.min.css" rel="stylesheet" type="text/css" />
+    <link href="~/assets/vendor/datatables.net-select-bs5/css/select.bootstrap5.min.css" rel="stylesheet" type="text/css" />
+    <style type="text/css">
+        .error {
+            color: red;
+        }
+    </style>
+
+    @Html.Partial("~/Views/Shared/head-css.cshtml")
+</head>
+
+<body>
+    <!-- Begin page -->
+    <div class="wrapper">
+
+        @Html.Partial("~/Views/Shared/uni-menu.cshtml")
+
+        <!-- ============================================================== -->
+        <!-- Start Page Content here -->
+        <!-- ============================================================== -->
+
+        <div class="content-page">
+            <div class="content">
+
+                <!-- Start Content-->
+                <div class="container-fluid">
+
+                    @Html.Partial("~/Views/Shared/page-title.cshtml")
+
+                    <div class="row">
+                        <div class="col-12">
+                            <div class="card">
+                                <div class="card-body">
+                                    <div class="row">
+                                        <div class="col-lg-6">
+                                            <form>
+                                                <div class="form-floating mb-3">
+                                                    <input class="form-control" id="txtTailNoSearch" placeholder="เลขที่รถ" />
+                                                    <label for="floatingInput">เลขที่</label>
+                                                </div>
+                                            </form>
+                                        </div>
+                                  
+                                    </div>
+
+                                    <div class="row mb-2">
+                                        <div class="col-xl-8">
+                                            <form class="row gy-2 gx-2 align-items-center justify-content-xl-start justify-content-between">
+                                                <div class="col-auto">
+                                                    <button type="button" class="btn btn-primary mb-2 me-2"><i class="mdi mdi-magnify me-1"></i> ค้นหา</button>
+                                                </div>
+                                        
+                                            </form>
+                                        </div>
+                                        <div class="col-xl-4">
+                                            <div class="text-xl-end mt-xl-0 mt-2">
+                                                <button type="button" class="btn btn-danger mb-2" data-bs-toggle="modal" data-backdrop="static" data-bs-target="#modalAddTails" onclick="$('#hdMode').val('add');">เพิ่มแคร่หาง</button>
+                                                <button type="button" class="btn btn-light mb-2">Export</button>
+                                            </div>
+                                        </div><!-- end col-->
+                                    </div>
+
+
+                                    <input type="hidden" id="hdMode" />
+                                    <input type="hidden" id="hdTailsId" />
+
+                                    <div class="table-responsive">
+                                        <table class="table dt-responsive nowrap w-100" id="tableTails">
+                                            <thead class="table-light">
+                                                <tr>
+                                                    <th></th>
+                                                    <th>เลขที่</th>
+                                                    <th>สถานะ</th>
+                                                    <th></th>
+                                                </tr>
+                                            </thead>
+                                            <tbody>
+                                            </tbody>
+                                        </table>
+                                    </div>
+                                </div> <!-- end card-body-->
+                            </div> <!-- end card-->
+                        </div> <!-- end col -->
+                    </div>
+                    <!-- end row -->
+                    <!--  Modal content for the Large example -->
+                    <div class="modal fade" id="modalAddTails" tabindex="-1" role="dialog" aria-labelledby="myLargeModalLabel" aria-hidden="true">
+                        <div class="modal-dialog modal-lg">
+                            <div class="modal-content">
+                                <div class="modal-header">
+                                    <h4 class="modal-title" id="myLargeModalLabel">เพิ่มแคร่หาง</h4>
+                                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                                </div>
+                                <div class="modal-body">
+                                    <form id="TailsForm" class="needs-validation">
+                                        <div class="row g-2">
+                                            <div class="mb-3 col-md-6">
+                                                <label for="txtTailNo" class="form-label">เลขที่</label>
+                                                <input type="text" class="form-control" id="txtTailNo" name="txtTailNo" placeholder="เลขที่">
+                                                <div class="invalid-feedback">
+                                                    Please provide a valid .
+                                                </div>
+                                            </div>
+
+                                        </div>
+
+
+         
+
+
+                                        <button type="button" id="btnSave" onclick="SaveTails()" class="btn btn-primary">Save</button>
+                                    </form>
+                                </div>
+                            </div><!-- /.modal-content -->
+                        </div><!-- /.modal-dialog -->
+                    </div><!-- /.modal -->
+                    <!-- Success Alert Modal -->
+                    <div id="success-alert-modal" class="modal fade" tabindex="-1" role="dialog" aria-hidden="true">
+                        <div class="modal-dialog modal-sm">
+                            <div class="modal-content modal-filled bg-success">
+                                <div class="modal-body p-4">
+                                    <div class="text-center">
+                                        <i class="ri-check-line h1"></i>
+                                        <h4 class="mt-2">Save Complete!</h4>
+                                        <button type="button" class="btn btn-light my-2" data-bs-dismiss="modal">ok</button>
+                                    </div>
+                                </div>
+                            </div><!-- /.modal-content -->
+                        </div><!-- /.modal-dialog -->
+                    </div><!-- /.modal -->
+
+
+                </div> <!-- container -->
+
+            </div> <!-- content -->
+            @Html.Partial("~/Views/Shared/footer.cshtml")
+
+        </div>
+
+        <!-- ============================================================== -->
+        <!-- End Page content -->
+        <!-- ============================================================== -->
+
+    </div>
+    <!-- END wrapper -->
+    @Html.Partial("~/Views/Shared/right-sidebar.cshtml")
+
+    @Html.Partial("~/Views/Shared/footer-scripts.cshtml")
+
+    <!-- Datatable js -->
+    <script src="~/assets/vendor/datatables.net/js/jquery.dataTables.min.js"></script>
+    <script src="~/assets/vendor/datatables.net-bs5/js/dataTables.bootstrap5.min.js"></script>
+    <script src="~/assets/vendor/datatables.net-responsive/js/dataTables.responsive.min.js"></script>
+    <script src="~/assets/vendor/datatables.net-responsive-bs5/js/responsive.bootstrap5.min.js"></script>
+    <script src="~/assets/vendor/datatables.net-fixedcolumns-bs5/js/fixedColumns.bootstrap5.min.js"></script>
+    <script src="~/assets/vendor/datatables.net-fixedheader/js/dataTables.fixedHeader.min.js"></script>
+    <script src="~/assets/vendor/datatables.net-buttons/js/dataTables.buttons.min.js"></script>
+    <script src="~/assets/vendor/datatables.net-buttons-bs5/js/buttons.bootstrap5.min.js"></script>
+    <script src="~/assets/vendor/datatables.net-buttons/js/buttons.html5.min.js"></script>
+    <script src="~/assets/vendor/datatables.net-buttons/js/buttons.flash.min.js"></script>
+    <script src="~/assets/vendor/datatables.net-buttons/js/buttons.print.min.js"></script>
+    <script src="~/assets/vendor/datatables.net-keytable/js/dataTables.keyTable.min.js"></script>
+    <script src="~/assets/vendor/datatables.net-select/js/dataTables.select.min.js"></script>
+    <script src="~/assets/vendor/jquery-datatables-checkboxes/js/dataTables.checkboxes.min.js"></script>
+    <script src="~/assets/js/validate/jquery.validate.min.js"></script>
+
+    <!-- App js -->
+    <script src="~/assets/js/app.min.js"></script>
+    <script type="text/javascript">
+
+        $('#modalAddTails').on('hidden.bs.modal', function () {
+            $(this).find('form').trigger('reset');
+        })
+
+        $(document).ready(function () {
+            GenerateTails();
+
+
+            $("#TailsForm").validate({
+                rules: {
+                    txtTailNo: "required",
+
+                },
+                messages: {
+                    txtTailNo: "Please input txtTailNo"
+
+
+                }
+            });
+
+
+
+        });
+
+
+        function GenerateTails() {
+            $.ajax({
+                type: "POST",
+                url: AppConfig.ServiceBaseUrl + "/Masterservice/GetTailsList",
+                // use token
+                headers: { "Authorization": "Bearer " + window.localStorage.getItem("token") },
+                //data: JSON.stringify({ name: 'test' }),
+                contentType: "application/json; charset=utf-8",
+                dataType: "json",
+                success: function (response) {
+                    console.log("renderTails" + response.d);
+                    renderTails(response);
+                },
+                failure: function (response) {
+                    alert(response.d);
+                }
+
+            });
+
+        }
+
+        function ShowModalEdit(id) {
+
+            var validator = $("#TailsForm").validate();
+            validator.resetForm();
+
+            $('#hdMode').val('edit');
+            $('#hdTailsId').val(id);
+            $('#modalAddTails').modal('show');
+
+            $.ajax({
+                type: "POST",
+                url: AppConfig.ServiceBaseUrl + "/Masterservice/GetTailsById?id=" + id,
+                // use token
+                headers: { "Authorization": "Bearer " + window.localStorage.getItem("token") },
+                //data: JSON.stringify({ name: 'test' }),
+                contentType: "application/json; charset=utf-8",
+                dataType: "json",
+                success: function (response) {
+                    console.log("renderTails" + response.d);
+                    $('#txtTailNo').val(response.tailNo);
+
+                },
+                failure: function (response) {
+                    alert(response.d);
+                }
+
+            });
+
+        }
+
+        function DeleteTails(id) {
+
+            $.ajax({
+                type: 'POST',
+                headers: { "Authorization": "Bearer " + window.localStorage.getItem("token") },
+                url: AppConfig.ServiceBaseUrl + "/Masterservice/DeleteTails?id=" + id,
+                contentType: "application/json; charset=utf-8",
+                success: function (result) {
+                    console.log(result);
+                    GenerateTails();
+                },
+                error: function () {
+                    alert('Failed to receive the Data');
+                    console.log('Failed ');
+                }
+            });
+
+        }
+
+        function SaveTails() {
+
+            $("#TailsForm").valid();
+
+
+            var d = new Date();
+            var month = d.getMonth() + 1;
+            var day = d.getDate();
+
+            var currentDate = d.getFullYear() + '-' +
+                (('' + month).length < 2 ? '0' : '') + month + '-' +
+                (('' + day).length < 2 ? '0' : '') + day;
+            var id = 0;
+            var mode = "";
+            if ($('#hdMode').val() == 'add') {
+                mode = "SaveTails";
+                id = 0
+            } else {
+                mode = "EditTails";
+                id = $('#hdTailsId').val();
+            }
+
+
+            var TailNo = $('#txtTailNo').val();        
+            var update_date = currentDate;
+            var update_by = window.localStorage.getItem("userId");
+            var isDelete = false;
+
+         
+
+            var dataToSend = {
+                id: id,
+                TailNo: TailNo,
+                UpdateDate: update_date,
+                UpdateBy: update_by,
+                IsDelete: isDelete,
+            };
+
+
+            if (TailNo != "") {
+
+                $.ajax({
+                    type: 'POST',
+                    headers: { "Authorization": "Bearer " + window.localStorage.getItem("token") },
+                    url: AppConfig.ServiceBaseUrl + "/Masterservice/" + mode,
+                    contentType: "application/json; charset=utf-8",
+                    data: JSON.stringify(dataToSend),
+                    success: function (result) {
+                        $('#success-alert-modal').modal('show');
+                        if (mode == 'SaveTails') {
+                            $("#TailsForm")[0].reset();
+
+                        }
+                        else {
+                            $("#TailsForm")[0].reset();
+                            $('#modalAddTails').modal('toggle');
+                        }
+                        console.log(result);
+                        GenerateTails();
+                    },
+                    error: function () {
+                        alert('Failed to receive the Data');
+                        console.log('Failed ');
+                    }
+                });
+            }
+            else {
+
+            }
+        }
+
+        function renderTails(dataSource) {
+
+            $.ajaxSetup({
+                cache: false
+            });
+
+            $('#tableTails').dataTable({
+                "data": dataSource,
+                "columns": [{
+                    "data": "id",
+                }, {
+                    "data": "tailNo",
+                }, {
+                    "data": "isDeleted",
+                }, {
+                    "data": "id",
+                }],
+                "columnDefs": [{
+                    "targets": 0,
+                    data: 'id',
+                    render: function (data, type, row) {
+                        return '<input style="width:20px;height:20px;"  value="' + row.id + '" type="checkbox" id="chk_' + row.id + '">';
+                    },
+                    "width": "50px",
+                    "className": "text-center",
+
+                }, {
+
+                    "targets": 2,
+                    data: 'isDeleted',
+                    render: function (data, type, row) {
+                        if (row.isDeleted) {
+                            return '<td><i class="mdi mdi-circle text-danger"></i>InActived</td>';
+                        }
+                        else {
+
+                            return '<td><i class="mdi mdi-circle text-success"></i>Actived</td>';
+                        }
+                    },
+                    "className": "table-action",
+
+                }, {
+                    "targets": 3,
+                    data: 'id',
+                    render: function (data, type, row) {
+                        return ' <a href="javascript: void(0);" onclick="ShowModalEdit(' + row.id + ');" lass="action-icon"> <i class="mdi mdi-pencil"></i></a><a href="javascript: void(0);" onclick="DeleteTails(' + row.id + ')" class="action-icon"> <i class="mdi mdi-delete"></i></a>';
+                    },
+                    "className": "table-action",
+
+                }],
+                "bDestroy": true,
+                "bSort": true,
+                "paging": true,
+                "filter": true,
+                "info": false,
+                "dom": 'Zlfrtip',
+                "colResize": {
+                    "tableWidthFixed": false
+                },
+                "dom": '<"html5buttons"B>lTfgitp',
+                "buttons": []
+            });
+        }
+    </script>
+
+</body>
+
+</html>

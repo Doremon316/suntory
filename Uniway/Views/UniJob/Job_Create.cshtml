@@ -970,16 +970,16 @@
             GenerateDdl();
             GenerateJobExpense();
         
-            var jobId = getUrlParameter('id');
+            var orderId = getUrlParameter('id');
 
-            if (!jobId) {
+            if (!orderId) {
                 $('#hdMode').val('add');
                 //alert('add');
             }
-            else if (jobId != "") {
+            else if (orderId != "") {
                 $('#hdMode').val('edit');
-                GenerateJobByJobId(jobId);
-                $('#hdJobId').val(jobId);
+                GenerateJobByOrderId(orderId);
+                //$('#hdJobId').val(orderId);
 
             }
 
@@ -1171,6 +1171,33 @@
 
             $.ajax({
                 type: "POST",
+                url: AppConfig.ServiceBaseUrl + "/Transportservice/GetJosbByOrderId?orderId=" + orderId,
+                // use token
+                headers: { "Authorization": "Bearer " + window.localStorage.getItem("token") },
+                //data: JSON.stringify({ name: 'test' }),
+                contentType: "application/json; charset=utf-8",
+                dataType: "json",
+                success: function (response) {
+                    console.log("renderJobs" + response.d);
+                    renderJob(response);
+
+                    $('#txtOrderDocNo').val(response.orders.docNo)
+                    SelectOrderByDocNo();
+
+                },
+                failure: function (response) {
+                    alert(response.d);
+                }
+
+            });
+
+        }
+
+        function GenerateJobListByOrderId(orderId) {
+
+
+            $.ajax({
+                type: "POST",
                 url: AppConfig.ServiceBaseUrl + "/Transportservice/GetJosbListByOrderId?OrderId=" + orderId,
                 // use token
                 headers: { "Authorization": "Bearer " + window.localStorage.getItem("token") },
@@ -1249,7 +1276,7 @@
                     $('#txtBooking2').text(result.bookingNo2 || '');
                     renderContainer(result.orderContainer);
                     $('#btnAddJob').css("display", "block");
-                    GenerateJobByOrderId(result.id);
+                    GenerateJobListByOrderId(result.id);
                     if ($('#txtOrderDocNo').val() != "") {
                         $('#dvOrderDetail').css("display", "block");
                         $('#dvJobDetail').css("display", "block");
@@ -1306,7 +1333,7 @@
                         $('#txtBooking2').text(result.bookingNo2 || '');
                         renderContainer(result.orderContainer);
                         $('#btnAddJob').css("display", "block");
-                        GenerateJobByOrderId(result.id);
+                        GenerateJobListByOrderId(result.id);
                         if ($('#txtOrderDocNo').val() != "") {
                             $('#dvOrderDetail').css("display", "block");
                             $('#dvJobDetail').css("display", "block");

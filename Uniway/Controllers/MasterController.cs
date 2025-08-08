@@ -52,6 +52,11 @@ namespace Hyper.Controllers
             return View();
         }
 
+        public IActionResult Tails()
+        {
+            return View();
+        }
+
         public IActionResult Locations()
         {
             return View();
