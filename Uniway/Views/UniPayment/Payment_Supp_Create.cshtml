@@ -513,7 +513,6 @@
     <!-- Validate -->
     <script src="~/assets/js/validate/jquery.validate.min.js"></script>
 
-
     <!-- App js -->
     <script src="~/assets/js/app.min.js"></script>
 
@@ -545,6 +544,10 @@
                         setDocStatus('ร่าง', -1); // กำหนดสถานะเริ่มต้นเป็น "ร่าง"
                     }
                 });
+
+                //ตั้งค่า datepicker value ให้ผ่าน validate
+                $('#payDate').datepicker().datepicker('update', $('#payDate').val());
+                $('#docDate').datepicker().datepicker('update', $('#docDate').val());
             });
 
             
@@ -812,6 +815,10 @@
                 $('#frmPayment')
                 .find('.invalid-feedback')
                 .remove();
+
+                 //ตั้งค่า datepicker value ให้ผ่าน validate
+                $('#payDate').datepicker().datepicker('update', $('#payDate').val());
+                $('#docDate').datepicker().datepicker('update', $('#docDate').val());
             }
             
             

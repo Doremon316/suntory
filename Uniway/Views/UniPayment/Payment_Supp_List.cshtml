@@ -78,13 +78,13 @@
                                     <div class="row">
                                         <div class="col-lg-6">
                                            <div class="form-floating mb-3">
-                                                    <input class="form-control" id="docNo" placeholder="ลูกค้า" />
+                                                    <input class="form-control" id="docNo" placeholder="เลขที่เอกสาร" />
                                                     <label for="docNo">เลขที่เอกสาร</label>
                                             </div>
                                         </div>
                                         <div class="col-lg-6">
                                             <div class="form-floating mb-3">
-                                                <select class="form-select" id="statusId" aria-label="สถานะใบเสร็จ">
+                                                <select class="form-select" id="statusId" aria-label="สถานะเอกสาร">
                                                     <option value="0" selected>ทั้งหมด</option>
                                                     <option value="1">ชำระแล้ว</option>
                                                     <option value="2">ยกเลิก</option>
@@ -142,16 +142,10 @@
                                         </div>
                                         <div class="col-xl-4">
                                             <div class="text-xl-end mt-xl-0 mt-2">
-                                                @* <a href="/Payment/Trans-Create" class="btn btn-success mb-2 me-2">สร้างใบจ่าย</a> *@
-
                                                 <a href=" @Url.Action("Supp-Create", "Payment")" target="_blank"
                                                    class="btn btn-success mb-2 me-2">
                                                     <i class=""></i> สร้าง
                                                 </a>
-
-
-                                                @* <a href="javascript:void(0);" class="btn btn-light mb-2" data-bs-toggle="modal" data-bs-target="#pdfModal3" title="Print">Print</a> *@
-                                                @* <button type="button" class="btn btn-light mb-2">Export</button> *@
                                             </div>
                                         </div><!-- end col-->
                                 </div>
@@ -382,7 +376,6 @@
         }
 
         
-
         let supplierTable;
         $(function(){
             // ผูกปุ่มค้นหาให้โหลดข้อมูลและวาดตาราง
@@ -415,7 +408,7 @@
                 data: JSON.stringify(filterData),
                 success: function (res) {
                     console.log('result', res);
-                    renderPaymentsTable(res.data);
+                    renderListTable(res.data);
                 },
                 error: function (xhr) {
                     console.error('error');
@@ -423,13 +416,8 @@
                 }
             });
         }
-        function toIsoDate(dmy) {
-            // สมมติ dmy = "25-06-2025"
-            const [d, m, y] = dmy.split('-');
-            return new Date(`${y}-${m}-${d}`).toISOString();
-        }
 
-        function renderPaymentsTable(data) {
+        function renderListTable(data) {
             // 1) ถ้าไม่มีข้อมูลให้เคลียร์ตาราง (ถ้ามี) หรือแจ้งผู้ใช้
             if (!data || data.length === 0) {
                 if (supplierTable) {
@@ -529,18 +517,6 @@
             
            
         }
-        function formatDate(dateStr) {
-          if (!dateStr) return '-';
-          return new Date(dateStr).toLocaleDateString('th-TH');
-        }
-
-        function formatMoney(num) {
-          return parseFloat(num || 0)
-            .toLocaleString('en-US', { minimumFractionDigits: 2 });
-        }
-
-       
-
         // Delete selected payments
 
         function deletePayment(id) {
@@ -590,6 +566,27 @@
                 searchSupplierPayments(); // เรียก refresh list
             });
         }
+
+        //==========================================Utility Functions==========================================
+
+        function toIsoDate(dmy) {
+            // สมมติ dmy = "25-06-2025"
+            const [d, m, y] = dmy.split('-');
+            return new Date(`${y}-${m}-${d}`).toISOString();
+        }
+        function formatDate(dateStr) {
+          if (!dateStr) return '-';
+          return new Date(dateStr).toLocaleDateString('th-TH');
+        }
+
+        function formatMoney(num) {
+          return parseFloat(num || 0)
+            .toLocaleString('en-US', { minimumFractionDigits: 2 });
+        }
+
+       
+
+        
 
 
     </script>

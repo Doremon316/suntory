@@ -2,6 +2,22 @@
     ViewBag.Title = "Create Bill";
     ViewBag.subTitle = "Bill";
     Layout = null;
+
+    var today = DateTime.Now.ToString("d-M-yyyy");
+    var loadBillId = ViewData["editBillId"] ?? -1;
+    var mode = "Create";
+    var modeThai = "สร้าง";
+
+    if (loadBillId != null && loadBillId.ToString() != "-1")
+    {
+        //ViewBag.Title = "Edit Commission Payment";
+        modeThai = "สร้าง";
+    }
+    else
+    {
+        //ViewBag.Title = "Create Commission Payment";
+        modeThai = "แก้ไข";
+    }
 }
 
 @Html.Partial("~/Views/Shared/html.cshtml")
@@ -9,7 +25,7 @@
 <head>
     @Html.Partial("~/Views/Shared/title-meta.cshtml")
 
-    <!-- Bootstrap Datepicker css -->
+   <!-- Bootstrap Datepicker css -->
     <link href="~/assets/vendor/bootstrap-datepicker/css/bootstrap-datepicker.min.css" rel="stylesheet" type="text/css" />
 
     <!-- Select2 Plugins css -->
@@ -38,6 +54,36 @@
     <link href="~/assets/vendor/flatpickr/flatpickr.min.css" rel="stylesheet" type="text/css" />
 
     @Html.Partial("~/Views/Shared/head-css.cshtml")
+    <style type="text/css">
+        .error {
+            color: red;
+        }
+
+        .select2-selection__clear {
+            display: none;
+        }
+
+        .form-floating .select2-container--bootstrap-5 .select2-selection {
+            height: calc(2.5rem + 20px); /* หรือค่าที่เหมาะสมกับ form-floating-height ของคุณ */
+            padding: 1rem 0.75rem; /* หรือค่าที่เหมาะสม */
+        }
+
+        .form-floating .select2-container--bootstrap-5 .select2-selection__rendered {
+            margin-top: 0.6rem; /* ปรับเพื่อเลื่อนข้อความที่เลือกให้ต่ำลง */
+            margin-left: 0.25rem; /* ปรับระยะห่างด้านซ้าย */
+        }
+
+        /* สำหรับ multiple select อาจต้องปรับ min-height แทน height */
+        .form-floating .select2-container--bootstrap-5 .select2-selection--multiple {
+            min-height: calc(3.5rem + 2px); /* ปรับ min-height */
+            padding-top: 1.25rem; /* อาจต้องปรับให้สูงขึ้นเพื่อรองรับ label */
+        }
+
+        .select2-container--bootstrap .select2-selection.is-invalid {
+            border-color: #dc3545;
+            box-shadow: 0 0 0 0.2rem rgba(220,53,69,.25);
+        }
+    </style>
 </head>
 
 <body>
@@ -849,7 +895,7 @@
 
     @Html.Partial("~/Views/Shared/footer-scripts.cshtml")
 
-    <!-- Bootstrap Datepicker Plugin js -->
+   <!-- Bootstrap Datepicker Plugin js -->
     <script src="~/assets/vendor/bootstrap-datepicker/js/bootstrap-datepicker.min.js"></script>
 
     <!-- Select2 js  -->
@@ -910,16 +956,89 @@
     <!-- Datatable Demo Aapp js -->
     <script src="~/assets/js/pages/demo.datatable-init.js"></script>
 
+    <!-- Validate -->
+    <script src="~/assets/js/validate/jquery.validate.min.js"></script>
+
     <!-- App js -->
     <script src="~/assets/js/app.min.js"></script>
 
     <script>
-        function showInvoiceManageDiv() {
-          document.getElementById("invoiceManageDiv").classList.remove("d-none");
+        var validator; // จะเก็บ instance ของ validator ไว้ใช้ภายนอก
+        const pageId = @loadBillId;
+        let mode = '@mode'; // 'Create' หรือ 'Edit'
+
+        $(function(){
+            $(document).ready(function () {
+                 
+            });
+
+
+
+        });
+
+        //================================== utility function ==================================
+        function setSelect2Value($select, id, text) {
+            // สร้าง option ที่ selected ทั้ง value และ defaultSelected
+
+            console.log("Setting Select2 value:", id, text);
+            const option = new Option(text, id, true, true);
+            // เพิ่มเข้าไปใน <select> แล้วบังคับให้ Select2 รีเฟรช
+            $select.append(option).trigger('change');
         }
-         function hideInvoiceManageDiv() {
-          document.getElementById("invoiceManageDiv").classList.add("d-none");
+        function toIsoDate(str) {
+            // สมมติ str = "dd/MM/yyyy"
+            const [d,m,y] = str.split('/');
+            return new Date(`${y}-${m}-${d}T00:00:00Z`).toISOString();
         }
+        function badgeClass(data) {
+            switch (data) {
+                case -1: return 'badge-info-lighten';   // ร่าง / Draft
+                case 2: return 'badge-warning-lighten';// รอดำเนินการ / Pending
+                case 1: return 'badge-success-lighten';// ชำระแล้ว / Paid
+                case 4: return 'badge-danger-lighten'; // ยกเลิก / Cancelled
+                default: return 'badge-secondary-lighten';
+            }
+        }
+        // ฟังก์ชันช่วยแปลงรูปแบบวันจาก ISO มาเป็น dd/MM/yyyy
+        function formatDateDDMMYYYY(iso) {
+            const d = new Date(iso);
+            return [d.getDate(), d.getMonth()+1, d.getFullYear()]
+            .map(v=>String(v).padStart(2,'0')).join('/');
+        }       
+         // ช่วยแปลงตัวเลขให้มี comma+2 ตำแหน่ง
+        function formatNumber(n) {
+            return parseFloat(n||0)
+            .toLocaleString('en-US',{ minimumFractionDigits:2, maximumFractionDigits:2 });
+        }
+        function setDocStatus(name,id){
+            
+            $('#statusName').text(name)        // ถ้าไม่มี statusName ก็ใช้ 'ร่าง' เป็น default
+            .removeClass()                         // ลบคลาส default ออกก่อน (ถ้าต้องการเปลี่ยนสไตล์)
+            .addClass('badge ' + badgeClass(id)); // เพิ่มคลาส badge ตามสถานะ (ดูด้านล่าง)
+        }
+        function safeInt(str) {
+            const n = parseInt(str?.toString().replace(/[^0-9\-]/g,''),10);
+            return isNaN(n) ? 0 : n;
+        }
+        function safeFloat(str) {
+            const f = parseFloat(str?.toString().replace(/,/g,'')) ;
+            return isNaN(f) ? 0 : f;
+        }
+        // ฟังก์ชันเช็คสถานะปุ่ม
+        function updateNewInvoiceButtonState() {
+            console.log("updateNewInvoiceButtonState");
+           
+
+            const orderId = +$('#orderSearch').attr('data-order-id') || 0;
+
+            console.log("orderId : " + orderId);
+
+            $('#btnNewInvoice').prop('disabled', orderId <= 0);
+        }
+        function makeRandomKey() {
+            return Math.random().toString(36).substring(2, 10);
+        }
+        
     </script>
 
 </body>
