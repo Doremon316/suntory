@@ -63,7 +63,7 @@
                                         <div class="col-xl-8">
                                             <form class="row gy-2 gx-2 align-items-center justify-content-xl-start justify-content-between">
                                                 <div class="col-auto">
-                                                    <button type="button" class="btn btn-primary mb-2 me-2"><i class="mdi mdi-magnify me-1"></i> ค้นหา</button>
+                                                    <button type="button" class="btn btn-primary mb-2 me-2" onclick="GenerateTails()"><i class="mdi mdi-magnify me-1"></i> ค้นหา</button>
                                                 </div>
                                         
                                             </form>
@@ -210,12 +210,19 @@
 
 
         function GenerateTails() {
+
+            var TailNo = $('#txtTailNoSearch').val();
+
+            var dataToSend = {
+                TailNo: TailNo
+            };
+
             $.ajax({
                 type: "POST",
                 url: AppConfig.ServiceBaseUrl + "/Masterservice/GetTailsList",
                 // use token
                 headers: { "Authorization": "Bearer " + window.localStorage.getItem("token") },
-                //data: JSON.stringify({ name: 'test' }),
+                data: JSON.stringify(dataToSend),
                 contentType: "application/json; charset=utf-8",
                 dataType: "json",
                 success: function (response) {

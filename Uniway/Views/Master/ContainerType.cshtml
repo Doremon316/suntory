@@ -52,26 +52,30 @@
                                         <div class="col-lg-6">
                                             <form>
                                                 <div class="form-floating mb-3">
-                                                    <input class="form-control" id="floatingInput" placeholder="หน่วยนับ" />
-                                                    <label for="floatingInput">หน่วยนับ</label>
+                                                    <input class="form-control" id="txtCodeSearch" placeholder="ประเภท" />
+                                                    <label for="txtCodeSearch">ประเภท</label>
                                                 </div>
                                             </form>
                                         </div>
-                                        
+                                        <div class="col-lg-6">
+                                            <form>
+                                                <div class="form-floating mb-3">
+                                                    <input class="form-control" id="txtNameThSearch" placeholder="หน่วยนับ" />
+                                                    <label for="txtNameThSearch">หน่วยนับ</label>
+                                                </div>
+                                            </form>
+                                        </div>
+
+
                                     </div>
 
                                     <div class="row mb-2">
                                         <div class="col-xl-8">
                                             <form class="row gy-2 gx-2 align-items-center justify-content-xl-start justify-content-between">
                                                 <div class="col-auto">
-                                                    <button type="button" class="btn btn-primary mb-2 me-2"><i class="mdi mdi-magnify me-1"></i> ค้นหา</button>
+                                                    <button type="button" class="btn btn-primary mb-2 me-2" onclick="GenerateContainerType()" ><i class="mdi mdi-magnify me-1"></i> ค้นหา</button>
                                                 </div>
-                                                <div class="col-auto">
-                                                    <div class="form-check form-switch">
-                                                        <input type="checkbox" class="form-check-input" id="advSearchSwitch" onchange="toggleAdvDiv()">
-                                                        <label class="form-check-label" for="advSearchSwitch">ค้นหาขั้นสูง</label>
-                                                    </div>
-                                                </div>
+
                                             </form>
                                         </div>
                                         <div class="col-xl-4">
@@ -97,8 +101,6 @@
                                                 </tr>
                                             </thead>
                                             <tbody>
-                                               
-                       
                                             </tbody>
                                         </table>
                                     </div>
@@ -134,7 +136,7 @@
                                             </div>
 
                                         </div>
-                                      
+
 
                                         <button type="button" id="btnSave" onclick="SaveContainerType()" class="btn btn-primary">บันทึกข้อมูล</button>
                                     </form>
@@ -196,161 +198,116 @@
     <script src="~/assets/js/app.min.js"></script>
 
     @*<script src="http://ajax.googleapis.com/ajax/libs/jquery/2.0.0/jquery.min.js"></script>*@
-<script type="text/javascript">
+    <script type="text/javascript">
 
-    $('#modalAddContainerType').on('hidden.bs.modal', function () {
-        $(this).find('form').trigger('reset');
-    })
+        $('#modalAddContainerType').on('hidden.bs.modal', function () {
+            $(this).find('form').trigger('reset');
+        })
 
-    $(document).ready(function () {
-        GenerateContainerType();
+        $(document).ready(function () {
+            GenerateContainerType();
 
 
-        $("#ContainerTypeForm").validate({
-            rules: {
-                txtContainerTypeCode: "required",
-                txtContainerTypename: "required",
-             
-            },
-            messages: {
-                txtContainerTypeCode: "Please input ContainerType Code",
-                txtContainerTypename: "Please input ContainerType Name",
+            $("#ContainerTypeForm").validate({
+                rules: {
+                    txtContainerTypeCode: "required",
+                    txtContainerTypename: "required",
+
+                },
+                messages: {
+                    txtContainerTypeCode: "Please input ContainerType Code",
+                    txtContainerTypename: "Please input ContainerType Name",
+
+
+                }
+            });
+
+
+
+        });
+
+
+        function GenerateContainerType() {
+
+            var d = new Date();
+            var month = d.getMonth() + 1;
+            var day = d.getDate();
+            var update_by = window.localStorage.getItem("userId");
+            var currentDate = d.getFullYear() + '-' +
+                (('' + month).length < 2 ? '0' : '') + month + '-' +
+                (('' + day).length < 2 ? '0' : '') + day;
+            var id = 0;
+
+            const ContainerTypeData = {
               
-
-            }
-        });
-
-
-
-    });
-
-
-    function GenerateContainerType() {
-        $.ajax({
-            type: "POST",
-            url: AppConfig.ServiceBaseUrl + "/Masterservice/GetContainerTypeList",
-            // use token
-            headers: { "Authorization": "Bearer " + window.localStorage.getItem("token") },
-            //data: JSON.stringify({ name: 'test' }),
-            contentType: "application/json; charset=utf-8",
-            dataType: "json",
-            success: function (response) {
-                console.log("renderContainerType" + response.d);
-                renderContainerType(response);
-            },
-            failure: function (response) {
-                alert(response.d);
-            }
-
-        });
-
-    }
-
-    function ShowModalEdit(id) {
-
-        var validator = $("#ContainerTypeForm").validate();
-        validator.resetForm();
-
-        $('#hdMode').val('edit');
-        $('#hdContainerTypeId').val(id);
-        $('#modalAddContainerType').modal('show');
-
-        $.ajax({
-            type: "POST",
-            url: AppConfig.ServiceBaseUrl + "/Masterservice/GetContainerTypeById?id=" + id,
-            // use token
-            headers: { "Authorization": "Bearer " + window.localStorage.getItem("token") },
-            //data: JSON.stringify({ name: 'test' }),
-            contentType: "application/json; charset=utf-8",
-            dataType: "json",
-            success: function (response) {
-                console.log("renderContainerType" + response.d);
-
-                $('#txtContainerTypeCode').val(response.code || ''); // ใช้ || '' เพื่อป้องกัน undefined/null
-                $('#txtContainerTypeName').val(response.nameTh || '');
-            
-            },
-            failure: function (response) {
-                alert(response.d);
-            }
-
-        });
-
-    }
-
-    function DeleteContainerType(id) {
-
-        $.ajax({
-            type: 'POST',
-            headers: { "Authorization": "Bearer " + window.localStorage.getItem("token") },
-            url: AppConfig.ServiceBaseUrl + "/Masterservice/DeleteContainerType?id=" + id,
-            contentType: "application/json; charset=utf-8",
-            success: function (result) {
-                console.log(result);
-                GenerateContainerType();
-            },
-            error: function () {
-                alert('Failed to receive the Data');
-                console.log('Failed ');
-            }
-        });
-
-    }
-
-    function SaveContainerType() {
-
-        $("#ContainerTypeForm").valid();
+                Id: id,
+                Code: $('#txtCodeSearch').val(),
+                NameTh: $('#txtNameThSearch').val(),
+                UpdateDate: currentDate,
+                UpdateBy: update_by,
+            };
 
 
-        var d = new Date();
-        var month = d.getMonth() + 1;
-        var day = d.getDate();
+            $.ajax({
+                type: "POST",
+                url: AppConfig.ServiceBaseUrl + "/Masterservice/GetContainerTypeList",
+                // use token
+                headers: { "Authorization": "Bearer " + window.localStorage.getItem("token") },
+                data: JSON.stringify(ContainerTypeData),
+                contentType: "application/json; charset=utf-8",
+                dataType: "json",
+                success: function (response) {
+                    console.log("renderContainerType" + response.d);
+                    renderContainerType(response);
+                },
+                failure: function (response) {
+                    alert(response.d);
+                }
 
-        var currentDate = d.getFullYear() + '-' +
-            (('' + month).length < 2 ? '0' : '') + month + '-' +
-            (('' + day).length < 2 ? '0' : '') + day;
-        var id = 0;
-        var mode = "";
-        if ($('#hdMode').val() == 'add') {
-            mode = "SaveContainerType";
-            id = 0
-        } else {
-            mode = "EditContainerType";
-            id = $('#hdContainerTypeId').val();
+            });
+
         }
 
-        var update_by = window.localStorage.getItem("userId");
-        var status = "1";
+        function ShowModalEdit(id) {
 
+            var validator = $("#ContainerTypeForm").validate();
+            validator.resetForm();
 
+            $('#hdMode').val('edit');
+            $('#hdContainerTypeId').val(id);
+            $('#modalAddContainerType').modal('show');
 
-        const ContainerTypeData = {
-            // Frontend ID        : Backend Model Property
-            Id: id,
-            Code: $('#txtContainerTypeCode').val(),   
-            NameTh: $('#txtContainerTypeName').val(),      
-            UpdateDate: currentDate,
-            UpdateBy: update_by,
-        };
+            $.ajax({
+                type: "POST",
+                url: AppConfig.ServiceBaseUrl + "/Masterservice/GetContainerTypeById?id=" + id,
+                // use token
+                headers: { "Authorization": "Bearer " + window.localStorage.getItem("token") },
+                //data: JSON.stringify({ name: 'test' }),
+                contentType: "application/json; charset=utf-8",
+                dataType: "json",
+                success: function (response) {
+                    console.log("renderContainerType" + response.d);
 
-        if ($('#txtContainerTypeCode').val() != "" && $('#txtContainerTypename').val() != "" ) {
+                    $('#txtContainerTypeCode').val(response.code || ''); // ใช้ || '' เพื่อป้องกัน undefined/null
+                    $('#txtContainerTypeName').val(response.nameTh || '');
+
+                },
+                failure: function (response) {
+                    alert(response.d);
+                }
+
+            });
+
+        }
+
+        function DeleteContainerType(id) {
 
             $.ajax({
                 type: 'POST',
                 headers: { "Authorization": "Bearer " + window.localStorage.getItem("token") },
-                url: AppConfig.ServiceBaseUrl + "/Masterservice/" + mode,
+                url: AppConfig.ServiceBaseUrl + "/Masterservice/DeleteContainerType?id=" + id,
                 contentType: "application/json; charset=utf-8",
-                data: JSON.stringify(ContainerTypeData),
                 success: function (result) {
-                    $('#success-alert-modal').modal('show');
-                    if (mode == 'SaveContainerType') {
-                        $("#ContainerTypeForm")[0].reset();
-
-                    }
-                    else {
-                        $("#ContainerTypeForm")[0].reset();
-                        $('#modalAddContainerType').modal('toggle');
-                    }
                     console.log(result);
                     GenerateContainerType();
                 },
@@ -359,61 +316,126 @@
                     console.log('Failed ');
                 }
             });
-        }
-        else {
 
         }
-    }
 
-    function renderContainerType(dataSource) {
+        function SaveContainerType() {
 
-        $.ajaxSetup({
-            cache: false
-        });
+            $("#ContainerTypeForm").valid();
 
-        $('#tableContainerType').dataTable({
-            "data": dataSource,
-            "columns": [{
-                "data": "id",
-            }, {
-                "data": "code",
-            }, {
-                "data": "nameTh",
-            }, {
-                "data": "id",
-            }],
-            "columnDefs": [{
-                "targets": 0,
-                data: 'id',
-                render: function (data, type, row) {
-                    return '<input style="width:20px;height:20px;"  value="' + row.id + '" type="checkbox" id="chk_' + row.id + '">';
+
+            var d = new Date();
+            var month = d.getMonth() + 1;
+            var day = d.getDate();
+
+            var currentDate = d.getFullYear() + '-' +
+                (('' + month).length < 2 ? '0' : '') + month + '-' +
+                (('' + day).length < 2 ? '0' : '') + day;
+            var id = 0;
+            var mode = "";
+            if ($('#hdMode').val() == 'add') {
+                mode = "SaveContainerType";
+                id = 0
+            } else {
+                mode = "EditContainerType";
+                id = $('#hdContainerTypeId').val();
+            }
+
+            var update_by = window.localStorage.getItem("userId");
+            var status = "1";
+
+
+
+            const ContainerTypeData = {
+                // Frontend ID        : Backend Model Property
+                Id: id,
+                Code: $('#txtContainerTypeCode').val(),
+                NameTh: $('#txtContainerTypeName').val(),
+                UpdateDate: currentDate,
+                UpdateBy: update_by,
+            };
+
+            if ($('#txtContainerTypeCode').val() != "" && $('#txtContainerTypename').val() != "") {
+
+                $.ajax({
+                    type: 'POST',
+                    headers: { "Authorization": "Bearer " + window.localStorage.getItem("token") },
+                    url: AppConfig.ServiceBaseUrl + "/Masterservice/" + mode,
+                    contentType: "application/json; charset=utf-8",
+                    data: JSON.stringify(ContainerTypeData),
+                    success: function (result) {
+                        $('#success-alert-modal').modal('show');
+                        if (mode == 'SaveContainerType') {
+                            $("#ContainerTypeForm")[0].reset();
+
+                        }
+                        else {
+                            $("#ContainerTypeForm")[0].reset();
+                            $('#modalAddContainerType').modal('toggle');
+                        }
+                        console.log(result);
+                        GenerateContainerType();
+                    },
+                    error: function () {
+                        alert('Failed to receive the Data');
+                        console.log('Failed ');
+                    }
+                });
+            }
+            else {
+
+            }
+        }
+
+        function renderContainerType(dataSource) {
+
+            $.ajaxSetup({
+                cache: false
+            });
+
+            $('#tableContainerType').dataTable({
+                "data": dataSource,
+                "columns": [{
+                    "data": "id",
+                }, {
+                    "data": "code",
+                }, {
+                    "data": "nameTh",
+                }, {
+                    "data": "id",
+                }],
+                "columnDefs": [{
+                    "targets": 0,
+                    data: 'id',
+                    render: function (data, type, row) {
+                        return '<input style="width:20px;height:20px;"  value="' + row.id + '" type="checkbox" id="chk_' + row.id + '">';
+                    },
+                    "width": "30px",
+                    "className": "text-center",
+
+                }, {
+                    "targets": 3,
+                    data: 'id',
+                    render: function (data, type, row) {
+                        return ' <a href="javascript: void(0);" onclick="ShowModalEdit(' + row.id + ');" lass="action-icon"> <i class="mdi mdi-pencil"></i></a><a href="javascript: void(0);" onclick="DeleteContainerType(' + row.id + ')" class="action-icon"> <i class="mdi mdi-delete"></i></a>';
+                    },
+                    "className": "table-action",
+
+                }],
+                "bDestroy": true,
+                "bSort": true,
+                "paging": true,
+                "filter": true,
+                "info": false,
+                "dom": 'Zlfrtip',
+                "colResize": {
+                    "tableWidthFixed": false
                 },
-                "width": "30px",
-                "className": "text-center",
-
-            }, {
-                "targets": 3,
-                data: 'id',
-                render: function (data, type, row) {
-                    return ' <a href="javascript: void(0);" onclick="ShowModalEdit(' + row.id + ');" lass="action-icon"> <i class="mdi mdi-pencil"></i></a><a href="javascript: void(0);" onclick="DeleteContainerType(' + row.id + ')" class="action-icon"> <i class="mdi mdi-delete"></i></a>';
-                },
-                "className": "table-action",
-
-            }],
-            "bDestroy": true,
-            "bSort": true,
-            "paging": true,
-            "filter": true,
-            "info": false,
-            "dom": 'Zlfrtip',
-            "colResize": {
-                "tableWidthFixed": false
-            },
-            "dom": '<"html5buttons"B>lTfgitp',
-            "buttons": []
-        });
-    }
-</script>
+                "dom": '<"html5buttons"B>lTfgitp',
+                "buttons": []
+            });
+        }
+    </script>
 
 </body>
 

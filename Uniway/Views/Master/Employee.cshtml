@@ -52,7 +52,7 @@
                                         <div class="col-lg-6">
                                             <form>
                                                 <div class="form-floating mb-3">
-                                                    <input class="form-control" id="floatingInput" placeholder="Employee Name" />
+                                                    <input class="form-control" id="txtEmployeeName" placeholder="ชื่อ" />
                                                     <label for="floatingInput">ชื่อ</label>
                                                 </div>
                                             </form>
@@ -60,18 +60,34 @@
                                         <div class="col-lg-6">
                                             <form>
                                                 <div class="form-floating mb-3">
-                                                    <input class="form-control" id="floatingInput" placeholder="Employee Name" />
+                                                    <input class="form-control" id="txtEmployeeLName" placeholder="นามสกุล" />
                                                     <label for="floatingInput">นามสกุล</label>
                                                 </div>
                                             </form>
                                         </div>
+                                    </div>
+                                    <div class="row d-none" id="advSearchDiv">
+                                        <div class="row">
+                                            <div class="col-lg-6">
+                                                <form>
+                                                    <div class="form-floating mb-3">
+                                                        <input class="form-control" id="txtEmployeeCode" placeholder="รหัสพนักงาน" />
+                                                        <label for="docNo">รหัสพนักงาน</label>
+                                                    </div>
+                                                </form>
+                                            </div>
+                                    
+
+                                        </div>
+                                        
+                                     
                                     </div>
 
                                     <div class="row mb-2">
                                         <div class="col-xl-8">
                                             <form class="row gy-2 gx-2 align-items-center justify-content-xl-start justify-content-between">
                                                 <div class="col-auto">
-                                                    <button type="button" class="btn btn-primary mb-2 me-2"><i class="mdi mdi-magnify me-1"></i> ค้นหา</button>
+                                                    <button type="button" class="btn btn-primary mb-2 me-2" onclick="GenerateEmployee();"><i class="mdi mdi-magnify me-1"></i> ค้นหา</button>
                                                 </div>
                                                 <div class="col-auto">
                                                     <div class="form-check form-switch">
@@ -106,7 +122,6 @@
                                                 </tr>
                                             </thead>
                                             <tbody>
-                   
                                             </tbody>
                                         </table>
                                     </div>
@@ -308,6 +323,11 @@
             $(this).find('form').trigger('reset');
         })
 
+        function toggleAdvDiv() {
+            document.getElementById("advSearchDiv").classList.toggle("d-none");
+        }
+    
+
         $(document).ready(function () {
             GenerateEmployee();
 
@@ -346,12 +366,19 @@
 
 
         function GenerateEmployee() {
+            var dataToSend = {
+
+                EmployeeCode: $('#txtEmployeeCode').val(),
+                Firstname: $('#txtEmployeeName').val(),
+                Lastname: $('#txtEmployeeLName').val()
+            };
+
             $.ajax({
                 type: "POST",
                 url: AppConfig.ServiceBaseUrl + "/Masterservice/GetEmployeeList",
                 // use token
                 headers: { "Authorization": "Bearer " + window.localStorage.getItem("token") },
-                //data: JSON.stringify({ name: 'test' }),
+                data: JSON.stringify(dataToSend),
                 contentType: "application/json; charset=utf-8",
                 dataType: "json",
                 success: function (response) {

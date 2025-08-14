@@ -58,21 +58,16 @@
                                         <div class="col-lg-6">
                                             <form>
                                                 <div class="form-floating mb-3">
-                                                    <input class="form-control" id="floatingInput" placeholder="ชื่อลูกค้า" />
-                                                    <label for="floatingInput">ชื่อลูกค้า</label>
+                                                    <input class="form-control" id="txtCustomerCodeSearch" placeholder="รหัสลูกค้า" />
+                                                    <label for="txtCustomerCodeSearch">รหัสลูกค้า</label>
                                                 </div>
                                             </form>
                                         </div>
                                         <div class="col-lg-6">
                                             <form>
                                                 <div class="form-floating mb-3">
-                                                    <select class="form-select" id="floatingSelect" aria-label="สถานะ">
-                                                        <option selected>ทั้งหมด</option>
-                                                        <option value="1">ใช้งาน</option>
-                                                        <option value="2">ไม่ใช้งาน</option>
-
-                                                    </select>
-                                                    <label for="floatingSelect">สถานะ</label>
+                                                    <input class="form-control" id="txtCustomerNameSearch" placeholder="ชื่อลูกค้า" />
+                                                    <label for="txtCustomerNameSearch">ชื่อลูกค้า</label>
                                                 </div>
                                             </form>
                                         </div>
@@ -82,14 +77,9 @@
                                         <div class="col-xl-8">
                                             <form class="row gy-2 gx-2 align-items-center justify-content-xl-start justify-content-between">
                                                 <div class="col-auto">
-                                                    <button type="button" class="btn btn-primary mb-2 me-2"><i class="mdi mdi-magnify me-1"></i> ค้นหา</button>
+                                                    <button type="button" class="btn btn-primary mb-2 me-2" onclick="GenerateCustomer()" ><i class="mdi mdi-magnify me-1"></i> ค้นหา</button>
                                                 </div>
-                                                <div class="col-auto">
-                                                    <div class="form-check form-switch">
-                                                        <input type="checkbox" class="form-check-input" id="advSearchSwitch" onchange="toggleAdvDiv()">
-                                                        <label class="form-check-label" for="advSearchSwitch">ค้นหาขั้นสูง</label>
-                                                    </div>
-                                                </div>
+                                                
                                             </form>
                                         </div>
                                         <div class="col-xl-4">
@@ -469,12 +459,49 @@
         }
 
         function GenerateCustomer() {
+
+            var d = new Date();
+            var month = d.getMonth() + 1;
+            var day = d.getDate();
+
+            var currentDate = d.getFullYear() + '-' +
+                (('' + month).length < 2 ? '0' : '') + month + '-' +
+                (('' + day).length < 2 ? '0' : '') + day;
+            var id = 0;
+     
+            var CustomerCode = $("#txtCustomerCodeSearch").val();
+            var CustomerName = $("#txtCustomerNameSearch").val();
+          
+         
+           
+            var update_date = currentDate;
+            var update_by = window.localStorage.getItem("userId");
+            var status = "1";
+
+
+            var dataToSend = {
+                id: id,
+                customers_code: CustomerCode,
+                customers_name: CustomerName,
+                TaxId: "",
+                customer_type: "",
+                Address: "",
+                Province: "",
+                zip_code: "",
+                credit_granted: 0,
+                credit_limit: 0,
+                trial_credit_limit: 0,
+                UpdateDate: update_date,
+                UpdateBy: update_by,
+                status: status,
+            };
+
             $.ajax({
                 type: "POST",
                 url: AppConfig.ServiceBaseUrl + "/Masterservice/GetCustomerList",
                 // use token
                 headers: { "Authorization": "Bearer " + window.localStorage.getItem("token") },
-                //data: JSON.stringify({ name: 'test' }),
+                data: JSON.stringify(dataToSend),
                 contentType: "application/json; charset=utf-8",
                 dataType: "json",
                 success: function (response) {
@@ -572,10 +599,10 @@
                     $("#txtTrailCredit").val(response.trial_credit_limit);
 
                     if (response.status == '1') {
-                        $("#statusCheck").prop('checked', true)
+                        $("#statusCheck").prop('checked', false)
                     }
                     else {
-                        $("#statusCheck").prop('checked', false)
+                        $("#statusCheck").prop('checked', true)
                     }
 
                 },

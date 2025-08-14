@@ -52,16 +52,16 @@
                                         <div class="col-lg-6">
                                             <form>
                                                 <div class="form-floating mb-3">
-                                                    <input class="form-control" id="floatingInput" placeholder="เลขที่รถ" />
-                                                    <label for="floatingInput">เลขที่รถ</label>
+                                                    <input class="form-control" id="txtCarNoSearch" placeholder="เลขที่รถ" />
+                                                    <label for="txtCarNoSearch">เลขที่รถ</label>
                                                 </div>
                                             </form>
                                         </div>
                                         <div class="col-lg-6">
                                             <form>
                                                 <div class="form-floating mb-3">
-                                                    <input class="form-control" id="floatingInput" placeholder="เลขทะเบียน" />
-                                                    <label for="floatingInput">เลขทะเบียน</label>
+                                                    <input class="form-control" id="txtCarRegisSearch" placeholder="เลขทะเบียน" />
+                                                    <label for="txtCarRegisSearch">เลขทะเบียน</label>
                                                 </div>
                                             </form>
                                         </div>
@@ -71,14 +71,9 @@
                                         <div class="col-xl-8">
                                             <form class="row gy-2 gx-2 align-items-center justify-content-xl-start justify-content-between">
                                                 <div class="col-auto">
-                                                    <button type="button" class="btn btn-primary mb-2 me-2"><i class="mdi mdi-magnify me-1"></i> ค้นหา</button>
+                                                    <button type="button" class="btn btn-primary mb-2 me-2" onclick="GenerateCars()" ><i class="mdi mdi-magnify me-1"></i> ค้นหา</button>
                                                 </div>
-                                                <div class="col-auto">
-                                                    <div class="form-check form-switch">
-                                                        <input type="checkbox" class="form-check-input" id="advSearchSwitch" onchange="toggleAdvDiv()">
-                                                        <label class="form-check-label" for="advSearchSwitch">ค้นหาขั้นสูง</label>
-                                                    </div>
-                                                </div>
+                                      
                                             </form>
                                         </div>
                                         <div class="col-xl-4">
@@ -107,8 +102,6 @@
                                                 </tr>
                                             </thead>
                                             <tbody>
-                                           
-
                                             </tbody>
                                         </table>
                                     </div>
@@ -162,7 +155,7 @@
                                         </div>
 
                                         <div class="row g-2">
-                                    
+
                                             <div class="mb-3 col-md-6">
                                                 <label for="txtBrand" class="form-label">ยี่ห้อ</label>
                                                 <input type="text" class="form-control" id="txtBrand" name="txtBrand" placeholder="ยี่ห้อ">
@@ -200,7 +193,7 @@
                                         <div class="row g-2">
                                             <div class="mb-3 col-md-6">
                                                 <label for="txtMStatus" class="form-label">พขร.</label>
-                                                <select class="form-select"  id="ddlDriver" name="ddlDriver" aria-label="ผู้ขับ">
+                                                <select class="form-select" id="ddlDriver" name="ddlDriver" aria-label="ผู้ขับ">
                                                     <option value="">-- เลือกผู้ขับ --</option>
                                                     <option value="1">นาย ก</option>
                                                     <option value="2">นาย ข</option>
@@ -212,7 +205,7 @@
                                                 <select class="form-select" id="dllStatus" aria-label="สถานะ">
                                                     <option value="0">ใช้งาน</option>
                                                     <option value="1">ไม่ใช้งาน</option>
-                                                   
+
                                                 </select>
                                             </div>
                                         </div>
@@ -282,7 +275,7 @@
         })
 
         $(document).ready(function () {
-             GenerateCars();
+            GenerateCars();
 
 
             $("#CarsForm").validate({
@@ -311,12 +304,41 @@
 
 
         function GenerateCars() {
+
+            var CarCode = $('#txtCarNoSearch').val(); 
+            var CarRegis = $('#txtCarRegisSearch').val(); 
+            var d = new Date();
+            var month = d.getMonth() + 1;
+            var day = d.getDate();
+
+            var update_by = window.localStorage.getItem("userId");
+            var currentDate = d.getFullYear() + '-' +
+                (('' + month).length < 2 ? '0' : '') + month + '-' +
+                (('' + day).length < 2 ? '0' : '') + day;
+
+            var dataToSend = {
+                id : 0,
+                CarCode: CarCode,
+                CarRegis: CarRegis,
+                PurchaseDate: currentDate,
+                TaxDate: currentDate,
+                CarBrand: "",
+                CarModel: "",
+                CarPrice: 0,
+                CarVat: 0,
+                DriverId: 0,
+                UpdateDate: currentDate,
+                UpdateBy: update_by,
+                Status: "1"
+            };
+
+
             $.ajax({
                 type: "POST",
                 url: AppConfig.ServiceBaseUrl + "/Masterservice/GetCarsList",
                 // use token
                 headers: { "Authorization": "Bearer " + window.localStorage.getItem("token") },
-                //data: JSON.stringify({ name: 'test' }),
+                data: JSON.stringify(dataToSend),
                 contentType: "application/json; charset=utf-8",
                 dataType: "json",
                 success: function (response) {
@@ -360,7 +382,7 @@
                     $('#txtVat').val(response.carVat);
                     $('#floatingSelect').val(response.driverId);
                     $('#dllStatus').val(response.status);
-         
+
                 },
                 failure: function (response) {
                     alert(response.d);
@@ -411,7 +433,7 @@
                 id = $('#hdCarsId').val();
             }
 
-  
+
             var CarNo = $('#txtCarNo').val();
             var CarRegis = $('#txtCarRegis').val();
             var BuyDate = currentDate;
@@ -420,7 +442,7 @@
             var Model = $('#txtModel').val();
             var Price = $('#txtPrice').val();
             var Vat = $('#txtVat').val();
-            var DriverId= $('#floatingSelect').val();
+            var DriverId = $('#floatingSelect').val();
             var update_date = currentDate;
             var update_by = window.localStorage.getItem("userId");
             var status = "1";
@@ -449,7 +471,7 @@
             };
 
 
-            if (CarNo != "" && CarRegis != "" && BuyDate != "" && TaxDate != "" ) {
+            if (CarNo != "" && CarRegis != "" && BuyDate != "" && TaxDate != "") {
 
                 $.ajax({
                     type: 'POST',
@@ -518,11 +540,12 @@
                     "targets": 5,
                     data: 'status',
                     render: function (data, type, row) {
-                        if (row.status == "1") {
-                            return '<td><i class="mdi mdi-circle text-success"></i>Actived</td>';
+                        if (row.status) {
+                            return '<td><i class="mdi mdi-circle text-danger"></i>InActived</td>';
                         }
                         else {
-                            return '<td><i class="mdi mdi-circle text-danger"></i>InActived</td>';
+                            return '<td><i class="mdi mdi-circle text-success"></i>Actived</td>';
+
                         }
                     },
                     "className": "table-action",
