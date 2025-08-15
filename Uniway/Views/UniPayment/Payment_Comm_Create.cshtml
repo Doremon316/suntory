@@ -111,7 +111,7 @@
                                     @* section 1 *@
                                     <div class="row">
 
-                                        <div class="col-lg-6 col-xxl-6">
+                                        <div class="col-xxl-6">
                                             <div class="card">
                                                 <div class="card-header d-flex justify-content-between align-items-center">
                                                     <h4 class="header-title">ข้อมูลเอกสาร</h4>
@@ -120,19 +120,6 @@
                                                 <div class="card-body pt-0" data-simplebar style=" max-height: 850px;">
 
                                                     <div class="border border-light p-3 rounded mb-3">
-
-                                                        @* search customer *@
-                                                       @*  <div class="d-flex align-items-center">
-                                                            <h6 class="font-14 me-2 mb-0">ลูกค้า</h6>
-                                                            <select class="form-select form-control-sm" id="inputGroupSelect04" aria-label="Example select with button addon">
-                                                                <option selected>Customer name 001</option>
-                                                                <option value="1">Customer name 002</option>
-                                                                <option value="2">Customer name 003</option>
-                                                                <option value="3">Customer name 004</option>
-                                                            </select>
-                                                            <button class="input-group-text btn btn-primary mx-1" type="button"><span class="mdi mdi-magnify search-icon"></span></button>
-                                                        </div> *@
-
                                                         <div class="row d-flex align-items-center">
                                                             <div class="col-md-12  mt-2">
                                                                 <div class="form-floating">
@@ -268,7 +255,7 @@
                                             </div>
                                         </div>
 
-                                        <div class="col-lg-6 col-xxl-6">
+                                        <div class="col-xxl-6">
                                             <div class="card">
                                                 <div class="card-header d-flex justify-content-between align-items-center">
                                                     <h4 class="header-title mb-0">เลือกรายการใบเสร็จ</h4>
@@ -298,6 +285,7 @@
                                                                 </tr>
                                                             </thead>
                                                             <tbody>
+                                                                <tr><td colspan="6" class="text-center">ไม่พบรายการใบเสร็จ</td></tr>
                                                             </tbody>
                                                         </table>
                                                     </div>
@@ -641,6 +629,9 @@
                     $tbody.empty(); // ลบแถวเดิมทั้งหมด
                     if (res.commissionPaymentRecieptDto.length > 0) {
                          res.commissionPaymentRecieptDto.forEach((item, idx) => addReceiptRow(item, idx));
+                    }else {
+                        // ถ้าไม่มีรายการใบเสร็จ ให้แสดงข้อความ
+                        $tbody.append('<tr><td colspan="6" class="text-center">ไม่พบรายการใบเสร็จ</td></tr>');
                     }
                     // res.commissionPaymentRecieptDto.forEach((item, idx) => addReceiptRow(item, idx));
 
@@ -890,6 +881,7 @@
                 alert('กรุณาตรวจสอบข้อมูลให้ครบถ้วนอีกครั้งอีกครั้ง');
             }   
         });
+        
         function saveData() {
             let customerId = parseInt($('#ddlCustomer').val()) || 0;
             let customerName = $('#ddlCustomer').select2('data')[0]?.text || '';

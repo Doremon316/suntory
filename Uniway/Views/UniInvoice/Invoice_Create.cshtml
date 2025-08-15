@@ -223,6 +223,7 @@
                                                                 </tr>
                                                             </thead>
                                                             <tbody>
+                                                                <tr><td colspan="8" class="text-center">ไม่พบรายการใบกำกับภาษี</td></tr>
                                                             </tbody>
                                                         </table>
                                                     </div>
@@ -2002,6 +2003,13 @@
                         </td>
                     </tr>`);
                 });
+
+                if (invoices.length === 0) {
+                    $tb.append(`
+                    <tr>
+                        <td colspan="8" class="text-center">ไม่พบข้อมูลใบกำกับภาษี</td>
+                    </tr>`);
+                }
             }
 
             //============================== ส่วนจัดการ Search Order Modal ============================
