@@ -69,18 +69,18 @@
                                         <div class="col-lg-6">
                                             <form>
                                                 <div class="form-floating mb-3">
-                                                    <input class="form-control" id="floatingInput" placeholder="ลูกค้า" />
-                                                    <label for="floatingInput">ลูกค้า</label>
+                                                    <input class="form-control" id="customerName" placeholder="ชื่อลูกค้า" />
+                                                    <label for="customerName">ชื่อลูกค้า</label>
                                                 </div>
                                             </form>
                                         </div>
                                         <div class="col-lg-6">
                                             <form>
                                                 <div class="form-floating mb-3">
-                                                    <select class="form-select" id="floatingSelect" aria-label="สถานะใบวางบิล">
-                                                        <option selected>ทั้งหมด</option>
-                                                        <option value="2">วางบิลแล้ว</option>
-                                                        <option value="3">ชำระแล้ว</option>
+                                                    <select class="form-select" id="statusId" aria-label="สถานะใบวางบิล">
+                                                        <option selected value="0">ทั้งหมด</option>
+                                                        <option value="1">วางบิลแล้ว</option>
+                                                        <option value="2">ชำระแล้ว</option>
                                                         <option value="3">เกินกำหนด</option>
                                                     </select>
                                                     <label for="floatingSelect">สถานะใบวางบิล</label>
@@ -93,15 +93,25 @@
                                             <div class="col-lg-6">
                                                 <form>
                                                     <div class="form-floating mb-3">
-                                                        <input class="form-control" id="floatingInput" placeholder="ลูกค้า" />
+                                                        <input class="form-control" id="billNo" placeholder="ลูกค้า" />
                                                         <label for="floatingInput">เลขที่ใบวางบิล</label>
                                                     </div>
                                                 </form>
                                             </div>
-                                            <div class="col-lg-6">
+                                           <div class="col-lg-3">
                                                 <div class="form-floating mb-3 position-relative" id="datepicker2">
-                                                    <input type="text" class="form-control" data-provide="datepicker" data-date-container="#datepicker2" data-date-format="d-M-yyyy" data-date-autoclose="true">
-                                                    <label for="floatingInput">วันที่ออกใบวางบิล</label>
+                                                    <input type="text" id="docDateFrom" class="form-control"
+                                                           data-provide="datepicker" data-date-container="#datepicker2"
+                                                           data-date-format="d-M-yyyy" data-date-autoclose="true">
+                                                    <label for="floatingInput">วันที่วางบิล เริ่มต้น</label>
+                                                </div>
+                                            </div>
+                                            <div class="col-lg-3">
+                                                <div class="form-floating mb-3 position-relative" id="datepicker2">
+                                                    <input type="text" id="docDateTo" class="form-control"
+                                                           data-provide="datepicker" data-date-container="#datepicker2"
+                                                           data-date-format="d-M-yyyy" data-date-autoclose="true">
+                                                    <label for="floatingInput">วันที่สิ้นสุด</label>
                                                 </div>
                                             </div>
 
@@ -110,16 +120,34 @@
                                             <div class="col-lg-6">
                                                 <form>
                                                     <div class="form-floating mb-3">
-                                                        <input class="form-control" id="floatingInput" placeholder="ลูกค้า" />
-                                                        <label for="floatingInput">เลขที่ใบกำกับภาษี</label>
+                                                        <input class="form-control" id="orderNo" placeholder="เลขที่ออเดอร์" />
+                                                        <label for="floatingInput">เลขที่ออเดอร์</label>
                                                     </div>
                                                 </form>
                                             </div>
+                                            <div class="col-lg-3">
+                                                <div class="form-floating mb-3 position-relative" id="datepicker2">
+                                                    <input type="text" id="dueDateFrom" class="form-control"
+                                                           data-provide="datepicker" data-date-container="#datepicker2"
+                                                           data-date-format="d-M-yyyy" data-date-autoclose="true">
+                                                    <label for="floatingInput">DueDate เริ่มต้น</label>
+                                                </div>
+                                            </div>
+                                            <div class="col-lg-3">
+                                                <div class="form-floating mb-3 position-relative" id="datepicker2">
+                                                    <input type="text" id="dueDateTo" class="form-control"
+                                                           data-provide="datepicker" data-date-container="#datepicker2"
+                                                           data-date-format="d-M-yyyy" data-date-autoclose="true">
+                                                    <label for="floatingInput">วันที่สิ้นสุด</label>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="row">
                                             <div class="col-lg-6">
                                                 <form>
                                                     <div class="form-floating mb-3">
-                                                        <input class="form-control" id="floatingInput" placeholder="เลขที่ออเดอร์" />
-                                                        <label for="floatingInput">เลขที่ออเดอร์</label>
+                                                        <input class="form-control" id="invoceNo" placeholder="ลูกค้า" />
+                                                        <label for="floatingInput">เลขที่ใบกำกับภาษี</label>
                                                     </div>
                                                 </form>
                                             </div>
@@ -129,7 +157,7 @@
                                         <div class="col-xl-8">
                                             <form class="row gy-2 gx-2 align-items-center justify-content-xl-start justify-content-between">
                                                 <div class="col-auto">
-                                                    <button type="button" class="btn btn-primary mb-2 me-2"><i class="mdi mdi-magnify me-1"></i> ค้นหา</button>
+                                                    <button type="button"  id="btnSearch"  class="btn btn-primary mb-2 me-2"><i class="mdi mdi-magnify me-1"></i> ค้นหา</button>
                                                 </div>
                                                 <div class="col-auto">
                                                     <div class="form-check form-switch">
@@ -156,7 +184,7 @@
 
                                                 <i class="mdi mdi-file-document-outline d-md-none d-block"></i>
 
-                                                <span class="d-none d-md-block">รายการชื่อลูกค้าที่รอวางบิล (3)</span>
+                                                <span class="d-none d-md-block">รายการชื่อลูกค้าที่รอวางบิล (0)</span>
                                             </a>
                                         </li>
                                         <li class="nav-item">
@@ -173,7 +201,11 @@
                                         <div class="d-flex justify-content-between align-items-center">
                                             <div>
                                                 <a href="javascript:void(0);" class="btn btn-light mb-2 me-1" data-bs-toggle="modal" data-bs-target="#printJobModal" title="Print"><i class="uil uil-print"></i> </a>
-                                                <a href="javascript:void(0);" class="btn btn-danger mb-2" data-bs-toggle="modal" data-bs-target="#printJobModal" title="Print"><i class="uil uil-trash"></i> </a>
+                                               
+                                                <button type="button" id="btnMultiDelete" class="btn btn-danger mb-2 me-2">
+                                                <i class="uil uil-trash"></i>
+                                                </button>
+
                                             </div>
                                             <div id="selected-tab-title" style="text-align: center;" class="fw-bold text-primary mb-3 d-md-none px-2"></div>
                                         </div>
@@ -186,7 +218,7 @@
 
                                             <div  id="basic-datatable-preview-customer">
 
-                                                <table id="basic-datatable-customer" class="table dt-responsive nowrap w-100">
+                                                <table id="tblCustomerInvoice" class="table dt-responsive nowrap w-100">
                                                     <thead class="table-light">
                                                         <tr>
                                                             <th rowspan="2">ชื่อลูกค้า</th>
@@ -199,30 +231,7 @@
                                                         </tr>
                                                     </thead>
                                                     <tbody>
-                                                        <tr>
-                                                            <td>Customer A </td>
-                                                            <td>20</td>
-                                                            <td>200,000.00</td>
-                                                            <td>
-                                                                <a href="@Url.Action("Create", "Bill")" class="font-18 text-primary me-2" data-bs-toggle="tooltip" data-bs-placement="top" title="Edit"><i class="uil uil-pen"></i></a>
-                                                            </td>
-                                                        </tr>
-                                                        <tr>
-                                                            <td>Customer B </td>
-                                                            <td>20</td>
-                                                            <td>200,000.00</td>
-                                                            <td>
-                                                                <a href="@Url.Action("Create", "Bill")" class="font-18 text-primary me-2" data-bs-toggle="tooltip" data-bs-placement="top" title="Edit"><i class="uil uil-pen"></i></a>
-                                                            </td>
-                                                        </tr>
-                                                        <tr>
-                                                            <td>Customer C </td>
-                                                            <td>20</td>
-                                                            <td>200,000.00</td>
-                                                            <td>
-                                                                <a href="@Url.Action("Create", "Bill")" class="font-18 text-primary me-2" data-bs-toggle="tooltip" data-bs-placement="top" title="Edit"><i class="uil uil-pen"></i></a>
-                                                            </td>
-                                                        </tr>
+                                                        
                                                     </tbody>
                                                 </table>
 
@@ -233,10 +242,11 @@
 
                                             <div  id="basic-datatable-preview-bill">
 
-                                                <table id="basic-datatable-bill" class="table dt-responsive nowrap w-100">
+                                                <table id="tblBillList" class="table dt-responsive nowrap w-100">
 
                                                     <thead class="table-light">
                                                         <tr>
+                                                            <th style="width:36px;"><input type="checkbox" id="chkAllBills"></th> <!-- ✅ เพิ่ม -->
                                                             <th>เลขที่ใบวางบิล</th>
                                                             <th>วันที่วางบิล</th>
                                                             <th>ลูกค้า</th>
@@ -248,96 +258,13 @@
                                                         </tr>
                                                     </thead>
                                                     <tbody>
-                                                        <tr>
-                                                            <td><a href="" class="text-body fw-bold">BILL-250504-00001</a> </td>
-                                                            <td>04/05/2025</td>
-                                                            <td>Customer name 001</td>
-                                                            <td>2</td>
-                                                            <td>50,000.00</td>
-                                                            <td>04/06/2025</td>
-                                                            <td>
-                                                                <h5 class="my-0"><span class="badge badge-warning-lighten">วางบิลแล้ว</span></h5>
-                                                            </td>
-                                                            <td>
-                                                                <a href="javascript:void(0);" class="font-18 text-primary me-2" data-bs-toggle="modal" data-bs-target="#pdfModal" title="Print"><i class="uil uil-print"></i></a>
-                                                                <a href="@Url.Action("Create", "Bill")" class="font-18 text-primary me-2" data-bs-toggle="tooltip" data-bs-placement="top" title="Edit"><i class="uil uil-pen"></i></a>
-                                                                <a href="javascript:void(0);" class="font-18 text-danger" data-bs-toggle="tooltip" data-bs-placement="top" title="Delete"><i class="uil uil-trash"></i></a>
-                                                            </td>
-                                                        </tr>
-                                                        <tr>
-                                                            <td><a href="" class="text-body fw-bold">BILL-250504-00001</a> </td>
-                                                            <td>03/05/2025</td>
-                                                            <td>Customer name 002</td>
-                                                            <td>1</td>
-                                                            <td>60,000.00</td>
-                                                            <td>04/05/2025</td>
-                                                            <td>
-                                                                <h5 class="my-0"><span class="badge badge-success-lighten">ชำระแล้ว</span></h5>
-                                                            </td>
-                                                            <td>
-                                                                <a href="javascript:void(0);" class="font-18 text-primary me-2" data-bs-toggle="modal" data-bs-target="#pdfModal" title="Print"><i class="uil uil-print"></i></a>
-                                                                <a href="@Url.Action("Create", "Bill")" class="font-18 text-primary me-2" data-bs-toggle="tooltip" data-bs-placement="top" title="Edit"><i class="uil uil-pen"></i></a>
-                                                                <a href="javascript:void(0);" class="font-18 text-danger" data-bs-toggle="tooltip" data-bs-placement="top" title="Delete"><i class="uil uil-trash"></i></a>
-                                                            </td>
-                                                        </tr>
-                                                        <tr>
-                                                            <td><a href="" class="text-body fw-bold">BILL-250504-00001</a> </td>
-                                                            <td>02/03/2025</td>
-                                                            <td>Customer name 002</td>
-                                                            <td>1</td>
-                                                            <td>60,000.00</td>
-                                                            <td>15/04/2025</td>
-                                                            <td>
-                                                                <h5 class="my-0"><span class="badge badge-danger-lighten">เกินกำหนด</span></h5>
-                                                            </td>
-                                                            <td>
-                                                                <a href="javascript:void(0);" class="font-18 text-primary me-2" data-bs-toggle="modal" data-bs-target="#pdfModal" title="Print"><i class="uil uil-print"></i></a>
-                                                                <a href="@Url.Action("Create", "Bill")" class="font-18 text-primary me-2" data-bs-toggle="tooltip" data-bs-placement="top" title="Edit"><i class="uil uil-pen"></i></a>
-                                                                <a href="javascript:void(0);" class="font-18 text-danger" data-bs-toggle="tooltip" data-bs-placement="top" title="Delete"><i class="uil uil-trash"></i></a>
-                                                            </td>
-                                                        </tr>
-
-
+                                                        
                                                     </tbody>
                                                 </table>
 
                                             </div>
                                         </div>
                                     </div>
-
-
-                                    
-
-                                    <!-- Danger Header Modal -->
-                                    <div id="danger-header-modal" class="modal fade" tabindex="-1" role="dialog" aria-labelledby="danger-header-modalLabel" aria-hidden="true">
-                                        <div class="modal-dialog">
-                                            <div class="modal-content">
-                                                <div class="modal-header text-bg-danger border-0">
-                                                    <h4 class="modal-title" id="danger-header-modalLabel">ยืนยันลบออเดอร์</h4>
-                                                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
-                                                </div>
-                                                <div class="modal-footer">
-                                                    <button type="button" class="btn btn-light" data-bs-dismiss="modal">Close</button>
-                                                    <button type="button" class="btn btn-danger" data-bs-toggle="modal" data-bs-target="#success-alert-modal">ยืนยัน</button>
-                                                </div>
-                                            </div><!-- /.modal-content -->
-                                        </div><!-- /.modal-dialog -->
-                                    </div><!-- /.modal -->
-                                    <!-- Success Alert Modal -->
-                                    <div id="success-alert-modal" class="modal fade" tabindex="-1" role="dialog" aria-hidden="true">
-                                        <div class="modal-dialog modal-sm">
-                                            <div class="modal-content modal-filled bg-success">
-                                                <div class="modal-body p-4">
-                                                    <div class="text-center">
-                                                        <i class="ri-check-line h1"></i>
-                                                        <h4 class="mt-2">สำเร็จ!</h4>
-                                                        <button type="button" class="btn btn-light my-2" data-bs-dismiss="modal">ปิด</button>
-                                                    </div>
-                                                </div>
-                                            </div><!-- /.modal-content -->
-                                        </div><!-- /.modal-dialog -->
-                                    </div><!-- /.modal -->
-
                                     <div class="modal fade" id="pdfModal" tabindex="-1" aria-labelledby="pdfModalLabel" aria-hidden="true">
                                         <div class="modal-dialog modal-xl">
                                             <!-- modal-xl = ใหญ่ -->
@@ -370,7 +297,7 @@
 
     </div>
     <!-- END wrapper -->
-    @Html.Partial("~/Views/Shared/right-sidebar.cshtml")
+     @Html.Partial("~/Views/Shared/right-sidebar.cshtml")
 
     @Html.Partial("~/Views/Shared/footer-scripts.cshtml")
 
@@ -439,29 +366,290 @@
     <script src="~/assets/js/app.min.js"></script>
     <!-- Daterangepicker js -->
 
+
     <script>
         function toggleAdvDiv() {
           document.getElementById("advSearchDiv").classList.toggle("d-none");
-        }
-
-         $(document).ready(function() {
-            $('#basic-datatable-customer').DataTable();
-            $('#basic-datatable-bill').DataTable();
-        });
-
-
-
-               // เมื่อเปลี่ยนแท็บ
+        }  
+        // เมื่อเปลี่ยนแท็บ
         $('a[data-bs-toggle="tab"]').on('shown.bs.tab', function (e) {
           var selectedTabText = $(e.target).text(); // ชื่อของแท็บที่ถูกเลือก
           $('#selected-tab-title').text(selectedTabText); // แสดงชื่อในช่องสีแดง
         });
 
-        // แสดงชื่อแท็บแรกตอนโหลด
-        $(document).ready(function() {
-          var activeTab = $('.nav-link.active').text();
-          $('#selected-tab-title').text(activeTab);
+
+        $(function(){
+            // ผูกปุ่มค้นหาให้โหลดข้อมูลและวาดตาราง
+             $(document).ready(function() {
+                $('#basic-datatable-customer').DataTable();
+                $('#basic-datatable-bill').DataTable();
+                  var activeTab = $('.nav-link.active').text();
+                $('#selected-tab-title').text(activeTab);
+                updateMultiDeleteVisibility();
+            });
+
+            function statusBadge(id){
+                switch(id){
+                    case 1: return {text:'วางบิลแล้ว', cls:'badge badge-warning-lighten'};
+                    case 2: return {text:'รับชำระแล้ว', cls:'badge badge-success-lighten'};
+                    case 3: return {text:'เกินกำหนด',   cls:'badge badge-danger-lighten'};
+                    case 4: return {text:'ยกเลิก',      cls:'badge badge-secondary-lighten'};
+                    default:return {text:'-', cls:'badge bg-light text-dark'};
+                }
+            }
+
+            // ---------- build payload ----------
+            function buildSearchPayload(){
+            const statusVal = safeInt($('#statusId').val(), 0);
+                return {
+                    billNo:       ($('#billNo').val() || '').trim(),
+                    orderNo:      ($('#orderNo').val() || '').trim(),
+                    invoiceNo:    ($('#invoceNo').val() || '').trim(), // id ใน DOM สะกดแบบนี้
+                    billStatusId: statusVal === 0 ? null : statusVal,
+                    billDateFrom: parsePickerToIso($('#docDateFrom').val()),
+                    billDateTo:   parsePickerToIso($('#docDateTo').val()),
+                    customerName: ($('#customerName').val() || '').trim(),
+                    customerId:   null, // ถ้ามี dropdown/id จริง ค่อยใส่
+                    dueDateFrom:  parsePickerToIso($('#dueDateFrom').val()),
+                    dueDateTo:    parsePickerToIso($('#dueDateTo').val())
+                };
+            }
+
+            // ---------- renderers ----------
+            function renderCustomerInvoiceTable(list){
+                const rows = (list||[]).map(x => {
+                    const urlCreate = `/Bill/Create?customerId=${x.customerId ?? ''}`;
+                    return `
+                    <tr>
+                        <td>${x.customerName ?? '-'}</td>
+                        <td>${x.invoiceCount ?? 0}</td>
+                        <td>${formatNumber(x.invoiceSummary)}</td>
+                        <td>
+                        <a href="${urlCreate}" class="font-18 text-primary me-2" title="สร้างใบวางบิล">
+                            <i class="uil uil-pen"></i>
+                        </a>
+                        </td>
+                    </tr>`;
+                }).join('');
+                dtResetAndFill($('#tblCustomerInvoice'), rows);
+            }
+
+            function renderBillListTable(list){
+            const rows = (list||[]).map(x => {
+                const st = statusBadge(x.statusId);
+                const editUrl = `/Bill/Create?id=${x.billId ?? ''}`; // เปิดหน้าแก้ไขบิล
+
+                return `
+                <tr data-bill-id="${x.billId ?? ''}">
+                    <td class="text-center">
+                    <input type="checkbox" class="chk-bill-row">
+                    </td>
+                    <td><a href="${editUrl}" class="text-body fw-bold">${x.billNo ?? '-'}</a></td>
+                    <td>${formatDateDDMMYYYY(x.billDate)}</td>
+                    <td>${x.customerName ?? '-'}</td>
+                    <td>${x.invoiceCount ?? 0}</td>
+                    <td>${formatNumber(x.invoiceSummary)}</td>
+                    <td>${formatDateDDMMYYYY(x.dueDate)}</td>
+                    <td><h5 class="my-0"><span class="${st.cls}">${x.statusName || st.text}</span></h5></td>
+                    <td>
+                    <a href="javascript:void(0);" class="font-18 text-primary me-2" title="Print"><i class="uil uil-print"></i></a>
+                    <a href="${editUrl}" class="font-18 text-primary me-2" title="Edit"><i class="uil uil-pen"></i></a>
+                    <a href="javascript:void(0);" class="font-18 text-danger btn-delete-bill" title="Delete"><i class="uil uil-trash"></i></a>
+                    </td>
+                </tr>`;
+                }).join('');
+                dtResetAndFill($('#tblBillList'), rows);
+
+                // รีเซ็ต select-all และสถานะปุ่มลบหลายรายการ
+                $('#chkAllBills').prop('checked', false);
+                updateMultiDeleteButtonState();
+            }
+            function deleteBill(id){
+                return $.ajax({
+                    url: AppConfig.ServiceBaseUrl + '/api/bills/' + id, // ✅ มี slash
+                    type: 'DELETE',
+                    headers: { 'Authorization': 'Bearer ' + localStorage.getItem('token') }
+                });
+            }
+
+            async function deleteBills(ids){
+                for (const id of ids){
+                    try {
+                    await deleteBill(id);
+                    } catch (e) {
+                        console.error('Delete failed for id', id, e);
+                        // ไม่หยุดที่ตัวเดียว จะลบตัวถัดไปต่อไป
+                    }
+                }
+            }
+            $(document).on('click', '#tblBillList .btn-delete-bill', async function(){
+                const $tr = $(this).closest('tr');
+                const id = $tr.data('bill-id');
+                if (!id) return;
+
+                if (!confirm('ต้องการลบใบวางบิลนี้ใช่หรือไม่?')) return;
+
+                try {
+                    await deleteBill(id);
+                    alert('ลบสำเร็จ');
+                    // รีโหลดผลลัพธ์ค้นหาเพื่ออัปเดต 2 ตารางให้ตรง
+                    searchBills();
+                } catch (err) {
+                    console.error(err);
+                    alert('ลบไม่สำเร็จ');
+                }
+            });
+            // select-all
+            $(document).on('change', '#chkAllBills', function(){
+                const checked = $(this).is(':checked');
+                $('#tblBillList tbody .chk-bill-row').prop('checked', checked);
+                updateMultiDeleteButtonState();
+            });
+
+            // เช็คบ็อกซ์รายแถว → sync header & ปุ่ม
+            $(document).on('change', '#tblBillList tbody .chk-bill-row', function(){
+                const total = $('#tblBillList tbody .chk-bill-row').length;
+                const selected = $('#tblBillList tbody .chk-bill-row:checked').length;
+                $('#chkAllBills').prop('checked', total > 0 && total === selected);
+                updateMultiDeleteButtonState();
+            });
+
+            // ปุ่มลบหลายรายการ
+            $(document).on('click', '#btnMultiDelete', async function(){
+                const ids = $('#tblBillList tbody .chk-bill-row:checked')
+                    .closest('tr')
+                    .map(function(){ return $(this).data('bill-id'); })
+                    .get();
+
+                if (!ids.length){
+                    alert('กรุณาเลือกรายการที่จะลบ');
+                    return;
+                }
+
+                if (!confirm(`ต้องการลบ ${ids.length} รายการใช่หรือไม่?`)) return;
+
+                const $btn = $(this).prop('disabled', true).addClass('disabled');
+
+                try {
+                    await deleteBills(ids);
+                    alert('ลบสำเร็จ');
+                    searchBills(); // รีโหลดผลลัพธ์ใหม่
+                } catch (err) {
+                    console.error(err);
+                    alert('ลบไม่สำเร็จ');
+                } finally {
+                    $btn.prop('disabled', false).removeClass('disabled');
+                }
+            });
+
+            // เปิด/ปิดปุ่มตามจำนวนที่เลือก
+            function updateMultiDeleteButtonState(){
+                const hasSelected = $('#tblBillList tbody .chk-bill-row:checked').length > 0;
+                $('#btnMultiDelete').prop('disabled', !hasSelected);
+            }
+
+            function updateMultiDeleteVisibility(){
+                const isBillTabActive = $('.tab-pane#billlist').hasClass('active');
+                $('#btnMultiDelete').toggle(isBillTabActive);
+            }
+
+            // Bootstrap tab event
+            $(document).on('shown.bs.tab', 'a[data-bs-toggle="tab"]', function (e) {
+                updateMultiDeleteVisibility();
+            });
+
+          
+
+
+            function searchBills(){
+                const payload = buildSearchPayload();
+
+                const $btn = $('#btnSearch').prop('disabled', true).addClass('disabled');
+
+                $.ajax({
+                    url: AppConfig.ServiceBaseUrl + '/api/bills/search',
+                    type: 'POST',
+                    contentType: 'application/json',
+                    headers: { 'Authorization': 'Bearer ' + localStorage.getItem('token') },
+                    data: JSON.stringify(payload)
+                })
+                .done(function(res){
+                    // res = BillSearchDto { customerInvoiceSummary: [], billSearchList: [] }
+                    renderCustomerInvoiceTable(res?.customerInvoiceSummary || []);
+                    renderBillListTable(res?.billSearchList || []);
+                    // อัปเดตหัว Tab ลูกค้านับรายการ (ถ้าอยาก)
+                    const cnt = (res?.customerInvoiceSummary || []).length;
+                    $('a[href="#customerlist"] span.d-none.d-md-block').text(`รายการชื่อลูกค้าที่รอวางบิล (${cnt})`);
+                })
+                .fail(function(xhr){
+                    console.error('searchBills error:', xhr.responseText);
+                    const msg = xhr.responseJSON?.message || 'ค้นหาไม่สำเร็จ';
+                    alert(msg);
+                })
+                .always(function(){
+                    $btn.prop('disabled', false).removeClass('disabled');
+                });
+            }
+
+            $('#btnSearch').on('click', function(){
+                searchBills();
+            });
+
+
+
+            // Close  $(function(){
         });
+
+
+
+        //==========================================Utility Functions==========================================
+
+        function toIsoDate(dmy) {
+            // สมมติ dmy = "25-06-2025"
+            const [d, m, y] = dmy.split('-');
+            return new Date(`${y}-${m}-${d}`).toISOString();
+        }
+        function formatDate(dateStr) {
+          if (!dateStr) return '-';
+          return new Date(dateStr).toLocaleDateString('th-TH');
+        }
+
+        function formatMoney(num) {
+          return parseFloat(num || 0)
+            .toLocaleString('en-US', { minimumFractionDigits: 2 });
+        }
+        function safeInt(v, d = 0) { const n = parseInt((v ?? '').toString().replace(/,/g,''),10); return Number.isFinite(n)?n:d; }
+        function safeFloat(v, d = 0) { const n = parseFloat((v ?? '').toString().replace(/,/g,'')); return Number.isFinite(n)?n:d; }
+        function pad(n){return (n<10?'0':'')+n;}
+        function formatDateDDMMYYYY(val){
+        if(!val) return '';
+        const d = new Date(val);
+        if (isNaN(d.getTime())) return '';
+        return `${pad(d.getDate())}/${pad(d.getMonth()+1)}/${d.getFullYear()}`;
+        }
+        function formatNumber(v){ return (safeFloat(v,0)).toLocaleString(undefined,{minimumFractionDigits:2, maximumFractionDigits:2}); }
+        function parsePickerToIso(s){ // รับ d-M-yyyy หรือ dd/MM/yyyy
+        if(!s) return null;
+        const m = s.match(/(\d{1,2})[\/\-](\d{1,2})[\/\-](\d{2,4})/);
+        if(!m){ const d=new Date(s); return isNaN(d.getTime())?null:d.toISOString(); }
+        let [,dd,mm,yy]=m; if(yy.length===2) yy=(parseInt(yy,10)+2000)+'';
+        const d = new Date(+yy, +mm-1, +dd); return isNaN(d.getTime())?null:d.toISOString();
+        }
+        function dtResetAndFill($table, rowsHtml){
+        if ($.fn.DataTable && $.fn.DataTable.isDataTable($table)) {
+            $table.DataTable().destroy();
+        }
+        const $tbody = $table.find('tbody');
+        $tbody.empty().append(rowsHtml);
+        if ($.fn.DataTable) {
+            $table.DataTable({ responsive:true });
+        }
+        }
+
+
+
+
+  
     </script>
 
 </body>

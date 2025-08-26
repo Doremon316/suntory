@@ -66,11 +66,11 @@
                             <div class="card">
                                 <div class="card-body">
                                     <div class="row">
-                                        <div class="col-lg-6">
+                                       <div class="col-lg-6">
                                             <form>
                                                 <div class="form-floating mb-3">
-                                                    <input class="form-control" id="floatingInput" placeholder="ลูกค้า" />
-                                                    <label for="floatingInput">ลูกค้า</label>
+                                                    <input class="form-control" id="customerName" placeholder="ชื่อลูกค้า" />
+                                                    <label for="customerName">ชื่อลูกค้า</label>
                                                 </div>
                                             </form>
                                         </div>
@@ -78,9 +78,9 @@
                                             <form>
                                                 <div class="form-floating mb-3">
                                                     <select class="form-select" id="floatingSelect" aria-label="สถานะใบเสร็จ">
-                                                        <option selected>ทั้งหมด</option>
-                                                        <option value="2">รับชำระแล้ว</option>
-                                                        <option value="3">ยกเลิก</option>
+                                                        <option selected value="0">ทั้งหมด</option>
+                                                        <option value="1">รับชำระแล้ว</option>
+                                                        <option value="2">ยกเลิก</option>
                                                     </select>
                                                     <label for="floatingSelect">สถานะใบเสร็จ</label>
                                                 </div>
@@ -92,15 +92,25 @@
                                             <div class="col-lg-6">
                                                 <form>
                                                     <div class="form-floating mb-3">
-                                                        <input class="form-control" id="floatingInput" placeholder="ลูกค้า" />
+                                                        <input class="form-control" id="recNo"  id="floatingInput" placeholder="ลูกค้า" />
                                                         <label for="floatingInput">เลขที่ใบเสร็จ</label>
                                                     </div>
                                                 </form>
                                             </div>
-                                            <div class="col-lg-6">
+                                           <div class="col-lg-3">
                                                 <div class="form-floating mb-3 position-relative" id="datepicker2">
-                                                    <input type="text" class="form-control" data-provide="datepicker" data-date-container="#datepicker2" data-date-format="d-M-yyyy" data-date-autoclose="true">
-                                                    <label for="floatingInput">วันที่ออกใบเสร็จ</label>
+                                                    <input type="text" id="recDateFrom" class="form-control"
+                                                           data-provide="datepicker" data-date-container="#datepicker2"
+                                                           data-date-format="d-M-yyyy" data-date-autoclose="true">
+                                                    <label for="floatingInput">วันที่วางบิล เริ่มต้น</label>
+                                                </div>
+                                            </div>
+                                            <div class="col-lg-3">
+                                                <div class="form-floating mb-3 position-relative" id="datepicker2">
+                                                    <input type="text" id="recDateTo" class="form-control"
+                                                           data-provide="datepicker" data-date-container="#datepicker2"
+                                                           data-date-format="d-M-yyyy" data-date-autoclose="true">
+                                                    <label for="floatingInput">วันที่สิ้นสุด</label>
                                                 </div>
                                             </div>
 
@@ -109,7 +119,7 @@
                                             <div class="col-lg-6">
                                                 <form>
                                                     <div class="form-floating mb-3">
-                                                        <input class="form-control" id="floatingInput" placeholder="ลูกค้า" />
+                                                        <input class="form-control"  id="billNo"  id="floatingInput" placeholder="ลูกค้า" />
                                                         <label for="floatingInput">เลขที่ใบวางบิล</label>
                                                     </div>
                                                 </form>
@@ -117,7 +127,7 @@
                                             <div class="col-lg-6">
                                                 <form>
                                                     <div class="form-floating mb-3">
-                                                        <input class="form-control" id="floatingInput" placeholder="เลขที่ออเดอร์" />
+                                                        <input class="form-control"   id="invoieNo"  id="floatingInput" placeholder="เลขที่ออเดอร์" />
                                                         <label for="floatingInput">เลขที่ใบกำกับภาษี</label>
                                                     </div>
                                                 </form>
@@ -127,8 +137,8 @@
                                     <div class="row mb-2">
                                         <div class="col-xl-8">
                                             <form class="row gy-2 gx-2 align-items-center justify-content-xl-start justify-content-between">
-                                                <div class="col-auto">
-                                                    <button type="button" class="btn btn-primary mb-2 me-2"><i class="mdi mdi-magnify me-1"></i> ค้นหา</button>
+                                               <div class="col-auto">
+                                                    <button type="button"  id="btnSearch"  class="btn btn-primary mb-2 me-2"><i class="mdi mdi-magnify me-1"></i> ค้นหา</button>
                                                 </div>
                                                 <div class="col-auto">
                                                     <div class="form-check form-switch">
@@ -153,11 +163,11 @@
 
                                     <ul class="nav nav-tabs nav-pills bg-nav-pills mb-3">
                                         <li class="nav-item">
-                                            <a href="#billlist" data-bs-toggle="tab" aria-expanded="false" class="nav-link">
+                                            <a href="#customerList" data-bs-toggle="tab" aria-expanded="false" class="nav-link">
 
                                                 <i class="mdi mdi-file-document-outline d-md-none d-block"></i>
 
-                                                <span class="d-none d-md-block">รายการชื่อลูกค้าที่รอ ออกใบเสร็จ (3)</span>
+                                                <span class="d-none d-md-block">รายการชื่อลูกค้าที่รอ ออกใบเสร็จ (0)</span>
                                             </a>
                                         </li>
                                         <li class="nav-item">
@@ -172,9 +182,13 @@
 
                                     <div class="row ">
                                         <div class="d-flex justify-content-between align-items-center">
-                                            <div>
+                                             <div>
                                                 <a href="javascript:void(0);" class="btn btn-light mb-2 me-1" data-bs-toggle="modal" data-bs-target="#printJobModal" title="Print"><i class="uil uil-print"></i> </a>
-                                                <a href="javascript:void(0);" class="btn btn-danger mb-2" data-bs-toggle="modal" data-bs-target="#printJobModal" title="Print"><i class="uil uil-trash"></i> </a>
+                                               
+                                                <button type="button" id="btnMultiDelete" class="btn btn-danger mb-2 me-2">
+                                                <i class="uil uil-trash"></i>
+                                                </button>
+
                                             </div>
                                             <div id="selected-tab-title" style="text-align: center;" class="fw-bold text-primary mb-3 d-md-none px-2"></div>
                                         </div>
@@ -183,10 +197,10 @@
 
                                     <div class="tab-content">
 
-                                        <div class="tab-pane" id="billlist">
+                                        <div class="tab-pane" id="customerList">
                                             <div id="basic-datatable-preview-bill">
 
-                                                <table id="basic-datatable" class="table dt-responsive nowrap w-100">
+                                                <table id="tblCustomerList" class="table dt-responsive nowrap w-100">
                                                     <thead class="table-light">
                                                         <tr>
                                                             <th rowspan="2">ชื่อลูกค้า</th>
@@ -202,48 +216,17 @@
                                                         </tr>
                                                     </thead>
                                                     <tbody>
-                                                        <tr>
-                                                            <td>Customer A </td>
-                                                            <td>20</td>
-                                                            <td>200,000.00</td>
-                                                            <td>5</td>
-                                                            <td>50,000.00</td>
-                                                            <td>
-                                                                <a href="@Url.Action("Create", "Receipt")" class="font-18 text-primary me-2" data-bs-toggle="tooltip" data-bs-placement="top" title="Edit"><i class="uil uil-pen"></i></a>
-                                                            </td>
-                                                        </tr>
-                                                        <tr>
-                                                            <td>Customer B </td>
-                                                            <td>20</td>
-                                                            <td>200,000.00</td>
-                                                            <td>5</td>
-                                                            <td>50,000.00</td>
-                                                            <td>
-                                                                <a href="@Url.Action("Create", "Receipt")" class="font-18 text-primary me-2" data-bs-toggle="tooltip" data-bs-placement="top" title="Edit"><i class="uil uil-pen"></i></a>
-                                                            </td>
-                                                        </tr>
-                                                        <tr>
-                                                            <td>Customer C </td>
-                                                            <td>20</td>
-                                                            <td>200,000.00</td>
-                                                            <td>5</td>
-                                                            <td>50,000.00</td>
-                                                            <td>
-                                                                <a href="@Url.Action("Create", "Receipt")" class="font-18 text-primary me-2" data-bs-toggle="tooltip" data-bs-placement="top" title="Edit"><i class="uil uil-pen"></i></a>
-                                                            </td>
-                                                        </tr>
+                                                        <tr><td colspan="6" class="text-center">ไม่พบรายการใบเสร็จ</td></tr>
                                                     </tbody>
                                                 </table>
-
-
-
                                             </div>
                                         </div>
+
                                         <div class="tab-pane show active" id="reclist">
 
                                             <div id="basic-datatable-preview-rec">
 
-                                                <table id="basic-datatable-rec" class="table dt-responsive nowrap w-100">
+                                                <table id="tblRecList" class="table dt-responsive nowrap w-100">
                                                     <thead class="table-light">
                                                         <tr>
                                                             <th style="width: 20px;">
@@ -262,74 +245,7 @@
                                                         </tr>
                                                     </thead>
                                                     <tbody>
-                                                        <tr>
-                                                            <td>
-                                                                <div class="form-check">
-                                                                    <input type="checkbox" class="form-check-input" id="customCheck2">
-                                                                    <label class="form-check-label" for="customCheck2">&nbsp;</label>
-                                                                </div>
-                                                            </td>
-                                                            <td><a href="" class="text-body fw-bold">REC-250504-00001</a> </td>
-                                                            <td>04/05/2025</td>
-                                                            <td>Customer name 001</td>
-                                                            <td>2</td>
-                                                            <td>50,000.00</td>
-                                                            <td>
-                                                                <h5 class="my-0"><span class="badge badge-success-lighten">รับชำระแล้ว</span></h5>
-                                                            </td>
-                                                            <td>
-                                                                <a href="javascript:void(0);" class="font-18 text-primary me-2" data-bs-toggle="modal" data-bs-target="#pdfModal" title="Print"><i class="uil uil-print"></i></a>
-                                                                <a href="javascript:void(0);" class="font-18 text-primary me-2" data-bs-toggle="modal" data-bs-target="#pdfModal2" title="Print"><i class="uil uil-print"></i></a>
-                                                                <a href="@Url.Action("Create", "Receipt")" class="font-18 text-primary me-2" data-bs-toggle="tooltip" data-bs-placement="top" title="Edit"><i class="uil uil-pen"></i></a>
-                                                                <a href="javascript:void(0);" class="font-18 text-danger" data-bs-toggle="tooltip" data-bs-placement="top" title="Delete"><i class="uil uil-trash"></i></a>
-                                                            </td>
-                                                        </tr>
-                                                        <tr>
-                                                            <td>
-                                                                <div class="form-check">
-                                                                    <input type="checkbox" class="form-check-input" id="customCheck2">
-                                                                    <label class="form-check-label" for="customCheck2">&nbsp;</label>
-                                                                </div>
-                                                            </td>
-                                                            <td><a href="" class="text-body fw-bold">REC-250504-00001</a> </td>
-                                                            <td>04/05/2025</td>
-                                                            <td>Customer name 002</td>
-                                                            <td>1</td>
-                                                            <td>30,000.00</td>
-                                                            <td>
-                                                                <h5 class="my-0"><span class="badge badge-success-lighten">รับชำระแล้ว</span></h5>
-                                                            </td>
-                                                            <td>
-                                                                <a href="javascript:void(0);" class="font-18 text-primary me-2" data-bs-toggle="modal" data-bs-target="#pdfModal" title="Print"><i class="uil uil-print"></i></a>
-                                                                <a href="javascript:void(0);" class="font-18 text-primary me-2" data-bs-toggle="modal" data-bs-target="#pdfModal2" title="Print"><i class="uil uil-print"></i></a>
-                                                                <a href="@Url.Action("Create", "Receipt")" class="font-18 text-primary me-2" data-bs-toggle="tooltip" data-bs-placement="top" title="Edit"><i class="uil uil-pen"></i></a>
-                                                                <a href="javascript:void(0);" class="font-18 text-danger" data-bs-toggle="tooltip" data-bs-placement="top" title="Delete"><i class="uil uil-trash"></i></a>
-                                                            </td>
-                                                        </tr>
-                                                        <tr>
-                                                            <td>
-                                                                <div class="form-check">
-                                                                    <input type="checkbox" class="form-check-input" id="customCheck2">
-                                                                    <label class="form-check-label" for="customCheck2">&nbsp;</label>
-                                                                </div>
-                                                            </td>
-                                                            <td><a href="" class="text-body fw-bold">REC-250504-00001</a> </td>
-                                                            <td>04/05/2025</td>
-                                                            <td>Customer name 003</td>
-                                                            <td>3</td>
-                                                            <td>70,000.00</td>
-                                                            <td>
-                                                                <h5 class="my-0"><span class="badge badge-danger-lighten">ยกเลิก</span></h5>
-                                                            </td>
-                                                            <td>
-                                                                <a href="javascript:void(0);" class="font-18 text-primary me-2" data-bs-toggle="modal" data-bs-target="#pdfModal" title="Print"><i class="uil uil-print"></i></a>
-                                                                <a href="javascript:void(0);" class="font-18 text-primary me-2" data-bs-toggle="modal" data-bs-target="#pdfModal2" title="Print"><i class="uil uil-print"></i></a>
-                                                                <a href="@Url.Action("Create", "Receipt")" class="font-18 text-primary me-2" data-bs-toggle="tooltip" data-bs-placement="top" title="Edit"><i class="uil uil-pen"></i></a>
-                                                                <a href="javascript:void(0);" class="font-18 text-danger" data-bs-toggle="tooltip" data-bs-placement="top" title="Delete"><i class="uil uil-trash"></i></a>
-                                                            </td>
-                                                        </tr>
-
-
+                                                          <tr><td colspan="8" class="text-center">ไม่พบรายการใบเสร็จ</td></tr>
                                                     </tbody>
                                                 </table>
 
@@ -341,37 +257,6 @@
                                     </div>
                                 </div>
 
-
-
-                                <!-- Danger Header Modal -->
-                                <div id="danger-header-modal" class="modal fade" tabindex="-1" role="dialog" aria-labelledby="danger-header-modalLabel" aria-hidden="true">
-                                    <div class="modal-dialog">
-                                        <div class="modal-content">
-                                            <div class="modal-header text-bg-danger border-0">
-                                                <h4 class="modal-title" id="danger-header-modalLabel">ยืนยันลบออเดอร์</h4>
-                                                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
-                                            </div>
-                                            <div class="modal-footer">
-                                                <button type="button" class="btn btn-light" data-bs-dismiss="modal">Close</button>
-                                                <button type="button" class="btn btn-danger" data-bs-toggle="modal" data-bs-target="#success-alert-modal">ยืนยัน</button>
-                                            </div>
-                                        </div><!-- /.modal-content -->
-                                    </div><!-- /.modal-dialog -->
-                                </div><!-- /.modal -->
-                                <!-- Success Alert Modal -->
-                                <div id="success-alert-modal" class="modal fade" tabindex="-1" role="dialog" aria-hidden="true">
-                                    <div class="modal-dialog modal-sm">
-                                        <div class="modal-content modal-filled bg-success">
-                                            <div class="modal-body p-4">
-                                                <div class="text-center">
-                                                    <i class="ri-check-line h1"></i>
-                                                    <h4 class="mt-2">สำเร็จ!</h4>
-                                                    <button type="button" class="btn btn-light my-2" data-bs-dismiss="modal">ปิด</button>
-                                                </div>
-                                            </div>
-                                        </div><!-- /.modal-content -->
-                                    </div><!-- /.modal-dialog -->
-                                </div><!-- /.modal -->
 
                                 <div class="modal fade" id="pdfModal" tabindex="-1" aria-labelledby="pdfModalLabel" aria-hidden="true">
                                     <div class="modal-dialog modal-xl">
@@ -509,6 +394,323 @@
           var activeTab = $('.nav-link.active').text();
           $('#selected-tab-title').text(activeTab);
         });
+
+         $(function(){
+
+             $(document).ready(function() {
+
+
+
+            });
+        });
+
+        /* ========= Builders ========= */
+        function buildReceiptFilterDto(){
+        // map DOM -> ReceiptFilterDto
+        // DOM ids จากหน้าที่ส่งมา:
+        // - customerName, floatingSelect(สถานะ), recNo, recDateFrom, recDateTo, billNo, invoieNo (สะกดตาม DOM)
+        const statusVal = safeInt($('#floatingSelect').val(), 0);
+        return {
+            customerName: $('#customerName').val()?.trim() || null,
+            receipStatusId: statusVal === 0 ? null : statusVal,
+            receiptNo: $('#recNo').val()?.trim() || null,
+            receipDateFrom: parsePickerToIso($('#recDateFrom').val()) || null,
+            receipDateTo: parsePickerToIso($('#recDateTo').val()) || null,
+            billNo: $('#billNo').val()?.trim() || null,
+            invoiceNo: $('#invoieNo').val()?.trim() || null
+        };
+        }
+
+        /* ========= API ========= */
+        function apiSearchReceipts(filter){
+        return $.ajax({
+            url: AppConfig.ServiceBaseUrl + '/api/receipts/search',
+            type: 'POST',
+            headers: { 'Authorization': 'Bearer ' + (localStorage.getItem('token')||'') },
+            contentType: 'application/json',
+            data: JSON.stringify(filter)
+        });
+        }
+
+        /* ========= Renderers ========= */
+        function renderCustomerListRows(list){
+        if (!list || list.length === 0){
+            return `<tr><td colspan="6" class="text-center text-muted">ไม่พบข้อมูล</td></tr>`;
+        }
+        // คอลัมน์: ชื่อลูกค้า | จำนวน(ใบ) | ยอดรวม | จำนวนครบกำหนด | ยอดรวมครบกำหนด | Action
+        return list.map(x => {
+            const cntAll = x.billCountAll ?? 0;
+            const sumAll = formatNumber(x.billSummaryAll ?? 0);
+            const cntOver= x.billCountOverDue ?? 0;
+            const sumOver= formatNumber(x.billSummaryOverDue ?? 0);
+            const createUrl = `/Receipt/Create?customerId=${encodeURIComponent(x.customerId)}`;
+            return `
+            <tr data-customer-id="${x.customerId}">
+                <td>${x.customerName ?? '-'}</td>
+                <td class="text-center">${cntAll}</td>
+                <td class="text-center">${sumAll}</td>
+                <td class="text-center">${cntOver}</td>
+                <td class="text-center">${sumOver}</td>
+                <td>
+                <a href="${createUrl}" class="font-18 text-primary me-2" data-bs-toggle="tooltip" title="สร้างใบเสร็จ">
+                    <i class="uil uil-pen"></i>
+                </a>
+                </td>
+            </tr>`;
+        }).join('');
+        }
+
+        function renderRecListRows(list){
+        if (!list || list.length === 0){
+            return `<tr><td colspan="8" class="text-center text-muted">ไม่พบข้อมูล</td></tr>`;
+        }
+        // คอลัมน์: [chk] | เลขที่ใบเสร็จ | วันที่ | ลูกค้า | จำนวนบิล | ยอดรวม | สถานะ | Action
+        return list.map(x => {
+            const id  = x.receiptId;
+            const url = `/Receipt/Create?id=${encodeURIComponent(id)}`;
+            const dateStr = formatDateDDMMYYYY(x.receiptDate);
+            const sum = formatNumber(x.billSummary ?? 0);
+            const cnt = x.billCount ?? 0;
+            // แสดงสถานะจาก StatusName โดยโทนสีพื้นฐาน (ถ้าต้องแยกสีตามรหัสปรับตรงนี้)
+            const status = (x.statusName || '').trim();
+            let tone = 'success'; // รับชำระแล้ว
+            if (/ยกเลิก|cancel/i.test(status)) tone = 'danger';
+            // badge
+            const badge = badgeHtml(status || '-', tone);
+
+            return `
+            <tr data-receipt-id="${id}">
+                <td>
+                <div class="form-check">
+                    <input type="checkbox" class="form-check-input row-check" value="${id}">
+                </div>
+                </td>
+                <td><a href="${url}" class="text-body fw-bold">${x.receiptNo ?? '-'}</a></td>
+                <td>${dateStr || '-'}</td>
+                <td>${x.customerName ?? '-'}</td>
+                <td class="text-center">${cnt}</td>
+                <td class="text-center">${sum}</td>
+                <td>${badge}</td>
+                <td>
+                <a href="javascript:void(0);" class="font-18 text-primary me-2" data-bs-toggle="modal" data-bs-target="#pdfModal" title="Preview"><i class="uil uil-print"></i></a>
+                <a href="${url}" class="font-18 text-primary me-2" data-bs-toggle="tooltip" title="แก้ไข"><i class="uil uil-pen"></i></a>
+                <a href="javascript:void(0);" class="font-18 text-danger btn-del-item" data-bs-toggle="tooltip" title="ลบ"><i class="uil uil-trash"></i></a>
+                </td>
+            </tr>`;
+        }).join('');
+        }
+
+        function updateTabCounters(customerList, recList){
+        // อัปเดตตัวเลขในหัวแท็บ (ถ้าต้องการ)
+        const c = (customerList||[]).length;
+        const r = (recList||[]).length;
+        $('a[href="#customerList"] span.d-none.d-md-block').text(`รายการชื่อลูกค้าที่รอ ออกใบเสร็จ (${c})`);
+        $('a[href="#reclist"] span.d-none.d-md-block').text(`รายการใบเสร็จทั้งหมด (${r})`);
+        }
+
+        /* ========= High-level load ========= */
+        async function loadAndRenderReceiptSearch(){
+        try{
+            console.log('Loading receipt search...');   
+            const filter = buildReceiptFilterDto();
+            const res = await apiSearchReceipts(filter);
+            // โครงตอบกลับตาม API: { customerBillSummary: [...], receiptSearchList: [...] }
+            const customers = res?.customerBillSummary || [];
+            const receipts  = res?.receiptSearchList   || [];
+
+            console.log('Search result:', customers, receipts);
+
+            // render ตาราง
+            dtResetAndFill($('#tblCustomerList'), renderCustomerListRows(customers));
+            dtResetAndFill($('#tblRecList'),      renderRecListRows(receipts));
+
+            updateTabCounters(customers, receipts);
+        }catch(err){
+            console.error(err);
+            const msg = err?.responseJSON?.message || err?.responseText || 'ดึงข้อมูลไม่สำเร็จ';
+            alert(msg);
+        }
+        }
+
+        /* ========= Events ========= */
+        $(document).on('click', '#btnSearch', function(){
+        loadAndRenderReceiptSearch();
+        });
+
+        // (ถ้าอยากโหลดรอบแรกอัตโนมัติ ให้เปิดบรรทัดนี้)
+        // $(function(){ loadAndRenderReceiptSearch(); });
+
+
+        //================delete selected rows================
+        /***************** Delete API *****************/
+        function apiDeleteReceipt(id){
+        return $.ajax({
+            url: AppConfig.ServiceBaseUrl + '/api/receipts/' + id,
+            type: 'DELETE',
+            headers: { 'Authorization': 'Bearer ' + (localStorage.getItem('token')||'') }
+        });
+        }
+
+        function handleAjaxError(err){
+        console.error(err);
+        const msg = err?.responseJSON?.message || err?.responseText || 'เกิดข้อผิดพลาด';
+        alert(msg);
+        }
+
+        /************ Multi-Delete visibility/state ************/
+        function toggleMultiDeleteVisibility(){
+        // โชว์ปุ่มเฉพาะตอน tab #reclist แสดง
+        const isRecTabActive = $('.tab-pane.show.active').attr('id') === 'reclist';
+        $('#btnMultiDelete').toggle(!!isRecTabActive);
+        }
+
+        function updateMultiDeleteState(){
+        const cnt = $('#tblRecList .row-check:checked').length;
+        $('#btnMultiDelete').prop('disabled', cnt === 0);
+        }
+
+        /************** Re-run after render tables *************/
+        function afterRecTableRendered(){
+        // reset select-all
+        $('#customCheck1').prop('checked', false);
+        updateMultiDeleteState();
+        toggleMultiDeleteVisibility();
+        }
+
+        /***************** Single delete *****************/
+        $(document).on('click', '#tblRecList .btn-del-item', async function(){
+        const $tr = $(this).closest('tr');
+        const id = safeInt($tr.data('receipt-id'), 0);
+        if (!id){ alert('ไม่พบรหัสใบเสร็จที่จะลบ'); return; }
+        if (!confirm('ยืนยันลบใบเสร็จนี้หรือไม่?')) return;
+
+        try{
+            await apiDeleteReceipt(id);
+            alert('ลบใบเสร็จเรียบร้อย');
+            await loadAndRenderReceiptSearch();
+            afterRecTableRendered();
+        }catch(err){
+            handleAjaxError(err);
+        }
+        });
+
+        /***************** Multi delete *****************/
+        $(document).on('click', '#btnMultiDelete', async function(){
+        const ids = $('#tblRecList .row-check:checked')
+                    .map((_,el) => safeInt($(el).val(), 0))
+                    .get()
+                    .filter(x => x);
+
+        if (ids.length === 0){
+            alert('กรุณาเลือกรายการที่ต้องการลบ');
+            return;
+        }
+        if (!confirm(`ยืนยันลบใบเสร็จจำนวน ${ids.length} รายการหรือไม่?`)) return;
+
+        const $btn = $(this).prop('disabled', true).addClass('disabled');
+        try{
+            // ลบทีละรายการ (ชัวร์สุด; ถ้าต้องการไวให้ทำ Promise.all)
+            for (const id of ids){
+            await apiDeleteReceipt(id);
+            }
+            alert('ลบใบเสร็จเรียบร้อย');
+            await loadAndRenderReceiptSearch();
+            afterRecTableRendered();
+        }catch(err){
+            handleAjaxError(err);
+        }finally{
+            $btn.prop('disabled', false).removeClass('disabled');
+        }
+        });
+
+        /************** Select all / per-row checkbox **************/
+        $(document).on('change', '#customCheck1', function(){
+        const checked = $(this).is(':checked');
+        $('#tblRecList .row-check').prop('checked', checked);
+        updateMultiDeleteState();
+        });
+        $(document).on('change', '#tblRecList .row-check', function(){
+        // sync select-all ถ้าติ๊กไม่ครบ ให้ปิด select-all
+        const all = $('#tblRecList .row-check').length;
+        const checked = $('#tblRecList .row-check:checked').length;
+        $('#customCheck1').prop('checked', all > 0 && checked === all);
+        updateMultiDeleteState();
+        });
+
+        /************** Hook tab change **************/
+        $('a[data-bs-toggle="tab"]').on('shown.bs.tab', function(){
+        toggleMultiDeleteVisibility();
+        });
+
+        /************** Ensure on first load **************/
+        $(function(){
+        toggleMultiDeleteVisibility();
+        updateMultiDeleteState();
+        });
+
+        /* ===== ถ้าคุณใช้ฟังก์ชัน loadAndRenderReceiptSearch() ตามที่ทำไว้ก่อนหน้า
+        ให้เรียก afterRecTableRendered() ทันทีหลัง render เสร็จ ===== */
+        const _origLoadAndRender = (typeof loadAndRenderReceiptSearch === 'function') ? loadAndRenderReceiptSearch : null;
+        if (_origLoadAndRender){
+        window.loadAndRenderReceiptSearch = async function(){
+            await _origLoadAndRender();
+            afterRecTableRendered();
+        };
+        }
+
+
+        //==========================================Utility Functions==========================================
+
+        function toIsoDate(dmy) {
+            // สมมติ dmy = "25-06-2025"
+            const [d, m, y] = dmy.split('-');
+            return new Date(`${y}-${m}-${d}`).toISOString();
+        }
+        function formatDate(dateStr) {
+          if (!dateStr) return '-';
+          return new Date(dateStr).toLocaleDateString('th-TH');
+        }
+
+        function formatMoney(num) {
+          return parseFloat(num || 0)
+            .toLocaleString('en-US', { minimumFractionDigits: 2 });
+        }
+        function safeInt(v, d = 0) { const n = parseInt((v ?? '').toString().replace(/,/g,''),10); return Number.isFinite(n)?n:d; }
+        function safeFloat(v, d = 0) { const n = parseFloat((v ?? '').toString().replace(/,/g,'')); return Number.isFinite(n)?n:d; }
+        function pad(n){return (n<10?'0':'')+n;}
+        function formatDateDDMMYYYY(val){
+        if(!val) return '';
+        const d = new Date(val);
+        if (isNaN(d.getTime())) return '';
+        return `${pad(d.getDate())}/${pad(d.getMonth()+1)}/${d.getFullYear()}`;
+        }
+        function formatNumber(v){ return (safeFloat(v,0)).toLocaleString(undefined,{minimumFractionDigits:2, maximumFractionDigits:2}); }
+        function parsePickerToIso(s){ // รับ d-M-yyyy หรือ dd/MM/yyyy
+        if(!s) return null;
+        const m = s.match(/(\d{1,2})[\/\-](\d{1,2})[\/\-](\d{2,4})/);
+        if(!m){ const d=new Date(s); return isNaN(d.getTime())?null:d.toISOString(); }
+        let [,dd,mm,yy]=m; if(yy.length===2) yy=(parseInt(yy,10)+2000)+'';
+        const d = new Date(+yy, +mm-1, +dd); return isNaN(d.getTime())?null:d.toISOString();
+        }
+        function dtResetAndFill($table, rowsHtml){
+            if ($.fn.DataTable && $.fn.DataTable.isDataTable($table)) {
+                $table.DataTable().destroy();
+            }
+            const $tbody = $table.find('tbody');
+            $tbody.empty().append(rowsHtml);
+            if ($.fn.DataTable) {
+                $table.DataTable({ responsive:true });
+            }
+        }
+        function badgeHtml(name, tone){
+        const cls = tone === 'danger' ? 'badge-danger-lighten'
+                    : tone === 'warning' ? 'badge-warning-lighten'
+                    : 'badge-success-lighten';
+        return `<h5 class="my-0"><span class="badge ${cls}">${name||'-'}</span></h5>`;
+        }
+
+
+
     </script>
 
 </body>
