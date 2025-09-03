@@ -71,15 +71,15 @@
                                         <div class="col-lg-6">
                                             <form>
                                                 <div class="form-floating mb-3">
-                                                    <input class="form-control" id="floatingInput" placeholder="เลขที่ออเดอร์" />
-                                                    <label for="floatingInput">เลขที่ออเดอร์</label>
+                                                    <input class="form-control" id="txtOrderNoSearch" placeholder="เลขที่ออเดอร์" />
+                                                    <label for="txtOrderNoSearch">เลขที่ออเดอร์</label>
                                                 </div>
                                             </form>
                                         </div>
                                         <div class="col-lg-6">
                                             <form>
                                                 <div class="form-floating mb-3">
-                                                    <select class="form-select" id="floatingSelect" aria-label="สถานะออเดอร์">
+                                                    <select class="form-select" id="ddlOrderStatusSearch" aria-label="สถานะออเดอร์">
                                                         <option selected>ทั้งหมด</option>
                                                         <option value="2">ออเดอร์ใหม่</option>
                                                         <option value="3">อยู่ระหว่างขนส่ง</option>
@@ -89,7 +89,7 @@
                                                         <option value="3">รับชำระแล้ว</option>
                                                         <option value="3">ยกเลิก</option>
                                                     </select>
-                                                    <label for="floatingSelect">สถานะออเดอร์</label>
+                                                    <label for="ddlOrderStatusSearch">สถานะออเดอร์</label>
                                                 </div>
                                             </form>
                                         </div>
@@ -97,11 +97,19 @@
 
                                     <div class="row d-none" id="advSearchDiv">
                                         <div class="row">
-                                            <div class="col-lg-12">
+                                            <div class="col-lg-6">
                                                 <form>
                                                     <div class="form-floating mb-3">
-                                                        <input class="form-control" id="floatingInput" placeholder="ลูกค้า" />
-                                                        <label for="floatingInput">ลูกค้า</label>
+                                                        <input class="form-control" id="txtCustomerSerach" placeholder="ลูกค้า" />
+                                                        <label for="txtCustomerSerach">ลูกค้า</label>
+                                                    </div>
+                                                </form>
+                                            </div>
+                                            <div class="col-lg-6">
+                                                <form>
+                                                    <div class="form-floating mb-3">
+                                                        <input class="form-control" id="txtBookingSerach" placeholder="เบอร์บุ้คกิ้ง" />
+                                                        <label for="txtBookingSerach">เบอร์บุ้คกิ้ง</label>
                                                     </div>
                                                 </form>
                                             </div>
@@ -111,54 +119,38 @@
                                             <div class="col-lg-6">
                                                 <form>
                                                     <div class="form-floating mb-3">
-                                                        <input class="form-control" id="floatingInput" placeholder="เบอร์บุ้คกิ้ง" />
-                                                        <label for="floatingInput">เบอร์บุ้คกิ้ง</label>
+                                                        <input class="form-control" id="txtPickupLocationSerach" placeholder="สถานที่รับตู้" />
+                                                        <label for="floatingInput">	สถานที่รับตู้</label>
                                                     </div>
                                                 </form>
                                             </div>
                                             <div class="col-lg-6">
-                                                <div class="form-floating mb-3 position-relative" id="datepicker2">
-                                                    <input type="text" class="form-control" data-provide="datepicker" data-date-container="#datepicker2" data-date-format="d-M-yyyy" data-date-autoclose="true">
-                                                    <label for="floatingInput">วันที่ออเดอร์</label>
-                                                </div>
-                                            </div>
-
-                                        </div>
-                                        <div class="row">
-                                            <div class="row">
-                                                <div class="col-lg-6">
-                                                    <form>
-                                                        <div class="form-floating mb-3">
-                                                            <input class="form-control" id="floatingInput" placeholder="สถานที่รับตู้" />
-                                                            <label for="floatingInput">	สถานที่รับตู้</label>
-                                                        </div>
-                                                    </form>
-                                                </div>
-                                                <div class="col-lg-6">
-                                                    <div class="form-floating mb-3 position-relative" id="datepicker2">
-                                                        <input type="text" class="form-control" data-provide="datepicker" data-date-container="#datepicker2" data-date-format="d-M-yyyy" data-date-autoclose="true">
-                                                        <label for="floatingInput">วันที่รับตู้</label>
-                                                    </div>
-                                                </div>
-
-                                            </div>
-                                        </div>
-                                        <div class="row">
-                                            <div class="col-lg-6">
                                                 <form>
                                                     <div class="form-floating mb-3">
-                                                        <input class="form-control" id="floatingInput" placeholder="สถานที่ส่งตู้" />
+                                                        <input class="form-control" id="txtReturnLocationSerach" placeholder="สถานที่ส่งตู้" />
                                                         <label for="floatingInput">สถานที่ส่งตู้</label>
                                                     </div>
                                                 </form>
                                             </div>
-                                            <div class="col-lg-6">
-                                                <div class="form-floating mb-3 position-relative" id="datepicker2">
-                                                    <input type="text" class="form-control" data-provide="datepicker" data-date-container="#datepicker2" data-date-format="d-M-yyyy" data-date-autoclose="true">
-                                                    <label for="floatingInput">วันที่ส่งตู้</label>
+                                        </div>
+                                        <div class="row">
+                                            <div class="row">
+
+                                                <div class="col-lg-4">
+                                                    <div class="form-floating mb-3 position-relative" id="txtPickUpDateSerach">
+                                                        <input type="text" class="form-control" data-provide="datepicker" data-date-container="#txtPickUpDateSerach" data-date-format="d-M-yyyy" data-date-autoclose="true">
+                                                        <label for="txtPickUpDateSerach">วันที่รับตู้</label>
+                                                    </div>
+                                                </div>
+                                                <div class="col-lg-4">
+                                                    <div class="form-floating mb-3 position-relative" id="txtReturnDateSerach">
+                                                        <input type="text" class="form-control" data-provide="datepicker" data-date-container="#txtReturnDateSerach" data-date-format="d-M-yyyy" data-date-autoclose="true">
+                                                        <label for="txtReturnDateSerach">วันที่ส่งตู้</label>
+                                                    </div>
                                                 </div>
                                             </div>
                                         </div>
+                                
 
                                     </div>
                                     <div class="row mb-2">
@@ -375,12 +367,49 @@
 
 
         function GenerateOrder() {
+            var d = new Date();
+            var month = d.getMonth() + 1;
+            var day = d.getDate();
+
+            var username = $("#txtUserNameSearch").val();
+
+            var status = $("#ddlStatusSearch").val();
+            var firstname = $("#txtFirstNameSearch").val();
+            var lastname = $("#txtLastNameSearch").val();
+            var update_by = window.localStorage.getItem("userId");
+            var currentDate = d.getFullYear() + '-' +
+                (('' + month).length < 2 ? '0' : '') + month + '-' +
+                (('' + day).length < 2 ? '0' : '') + day;
+
+            const orderData = {
+            
+                Id: id, 
+                DocNo: $('#txtOrderNo').val(),
+                DocDate: $('#txtOrderDate').val() ? new Date($('#txtOrderDate').val()).toISOString() : null, // Convert to ISO string for backend
+                CustomerId: $('#ddlCustomer').val() ? parseInt($('#ddlCustomer').val()) : null, // Convert to int
+                OrderTypeId: $('#ddlOrderType').val() !== "ทั้งหมด" ? parseInt($('#ddlOrderType').val()) : null, // Convert to int
+                StatusId: 1, // You'll need to set a default or dynamic status ID
+                BookingNo1: $('#txtBooking1').val(),
+                BookingNo2: $('#txtBooking2').val(),
+                PickupLocationId: $('#dllPickupLocation').val() ? parseInt($('#dllPickupLocation').val()) : null, // Convert to int
+                PickupDate: $('#txtPickupDate').val() ? new Date($('#txtPickupDate').val()).toISOString() : null, // Convert to ISO string
+                PickupContact: $('#txtPickupContact').val(),
+                ReturnLocationId: $('#dllReturnLocation').val() ? parseInt($('#dllReturnLocation').val()) : null, // Convert to int
+                ReturnDate: $('#txtReturnDate').val() ? new Date($('#txtReturnDate').val()).toISOString() : null, // Convert to ISO string
+                ReturnContact: $('#txtReturnContact').val(),
+                Description: '', // Add a field for description if you have one, or leave empty
+                UpdateDate: new Date().toISOString(), // Set current date/time
+                UpdateBy: 'System', // Replace with actual user if logged in
+                IsDeleted: false // Default to false
+            };
+
+
             $.ajax({
                 type: "POST",
                 url: AppConfig.ServiceBaseUrl + "/Transportservice/GetOrdersList",
                 // use token
                 headers: { "Authorization": "Bearer " + window.localStorage.getItem("token") },
-                //data: JSON.stringify({ name: 'test' }),
+                data: JSON.stringify(dataToSend),
                 contentType: "application/json; charset=utf-8",
                 dataType: "json",
                 success: function (response) {
