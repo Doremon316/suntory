@@ -5,19 +5,17 @@
 
     
     var today = DateTime.Now.ToString("d-M-yyyy");
-    var mode = "Create";
+    var mode = "create";
     var modeThai = "สร้าง";
 
    
-    long loadCustomerId = -1;
-    var q = ViewContext.HttpContext.Request.Query["customerId"];
-    long.TryParse(q, out loadCustomerId);
-
-    long loadRecId = -1;
+  
+    long docId = -1;
     var lr = ViewContext.HttpContext.Request.Query["id"];
-    long.TryParse(lr, out loadRecId);
+    long.TryParse(lr, out docId);
 
-    if (loadRecId != null && loadRecId.ToString() != "-1")
+
+    if (docId != null && docId.ToString() != "-1")
     {
         //ViewBag.Title = "Edit Commission Payment";
         modeThai = "สร้าง";
@@ -26,7 +24,7 @@
     {
         //ViewBag.Title = "Create Commission Payment";
         modeThai = "แก้ไข";
-        mode = "Edit";
+        mode = "edit";
     }
 }
 
@@ -147,10 +145,33 @@
                                                         @* Bill header *@
                                                         <div class="row d-flex align-items-center mt-2">
                                                             <!-- วันที่ใบกำกับ -->
-                                                            <div class="col-lg-6">
-                                                                <div class="form-floating position-relative" id="datepicker2">
-                                                                    <input type="month" name="month" id="calculateMonth" class="form-control">
-                                                                    <label for="floatingInput">ประจำเดือน</label>
+                                                            <div class="col-md-3">
+                                                                <div class="form-floating">
+                                                                    <select class="form-select" id="ddlYear" name="ddlYear">
+                                                                        <option value="2025" selected>2025</option>
+                                                                        <option value="2025">2024</option>
+                                                                        <option value="2025">2023</option>
+                                                                    </select>
+                                                                    <label for="ddlYear">ประจำปี</label>
+                                                                </div>
+                                                            </div>
+                                                            <div class="col-md-3">
+                                                                <div class="form-floating">
+                                                                    <select class="form-select" id="ddlMonth" name="ddlMonth">
+                                                                        <option value="1" >มกราคม</option>
+                                                                        <option value="2">กุมภาพันธ์</option>
+                                                                        <option value="3">มีนาคม</option>>
+                                                                        <option value="4">เมษายน</option>
+                                                                        <option value="5">พฤษภาคม</option>
+                                                                        <option value="6">มิถุนายน</option>
+                                                                        <option value="7">กรกฎาคม</option>
+                                                                        <option value="8" selected>สิงหาคม</option>
+                                                                        <option value="9">กันยายน</option>
+                                                                        <option value="10">ตุลาคม</option>
+                                                                        <option value="11">พฤศจิกายน</option>
+                                                                        <option value="12">ธันวาคม</option>
+                                                                    </select>
+                                                                    <label for="ddlMonth">ประจำเดือน</label>
                                                                 </div>
                                                             </div>
                                                             <!-- badge สถานะ -->
@@ -209,7 +230,7 @@
                                                             </div>
                                                         </div> *@
 
-                                                        <a href="javascript:void(0);" data-bs-toggle="modal" data-bs-target="#expSettingModal" title="Print" class="btn btn-sm btn-secondary mb-2">
+                                                        <a href="javascript:void(0);" data-bs-toggle="modal" data-bs-target="#itemMasterModal" title="Print" class="btn btn-sm btn-secondary mb-2">
                                                             <i class="ri-settings-2-line"></i>
                                                         </a>
 
@@ -222,12 +243,12 @@
                                                     <div class="text-xl-end mt-xl-0 mt-2 d-flex">
                                                         <div class=" d-flex justify-content-between align-items-center mb-2">
                                                             <div class="text-xl-end mt-xl-0 mt-2 d-flex">
-                                                                <button type="button" data-bs-toggle="modal" data-bs-target="#addInvoiceList" class="btn btn-sm btn-primary me-2">เพิ่ม</button>
+                                                                <button type="button" data-bs-toggle="modal" data-bs-target="#addAllowancePaymentItem" class="btn btn-sm btn-primary me-2">เพิ่ม</button>
                                                             </div>
                                                         </div>
                                                     </div>
                                                     <div class="table-responsive">
-                                                        <table id="tblExpenseList" class="table table-sm table-centered mb-0 font-14">
+                                                        <table id="tblAllowancePaymentItem" class="table table-sm table-centered mb-0 font-14">
                                                             <thead class="table-light">
                                                                 <tr>
                                                                     <th scope="col">รายการ</th>
@@ -239,65 +260,7 @@
                                                                 </tr>
                                                             </thead>
                                                             <tbody>
-                                                                <tr>
-                                                                    <td>เบี้ยเลี้ยง</td>
-                                                                    <td><input type="text" class="form-control form-control-sm" placeholder="0" value="11.910.45"></td>
-                                                                    <td><input type="text" class="form-control form-control-sm" placeholder="0" value=""></td>
-                                                                    <td><input type="text" class="form-control form-control-sm" disabled="" placeholder="0" value=""></td>
-                                                                    <td><input type="text" class="form-control form-control-sm" placeholder="" value=""></td>
-                                                                    <td class="text-end">
-                                                                        <a href="javascript:void(0);" class="font-18 text-danger" data-bs-toggle="tooltip" data-bs-placement="top" title="Delete"><i class="uil uil-trash"></i></a>
-                                                                    </td>
-                                                                </tr> <!-- end tr -->
-                                                                <tr>
-                                                                    <td>เบี้ยเลี้ยงค้างจ่าย</td>
-                                                                    <td><input type="text" class="form-control form-control-sm" placeholder="0" value=""></td>
-                                                                    <td><input type="text" class="form-control form-control-sm" placeholder="0" value=""></td>
-                                                                    <td><input type="text" class="form-control form-control-sm" disabled placeholder="0" value=""></td>
-                                                                    <td><input type="text" class="form-control form-control-sm" placeholder="" value=""></td>
-                                                                    <td class="text-end">
-                                                                        <a href="javascript:void(0);" class="font-18 text-danger" data-bs-toggle="tooltip" data-bs-placement="top" title="Delete"><i class="uil uil-trash"></i></a>
-                                                                    </td>
-                                                                </tr> <!-- end tr -->
-                                                                <tr>
-                                                                    <td>ค่าประกันชีวิต</td>
-                                                                    <td><input type="text" class="form-control form-control-sm" placeholder="0" value=""></td>
-                                                                    <td><input type="text" class="form-control form-control-sm" placeholder="0" value=""></td>
-                                                                    <td><input type="text" class="form-control form-control-sm" disabled placeholder="0" value=""></td>
-                                                                    <td><input type="text" class="form-control form-control-sm" placeholder="" value=""></td>
-                                                                    <td class="text-end">
-                                                                        <a href="javascript:void(0);" class="font-18 text-danger" data-bs-toggle="tooltip" data-bs-placement="top" title="Delete"><i class="uil uil-trash"></i></a>
-                                                                    </td>
-                                                                </tr> <!-- end tr -->
-                                                                <tr>
-                                                                    <td>ค่าธรรมเนียมธนาคาร</td>
-                                                                    <td><input type="text" class="form-control form-control-sm" placeholder="0" value=""></td>
-                                                                    <td><input type="text" class="form-control form-control-sm" placeholder="0" value="1,100.00"></td>
-                                                                    <td><input type="text" class="form-control form-control-sm" disabled placeholder="0" value=""></td>
-                                                                    <td><input type="text" class="form-control form-control-sm" placeholder="" value=""></td>
-                                                                    <td class="text-end">
-                                                                        <a href="javascript:void(0);" class="font-18 text-danger" data-bs-toggle="tooltip" data-bs-placement="top" title="Delete"><i class="uil uil-trash"></i></a>
-                                                                    </td>
-                                                                </tr> <!-- end tr -->
-                                                                <tr>
-                                                                    <td>ค่าซ่อม</td>
-                                                                    <td><input type="text" class="form-control form-control-sm" placeholder="0" value=""></td>
-                                                                    <td><input type="text" class="form-control form-control-sm" placeholder="0" value="5.00"></td>
-                                                                    <td><input type="text" class="form-control form-control-sm" disabled placeholder="0" value=""></td>
-                                                                    <td><input type="text" class="form-control form-control-sm" placeholder="" value=""></td>
-                                                                    <td class="text-end">
-                                                                        <a href="javascript:void(0);" class="font-18 text-danger" data-bs-toggle="tooltip" data-bs-placement="top" title="Delete"><i class="uil uil-trash"></i></a>
-                                                                    </td>
-                                                                </tr> <!-- end tr -->
-                                                                <tr class="table-light">
-                                                                    <td>รวมเบี้ยเลี้ยงได้ครับ</td>
-                                                                    <td><input type="text" class="form-control form-control-sm" disabled placeholder="0" value="11.910.45"></td>
-                                                                    <td><input type="text" class="form-control form-control-sm" disabled placeholder="0" value="1,105.00"></td>
-                                                                    <td><input type="text" class="form-control form-control-sm" disabled placeholder="0" value="10,805.45"></td>
-                                                                    <td><input type="text" class="form-control form-control-sm" placeholder="" value=""></td>
-                                                                    <td class="text-end">
-                                                                    </td>
-                                                                </tr> <!-- end tr -->
+                                                                
 
 
                                                             </tbody>
@@ -326,7 +289,7 @@
                                                         <div class="card-body pt-0" data-simplebar style="max-height: 450px;">
                                                             <!-- ตาราง -->
                                                             <div class="table-responsive">
-                                                                <table class="table table-sm table-centered">
+                                                                <table id="tblJobTransaction" class="table table-sm table-centered">
                                                                     <thead class="table-light text-center align-middle">
                                                                         <tr>
                                                                             <th rowspan="2">วันที่</th>
@@ -348,53 +311,16 @@
                                                                         </tr>
                                                                     </thead>
                                                                     <tbody>
-                                                                        <tr class="text-center align-middle"><td>1/3/2025</td><td>A2-LCB</td><td>UNICON-KM12</td><td>114411</td><td>200.00</td><td></td><td></td><td></td><td>100.00</td><td>100.00</td><td>200.00</td></tr>
-                                                                        <tr class="text-center align-middle"><td>1/3/2025</td><td>SCT</td><td>HLA-KM18</td><td>114461</td><td>100.00</td><td></td><td></td><td></td><td>300.00</td><td>267.00</td><td>67.00</td></tr>
-                                                                        <tr class="text-center align-middle"><td>1/3/2025</td><td>G-FORTUNE3</td><td>G-FORTUNE-LCB</td><td>114415</td><td>200.00</td><td></td><td></td><td></td><td></td><td>200.00</td></tr>
-                                                                        <tr class="text-center align-middle"><td>3/3/2025</td><td>A2-LCB</td><td>HLA-KM18</td><td>114468</td><td>200.00</td><td></td><td></td><td></td><td>160.00</td><td>100.00</td><td>200.00</td></tr>
-                                                                        <tr class="text-center align-middle"><td>3/3/2025</td><td>PAT</td><td>G-FORTUNE-LCB</td><td>114412</td><td>250.00</td><td></td><td></td><td></td><td></td><td></td><td>250.00</td></tr>
-                                                                        <tr class="text-center align-middle"><td>4/3/2025</td><td>G-FORTUNE-KM12</td><td>B5-LCB</td><td>114537</td><td>200.00</td><td></td><td></td><td></td><td></td><td></td><td>200.00</td></tr>
-                                                                        <tr class="text-center align-middle"><td>4/3/2025</td><td>A2-LCB</td><td>HLA-KM18</td><td>114533</td><td>200.00</td><td></td><td></td><td></td><td>100.00</td><td>100.00</td><td>200.00</td></tr>
-                                                                        <tr class="text-center align-middle"><td>4/3/2025</td><td>PAT</td><td>G-FORTUNE-KM13</td><td>114538</td><td>100.00</td><td></td><td></td><td></td><td></td><td></td><td>100.00</td></tr>
-                                                                        <tr class="text-center align-middle"><td>5/3/2025</td><td>G-FORTUNE-KM13</td><td>G-FORTUNE-LCB</td><td>114618</td><td>200.00</td><td></td><td></td><td></td><td></td><td></td><td>200.00</td></tr>
-                                                                        <tr class="text-center align-middle"><td>5/3/2025</td><td>PAT</td><td>STAR-KM9</td><td>114641</td><td>100.00</td><td></td><td></td><td></td><td></td><td></td><td>100.00</td></tr>
-                                                                        <tr class="text-center align-middle"><td>5/3/2025</td><td>CIMC-LCB</td><td>TID-KM18</td><td>114594</td><td>200.00</td><td>50.00</td><td></td><td></td><td></td><td>45.00</td><td>195.00</td></tr>
-                                                                        <tr class="text-center align-middle"><td>6/3/2025</td><td>G-FORTUNE-KM13</td><td>G-FORTUNE-LCB</td><td>114666</td><td>200.00</td><td></td><td></td><td></td><td></td><td></td><td>200.00</td></tr>
-                                                                        <tr class="text-center align-middle"><td>6/3/2025</td><td>B4-LCB</td><td>SMART-KM13</td><td>114720</td><td>200.00</td><td>50.00</td><td></td><td>100.00</td><td>45.00</td><td>100.00</td><td>195.00</td></tr>
-                                                                        <tr class="text-center align-middle"><td>6/3/2025</td><td>PAT</td><td>STAR-KM9</td><td>114705</td><td>100.00</td><td>100.00</td><td></td><td></td><td>110.00</td><td></td><td>110.00</td></tr>
-                                                                        <tr class="text-center align-middle"><td>6/3/2025</td><td>PAT</td><td>G-FORTUNE-KM13</td><td>114708</td><td>100.00</td><td></td><td></td><td></td><td></td><td></td><td>100.00</td></tr>
-                                                                        <tr class="table-light text-center align-middle">
-                                                                            <td>   </td>
-                                                                            <td>   </td>
-                                                                            <td>   </td>
-                                                                            <td><b>ยอดรวม</b></td>
-                                                                            <td><input type="text" class="form-control form-control-sm" disabled="" placeholder="0" value="12,800.00"></td>
-                                                                            <td><input type="text" class="form-control form-control-sm" disabled="" placeholder="0" value="2,050.00"></td>
-                                                                            <td><input type="text" class="form-control form-control-sm" disabled="" placeholder="0" value="0.00"></td>
-                                                                            <td><input type="text" class="form-control form-control-sm" disabled="" placeholder="0" value="6,250.00"></td>
-                                                                            <td><input type="text" class="form-control form-control-sm" disabled="" placeholder="0" value="2,065.00"></td>
-                                                                            <td><input type="text" class="form-control form-control-sm" disabled="" placeholder="0" value="5,345.45"></td>
-                                                                            <td><input type="text" class="form-control form-control-sm" disabled="" placeholder="0" value="11.910.45"></td>
-
-                                                                        </tr>
 
                                                                     </tbody>
-
-
-
                                                                 </table>
                                                             </div>
                                                         </div>
                                                     </div>
 
-
-
-
-
-
                                                     <div class="sticky-bottom bg-white border border-light p-3 d-flex justify-content-center align-items-center gap-2">
 
-                                                        <button type="button" class="btn btn btn-success" data-bs-toggle="modal" data-bs-target="#standard-modal">บันทึกข้อมูล</button>
+                                                        <button type="button" class="btn btn btn-success" data-bs-toggle="modal" data-bs-target="#save-page-modal">บันทึกข้อมูล</button>
                                                         <button type="button" class="btn btn btn-light">เริ่มใหม่</button>
                                                         <a href="/Bill/Bill-List" class="btn btn btn-light">กลับ</a>
 
@@ -409,7 +335,7 @@
                                     </div> <!-- end section 2 -->
                                     <!-- end row -->
                                     <!-- Modal Cf Save -->
-                                    <div id="standard-modal" class="modal fade" tabindex="-1" role="dialog" aria-labelledby="standard-modalLabel" aria-hidden="true">
+                                    <div id="save-page-modal" class="modal fade" tabindex="-1" role="dialog" aria-labelledby="standard-modalLabel" aria-hidden="true">
                                         <div class="modal-dialog">
                                             <div class="modal-content">
                                                 <div class="modal-header">
@@ -418,7 +344,7 @@
                                                 </div>
                                                 <div class="modal-footer">
                                                     <button type="button" class="btn btn-light" data-bs-dismiss="modal">ปิด</button>
-                                                    <button type="button" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#success-alert-modal">ยืนยัน</button>
+                                                    <button type="button" class="btn btn-primary" data-bs-toggle="modal" id="btnSavePage" data-bs-target="">ยืนยัน</button>
                                                 </div>
                                             </div><!-- /.modal-content -->
                                         </div><!-- /.modal-dialog -->
@@ -512,13 +438,13 @@
                                     </div>
 
                                     <!-- Moda add invoice list -->
-                                    <div class="modal fade" id="addInvoiceList" tabindex="-1" aria-labelledby="addInvoiceListLabel" aria-hidden="true">
+                                    <div class="modal fade" id="addAllowancePaymentItem" tabindex="-1" aria-labelledby="addAllowancePaymentItem" aria-hidden="true">
                                         <div class="modal-dialog modal-md">
 
                                             <div class="modal-content">
                                                 @* head *@
                                                 <div class="modal-header">
-                                                    <h5 class="modal-title" id="addInvoiceListLabel">เพิมรายการ</h5>
+                                                    <h5 class="modal-title" id="">เพิ่มรายการ</h5>
                                                     <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
                                                 </div>
                                                 @* body *@
@@ -527,32 +453,32 @@
                                                     <div class="row">
                                                         <div class="col-lg-12">
                                                             <div class="form-floating  mb-3">
-                                                                <input class="form-control  form-control-sm" id="listName" value="ชื่อรายการ" placeholder="" />
-                                                                <label for="listName">ชื่อรายการ</label>
+                                                                <input class="form-control  form-control-sm" id="itemName" value="" placeholder="" />
+                                                                <label for="itemName">ชื่อรายการ</label>
                                                             </div>
                                                         </div>
                                                     </div>
                                                     <div class="row">
                                                         <div class="col-lg-12">
                                                             <div class="form-floating  mb-3">
-                                                                <input class="form-control  form-control-sm" id="listIncomeAmt" value="รับ" placeholder="" />
-                                                                <label for="listIncomeAmt">รับ</label>
+                                                                <input class="form-control  form-control-sm" id="itemPaid" value="0.00" placeholder="" />
+                                                                <label for="itemPaid">รับ</label>
                                                             </div>
                                                         </div>
                                                     </div>
                                                     <div class="row">
                                                         <div class="col-lg-12">
                                                             <div class="form-floating  mb-3">
-                                                                <input class="form-control  form-control-sm" id="listDisName" value="หัก" placeholder="" />
-                                                                <label for="listDisName">หัก</label>
+                                                                <input class="form-control  form-control-sm" id="itemDeduct" value="0.00" placeholder="" />
+                                                                <label for="itemDeduct">หัก</label>
                                                             </div>
                                                         </div>
                                                     </div>
                                                     <div class="row">
                                                         <div class="col-lg-12">
                                                             <div class="form-floating  mb-3">
-                                                                <textarea class="form-control  form-control-sm" id="listDesc" value="หมายเหตุ" placeholder=""></textarea>
-                                                                <label for="listDesc">หมายเหตุ</label>
+                                                                <textarea class="form-control  form-control-sm" id="itemDescription" value="หมายเหตุ" placeholder=""></textarea>
+                                                                <label for="itemDescription">หมายเหตุ</label>
                                                             </div>
                                                         </div>
                                                     </div>
@@ -562,7 +488,7 @@
                                                 </div>
                                                 @* foot *@
                                                 <div class="modal-footer">
-                                                    <a href="javascript:void(0);" class="btn btn-primary me-2" id="btnAddNewList">เพิ่มรายกาย</a>
+                                                    <a href="javascript:void(0);" class="btn btn-primary me-2" id="btnAddNewItem">เพิ่มรายการ</a>
 
                                                     <a href="javascript:void(0);" class="btn btn-light" data-bs-dismiss="modal">Close</a>
                                                 </div>
@@ -570,7 +496,7 @@
                                         </div>
                                     </div>
                                     <!-- Moda add invoice list -->
-                                    <div class="modal fade" id="expSettingModal" tabindex="-1" aria-labelledby="addInvoiceListLabel" aria-hidden="true">
+                                    <div class="modal fade" id="itemMasterModal" tabindex="-1" aria-labelledby="itemMasterModalLabel" aria-hidden="true">
                                         <div class="modal-dialog modal-md">
 
                                             <div class="modal-content">
@@ -585,12 +511,12 @@
                                                     <div class="text-xl-end mt-xl-0 mt-2 d-flex">
                                                         <div class=" d-flex justify-content-between align-items-center mb-2">
                                                             <div class="text-xl-end mt-xl-0 mt-2 d-flex">
-                                                                <button type="button" class="btn btn-sm btn-primary me-2">เพิ่ม</button>
+                                                                <button type="button" id="btnAddRowItemMaster" class="btn btn-sm btn-primary me-2">เพิ่ม</button>
                                                             </div>
                                                         </div>
                                                     </div>
                                                     <div class="table-responsive">
-                                                        <table class="table table-sm table-centered mb-0 font-14">
+                                                        <table id="tblItemMaster" class="table table-sm table-centered mb-0 font-14">
                                                             <thead class="table-light">
                                                                 <tr>
                                                                     <th scope="col">รายการ</th>
@@ -598,40 +524,14 @@
                                                                 </tr>
                                                             </thead>
                                                             <tbody>
-                                                                <tr>
-
-                                                                    <td><input type="text" class="form-control form-control-sm" placeholder="0" value="เบี้ยเลี้ยงค้างจ่าย"></td>
-                                                                    <td class="text-end">
-                                                                        <a href="javascript:void(0);" class="font-18 text-danger" data-bs-toggle="tooltip" data-bs-placement="top" title="Delete"><i class="uil uil-trash"></i></a>
-                                                                    </td>
-                                                                </tr> <!-- end tr -->
-                                                                <tr>
-
-                                                                    <td><input type="text" class="form-control form-control-sm" placeholder="0" value="ค่าประกันชีวิต"></td>
-                                                                    <td class="text-end">
-                                                                        <a href="javascript:void(0);" class="font-18 text-danger" data-bs-toggle="tooltip" data-bs-placement="top" title="Delete"><i class="uil uil-trash"></i></a>
-                                                                    </td>
-                                                                </tr> <!-- end tr -->
-                                                                <tr>
-
-                                                                    <td><input type="text" class="form-control form-control-sm" placeholder="0" value="ค่าธรรมเนียมธนาคาร"></td>
-                                                                    <td class="text-end">
-                                                                        <a href="javascript:void(0);" class="font-18 text-danger" data-bs-toggle="tooltip" data-bs-placement="top" title="Delete"><i class="uil uil-trash"></i></a>
-                                                                    </td>
-                                                                </tr> <!-- end tr -->
-                                                                <tr>
-                                                                    <td><input type="text" class="form-control form-control-sm" placeholder="0" value="ค่าซ่อม"></td>
-                                                                    <td class="text-end">
-                                                                        <a href="javascript:void(0);" class="font-18 text-danger" data-bs-toggle="tooltip" data-bs-placement="top" title="Delete"><i class="uil uil-trash"></i></a>
-                                                                    </td>
-                                                                </tr> <!-- end tr -->
+                                                                
                                                             </tbody>
                                                         </table>
                                                     </div>
                                                 </div>
                                                 @* foot *@
                                                 <div class="modal-footer">
-                                                    <a href="javascript:void(0);" class="btn btn-primary me-2" data-bs-dismiss="modal">บันทึก</a>
+                                                    <a href="javascript:void(0);" class="btn btn-primary me-2" id="btnSaveItemMaster" data-bs-dismiss="modal">บันทึก</a>
 
                                                     <a href="javascript:void(0);" class="btn btn-light" data-bs-dismiss="modal">ปิด</a>
                                                 </div>
@@ -937,22 +837,903 @@
     <script>
 
         var validator; // จะเก็บ instance ของ validator ไว้ใช้ภายนอก
-        const pageId = @loadRecId;
-        let mode = '@mode'; // 'Create' หรือ 'Edit'
+        let pageId = @docId;
+        let pageMode  = '@mode'; // 'Create' หรือ 'Edit'
 
-        //const customerIdLoad = @loadCustomerId;
+        function getQueryParam(name) {
+            const url = new URL(window.location.href);
+            return url.searchParams.get(name);
+        }
 
-         $(function(){
+        // ถ้าพี่เก็บ id ไว้ hidden input ก็อ่านจาก #allowancePaymentId ได้
+        function detectMode() {
+            const qsId = parseInt(getQueryParam('id') || '0', 10);
+            const hidId = parseInt($('#allowancePaymentId').val() || '0', 10);
+            const id = Number.isFinite(qsId) && qsId > 0 ? qsId : (Number.isFinite(hidId) ? hidId : 0);
+
+            if (id > 0) {
+                pageMode = 'edit';
+                pageId   = id;
+                $('#allowancePaymentId').val(id); // sync hidden เอาไว้ใช้ตอนเซฟ
+            } else {
+                pageMode = 'create';
+                pageId   = 0;
+            }
+        }
+        /***********************
+        * API Endpoints
+        ***********************/
+        const API = {
+            loadById: (id) => `${AppConfig.ServiceBaseUrl}/api/allowance/load/${id}`,
+            loadNew : () => `${AppConfig.ServiceBaseUrl}/api/allowance/load`, // ของเดิม (POST) ใช้ตอนสร้างใหม่
+            create  : () => `${AppConfig.ServiceBaseUrl}/api/allowance/create`,
+            update  : (id) => `${AppConfig.ServiceBaseUrl}/api/allowance/update/${id}`
+        };
+
+
+        $(function(){
 
              $(document).ready(function () {
                 console.log("Document ready");
-                console.log("mode:", mode);
+                console.log("mode:", pageMode );
                 console.log("pageId:",pageId);
                 //console.log("customerIdLoad:",customerIdLoad);
+                 GenerateDdl().then(() => {
+                        console.log("DDL generated");  
+                        initPage();
+                 });
 
             });
 
-        });
+            async function initPage() {
+                console.log("initPage");
+
+                detectMode();
+                if (pageMode === 'edit' && pageId > 0) {
+                    await loadByIdAndRender(pageId);
+                } else {
+                    // โหมดสร้างใหม่: พี่มี flow POST /api/allowance/load จาก emp/year/month อยู่แล้ว
+                    // ตรงนี้สามารถคงไว้ตามเดิม (เช่น auto-load เมื่อเลือก Employee/Year/Month ครบ)
+                }
+            }
+
+            function GenerateDdl() {
+
+                console.log("GenerateDdl");
+
+                return new Promise(resolve => {
+                    // เริ่มต้น Select2 สำหรับ Supplier
+                    $('#ddlEmployee').select2({
+                    tags: true,
+                    theme: "bootstrap-5",
+                    placeholder: '', // Placeholder text for the dropdown
+
+                    ajax: {
+                        url: AppConfig.ServiceBaseUrl + '/api/employee/dropdown', // ตัวอย่าง: API ของ GitHub
+                        headers: { "Authorization": "Bearer " + window.localStorage.getItem("token") },
+                        dataType: 'json',
+                        delay: 250, // Debounce user input, preventing too many requests
+                        data: function (params) {
+                            return {
+                                searchTerm: params.term // Send the user's input as 'searchTerm' to the API
+                            };
+                        },
+                        processResults: function (data) {
+                            // Select2 expects results to be in 'data.results'
+                            console.log("customer dropdown data :" + data)
+                            const mappedResults = data.map(item => ({
+                                id: item.id,   // Replace 'YourLocationIDProperty' with the actual ID property name from your API
+                                text: item.name // Replace 'YourLocationNameProperty' with the actual text property name from your API
+                            }));
+
+                            return {
+                                results: mappedResults
+                            };
+                        },
+                        cache: true // Cache results for faster subsequent searches
+                        },
+                        minimumInputLength: 0 // Allows showing results even with no input
+                    });
+                    $('#ddlEmployee').val('-1').trigger('change');
+                    prevCustomerId = $('#ddlEmployee').val(); // เก็บค่าที่เลือกก่อนหน้า
+
+                    resolve();
+                });
+            }
+
+            const $emp   = $('#ddlEmployee');
+            const $year  = $('#ddlYear');
+            const $month = $('#ddlMonth');
+
+            const $tblAllow = $('#tblAllowancePaymentItem');
+            const $tblJob   = $('#tblJobTransaction');
+
+            // ====== Utils ======
+            const fmt2 = n => (n == null || isNaN(n)) ? '' : (+n).toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+
+            const debounce = (fn, ms=150) => {
+                let t; return (...args) => { clearTimeout(t); t = setTimeout(() => fn.apply(null, args), ms); };
+            };
+
+            const setLoading = (on) => {
+                const cls = 'opacity-50';
+                (on ? $tblAllow.addClass(cls) : $tblAllow.removeClass(cls));
+                (on ? $tblJob.addClass(cls)   : $tblJob.removeClass(cls));
+            };
+
+            function loadAllowanceData() {
+                const employeeId = $('#ddlEmployee').val();
+                const year = $('#ddlYear').val();
+                const month = $('#ddlMonth').val();
+
+                if (!employeeId || employeeId === '-1' || !year || !month) {
+                    alert('กรุณาเลือกเจ้าหน้าที่, ปี, และเดือน ให้ครบถ้วน');
+                    return;
+                }
+
+                
+
+                $.ajax({
+                    url: AppConfig.ServiceBaseUrl + '/api/allowance/load',
+                    type: 'POST',
+                    headers: {
+                        'Authorization': 'Bearer ' + window.localStorage.getItem('token')
+                    },
+                    contentType: 'application/json',
+                    data: JSON.stringify({
+                        empId: parseInt(employeeId),
+                        payYear: parseInt(year),
+                        payMonth: parseInt(month)
+                    }),
+                    success: function (res) {
+                        console.log('Allowance response:', res);
+
+                        renderAllowancePaymentItem(res.allowancePaymentItem || []);
+                        renderJobTransaction(res.jobTransaction || []);
+                    },
+                    error: function (xhr) {
+                        console.error('Error loading allowance:', xhr.responseText);
+                        alert('เกิดข้อผิดพลาด: ' + xhr.status);
+                    }
+                });
+            }
+
+            function renderAllowancePaymentItem(items) {
+                const $tbody = ensureTbody($('#tblAllowancePaymentItem'));
+                $tbody.empty();
+
+                if (!items || items.length === 0) {
+                    // แสดง no data + สร้างแถวรวมเปล่า ๆ
+                    $tbody.append('<tr><td colspan="6" class="text-center">ไม่พบข้อมูล</td></tr>');
+                    $tbody.append(`
+                        <tr data-role="totals" class="table-light fw-semibold">
+                            <td class="text-end">รวม</td>
+                            <td class="text-end" data-sum="paid">0.00</td>
+                            <td class="text-end" data-sum="deduct">0.00</td>
+                            <td class="text-end" data-sum="net">0.00</td>
+                            <td></td>
+                            <td></td>
+                        </tr>
+                    `);
+                    return;
+                }
+
+                // เรียงตาม masterId ASC
+                const sorted = items.slice().sort((a, b) => (a.masterId || 0) - (b.masterId || 0));
+
+                sorted.forEach(function (it) {
+                    const isPermanent = !!it.isPermanent;
+                    const btnDelete = isPermanent
+                        ? ''
+                        : '<a href="javascript:void(0);" class="btn btn-sm text-danger" title="Delete"><i class="uil uil-trash"></i></a>';
+
+                    const row = `
+                        <tr data-master-id="${it.masterId}">
+                            <td>${it.masterName}</td>
+                            <td>
+                                <input type="number" 
+                                    class="form-control form-control-sm text-end paid-amount" 
+                                    value="${(it.paidAmount || 0)}"
+                                    step="0.01"/>
+                            </td>
+                            <td>
+                                <input type="number" 
+                                    class="form-control form-control-sm text-end deduct-amount" 
+                                    value="${(it.deductAmount || 0)}"
+                                    step="0.01"/>
+                            </td>
+                            <td>
+                                <input type="number" 
+                                    class="form-control form-control-sm text-end net-amount" 
+                                    value="${(it.netAmount || 0)}"
+                                    step="0.01" readonly/>
+                            </td>
+                            <td>
+                                <input type="text" 
+                                    class="form-control form-control-sm description" 
+                                    value=""/>
+                            </td>
+                            <td class="text-end">${btnDelete}</td>
+                        </tr>
+                    `;
+                    $tbody.append(row);
+                });
+
+                // แถวรวมล่างสุด
+                recalcAllowanceTotals();
+
+                // bind ปุ่มลบ (เฉพาะแถวที่มีปุ่ม)
+                $tbody.off('click', '.btn.text-danger')
+                    .on('click', '.btn.text-danger', function () {
+                        $(this).closest('tr').remove();
+                        recalcAllowanceTotals();
+                    });
+
+                // เมื่อมีการแก้ไขค่า input ให้คำนวณรวมใหม่ (และจะคง net ตามที่ผู้ใช้กรอก)
+                $tbody.off('input change', 'input.paid-amount, input.deduct-amount')
+                .on('input change', 'input.paid-amount, input.deduct-amount', function () {
+                    const $tr = $(this).closest('tr');
+                    calcRowNet($tr);
+                    recalcAllowanceTotals();
+                });
+            }
+
+
+
+            function renderJobTransaction(rows) {
+                const $thead = $('#tblJobTransaction thead');
+                const $tbody = $('#tblJobTransaction tbody');
+                $thead.empty();
+                $tbody.empty();
+
+                if (!rows || rows.length === 0) {
+                    $tbody.append('<tr><td colspan="10" class="text-center">ไม่พบข้อมูลงาน</td></tr>');
+                    return;
+                }
+
+                // 👉 เรียงตาม jobDate ASC, ถ้าเท่ากันให้เรียงตาม jobNo ASC
+                const sorted = rows.slice().sort((a, b) => {
+                    const da = new Date(a.jobDate || 0).getTime();
+                    const db = new Date(b.jobDate || 0).getTime();
+                    if (da !== db) return da - db;
+                    return (a.jobNo || '').localeCompare(b.jobNo || '');
+                });
+
+                // รวมชื่อค่าใช้จ่ายทั้งหมด
+                const expenseNames = [];
+                sorted.forEach(r => {
+                    (r.jobExpenses || []).forEach(ex => {
+                        if (!expenseNames.includes(ex.expensesName)) {
+                            expenseNames.push(ex.expensesName);
+                        }
+                    });
+                });
+
+                // thead 2 ชั้น
+                let headTop = `
+                    <tr class="text-center align-middle">
+                        <th rowspan="2">วันที่</th>
+                        <th rowspan="2">สถานที่ลากตู้</th>
+                        <th rowspan="2">เลขที่ใบงาน</th>
+                        <th rowspan="2" class="text-end">เบี้ยเลี้ยง</th>
+                        <th rowspan="2" class="text-end">คงเหลือ</th>
+                        <th colspan="${expenseNames.length}">ยอดเบิก</th>
+                        <th colspan="${expenseNames.length}">ค่าใช้จ่าย</th>
+                    </tr>`;
+                let headSub = `
+                    <tr class="text-center align-middle">
+                        ${expenseNames.map(n => `<th>${n}</th>`).join('')}
+                        ${expenseNames.map(n => `<th>${n}</th>`).join('')}
+                    </tr>`;
+                $thead.append(headTop).append(headSub);
+
+                // tbody
+                sorted.forEach(function (r) {
+                    const exMap = {};
+                    (r.jobExpenses || []).forEach(ex => {
+                        exMap[ex.expensesName] = {
+                            adv: ex.advancdAmount || 0,
+                            act: ex.actualExpense || 0
+                        };
+                    });
+
+                    const advCells = expenseNames.map(n => `<td class="text-end">${(exMap[n]?.adv || 0).toFixed(2)}</td>`).join('');
+                    const actCells = expenseNames.map(n => `<td class="text-end">${(exMap[n]?.act || 0).toFixed(2)}</td>`).join('');
+
+                    const jobDateStr = r.jobDate
+                        ? new Date(r.jobDate).toLocaleDateString('th-TH') // 👉 format เป็นวัน/เดือน/ปี ไทย
+                        : '';
+
+                    const row = `
+                        <tr data-job-id="${r.jobId}">
+                            <td>${jobDateStr}</td>
+                            <td>${r.locationPickupName || ''}</td>
+                            <td>${r.jobNo || ''}</td>
+                            <td class="text-end">${(r.actualAllowance || 0).toFixed(2)}</td>
+                            <td class="text-end">${(r.netAllowance || 0).toFixed(2)}</td>
+                            ${advCells}
+                            ${actCells}
+                        </tr>
+                    `;
+                    $tbody.append(row);
+                });
+            }
+
+
+            // bind change event
+            $('#ddlEmployee, #ddlYear, #ddlMonth').on('change', function () {
+                loadAllowanceData();
+            });
+
+            // โหลดครั้งแรกถ้าค่าพร้อม
+            //loadAllowanceData();
+
+            //=========================== Add new row item from Modal =========================== 
+            // แทรกแถวใหม่ให้เรียงตาม masterId ASC และให้อยู่ "ก่อนหน้า" แถวรวม
+            function insertRowByMasterIdAscBeforeTotals($tbody, $row) { 
+                const newId = parseInt($row.attr('data-master-id'), 10) || 0;
+                const $rows = $tbody.find('tr').not('[data-role="totals"]'); // ไม่รวมแถวรวม
+
+                let inserted = false;
+                $rows.each(function () {
+                    const curId = parseInt($(this).attr('data-master-id'), 10) || 0;
+                    if (newId < curId) {
+                        $(this).before($row);
+                        inserted = true;
+                        return false; // break
+                    }
+                });
+
+                if (!inserted) {
+                    // ถ้าควรอยู่ท้าย ๆ ให้ใส่ก่อนแถวรวม (ถ้ามี)
+                    const $totals = $tbody.find('tr[data-role="totals"]');
+                    if ($totals.length) {
+                        $totals.before($row);
+                    } else {
+                        $tbody.append($row);
+                    }
+                }
+            }
+
+            // คำนวณและอัปเดตรวมล่างสุด
+            function recalcAllowanceTotals() {
+                const $tbody = $('#tblAllowancePaymentItem tbody');
+                let sumPaid = 0, sumDeduct = 0, sumNet = 0;
+
+                $tbody.find('tr').not('[data-role="totals"]').each(function () {
+                    const $tr = $(this); // ✅ ประกาศ $tr ที่นี่
+                    const paid   = parseNumber($tr.find('input.paid-amount').val());
+                    const deduct = parseNumber($tr.find('input.deduct-amount').val());
+
+                    // คำนวณ net ของแถวนั้น (อัปเดตค่า readonly)
+                    calcRowNet($tr);
+
+                    const net = parseNumber($tr.find('input.net-amount').val());
+                    sumPaid   += paid;
+                    sumDeduct += deduct;
+                    sumNet    += net;
+                });
+
+                let $tot = $tbody.find('tr[data-role="totals"]');
+                if ($tot.length === 0) {
+                    $tot = $(`
+                        <tr data-role="totals" class="table-light fw-semibold">
+                            <td class="text-end">รวม</td>
+                            <td class="text-end" data-sum="paid">0.00</td>
+                            <td class="text-end" data-sum="deduct">0.00</td>
+                            <td class="text-end" data-sum="net">0.00</td>
+                            <td></td>
+                            <td></td>
+                        </tr>
+                    `);
+                    $tbody.append($tot);
+                }
+
+                $tot.find('[data-sum="paid"]').text(sumPaid.toLocaleString(undefined, {minimumFractionDigits:2, maximumFractionDigits:2}));
+                $tot.find('[data-sum="deduct"]').text(sumDeduct.toLocaleString(undefined, {minimumFractionDigits:2, maximumFractionDigits:2}));
+                $tot.find('[data-sum="net"]').text(sumNet.toLocaleString(undefined, {minimumFractionDigits:2, maximumFractionDigits:2}));
+            }
+
+            // ========== Add new row from modal ==========
+            $('#btnAddNewItem').on('click', function () {
+                const name = ($('#itemName').val() || '').trim();
+                const paid = parseNumber($('#itemPaid').val());
+                const deduct = parseNumber($('#itemDeduct').val());
+                const desc = ($('#itemDescription').val() || '').trim();
+
+                if (!name) {
+                    alert('กรุณากรอกชื่อรายการ');
+                    return;
+                }
+
+                const net = paid - deduct;
+                const $tbody = ensureTbody($('#tblAllowancePaymentItem'));
+
+                // masterId ใหม่ (ชั่วคราว)
+                let maxId = 0;
+                $tbody.find('tr').not('[data-role="totals"]').each(function () {
+                    const mid = parseInt($(this).attr('data-master-id'), 10);
+                    if (!isNaN(mid) && mid > maxId) maxId = mid;
+                });
+                const newMasterId = maxId + 1;
+
+                const $row = $(`
+                    <tr data-master-id="${newMasterId}">
+                        <td>${$('<div/>').text(name).html()}</td>
+                        <td>
+                            <input type="number"
+                                class="form-control form-control-sm text-end paid-amount"
+                                value="${paid}"
+                                step="0.01"/>
+                        </td>
+                        <td>
+                            <input type="number"
+                                class="form-control form-control-sm text-end deduct-amount"
+                                value="${deduct}"
+                                step="0.01"/>
+                        </td>
+                        <td>
+                            <input type="number"
+                                class="form-control form-control-sm text-end net-amount"
+                                value="${net}"
+                                step="0.01" readonly/>
+                        </td>
+                        <td>
+                            <input type="text"
+                                class="form-control form-control-sm description"
+                                value="${$('<div/>').text(desc).html()}"/>
+                        </td>
+                        <td class="text-end">
+                            <a href="javascript:void(0);" class="btn btn-sm text-danger" title="Delete">
+                                <i class="uil uil-trash"></i>
+                            </a>
+                        </td>
+                    </tr>
+                `);
+
+                // 👉 แทรกตามลำดับ masterId ASC และให้อยู่ "ก่อนหน้า" แถวรวม
+                insertRowByMasterIdAscBeforeTotals($tbody, $row);
+
+                // re-bind delete (ถ้า tbody ถูกสร้างใหม่)
+                $tbody.off('click', '.btn.text-danger')
+                    .on('click', '.btn.text-danger', function () {
+                        $(this).closest('tr').remove();
+                        recalcAllowanceTotals();
+                    });
+
+                // คำนวณรวมใหม่
+                recalcAllowanceTotals();
+
+                // เคลียร์ modal + ปิด
+                $('#itemName').val('');
+                $('#itemPaid').val('');
+                $('#itemDeduct').val('');
+                $('#itemDescription').val('');
+                if (window.bootstrap && bootstrap.Modal) {
+                    const modal = bootstrap.Modal.getOrCreateInstance(document.getElementById('addAllowancePaymentItem'));
+                    modal.hide();
+                } else {
+                    $('#addAllowancePaymentItem').modal('hide');
+                }
+            });
+
+            // คำนวณ Net เฉพาะแถวนั้น ๆ
+            function calcRowNet($tr) {
+                const paid   = parseNumber($tr.find('input.paid-amount').val());
+                const deduct = parseNumber($tr.find('input.deduct-amount').val());
+                const net    = paid - deduct;
+                $tr.find('input.net-amount').val(net.toFixed(2));
+            }
+
+            //=========================== Setting Item Master Modal ===========================
+            // =============== Config ===============
+            const ITEM_MASTER_API = {
+                list:  AppConfig.ServiceBaseUrl + '/api/allowance/item-master',
+                create: AppConfig.ServiceBaseUrl + '/api/allowance/item-master',
+                del:   id => AppConfig.ServiceBaseUrl + '/api/allowance/item-master/' + id
+            };
+            const AUTH_HEADER = () => ({
+                'Authorization': 'Bearer ' + (window.localStorage.getItem('token') || '')
+            });
+            // =============== Load ===============
+            function loadItemMaster() {
+                const $tbody = $('#tblItemMaster tbody');
+                $tbody.empty().append('<tr><td colspan="2" class="text-center">กำลังโหลด...</td></tr>');
+
+                $.ajax({
+                    url: ITEM_MASTER_API.list,
+                    type: 'GET',
+                    headers: AUTH_HEADER(),
+                }).done(function(list){
+                    // sort by id asc
+                    const sorted = (list || []).slice().sort((a,b) => (a.id||0) - (b.id||0));
+                    renderItemMaster(sorted);
+                }).fail(function(xhr){
+                    $tbody.empty().append('<tr><td colspan="2" class="text-center text-danger">โหลดข้อมูลไม่สำเร็จ</td></tr>');
+                    console.error('loadItemMaster error:', xhr.responseText || xhr);
+                });
+            }
+            function renderItemMaster(items) {
+                const $tbody = $('#tblItemMaster tbody');
+                $tbody.empty();
+
+                if (!items || items.length === 0) {
+                    $tbody.append('<tr><td colspan="2" class="text-center">ไม่พบข้อมูล</td></tr>');
+                    return;
+                }
+
+                items.forEach(it => {
+                    const readonlyAttr = 'readonly';    // ของเดิมแก้ไม่ได้
+                    const canDelete = !it.isPermanent;  // ถ้า permanent ห้ามลบ
+
+                    const delBtn = canDelete
+                    ? '<a href="javascript:void(0);" class="font-18 text-danger btn-del-item-master" title="Delete"><i class="uil uil-trash"></i></a>'
+                    : '';
+
+                    const row = `
+                    <tr data-id="${it.id}" data-permanent="${!!it.isPermanent}">
+                        <td>
+                        <input type="text" class="form-control form-control-sm name-th" value="${(it.nameTh || '').replace(/"/g,'&quot;')}" ${readonlyAttr} />
+                        </td>
+                        <td class="text-end">${delBtn}</td>
+                    </tr>
+                    `;
+                    $tbody.append(row);
+                });
+            }
+            // =============== Add new row (unsaved) ===============
+            $('#btnAddRowItemMaster').on('click', function(){
+                const $tbody = $('#tblItemMaster tbody');
+                // แถวใหม่: ไม่มี data-id, มี flag data-new="1"
+                const row = `
+                    <tr data-new="1">
+                    <td>
+                        <input type="text" class="form-control form-control-sm name-th" placeholder="ชื่อรายการ (ไทย)" />
+                    </td>
+                    <td class="text-end">
+                        <a href="javascript:void(0);" class="font-18 text-danger btn-remove-new" title="Remove"><i class="uil uil-trash"></i></a>
+                    </td>
+                    </tr>
+                `;
+                // แทรกท้ายตาราง (หลังข้อมูลเดิม)
+                $tbody.append(row);
+            });
+
+            // ลบแถวใหม่ (ยังไม่บันทึก)
+            $('#tblItemMaster').on('click', '.btn-remove-new', function(){
+                $(this).closest('tr').remove();
+            });
+
+            // =============== Delete existing (call API) ===============
+            $('#tblItemMaster').on('click', '.btn-del-item-master', function(){
+                const $tr = $(this).closest('tr');
+                const id = $tr.data('id');
+                const isPermanent = String($tr.data('permanent')) === 'true';
+
+                if (!id) {
+                    // เผื่อกรณีปุ่มพลาดไปแปะที่แถวใหม่
+                    $tr.remove();
+                    return;
+                }
+                if (isPermanent) {
+                    alert('ไม่สามารถลบรายการถาวรได้');
+                    return;
+                }
+
+                if (!confirm('ยืนยันการลบรายการนี้?')) return;
+
+                $.ajax({
+                    url: ITEM_MASTER_API.del(id),
+                    type: 'DELETE',
+                    headers: AUTH_HEADER(),
+                }).done(function(){
+                    $tr.remove();
+                }).fail(function(xhr){
+                    alert('ลบไม่สำเร็จ: ' + (xhr.responseText || xhr.status));
+                    console.error('delete itemMaster error:', xhr.responseText || xhr);
+                });
+            });
+
+            // =============== Save new rows only ===============
+            $('#btnSaveItemMaster').on('click', function(){
+                const $newRows = $('#tblItemMaster tbody tr[data-new="1"]');
+                if ($newRows.length === 0) {
+                    // ไม่มีของใหม่ ไม่ต้องยิง API
+                    return;
+                }
+
+                // รวบข้อมูลของใหม่
+                const payloads = [];
+                let hasEmpty = false;
+
+                $newRows.each(function(){
+                    const nameTh = ($(this).find('input.name-th').val() || '').trim();
+                    if (!nameTh) hasEmpty = true;
+                    payloads.push({
+                    // ตาม DTO ที่ทำไว้: CreateItemMasterRequest
+                    code: null,          // ถ้าอยากรองรับกรอก Code เพิ่ม input ได้
+                    nameTh: nameTh,
+                    nameEn: null,
+                    isPermanent: false   // ของที่ผู้ใช้เพิ่มให้เป็นไม่ถาวร
+                    });
+                });
+
+                if (hasEmpty) {
+                    alert('กรุณากรอกชื่อรายการสำหรับแถวใหม่ให้ครบ');
+                    return;
+                }
+
+                // ยิง API ทีละรายการ (Promise.all)
+                const reqs = payloads.map(p =>
+                    $.ajax({
+                    url: ITEM_MASTER_API.create,
+                    type: 'POST',
+                    headers: Object.assign({'Content-Type':'application/json'}, AUTH_HEADER()),
+                    data: JSON.stringify(p)
+                    })
+                );
+
+                Promise.allSettled(reqs).then(results => {
+                    const ok = results.filter(r => r.status === 'fulfilled').length;
+                    const fail = results.length - ok;
+
+                    if (fail > 0) {
+                    alert(`บันทึกสำเร็จ ${ok} รายการ, ล้มเหลว ${fail} รายการ`);
+                    }
+
+                    // refresh list ใหม่ให้เป็นของจริงจาก server (จะได้มี id/flag ถูกต้อง)
+                    loadItemMaster();
+                });
+            });
+
+            // =============== Hook modal open ===============
+            $('#itemMasterModal').on('shown.bs.modal', function(){
+                loadItemMaster();
+            });
+
+            //=========================== Save # Update ===========================
+            const API_BASE = AppConfig.ServiceBaseUrl + '/api/allowance';
+           
+            const toInt  = (v, d=0) => (Number.isFinite(parseInt(v,10)) ? parseInt(v,10) : d);
+            const toNum  = (v) => { const n = parseFloat(String(v||'').replace(/,/g,'')); return isNaN(n) ? 0 : n; };
+            const fmtMoney = (n) =>
+            (Number(n) || 0).toLocaleString(undefined, {minimumFractionDigits:2, maximumFractionDigits:2});
+
+            /*************************
+            * DOM Readers
+            *************************/
+            // อ่านส่วนหัว (สำหรับ create)
+            function readHeaderForCreate() {
+                const empId    = toInt($('#ddlEmployee').val(), -1);
+                const payYear  = toInt($('#ddlYear').val(), 0);
+                const payMonth = toInt($('#ddlMonth').val(), 0);
+                const desc     = ($('#description').val() || '').trim();
+
+                if (empId <= 0)   throw new Error('กรุณาเลือกพนักงาน');
+                if (payYear <= 0 || payMonth <= 0) throw new Error('ปีหรือเดือนไม่ถูกต้อง');
+
+                return { empId, payYear, payMonth, description: desc };
+            }
+
+            // อ่านส่วนหัว (สำหรับ update)
+            function readHeaderForUpdate() {
+                //const id   = toInt($('#allowancePaymentId').val(), 0); // hidden input เก็บ id เดิม
+                const id   = toInt(pageId, 0); // hidden input เก็บ id เดิม
+                const desc = ($('#description').val() || '').trim();
+                if (id <= 0) throw new Error('ไม่พบรหัสเอกสาร (id) สำหรับการแก้ไข');
+                return { id, description: desc };
+            }
+
+            // อ่านรายการ items จากตาราง
+            function readItemsFromTable() {
+            const items = [];
+            $('#tblAllowancePaymentItem tbody tr').each(function () {
+                const $tr = $(this);
+                if ($tr.attr('data-role') === 'totals') return;
+
+                const id        = toInt($tr.attr('data-item-id'), 0);      // ถ้ามี (เอกสารเดิม)
+                const masterId  = toInt($tr.attr('data-master-id'), 0);
+                const nameCell  = $tr.find('td').eq(0);
+                const name      = (nameCell.find('input,textarea').first().val() ?? nameCell.text() ?? '')
+                                .toString().trim();
+
+                const paid      = toNum($tr.find('input.paid-amount').val());
+                const deduct    = toNum($tr.find('input.deduct-amount').val());
+                const net       = toNum($tr.find('input.net-amount').val());
+                const desc      = ($tr.find('input.description').val() || '').trim();
+
+                // ข้ามแถวว่างจริง ๆ
+                const isEmpty = !name && paid===0 && deduct===0 && net===0 && !desc;
+                if (isEmpty) return;
+
+                items.push({
+                id: id || 0,
+                masterId,
+                name,
+                paidAmount: paid,
+                deductAmount: deduct,
+                netAmount: net,
+                description: desc
+                });
+            });
+            return items;
+            }
+
+            // อ่านรายการ jobs จากตาราง (ส่งเฉพาะ jobId)
+            function readJobIdsFromTable() {
+            const jobIds = [];
+            $('#tblJobTransaction tbody tr').each(function () {
+                const $tr   = $(this);
+                const jobId = toInt($tr.attr('data-job-id') ?? $tr.find('input.job-id').val(), 0);
+                if (jobId > 0) jobIds.push(jobId);
+            });
+            return jobIds;
+            }
+
+            /*************************
+            * Totals
+            *************************/
+            function calcTotals(items) {
+            return items.reduce((acc, it) => {
+                acc.totalAmountPaid      += toNum(it.paidAmount);
+                acc.totalAmountDeducted  += toNum(it.deductAmount);
+                acc.totalAmountRemaining += toNum(it.netAmount);
+                return acc;
+            }, { totalAmountPaid:0, totalAmountDeducted:0, totalAmountRemaining:0 });
+            }
+
+            /*************************
+            * Payload Builders
+            *************************/
+            function buildCreatePayload() {
+            const header = readHeaderForCreate();              // empId, payYear, payMonth, description
+            const items  = readItemsFromTable();
+            const jobIds = readJobIdsFromTable();
+            const totals = calcTotals(items);
+            const totalRound = jobIds.length;
+
+            // สะท้อนจำนวนรอบกลับไปที่หน้าจอ (ถ้ามี)
+            $('#jobCount').val(totalRound);
+
+            return {
+                empId: header.empId,
+                payYear: header.payYear,
+                payMonth: header.payMonth,
+                description: header.description,
+                totalAmountPaid: totals.totalAmountPaid,
+                totalAmountDeducted: totals.totalAmountDeducted,
+                totalAmountRemaining: totals.totalAmountRemaining,
+                totalRound,
+                items,
+                jobIds
+            };
+            }
+
+            function buildUpdatePayload() {
+            const header = readHeaderForUpdate();              // id, description
+            const items  = readItemsFromTable();
+            const jobIds = readJobIdsFromTable();
+            const totals = calcTotals(items);
+            const totalRound = jobIds.length;
+
+            $('#jobCount').val(totalRound);
+
+            return {
+                id: header.id,            // เก็บไว้ใช้ประกอบ URL
+                body: {
+                description: header.description,
+                totalRound,
+                totalAmountPaid: totals.totalAmountPaid,
+                totalAmountDeducted: totals.totalAmountDeducted,
+                totalAmountRemaining: totals.totalAmountRemaining,
+                items,
+                jobIds
+                }
+            };
+            }
+
+            /*************************
+            * API Calls
+            *************************/
+            function createAllowance(payload) {
+                return $.ajax({
+                    url: API_BASE + '/create',
+                    type: 'POST',
+                    headers: AUTH_HEADER(),
+                    contentType: 'application/json; charset=utf-8',
+                    dataType: 'json',
+                    data: JSON.stringify(payload)
+                });
+            }
+
+            function updateAllowance(id, payload) {
+                return $.ajax({
+                    url: API_BASE + '/update/' + id,
+                    type: 'PUT',
+                    headers: AUTH_HEADER(),
+                    contentType: 'application/json; charset=utf-8',
+                    dataType: 'json',
+                    data: JSON.stringify(payload)
+                });
+            }
+
+            /*************************
+            * Orchestrators
+            *************************/
+            async function handleCreate() {
+                const payload = buildCreatePayload();
+                const res = await createAllowance(payload);
+                // เก็บ id ไว้สำหรับอัปเดตครั้งถัดไป
+                if (res && res.id) $('#allowancePaymentId').val(res.id);
+                if (res && res.docNo) $('#docNo').val(res.docNo);
+                alert('บันทึกสำเร็จ (สร้างใหม่)');
+                return res;
+            }
+
+            async function handleUpdate() {
+                const { id, body } = buildUpdatePayload();
+                const res = await updateAllowance(id, body);
+                if (res && res.docNo) $('#docNo').val(res.docNo);
+                alert('บันทึกสำเร็จ (แก้ไข)');
+                return res;
+            }
+
+            /*************************
+            * Button binding (เรียกใช้เฉย ๆ)
+            *************************/
+            $('#btnSavePage').on('click', async function () {
+            try {
+                const currentId = pageId;
+                if (currentId > 0) {
+                await handleUpdate();
+                } else {
+                await handleCreate();
+                }
+            } catch (err) {
+                console.error(err);
+                alert(err.message || 'เกิดข้อผิดพลาดขณะบันทึกข้อมูล');
+            }
+            });
+
+            /***********************
+            * โหลดด้วย Id (โหมด Edit)
+            ***********************/
+            async function loadByIdAndRender(id) {
+                console.log("loadByIdAndRender:", id);
+                const $loading = $('#loadingIndicator'); // ถ้ามี
+                try {
+                    $loading && $loading.show();
+
+                    const res = await $.ajax({
+                    url: API.loadById(id),
+                    type: 'GET',
+                    headers: AUTH_HEADER(),
+                    contentType: 'application/json; charset=utf-8',
+                    dataType: 'json'
+                    });
+
+                    // Header
+                    setSelect2Value($('#ddlEmployee'), res.empId, res.empName);
+                    if (res?.payYear)  $('#ddlYear').val(res.payYear);
+                    if (res?.payMonth) $('#ddlMonth').val(res.payMonth);
+                    if (res?.docNo)    $('#docNo').val(res.docNo);
+                    if (typeof res?.jobCount === 'number') $('#jobCount').val(res.jobCount);
+                    if (typeof res?.description === 'string') $('#description').val(res.description);
+
+                    // Items & Jobs
+                    renderAllowancePaymentItem(res?.allowancePaymentItem || []);
+                    renderJobTransaction(res?.jobTransaction || []);
+
+                } catch (err) {
+                    console.error('loadById error:', err);
+                    alert('โหลดเอกสารไม่สำเร็จ');
+                } finally {
+                    $loading && $loading.hide();
+                }
+            }
+
+
+        });//ปีกกา สุดท้ายของ JQuery
 
 
 
@@ -1055,6 +1836,19 @@
         const d = parseInt(m[1],10), mo = parseInt(m[2],10)-1, y = parseInt(m[3],10);
         const dt = new Date(Date.UTC(y, mo, d, 0, 0, 0));
         return isNaN(dt.getTime()) ? null : dt.toISOString();
+        }
+
+        function parseNumber(val) {
+            if (val == null) return 0;
+            const s = String(val).replace(/,/g, '').trim();
+            const n = parseFloat(s);
+            return isNaN(n) ? 0 : n;
+        }
+
+        // หา/สร้าง <tbody>
+        function ensureTbody($table) {
+            if ($table.find('tbody').length === 0) $table.append('<tbody></tbody>');
+            return $table.find('tbody');
         }
         
 

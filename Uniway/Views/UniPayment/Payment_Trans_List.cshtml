@@ -41,6 +41,36 @@
 
 
     @Html.Partial("~/Views/Shared/head-css.cshtml")
+    <style type="text/css">
+        .error {
+            color: red;
+        }
+
+        .select2-selection__clear {
+            display: none;
+        }
+
+        .form-floating .select2-container--bootstrap-5 .select2-selection {
+            height: calc(2.5rem + 20px); /* หรือค่าที่เหมาะสมกับ form-floating-height ของคุณ */
+            padding: 1rem 0.75rem; /* หรือค่าที่เหมาะสม */
+        }
+
+        .form-floating .select2-container--bootstrap-5 .select2-selection__rendered {
+            margin-top: 0.6rem; /* ปรับเพื่อเลื่อนข้อความที่เลือกให้ต่ำลง */
+            margin-left: 0.25rem; /* ปรับระยะห่างด้านซ้าย */
+        }
+
+        /* สำหรับ multiple select อาจต้องปรับ min-height แทน height */
+        .form-floating .select2-container--bootstrap-5 .select2-selection--multiple {
+            min-height: calc(3.5rem + 2px); /* ปรับ min-height */
+            padding-top: 1.25rem; /* อาจต้องปรับให้สูงขึ้นเพื่อรองรับ label */
+        }
+
+        .select2-container--bootstrap .select2-selection.is-invalid {
+            border-color: #dc3545;
+            box-shadow: 0 0 0 0.2rem rgba(220,53,69,.25);
+        }
+    </style>
 </head>
 
 <body>
@@ -69,39 +99,58 @@
                                         <div class="col-lg-6">
                                             <form>
                                                 <div class="form-floating mb-3">
-                                                    <input class="form-control" id="floatingInput" placeholder="ลูกค้า" />
+                                                    <input class="form-control" id="employee" placeholder="ลูกค้า" />
                                                     <label for="floatingInput">เจ้าหน้าที่ (ชื่อ-นามสกุล)</label>
                                                 </div>
                                             </form>
                                         </div>
-                                        <div class="col-lg-6">
-                                            <div class="form-floating mb-3 position-relative" id="datepicker2">
-                                                <input type="month" name="month" id="floatingInput" class="form-control">
-                                                <label for="floatingInput">ประจำเดือน</label>
+                                        <div class="col-md-3">
+                                            <div class="form-floating">
+                                                <select class="form-select" id="ddlYear" name="ddlYear">
+                                                    <option value="2025" selected>2025</option>
+                                                    <option value="2024">2024</option>
+                                                    <option value="2023">2023</option>
+                                                </select>
+                                                <label for="ddlYear">ประจำปี</label>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-3">
+                                            <div class="form-floating">
+                                                <select class="form-select" id="ddlMonth" name="ddlMonth">
+                                                    <option value="1" >มกราคม</option>
+                                                    <option value="2">กุมภาพันธ์</option>
+                                                    <option value="3">มีนาคม</option>>
+                                                    <option value="4">เมษายน</option>
+                                                    <option value="5">พฤษภาคม</option>
+                                                    <option value="6">มิถุนายน</option>
+                                                    <option value="7">กรกฎาคม</option>
+                                                    <option value="8" selected>สิงหาคม</option>
+                                                    <option value="9">กันยายน</option>
+                                                    <option value="10">ตุลาคม</option>
+                                                    <option value="11">พฤศจิกายน</option>
+                                                    <option value="12">ธันวาคม</option>
+                                                </select>
+                                                <label for="ddlMonth">ประจำเดือน</label>
                                             </div>
                                         </div>
                                     </div>
                                     <div class="row d-none" id="advSearchDiv">
                                         <div class="row">
                                             <div class="col-lg-6">
-                                                <form>
                                                     <div class="form-floating mb-3">
-                                                        <input class="form-control" id="floatingInput" placeholder="ลูกค้า" />
+                                                        <input class="form-control" id="docNo" placeholder="ลูกค้า" />
                                                         <label for="floatingInput">เลขที่</label>
                                                     </div>
-                                                </form>
                                             </div>
                                             <div class="col-lg-6">
-                                                <form>
-                                                    <div class="form-floating mb-3">
-                                                        <select class="form-select" id="floatingSelect" aria-label="สถานะใบเสร็จ">
-                                                            <option selected>ทั้งหมด</option>
-                                                            <option value="2">ชำระแล้ว</option>
-                                                            <option value="3">ยกเลิก</option>
-                                                        </select>
-                                                        <label for="floatingSelect">สถานะใบจ่าย</label>
-                                                    </div>
-                                                </form>
+                                                <div class="form-floating mb-3">
+                                                    <select class="form-select" id="statusId" aria-label="สถานะเอกสาร">
+                                                        <option value="0" selected>ทั้งหมด</option>
+                                                        <option value="1">ชำระแล้ว</option>
+                                                        <option value="2">ยกเลิก</option>
+                                                    </select>
+                                                    <label for="statusId">สถานะเอกสาร</label>
+                                                </div>
                                             </div>
                                         </div>
                                     </div>
@@ -110,7 +159,7 @@
                                         <div class="col-xl-8">
                                             <form class="row gy-2 gx-2 align-items-center justify-content-xl-start justify-content-between">
                                                 <div class="col-auto">
-                                                    <button type="button" class="btn btn-primary mb-2 me-2"><i class="mdi mdi-magnify me-1"></i> ค้นหา</button>
+                                                    <button type="button" id="btnSearch" class="btn btn-primary mb-2 me-2"><i class="mdi mdi-magnify me-1"></i> ค้นหา</button>
                                                 </div>
                                                 <div class="col-auto">
                                                     <div class="form-check form-switch">
@@ -144,7 +193,7 @@
                                     </div>
 
                                     <div class="tab-pane show active" id="basic-datatable-preview">
-                                        <table id="basic-datatable" class="table dt-responsive nowrap w-100">
+                                        <table id="tblDocList" class="table dt-responsive nowrap w-100">
                                             <thead class="table-light">
                                                 <tr>
                                                     <th style="width: 20px;">
@@ -167,88 +216,6 @@
                                                 </tr>
                                             </thead>
                                             <tbody>
-                                                <tr>
-                                                    <td>
-                                                        <div class="form-check">
-                                                            <input type="checkbox" class="form-check-input" id="customCheck2">
-                                                            <label class="form-check-label" for="customCheck2">&nbsp;</label>
-                                                        </div>
-                                                    </td>
-                                                    <td><a href="" class="text-body fw-bold">PAY-T-250505-00001</a> </td>
-                                                    <td>นาย name surname001</td>
-                                                    <td>2025/05</td>
-                                                    <td>10</td>
-                                                    <td>10,000.00</td>
-                                                    <td>4,000.00</td>
-                                                    <td>2,000</td>
-                                                    <td>500.00</td>
-                                                    <td> <b>7,500.00</b></td>
-                                                    <td>
-                                                        <h5 class="my-0"><span class="badge badge-success-lighten">ชำระแล้ว</span></h5>
-                                                    </td>
-                                                    <td>
-                                                        <a href="javascript:void(0);" class="font-18 text-primary me-2" data-bs-toggle="modal" data-bs-target="#pdfModal" title="Print"><i class="uil uil-print"></i></a>
-                                                        <a href="javascript:void(0);" class="font-18 text-primary me-2" data-bs-toggle="modal" data-bs-target="#pdfModal2" title="Print"><i class="uil uil-print"></i></a>
-                                                        <a href="@Url.Action("Trans-Create", "Payment")" class="font-18 text-primary me-2" data-bs-toggle="tooltip" data-bs-placement="top" title="Edit"><i class="uil uil-pen"></i></a>
-                                                        <a href="javascript:void(0);" class="font-18 text-danger" data-bs-toggle="tooltip" data-bs-placement="top" title="Delete"><i class="uil uil-trash"></i></a>
-                                                    </td>
-                                                </tr>
-
-                                                <tr>
-                                                    <td>
-                                                        <div class="form-check">
-                                                            <input type="checkbox" class="form-check-input" id="customCheck2">
-                                                            <label class="form-check-label" for="customCheck2">&nbsp;</label>
-                                                        </div>
-                                                    </td>
-                                                    <td><a href="" class="text-body fw-bold">PAY-T-250505-00002</a> </td>
-                                                    <td>นาย name surname002</td>
-                                                    <td>2025/05</td>
-                                                    <td>8</td>
-                                                    <td>80,000.00</td>
-                                                    <td>4,000.00</td>
-                                                    <td>3,000</td>
-                                                    <td>500.00</td>
-                                                    <td> <b>7,000.00</b></td>
-                                                    <td>
-                                                        <h5 class="my-0"><span class="badge badge-success-lighten">ชำระแล้ว</span></h5>
-                                                    </td>
-                                                    <td>
-                                                        <a href="javascript:void(0);" class="font-18 text-primary me-2" data-bs-toggle="modal" data-bs-target="#pdfModal" title="Print"><i class="uil uil-print"></i></a>
-                                                        <a href="javascript:void(0);" class="font-18 text-primary me-2" data-bs-toggle="modal" data-bs-target="#pdfModal2" title="Print"><i class="uil uil-print"></i></a>
-                                                        <a href="@Url.Action("Trans-Create", "Payment")" class="font-18 text-primary me-2" data-bs-toggle="tooltip" data-bs-placement="top" title="Edit"><i class="uil uil-pen"></i></a>
-                                                        <a href="javascript:void(0);" class="font-18 text-danger" data-bs-toggle="tooltip" data-bs-placement="top" title="Delete"><i class="uil uil-trash"></i></a>
-                                                    </td>
-                                                </tr>
-
-                                                <tr>
-                                                    <td>
-                                                        <div class="form-check">
-                                                            <input type="checkbox" class="form-check-input" id="customCheck2">
-                                                            <label class="form-check-label" for="customCheck2">&nbsp;</label>
-                                                        </div>
-                                                    </td>
-                                                    <td><a href="" class="text-body fw-bold">REC-250504-00001</a> </td>
-                                                    <td>นาย name surname003</td>
-                                                    <td>2025/05</td>
-                                                    <td>8</td>
-                                                    <td>80,000.00</td>
-                                                    <td>4,000.00</td>
-                                                    <td>3,000</td>
-                                                    <td>500.00</td>
-                                                    <td> <b>7,000.00</b></td>
-                                                    <td>
-                                                        <h5 class="my-0"><span class="badge badge-success-lighten">ชำระแล้ว</span></h5>
-                                                    </td>
-                                                    <td>
-                                                        <a href="javascript:void(0);" class="font-18 text-primary me-2" data-bs-toggle="modal" data-bs-target="#pdfModal" title="Print"><i class="uil uil-print"></i></a>
-                                                        <a href="javascript:void(0);" class="font-18 text-primary me-2" data-bs-toggle="modal" data-bs-target="#pdfModal2" title="Print"><i class="uil uil-print"></i></a>
-                                                        <a href="@Url.Action("Trans-Create", "Payment")" class="font-18 text-primary me-2" data-bs-toggle="tooltip" data-bs-placement="top" title="Edit"><i class="uil uil-pen"></i></a>
-                                                        <a href="javascript:void(0);" class="font-18 text-danger" data-bs-toggle="tooltip" data-bs-placement="top" title="Delete"><i class="uil uil-trash"></i></a>
-                                                    </td>
-                                                </tr>
-                                                
-                                                
                                                 
                                             </tbody>
                                         </table>
@@ -450,6 +417,170 @@
         function toggleAdvDiv() {
           document.getElementById("advSearchDiv").classList.toggle("d-none");
         }
+
+        $(function(){
+
+        });
+
+        const API_SEARCH = AppConfig.ServiceBaseUrl + '/api/allowance/search';
+        const AUTH_HEADER = () => ({
+        'Authorization': 'Bearer ' + (window.localStorage.getItem('token') || '')
+        });
+
+        const toInt = (v, d=0) => {
+        const n = parseInt(v, 10);
+        return Number.isFinite(n) ? n : d;
+        };
+        const fmtMoney = (n) =>
+        (Number(n) || 0).toLocaleString(undefined, {minimumFractionDigits:2, maximumFractionDigits:2});
+        const fmtYearMonth = (y, m) =>
+        `${y}/${String(m).padStart(2,'0')}`;
+
+        function statusBadge(name) {
+            // ปรับสีตามชื่อสถานะคร่าว ๆ
+            const nm = (name || '').trim();
+            let cls = 'badge-secondary';
+            if (/ชำระแล้ว|paid/i.test(nm)) cls = 'badge-success-lighten';
+            else if (/ยกเลิก|cancel/i.test(nm)) cls = 'badge-danger-lighten';
+            else if (/รอดำเนินการ|pending/i.test(nm)) cls = 'badge-warning-lighten';
+            return `<h5 class="my-0"><span class="badge ${cls}">${nm || '-'}</span></h5>`;
+        }
+        /***********************
+        * Read Filters from DOM
+        ***********************/
+        function buildSearchFilter() {
+            const empName  = ($('#employee').val() || '').trim();
+            const payYear  = toInt($('#ddlYear').val(), 0);
+            const payMonth = toInt($('#ddlMonth').val(), 0);
+            const docNo    = ($('#docNo').val() || '').trim();
+            const statusId = toInt($('#statusId').val(), 0);
+
+            return {
+                empName: empName || null,
+                empId: 0, // ถ้ามี select พนักงานแบบระบุ id ค่อยเติมทีหลัง
+                allowanceDocNo: docNo || null,
+                allowanceStatusId: statusId || 0,
+                payYear: payYear || 0,
+                payMonth: payMonth || 0
+            };
+        }
+
+                
+        /***********************
+        * Render table
+        ***********************/
+        function renderDocList(list) {
+            const $tbody = $('#tblDocList tbody');
+            $tbody.empty();
+
+            if (!list || list.length === 0) {
+                $tbody.append(`<tr><td colspan="12" class="text-center">ไม่พบข้อมูล</td></tr>`);
+                return;
+            }
+
+            list.forEach(row => {
+                const monthText = fmtYearMonth(row.payYear, row.payMonth);
+
+                // สมมุติ: ค่าใช้จ่ายรวม = ยอดเบิก - เบี้ยเลี้ยง
+                const totalExpense = (Number(row.totalAmountPaid) || 0) - (Number(row.totalAllowanceNet) || 0);
+                const url = `/Payment/Trans-Create?id=${encodeURIComponent(row.docId)}`;
+                const tr = `
+                <tr data-doc-id="${row.docId}">
+                    <td>
+                    <div class="form-check">
+                        <input type="checkbox" class="form-check-input doc-check">
+                        <label class="form-check-label">&nbsp;</label>
+                    </div>
+                    </td>
+                    <td><a href="javascript:void(0);" class="text-body fw-bold link-doc">${row.docNo || '-'}</a></td>
+                    <td>${row.empName || '-'}</td>
+                    <td>${monthText}</td>
+                    <td>${row.totalRound ?? 0}</td>
+                    <td>${fmtMoney(row.totalAllowanceNet)}</td>
+                    <td>${fmtMoney(row.totalAmountPaid)}</td>
+                    <td>${fmtMoney(totalExpense)}</td>
+                    <td>${fmtMoney(row.totalAmountDeducted)}</td>
+                    <td><b>${fmtMoney(row.totalAmountRemaining)}</b></td>
+                    <td>${statusBadge(row.statusName)}</td>
+                    <td>
+                    <a href="javascript:void(0);" class="font-18 text-primary me-2" data-bs-toggle="modal" data-bs-target="#pdfModal" title="Print"><i class="uil uil-print"></i></a>
+                    <a href="javascript:void(0);" class="font-18 text-primary me-2" data-bs-toggle="modal" data-bs-target="#pdfModal2" title="Print"><i class="uil uil-print"></i></a>
+                    <a href="${url}" class="font-18 text-primary me-2" data-bs-toggle="tooltip" data-bs-placement="top"  title="Edit">
+                    <i class="uil uil-pen"></i>
+                    </a>
+                    <a href="javascript:void(0);" class="font-18 text-danger btn-delete" title="Delete"><i class="uil uil-trash"></i></a>
+                    </td>
+                </tr>
+                `;
+                $tbody.append(tr);
+            });
+        }
+
+        /***********************
+        * Call API
+        ***********************/
+        function searchAllowance(filter) {
+            const $tbody = $('#tblDocList tbody');
+            $tbody.empty().append(`<tr><td colspan="12" class="text-center">กำลังโหลด...</td></tr>`);
+
+            return $.ajax({
+                url: API_SEARCH,
+                type: 'POST',
+                headers: AUTH_HEADER(),
+                contentType: 'application/json; charset=utf-8',
+                dataType: 'json',
+                data: JSON.stringify(filter)
+            }).done(res => {
+                const list = res?.allowancePaymentList || [];
+                renderDocList(list);
+            }).fail(xhr => {
+                console.error('search error:', xhr.responseText || xhr);
+                $tbody.empty().append(`<tr><td colspan="12" class="text-center text-danger">เกิดข้อผิดพลาดในการค้นหา</td></tr>`);
+            });
+        }
+
+        /***********************
+        * Bind events
+        ***********************/
+        $('#btnSearch').on('click', function () {
+            const filter = buildSearchFilter();
+            searchAllowance(filter);
+        });
+
+        // กด Enter ในช่องฟิลเตอร์ให้ค้นหา
+        $('#employee, #docNo').on('keypress', function (e) {
+        if (e.which === 13) {
+            const filter = buildSearchFilter();
+            searchAllowance(filter);
+        }
+        });
+
+        // ตัวอย่าง action ปุ่มในตาราง (ต่อยอดเองได้)
+        $('#tblDocList')
+        .on('click', '.btn-edit', function () {
+            const docId = $(this).closest('tr').data('doc-id');
+            // ไปหน้าแก้ไข
+            // window.location.href = `/payment/trans-create?id=${encodeURIComponent(docId)}`;
+            console.log('edit', docId);
+        })
+        .on('click', '.btn-delete', function () {
+            const docId = $(this).closest('tr').data('doc-id');
+            // เรียก API ลบเอกสารได้ตามที่พี่มี
+            console.log('delete', docId);
+        })
+        .on('click', '.btn-print, .link-doc', function () {
+            const docId = $(this).closest('tr').data('doc-id');
+            // เปิด modal / พิมพ์
+            console.log('print', docId);
+        });
+
+        /***********************
+        * Optional: auto-load ครั้งแรก
+        ***********************/
+        // $(function(){ searchAllowance(buildSearchFilter()); });
+
+
+
     </script>
 
 </body>
