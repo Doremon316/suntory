@@ -80,7 +80,7 @@
                                             <form>
                                                 <div class="form-floating mb-3">
                                                     <select class="form-select" id="ddlOrderStatusSearch" aria-label="สถานะออเดอร์">
-                                                        <option selected>ทั้งหมด</option>
+                                                        <option value="0" selected>ทั้งหมด</option>
                                                         <option value="2">ออเดอร์ใหม่</option>
                                                         <option value="3">อยู่ระหว่างขนส่ง</option>
                                                         <option value="3">ขนส่งเสร็จสิ้น</option>
@@ -137,27 +137,27 @@
                                             <div class="row">
 
                                                 <div class="col-lg-4">
-                                                    <div class="form-floating mb-3 position-relative" id="txtPickUpDateSerach">
-                                                        <input type="text" class="form-control" data-provide="datepicker" data-date-container="#txtPickUpDateSerach" data-date-format="d-M-yyyy" data-date-autoclose="true">
+                                                    <div class="form-floating mb-3 position-relative" id="datepicker1" >
+                                                        <input type="text" class="form-control" id="txtPickUpDateSerach" data-provide="datepicker" data-date-container="#datepicker1" data-date-format="d-M-yyyy" data-date-autoclose="true">
                                                         <label for="txtPickUpDateSerach">วันที่รับตู้</label>
                                                     </div>
                                                 </div>
                                                 <div class="col-lg-4">
-                                                    <div class="form-floating mb-3 position-relative" id="txtReturnDateSerach">
-                                                        <input type="text" class="form-control" data-provide="datepicker" data-date-container="#txtReturnDateSerach" data-date-format="d-M-yyyy" data-date-autoclose="true">
+                                                    <div class="form-floating mb-3 position-relative" id="datepicker2">
+                                                        <input type="text" class="form-control"  id="txtReturnDateSerach" data-provide="datepicker" data-date-container="#datepicker2" data-date-format="d-M-yyyy" data-date-autoclose="true">
                                                         <label for="txtReturnDateSerach">วันที่ส่งตู้</label>
                                                     </div>
                                                 </div>
                                             </div>
                                         </div>
-                                
+
 
                                     </div>
                                     <div class="row mb-2">
                                         <div class="col-xl-8">
                                             <form class="row gy-2 gx-2 align-items-center justify-content-xl-start justify-content-between">
                                                 <div class="col-auto">
-                                                    <button type="button" class="btn btn-primary mb-2 me-2"><i class="mdi mdi-magnify me-1"></i> ค้นหา</button>
+                                                    <button type="button" class="btn btn-primary mb-2 me-2" onclick="GenerateOrder()"><i class="mdi mdi-magnify me-1"></i> ค้นหา</button>
                                                 </div>
                                                 <div class="col-auto">
                                                     <div class="form-check form-switch">
@@ -211,14 +211,13 @@
                                                     <th>วันที่ส่งตู้</th>
                                                     <th>สถานที่ส่งตู้</th>
                                                     <th>สถานะออเดอร์</th>
-                                                    <th>การออกใบสั่งงาน</th>
+                                                   
                                                     <th style="width: 125px;">Action</th>
                                                 </tr>
                                             </thead>
 
 
                                             <tbody>
-                                 
                                             </tbody>
                                         </table>
 
@@ -371,36 +370,53 @@
             var month = d.getMonth() + 1;
             var day = d.getDate();
 
-            var username = $("#txtUserNameSearch").val();
 
-            var status = $("#ddlStatusSearch").val();
-            var firstname = $("#txtFirstNameSearch").val();
-            var lastname = $("#txtLastNameSearch").val();
+
+            var status = $("#ddlOrderStatusSearch").val();
+            var pickupDate = $('#txtPickUpDateSerach').val() || null;
+            var returnDate = $('#txtReturnDateSerach').val() || null;
+            //let formattedDate = $.format.date(pickupDate, "dd/MM/yyyy");
+
             var update_by = window.localStorage.getItem("userId");
             var currentDate = d.getFullYear() + '-' +
                 (('' + month).length < 2 ? '0' : '') + month + '-' +
                 (('' + day).length < 2 ? '0' : '') + day;
 
+            const customer = {
+                Customers_name: $('#txtCustomerSerach').val()
+            };
+
+            const pickupLocation = {
+                LocationsName: $('#txtPickupLocationSerach').val()
+            };
+
+            const returnLocation = {
+                LocationsName: $('#txtReturnLocationSerach').val()
+            };
+
             const orderData = {
-            
-                Id: id, 
-                DocNo: $('#txtOrderNo').val(),
-                DocDate: $('#txtOrderDate').val() ? new Date($('#txtOrderDate').val()).toISOString() : null, // Convert to ISO string for backend
-                CustomerId: $('#ddlCustomer').val() ? parseInt($('#ddlCustomer').val()) : null, // Convert to int
+
+                Id: 0,
+                DocNo: $('#txtOrderNoSearch').val(),
+                DocDate: currentDate, // Convert to ISO string for backend
+                CustomerId: null, // Convert to int
                 OrderTypeId: $('#ddlOrderType').val() !== "ทั้งหมด" ? parseInt($('#ddlOrderType').val()) : null, // Convert to int
-                StatusId: 1, // You'll need to set a default or dynamic status ID
-                BookingNo1: $('#txtBooking1').val(),
-                BookingNo2: $('#txtBooking2').val(),
-                PickupLocationId: $('#dllPickupLocation').val() ? parseInt($('#dllPickupLocation').val()) : null, // Convert to int
-                PickupDate: $('#txtPickupDate').val() ? new Date($('#txtPickupDate').val()).toISOString() : null, // Convert to ISO string
-                PickupContact: $('#txtPickupContact').val(),
+                StatusId: status, // You'll need to set a default or dynamic status ID
+                BookingNo1: $('#txtBookingSerach').val(),
+                BookingNo2: $('#txtBookingSerach').val(),
+                PickupLocationId:  null, // Convert to int
+                PickupDate: pickupDate ? toIsoDate(convertDateFormat(pickupDate)) : null,
+                PickupContact: '',
                 ReturnLocationId: $('#dllReturnLocation').val() ? parseInt($('#dllReturnLocation').val()) : null, // Convert to int
-                ReturnDate: $('#txtReturnDate').val() ? new Date($('#txtReturnDate').val()).toISOString() : null, // Convert to ISO string
-                ReturnContact: $('#txtReturnContact').val(),
+                ReturnDate: returnDate ? toIsoDate(convertDateFormat(returnDate)) : null,
+                ReturnContact: '',
                 Description: '', // Add a field for description if you have one, or leave empty
                 UpdateDate: new Date().toISOString(), // Set current date/time
                 UpdateBy: 'System', // Replace with actual user if logged in
-                IsDeleted: false // Default to false
+                IsDeleted: false ,// Default to false
+                Customer: customer,
+                PickupLocation: pickupLocation,
+                ReturnLocation: returnLocation
             };
 
 
@@ -409,7 +425,7 @@
                 url: AppConfig.ServiceBaseUrl + "/Transportservice/GetOrdersList",
                 // use token
                 headers: { "Authorization": "Bearer " + window.localStorage.getItem("token") },
-                data: JSON.stringify(dataToSend),
+                data: JSON.stringify(orderData),
                 contentType: "application/json; charset=utf-8",
                 dataType: "json",
                 success: function (response) {
@@ -538,8 +554,6 @@
                     },
                 }, {
                     "data": "id",
-                }, {
-                    "data": "id",
                 },],
                 "columnDefs": [{
                     "targets": 0,
@@ -551,7 +565,7 @@
                     "className": "text-center",
 
                 }, {
-                    "targets": 11,
+                    "targets": 10,
                     data: 'id',
                     render: function (data, type, row) {
                         return ' <a href="javascript: void(0);" onclick="ShowEdit(' + row.id + ');" lass="action-icon"> <i class="mdi mdi-pencil"></i></a><a href="javascript: void(0);" onclick="DeleteOrder(' + row.id + ')" class="action-icon"> <i class="mdi mdi-delete"></i></a>';
@@ -571,6 +585,35 @@
                 "dom": '<"html5buttons"B>lTfgitp',
                 "buttons": []
             });
+        }
+
+
+        function toIsoDate(dmy) {
+            // สมมติ dmy = "25-06-2025"
+            const [d, m, y] = dmy.split('-');
+            return new Date(`${y}-${m}-${d}`).toISOString();
+        }
+
+        function convertDateFormat(dateString) {
+            // 1. Parse the original date string
+            const date = new Date(dateString);
+
+            // Check if the date is valid
+            if (isNaN(date.getTime())) {
+                return "Invalid Date";
+            }
+
+            // 2. Extract date components
+            const day = date.getDate();
+            const month = date.getMonth() + 1; // getMonth() is 0-indexed
+            const year = date.getFullYear();
+
+            // 3. Format with leading zeros
+            const formattedDay = String(day).padStart(2, '0');
+            const formattedMonth = String(month).padStart(2, '0');
+
+            // 4. Construct the new string
+            return `${formattedDay}-${formattedMonth}-${year}`;
         }
     </script>
 

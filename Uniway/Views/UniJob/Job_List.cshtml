@@ -71,20 +71,20 @@
                                         <div class="col-lg-6">
                                             <form>
                                                 <div class="form-floating mb-3">
-                                                    <input class="form-control" id="floatingInput" placeholder="เลขที่ออเดอร์" />
-                                                    <label for="floatingInput">เลขที่ออเดอร์</label>
+                                                    <input class="form-control" id="txtOrderSearch" placeholder="เลขที่ออเดอร์" />
+                                                    <label for="txtOrderSearch">เลขที่ออเดอร์</label>
                                                 </div>
                                             </form>
                                         </div>
                                         <div class="col-lg-6">
                                             <form>
                                                 <div class="form-floating mb-3">
-                                                    <select class="form-select" id="floatingSelect" aria-label="สถานะออเดอร์">
-                                                        <option selected>ทั้งหมด</option>
+                                                    <select class="form-select" id="ddlStatusSearch" aria-label="สถานะออเดอร์">
+                                                        <option value="0" selected>ทั้งหมด</option>
                                                         <option value="2">ระหว่างขนส่ง</option>
                                                         <option value="3">ปิดงานแล้ว</option>
                                                     </select>
-                                                    <label for="floatingSelect">สถานะใบสั่งงาน</label>
+                                                    <label for="ddlStatusSearch">สถานะใบสั่งงาน</label>
                                                 </div>
                                             </form>
                                         </div>
@@ -96,14 +96,14 @@
                                             <div class="col-lg-6">
                                                 <form>
                                                     <div class="form-floating mb-3">
-                                                        <input class="form-control" id="floatingInput" placeholder="ลูกค้า" />
-                                                        <label for="floatingInput">เลขที่ใบสั่งงาน</label>
+                                                        <input class="form-control" id="txtJobNoSearch" placeholder="เลขที่ใบสั่งงาน" />
+                                                        <label for="txtJobNoSearch">เลขที่ใบสั่งงาน</label>
                                                     </div>
                                                 </form>
                                             </div>
                                             <div class="col-lg-6">
-                                                <div class="form-floating mb-3 position-relative" id="datepicker2">
-                                                    <input type="text" class="form-control" data-provide="datepicker" data-date-container="#datepicker2" data-date-format="d-M-yyyy" data-date-autoclose="true">
+                                                <div class="form-floating mb-3 position-relative" id="datepicker1">
+                                                    <input type="text" class="form-control" id="txtJobDateSearch" data-provide="datepicker" data-date-container="#datepicker1" data-date-format="d-M-yyyy" data-date-autoclose="true">
                                                     <label for="floatingInput">วันที่ใบสั่งงาน</label>
                                                 </div>
                                             </div>
@@ -113,7 +113,7 @@
                                             <div class="col-lg-6">
                                                 <form>
                                                     <div class="form-floating mb-3">
-                                                        <input class="form-control" id="floatingInput" placeholder="ลูกค้า" />
+                                                        <input class="form-control" id="txtCustomerNameSearch" placeholder="ลูกค้า" />
                                                         <label for="floatingInput">ลูกค้า</label>
                                                     </div>
                                                 </form>
@@ -121,8 +121,8 @@
                                             <div class="col-lg-6">
                                                 <form>
                                                     <div class="form-floating mb-3">
-                                                        <input class="form-control" id="floatingInput" placeholder="เบอร์บุ้คกิ้ง" />
-                                                        <label for="floatingInput">เบอร์บุ้คกิ้ง</label>
+                                                        <input class="form-control" id="txtBookingSearch" placeholder="เบอร์บุ้คกิ้ง" />
+                                                        <label for="txtBookingSearch">เบอร์บุ้คกิ้ง</label>
                                                     </div>
                                                 </form>
                                             </div>
@@ -132,14 +132,14 @@
                                                 <div class="col-lg-6">
                                                     <form>
                                                         <div class="form-floating mb-3">
-                                                            <input class="form-control" id="floatingInput" placeholder="สถานที่รับตู้" />
-                                                            <label for="floatingInput">	สถานที่รับตู้</label>
+                                                            <input class="form-control" id="txtPickupLocationSearch" placeholder="สถานที่รับตู้" />
+                                                            <label for="txtPickupLocationSearch">สถานที่รับตู้</label>
                                                         </div>
                                                     </form>
                                                 </div>
                                                 <div class="col-lg-6">
                                                     <div class="form-floating mb-3 position-relative" id="datepicker2">
-                                                        <input type="text" class="form-control" data-provide="datepicker" data-date-container="#datepicker2" data-date-format="d-M-yyyy" data-date-autoclose="true">
+                                                        <input type="text" class="form-control" id="txtPickupDateSearch" data-provide="datepicker" data-date-container="#datepicker2" data-date-format="d-M-yyyy" data-date-autoclose="true">
                                                         <label for="floatingInput">วันที่รับตู้</label>
                                                     </div>
                                                 </div>
@@ -150,15 +150,15 @@
                                             <div class="col-lg-6">
                                                 <form>
                                                     <div class="form-floating mb-3">
-                                                        <input class="form-control" id="floatingInput" placeholder="สถานที่ส่งตู้" />
-                                                        <label for="floatingInput">สถานที่ส่งตู้</label>
+                                                        <input class="form-control" id="txtReturnLocationSearch" placeholder="สถานที่ส่งตู้" />
+                                                        <label for="txtReturnLocationSearch">สถานที่ส่งตู้</label>
                                                     </div>
                                                 </form>
                                             </div>
                                             <div class="col-lg-6">
-                                                <div class="form-floating mb-3 position-relative" id="datepicker2">
-                                                    <input type="text" class="form-control" data-provide="datepicker" data-date-container="#datepicker2" data-date-format="d-M-yyyy" data-date-autoclose="true">
-                                                    <label for="floatingInput">วันที่ส่งตู้</label>
+                                                <div class="form-floating mb-3 position-relative" id="datepicker3">
+                                                    <input type="text"  id="txtReturnDateSearch" class="form-control" data-provide="datepicker" data-date-container="#datepicker3" data-date-format="d-M-yyyy" data-date-autoclose="true">
+                                                    <label for="txtReturnDateSearch">วันที่ส่งตู้</label>
                                                 </div>
                                             </div>
                                         </div>
@@ -169,7 +169,7 @@
                                         <div class="col-xl-8">
                                             <form class="row gy-2 gx-2 align-items-center justify-content-xl-start justify-content-between">
                                                 <div class="col-auto">
-                                                    <button type="button" class="btn btn-primary mb-2 me-2"><i class="mdi mdi-magnify me-1"></i> ค้นหา</button>
+                                                    <button type="button" class="btn btn-primary mb-2 me-2" onclick="searchData()" ><i class="mdi mdi-magnify me-1"></i> ค้นหา</button>
                                                 </div>
                                                 <div class="col-auto">
                                                     <div class="form-check form-switch">
@@ -573,9 +573,42 @@
             $('#selected-tab-title').text(activeTab);
         });
 
+        function searchData() {
+            GenerateTableOrder();
+            GenerateTableOrderFull();
+            GenerateTableJob();
+        }
+
 
 
         function GenerateTableOrder() {
+
+            var orderNo = $("#txtOrderSearch").val() || null;
+            var status = $("#ddlStatusSearch").val() || null;
+            var jobNo = $("#txtJobNoSearch").val() || null;
+            var jobDate = $("#txtJobDateSearch").val() || null;
+            var customerName = $("#txtCustomerNameSearch").val() || null;
+            var booking = $("#txtBookingSearch").val() || null;
+            var pickupLocation = $("#txtPickupLocationSearch").val() || null;
+            var pickupDate = $("#txtPickupDateSearch").val() || null;
+            var returnLocation = $("#txtReturnLocationSearch").val() || null;
+            var returnDate = $("#txtReturnDateSearch").val() || null;
+
+            const orderData = {
+                
+                OrderNo: $('#txtOrderNoSearch').val(),
+                StatusId: status, // Convert to ISO string for backend
+                JobNo: jobNo, // Convert to int
+                JobDate: jobDate ? toIsoDate(convertDateFormat(jobDate)) : null,
+                CustomerName: customerName, // You'll need to set a default or dynamic status ID
+                BookingNo: booking,
+                PickupLocation: pickupLocation,
+                PickupDate: pickupDate ? toIsoDate(convertDateFormat(pickupDate)) : null,
+                ReturnLocation: returnLocation, // Convert to int
+                ReturnDate: returnDate ? toIsoDate(convertDateFormat(returnDate)) : null
+              
+            };
+
 
 
             $.ajax({
@@ -583,7 +616,7 @@
                 url: AppConfig.ServiceBaseUrl + "/Transportservice/GetOrdersJobList",
                 // use token
                 headers: { "Authorization": "Bearer " + window.localStorage.getItem("token") },
-                //data: JSON.stringify({ name: 'test' }),
+                data: JSON.stringify(orderData),
                 contentType: "application/json; charset=utf-8",
                 dataType: "json",
                 success: function (response) {
@@ -601,13 +634,39 @@
 
         function GenerateTableOrderFull() {
 
+            var orderNo = $("#txtOrderSearch").val() || null;
+            var status = $("#ddlStatusSearch").val() || null;
+            var jobNo = $("#txtJobNoSearch").val() || null;
+            var jobDate = $("#txtJobDateSearch").val() || null;
+            var customerName = $("#txtCustomerNameSearch").val() || null;
+            var booking = $("#txtBookingSearch").val() || null;
+            var pickupLocation = $("#txtPickupLocationSearch").val() || null;
+            var pickupDate = $("#txtPickupDateSearch").val() || null;
+            var returnLocation = $("#txtReturnLocationSearch").val() || null;
+            var returnDate = $("#txtReturnDateSearch").val() || null;
+
+            const orderData = {
+
+                OrderNo: $('#txtOrderNoSearch').val(),
+                StatusId: status, // Convert to ISO string for backend
+                JobNo: jobNo, // Convert to int
+                JobDate: jobDate ? toIsoDate(convertDateFormat(jobDate)) : null,
+                CustomerName: customerName, // You'll need to set a default or dynamic status ID
+                BookingNo: booking,
+                PickupLocation: pickupLocation,
+                PickupDate: pickupDate ? toIsoDate(convertDateFormat(pickupDate)) : null,
+                ReturnLocation: returnLocation, // Convert to int
+                ReturnDate: returnDate ? toIsoDate(convertDateFormat(returnDate)) : null
+
+            };
+
 
             $.ajax({
                 type: "POST",
                 url: AppConfig.ServiceBaseUrl + "/Transportservice/GetOrdersJobListFull",
                 // use token
                 headers: { "Authorization": "Bearer " + window.localStorage.getItem("token") },
-                //data: JSON.stringify({ name: 'test' }),
+                data: JSON.stringify(orderData),
                 contentType: "application/json; charset=utf-8",
                 dataType: "json",
                 success: function (response) {
@@ -626,13 +685,39 @@
 
         function GenerateTableJob() {
 
+            var orderNo = $("#txtOrderSearch").val() || null;
+            var status = $("#ddlStatusSearch").val() || null;
+            var jobNo = $("#txtJobNoSearch").val() || null;
+            var jobDate = $("#txtJobDateSearch").val() || null;
+            var customerName = $("#txtCustomerNameSearch").val() || null;
+            var booking = $("#txtBookingSearch").val() || null;
+            var pickupLocation = $("#txtPickupLocationSearch").val() || null;
+            var pickupDate = $("#txtPickupDateSearch").val() || null;
+            var returnLocation = $("#txtReturnLocationSearch").val() || null;
+            var returnDate = $("#txtReturnDateSearch").val() || null;
+
+            const orderData = {
+
+                OrderNo: orderNo,
+                StatusId: status, // Convert to ISO string for backend
+                JobNo: jobNo, // Convert to int
+                JobDate: jobDate ? toIsoDate(convertDateFormat(jobDate)) : null,
+                CustomerName: customerName, // You'll need to set a default or dynamic status ID
+                BookingNo: booking,
+                PickupLocation: pickupLocation,
+                PickupDate: pickupDate ? toIsoDate(convertDateFormat(pickupDate)) : null,
+                ReturnLocation: returnLocation, // Convert to int
+                ReturnDate: returnDate ? toIsoDate(convertDateFormat(returnDate)) : null
+
+            };
+
 
             $.ajax({
                 type: "POST",
                 url: AppConfig.ServiceBaseUrl + "/Transportservice/GetJobList",
                 // use token
                 headers: { "Authorization": "Bearer " + window.localStorage.getItem("token") },
-                //data: JSON.stringify({ name: 'test' }),
+                data: JSON.stringify(orderData),
                 contentType: "application/json; charset=utf-8",
                 dataType: "json",
                 success: function (response) {
@@ -722,7 +807,7 @@
                     "render": function (data, type, row) {
                         if (data && Array.isArray(data)) { // ตรวจสอบว่า OrderContainer เป็น array หรือไม่
                             const totalContainers = data.length; // จำนวน OrderContainer ทั้งหมด
-                            const zeroJobIdCount = data.filter(container => container.jobId === 0).length; // นับจำนวนที่มี jobId เป็น 0
+                            const zeroJobIdCount = data.filter(container => container.jobId == null).length; // นับจำนวนที่มี jobId เป็น 0
 
                             return `${totalContainers - zeroJobIdCount}/${totalContainers}`;
                         }
@@ -744,7 +829,7 @@
                     "targets": 11,
                     data: 'id',
                     render: function (data, type, row) {
-                        return ' <a href="Create?id=' + row.id + '" class="action-icon"> <i class="mdi mdi-pencil"></i></a><a href="javascript: void(0);" onclick="DeleteOrder(' + row.id + ')" class="action-icon"> <i class="mdi mdi-delete"></i></a>';
+                        return '<a href="Create?id=' + row.id + '" class="action-icon"> <i class="mdi mdi-pencil"></i></a><a href="javascript: void(0);" onclick="DeleteOrder(' + row.id + ')" class="action-icon"> <i class="mdi mdi-delete"></i></a>';
                     },
                     "className": "table-action",
 
@@ -1009,7 +1094,7 @@
                     "targets": 12,
                     data: 'id',
                     render: function (data, type, row) {
-                        return ' <a href="javascript:void(0);" class="font-18 text-primary me-2" data-bs-toggle="modal" data-bs-target="#pdfModal" title="Delete"><i class="uil uil-print"></i></a><a href="javascript: void(0);" onclick="ShowJobEdit(' + row.id + ');" lass="action-icon"> <i class="mdi mdi-pencil"></i></a><a href="javascript: void(0);" onclick="DeleteEmployee(' + row.id + ')" class="action-icon"> <i class="mdi mdi-delete"></i></a>';
+                        return ' <a href="javascript:void(0);" class="font-18 text-primary me-2" data-bs-toggle="modal" data-bs-target="#pdfModal" title="Delete"><i class="uil uil-print"></i></a><a href="Create?id=' + row.orderId + '" class="action-icon"> <i class="mdi mdi-pencil"></i></a><a href="javascript: void(0);" onclick="DeleteEmployee(' + row.id + ')" class="action-icon"> <i class="mdi mdi-delete"></i></a>';
                     },
                     "className": "table-action",
 
@@ -1027,6 +1112,33 @@
 
         }
 
+        function toIsoDate(dmy) {
+            // สมมติ dmy = "25-06-2025"
+            const [d, m, y] = dmy.split('-');
+            return new Date(`${y}-${m}-${d}`).toISOString();
+        }
+
+        function convertDateFormat(dateString) {
+            // 1. Parse the original date string
+            const date = new Date(dateString);
+
+            // Check if the date is valid
+            if (isNaN(date.getTime())) {
+                return "Invalid Date";
+            }
+
+            // 2. Extract date components
+            const day = date.getDate();
+            const month = date.getMonth() + 1; // getMonth() is 0-indexed
+            const year = date.getFullYear();
+
+            // 3. Format with leading zeros
+            const formattedDay = String(day).padStart(2, '0');
+            const formattedMonth = String(month).padStart(2, '0');
+
+            // 4. Construct the new string
+            return `${formattedDay}-${formattedMonth}-${year}`;
+        }
 
         // เมื่อเปลี่ยนแท็บ
         $('a[data-bs-toggle="tab"]').on('shown.bs.tab', function (e) {

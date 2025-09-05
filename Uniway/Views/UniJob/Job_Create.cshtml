@@ -996,12 +996,52 @@
         });
 
         function GenerateOrder() {
+
+            var d = new Date();
+            var month = d.getMonth() + 1;
+            var day = d.getDate();
+
+
+
+            var status = $("#ddlOrderStatusSearch").val();
+            var pickupDate = $('#txtPickUpDateSerach').val() || null;
+            var returnDate = $('#txtReturnDateSerach').val() || null;
+            //let formattedDate = $.format.date(pickupDate, "dd/MM/yyyy");
+
+            var update_by = window.localStorage.getItem("userId");
+            var currentDate = d.getFullYear() + '-' +
+                (('' + month).length < 2 ? '0' : '') + month + '-' +
+                (('' + day).length < 2 ? '0' : '') + day;
+
+            const orderData = {
+
+                Id: 0,
+                DocNo: null,
+                DocDate: currentDate, // Convert to ISO string for backend
+                CustomerId: null, // Convert to int
+                OrderTypeId: null,
+                StatusId: status, // You'll need to set a default or dynamic status ID
+                BookingNo1: null,
+                BookingNo2: null,
+                PickupLocationId: null, // Convert to int
+                PickupDate: pickupDate ? toIsoDate(convertDateFormat(pickupDate)) : null,
+                PickupContact: '',
+                ReturnLocationId: null,
+                ReturnDate: returnDate ? toIsoDate(convertDateFormat(returnDate)) : null,
+                ReturnContact: '',
+                Description: '', // Add a field for description if you have one, or leave empty
+                UpdateDate: new Date().toISOString(), // Set current date/time
+                UpdateBy: 'System', // Replace with actual user if logged in
+                IsDeleted: false
+
+            };
+
             $.ajax({
                 type: "POST",
                 url: AppConfig.ServiceBaseUrl + "/Transportservice/GetOrdersList",
                 // use token
                 headers: { "Authorization": "Bearer " + window.localStorage.getItem("token") },
-                //data: JSON.stringify({ name: 'test' }),
+                data: JSON.stringify(orderData),
                 contentType: "application/json; charset=utf-8",
                 dataType: "json",
                 success: function (response) {
@@ -1109,7 +1149,7 @@
                 placeholder: 'แคร่หาง', // Placeholder text for the dropdown
 
                 ajax: {
-                    url: 'https://localhost:7034/Masterservice/GetCarForSelect', // ตัวอย่าง: API ของ GitHub
+                    url: 'https://localhost:7034/Masterservice/GetTailForSelect', // ตัวอย่าง: API ของ GitHub
                     headers: { "Authorization": "Bearer " + window.localStorage.getItem("token") },
                     dataType: 'json',
                     delay: 250, // Debounce user input, preventing too many requests
@@ -1357,7 +1397,7 @@
                 success: function (result) {
                     document.getElementById("jobManageDiv").classList.remove("d-none");
                     console.log(result);
-
+                    $('#hdMode').val('edit');
                     $('#hdJobId').val(result.id);
                     $('#txtJobId').val(result.docNo);
                     $('#txtJobIdClose').val(result.docNo);
