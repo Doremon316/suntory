@@ -646,7 +646,7 @@
                     defaultContent: '',
                     render: function(_data, _type, row) {
                         return `
-                        <a href="/Invoice/Create/${row.orderId}" class="font-18 text-primary me-2" data-bs-toggle="tooltip" data-bs-placement="top"  title="Edit">
+                        <a href="/Invoice/Create?orderId=${row.orderId}" class="font-18 text-primary me-2" data-bs-toggle="tooltip" data-bs-placement="top"  title="Edit">
                             <i class="uil uil-pen"></i>
                         </a>`;
                     }
@@ -747,7 +747,7 @@
                         return `
                         <a href="javascript:void(0);" class="font-18 text-primary me-2" data-bs-toggle="modal" data-bs-target="#pdfModal" title="Print"><i class="uil uil-print"></i></a>
                         <a href="javascript:void(0);" class="font-18 text-primary me-2" data-bs-toggle="modal" data-bs-target="#pdfModal2" title="Print"><i class="uil uil-print"></i></a>
-                        <a href="/Invoice/Create/${row.invoiceId}" class="font-18 text-primary me-2" data-bs-toggle="tooltip" data-bs-placement="top"  title="Edit">
+                        <a href="/Invoice/Create?orderId=${row.orderId}" class="font-18 text-primary me-2" data-bs-toggle="tooltip" data-bs-placement="top"  title="Edit">
                             <i class="uil uil-pen"></i>
                         </a>
                         <a href="javascript:void(0);" class="font-18 text-danger delete-btn" onclick="deleteInvoice(${row.invoiceId});" data-id="${row.invoiceId}" data-bs-toggle="tooltip" data-bs-placement="top" title="Delete">
