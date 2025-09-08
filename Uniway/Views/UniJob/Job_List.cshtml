@@ -922,7 +922,7 @@
                     "render": function (data, type, row) {
                         if (data && Array.isArray(data)) { // ตรวจสอบว่า OrderContainer เป็น array หรือไม่
                             const totalContainers = data.length; // จำนวน OrderContainer ทั้งหมด
-                            const zeroJobIdCount = data.filter(container => container.jobId === 0).length; // นับจำนวนที่มี jobId เป็น 0
+                            const zeroJobIdCount = data.filter(container => container.jobId == null).length; // นับจำนวนที่มี jobId เป็น 0
 
                             return `${totalContainers - zeroJobIdCount}/${totalContainers}`;
                         }
