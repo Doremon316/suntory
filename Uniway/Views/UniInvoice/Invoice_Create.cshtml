@@ -4,10 +4,13 @@
     Layout = null;
 
     var today = DateTime.Now.ToString("d-M-yyyy");
-    var orderId = ViewData["orderId"] ?? -1;
+    var orderIdvv = ViewData["orderId"] ?? -1;
     var loadInvoicetId = ViewData["editInvoiceId"] ?? -1;
     var mode = "Create";
     var modeThai = "สร้าง";
+
+    var orderIdStr = Context?.Request?.Query["orderId"].FirstOrDefault();
+    var orderId = long.TryParse(orderIdStr, out var x) ? x : -1;
 
     if (loadInvoicetId != null && loadInvoicetId.ToString() != "-1")
     {
@@ -880,6 +883,7 @@
     <script>
         var validator; // จะเก็บ instance ของ validator ไว้ใช้ภายนอก
         const pageId = @loadInvoicetId;
+        const loadOrderId = @orderId;
         let mode = '@mode'; // 'Create' หรือ 'Edit'
 
         function showInvoiceManageDiv() {
@@ -907,17 +911,19 @@
             $(document).ready(function () {
                 console.log("Document ready");
                 console.log("mode:", mode,pageId);
+                console.log("loadOrderId:",loadOrderId);
 
-                GenerateDdl();
 
-                //GenerateDdl().then(() => {
-                //if (pageId && pageId > 0) 
-               //{
-                    //loadCommissionPaymentData(pageId);
-               // }else{
-                //    setDocStatus('ร่าง', -1); // กำหนดสถานะเริ่มต้นเป็น "ร่าง"
-               // }
-                //});
+                //GenerateDdl();
+
+                GenerateDdl().then(() => {
+                if (loadOrderId && loadOrderId > 0) 
+                {
+                    loadOrderInvoiceInfo(loadOrderId);
+                }else{
+                    //setDocStatus('ร่าง', -1); // กำหนดสถานะเริ่มต้นเป็น "ร่าง"
+                }
+                });
 
                 //ตั้งค่า datepicker value ให้ผ่าน validate
                // $('#payDate').datepicker().datepicker('update', $('#payDate').val());
