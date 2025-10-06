@@ -11,8 +11,10 @@ namespace Hyper.Controllers
             return View();
         }
         [Route("Bill/Create")]
-        public IActionResult Bill_Create()
+        public IActionResult Bill_Create([FromQuery] long? id, [FromQuery] long? customerId)
         {
+            ViewData["editBillId"] = id ?? -1;
+            ViewData["customerId"] = customerId ?? -1;
             return View();
         }
         [Route("Bill/Modify")]
