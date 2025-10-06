@@ -935,6 +935,7 @@
         // เปลี่ยนลูกค้า → โหลดเฉพาะข้อมูลลูกค้า + UnusedBill, เคลียร์รายการใบเสร็จ
         $(document).on('change', '#ddlCustomer', function(){
             if (isPreventChangeCustoner) return; // ถ้าไม่ต้องการเปลี่ยนก็ออก
+
             const cid = safeInt($(this).val(), -1);
             if (cid > 0) loadByCustomerId(cid);
         });
