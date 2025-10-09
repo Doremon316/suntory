@@ -195,7 +195,7 @@
                                                             <option value="2">ยกเลิก</option>
                                                         </select>-->
                                                         <button type="button" id="btnNewInvoice" disabled class="btn btn-sm btn-primary me-2">เพิ่มใบกำกับภาษี</button>
-                                                        <button type="button" data-bs-toggle="modal" data-bs-target="#pdfModal" class="btn btn-sm btn-light me-2 uil uil-print"><i class=""></i></button>
+                                                        <button type="button" id="btnPrintTest" data-bs-toggle="modal" data-bs-target="#pdfModal" class="btn btn-sm btn-light me-2 uil uil-print"><i class=""></i></button>
                                                     </div>
                                                 </div>
 
@@ -283,8 +283,8 @@
                                                                                 <div class="col-md-6">
                                                                                     <div class="form-floating ">
                                                                                         <select class="form-select form-select-sm" id="ddlInvoiceType" aria-label="Example select with button addon">
-                                                                                            <option value="0" selected>รวม</option>
-                                                                                            <option value="1" >ค่าขนส่ง</option>
+                                                                                            <!--<option value="0" selected>รวม</option> -->
+                                                                                            <option value="1" selected >ค่าขนส่ง</option>
                                                                                             <option value="2" >ค่าผ่านท่า</option>
                                                                                             <option value="3">อื่นๆ</option>
                                                                                         </select>
@@ -544,7 +544,7 @@
                                             <div class="modal-content">
                                             <!-- header -->
                                             <div class="modal-header">
-                                                <h5 class="modal-title" id="searchOrderModalLabel">ค้นหาออเดอร์</h5>
+                                                <h5 class="modal-title" id="searchOrderModalLabel">ค้นหาออเดอร์ (พร้อมออก Invoice)</h5>
                                                 <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="ปิด"></button>
                                             </div>
                                             <!-- body -->
@@ -1884,6 +1884,7 @@
                         loadOrderInvoiceInfo(currentOrderID);
                         hideInvoiceManageDiv(); // ซ่อนฟอร์มจัดการ Invoice ก่อน
                         clearManageInvoiceForm(); // ล้างข้อมูลในฟอร์มจัดการ Invoice ก่อน
+                        loadDefaultDdlItemType(); // Reset Modal Add Data
 
                     } else {
                         alert('ไม่พบ Order ID ที่เกี่ยวข้อง');
@@ -2130,7 +2131,9 @@
             function clearManageInvoiceForm() {
                 // 1) คืนค่า dropdowns / select2
                 $('#ddlCustomer').val('-1').trigger('change');             // ลูกค้า
-                $('#ddlInvoiceType').val('0');                             // รวม
+                //$('#ddlInvoiceType').val('0');                             // รวม // แก้เป็น ค่าลากตู้
+                $('#ddlInvoiceType').val('1');                             // รวม // แก้เป็น ค่าลากตู้
+                $('#ddlInvoiceItemType').val('1');                             // รวม // แก้เป็น ค่าลากตู้
                 $('#statusName').text('').removeClass().addClass('badge'); // สถานะ
 
                 // 2) คืนค่า fields ทั่วไป
@@ -2420,9 +2423,17 @@
             //กรอง Row ตาม type
             // เก็บค่าเดิมของ ddlInvoiceType
             let prevInvoiceType = $('#ddlInvoiceType').val();
+            let isRestoringValue = false;
 
             $('#ddlInvoiceType').on('change', function() {
+
                 console.log("ddlInvoiceType change ");
+
+                if (isRestoringValue) {
+                    // กำลัง set ค่ากลับ ไม่ต้องทำงานใน change ซ้ำ
+                    isRestoringValue = false;
+                    return;
+                }
 
                 const newType = $(this).val();
                 // ถ้าเลือก “รวม” (0) ไม่ต้องตรวจ
@@ -2431,7 +2442,7 @@
                     return;
                 }
 
-                    // หาแถวที่ไม่ตรงกับประเภทใหม่
+                 // หาแถวที่ไม่ตรงกับประเภทใหม่
                 const $mismatchRows = $('#tblInvoiceItemList tbody tr')
                     .not('.table-light')
                     .filter(function() {
@@ -2443,10 +2454,13 @@
                     const msg = 'มีรายการไม่ตรงกับประเภทที่เลือก (' 
                     + $('#ddlInvoiceType option:selected').text()
                     + ') ต้องการลบออกจากรายการหรือไม่?';
+
                     if (!confirm(msg)) {
-                    // ยกเลิก → กลับไปค่าเดิม
-                    $(this).val(prevInvoiceType).trigger('change');
-                    return;
+                        // ยกเลิก → กลับไปค่าเดิม
+                          // ถ้า Cancel: กลับค่าเดิม แต่ต้องกัน loop
+                         isRestoringValue = true;
+                        $(this).val(prevInvoiceType).trigger('change');
+                        return;
                     }
                     // ถ้ายืนยัน ให้ลบแถวและ assignedContainers ด้วย
                     $mismatchRows.each(function() {
@@ -2463,6 +2477,40 @@
                 // อัปเดตค่าเดิม
                 prevInvoiceType = newType;
             }); 
+
+            function loadDefaultDdlItemType(){
+                console.log("loadDefaultDdlItemType  ");
+
+
+                const $tr = $(this);
+                 const newType = $tr.attr('type-id'); // อ่าน attribute type-id
+
+                 // หาแถวที่ไม่ตรงกับประเภทใหม่
+                const $mismatchRows = $('#tblInvoiceItemList tbody tr')
+                    .not('.table-light')
+                    .filter(function() {
+                    // data attribute ชื่อ type-id
+                    return $(this).attr('type-id') !== newType;
+                    });
+
+                if ($mismatchRows.length) {
+                   
+                    // ถ้ายืนยัน ให้ลบแถวและ assignedContainers ด้วย
+                    $mismatchRows.each(function() {
+                    const rowKey = $(this).data('row-key');
+                    // ลบ entry ใน assignedContainers
+                    delete assignedContainers[rowKey];
+                    // ลบแถวจากตาราง
+                    $(this).remove();
+                    });
+                    // รีคอลค่ายอดใหม่
+                    recalcInvoiceTotals();
+                }
+
+                // อัปเดตค่าเดิม
+                prevInvoiceType = newType;
+
+            }
 
             // ─────────── load edit invoice data ───────────
            function loadEditInvoice(invoiceId) {
@@ -2487,7 +2535,8 @@
                 $('#frmManageInvoice input[name="customerAddress"]').val(invoice.customerAddress);
                 $('#frmManageInvoice input[name="customerBranch"]').val(invoice.customerBranch);
                 $('#frmManageInvoice input[name="chequeNo"]').val(invoice.chequeNo);
-                $('#frmManageInvoice select[name="revenueTypeId"]').val(invoice.revenueTypeId).trigger('change');
+                //$('#frmManageInvoice select[name="revenueTypeId"]').val(invoice.revenueTypeId).trigger('change');
+                $('#ddlInvoiceType').val(invoice.revenueTypeId).trigger('change');
                 $('#frmManageInvoice input[name="description"]').val(invoice.description);
                 $('#frmManageInvoice input[name="totalAmount"]').val(invoice.totalAmount);
                 $('#frmManageInvoice input[name="totalVat"]').val(invoice.totalVat);
@@ -2544,7 +2593,7 @@
                 // เรียกฟังก์ชันโหลดข้อมูล invoice
                 
                 manageInvoiceSubject.textContent = "แก้ไขใบกำกับภาษี";
-               mode = 'Edit'; 
+                mode = 'Edit'; 
                 loadEditInvoice(invoiceId);
             });
 
