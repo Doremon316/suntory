@@ -81,6 +81,7 @@
                                                 <div class="form-floating mb-3">
                                                     <select class="form-select" id="ddlStatusSearch" aria-label="สถานะออเดอร์">
                                                         <option value="0" selected>ทั้งหมด</option>
+                                                        <option value="1">ออเดอร์ใหม่</option>
                                                         <option value="2">ระหว่างขนส่ง</option>
                                                         <option value="3">ปิดงานแล้ว</option>
                                                     </select>
@@ -196,13 +197,13 @@
                                         <li class="nav-item">
                                             <a href="#orderlist" data-bs-toggle="tab" aria-expanded="false" class="nav-link  active">
                                                 <i class="mdi mdi-file-document-outline d-md-none d-block"></i>
-                                                <span class="d-none d-md-block">รายการออเดอร์ที่ยังออกใบสั่งงานไม่ครบ</span>
+                                                <span class="d-none d-md-block">รายการออเดอร์ที่ยังปล่อยตู้ไม่ครบ</span>
                                             </a>
                                         </li>
                                         <li class="nav-item">
                                             <a href="#orderlistFull" data-bs-toggle="tab" aria-expanded="true" class="nav-link">
                                                 <i class="mdi mdi-file-document-outline d-md-none d-block"></i>
-                                                <span class="d-none d-md-block">รายการออเดอร์ที่รอปิดงาน</span>
+                                                <span class="d-none d-md-block">รายการออเดอร์ที่ยังปิดงานไม่ครบ</span>
                                             </a>
                                         </li>
                                         <li class="nav-item">
@@ -596,7 +597,7 @@
 
             const orderData = {
                 
-                OrderNo: $('#txtOrderNoSearch').val(),
+                OrderNo: orderNo,
                 StatusId: status, // Convert to ISO string for backend
                 JobNo: jobNo, // Convert to int
                 JobDate: jobDate ? toIsoDate(convertDateFormat(jobDate)) : null,
@@ -647,7 +648,7 @@
 
             const orderData = {
 
-                OrderNo: $('#txtOrderNoSearch').val(),
+                OrderNo: orderNo,
                 StatusId: status, // Convert to ISO string for backend
                 JobNo: jobNo, // Convert to int
                 JobDate: jobDate ? toIsoDate(convertDateFormat(jobDate)) : null,
@@ -829,7 +830,7 @@
                     "targets": 11,
                     data: 'id',
                     render: function (data, type, row) {
-                        return '<a href="Create?id=' + row.id + '" class="action-icon"> <i class="mdi mdi-pencil"></i></a><a href="javascript: void(0);" onclick="DeleteOrder(' + row.id + ')" class="action-icon"> <i class="mdi mdi-delete"></i></a>';
+                        return '<a href="Create?docNo=' + row.docNo + '" class="action-icon"> <i class="mdi mdi-pencil"></i></a>';
                     },
                     "className": "table-action",
 
@@ -944,7 +945,7 @@
                     "targets": 11,
                     data: 'id',
                     render: function (data, type, row) {
-                        return ' <a href="Create?id=' + row.id + '" class="action-icon"> <i class="mdi mdi-pencil"></i></a><a href="javascript: void(0);" onclick="DeleteOrder(' + row.id + ')" class="action-icon"> <i class="mdi mdi-delete"></i></a>';
+                        return ' <a href="Create?id=' + row.id + '" class="action-icon"> <i class="mdi mdi-pencil"></i></a>';
                     },
                     "className": "table-action",
 

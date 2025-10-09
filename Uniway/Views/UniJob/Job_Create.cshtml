@@ -274,13 +274,13 @@
                                                                                 <div class="col-md-6">
                                                                                     <div class="border border-light p-3 rounded mx-1 ">
 
-                                                                                        <form>
+                                                                                        <form id="jobForm" class="needs-validation">
                                                                                             <div class="d-flex align-items-center">
 
 
                                                                                                 <div class="input-group">
                                                                                                     <h6 class="font-14 me-2 mb-0">เลขที่ใบสั่งงาน</h6>
-                                                                                                    <input type="search" class="form-control dropdown-toggle" placeholder="" disabled="" id="txtJobId">
+                                                                                                    <input type="search" class="form-control dropdown-toggle" placeholder="" disabled="" id="txtJobId" name="txtJobId">
                                                                                                 </div>
 
                                                                                             </div>
@@ -298,7 +298,7 @@
                                                                                             <div class="row">
                                                                                                 <div class="col-md-6 mt-2">
                                                                                                     <div class="form-floating mb-3 position-relative" id="datepicker2">
-                                                                                                        <input type="text" class="form-control" data-provide="datepicker" id="txtJobDate" data-date-container="#datepicker2" data-date-format="d-M-yyyy" data-date-autoclose="true">
+                                                                                                        <input type="text" class="form-control" data-provide="datepicker" id="txtJobDate" name="txtJobDate" data-date-container="#datepicker2" data-date-format="d-M-yyyy" data-date-autoclose="true">
                                                                                                         <label for="floatingInput">วันที่ปฎิบัติงาน</label>
                                                                                                     </div>
                                                                                                 </div>
@@ -317,26 +317,26 @@
                                                                                                         </div>
                                                                                                     </div>*@
                                                                                             </div>
-
-                                                                                            <div class="d-flex align-items-center mt-2">
-                                                                                                <div class="input-group">
-                                                                                                    <h6 class="font-14 me-2 mb-0">พนักงานขับ</h6>
-                                                                                                    <select class="form-select" id="ddlEmployee" aria-label="Example select with button addon"> </select>
-
-                                                                                                </div>
-                                                                                            </div>
                                                                                             <div class="d-flex align-items-center">
                                                                                                 <div class="input-group">
                                                                                                     <h6 class="font-14 me-2 mb-0">รถหัวลาก</h6>
-                                                                                                    <select class="form-select" id="ddlCars" aria-label="Example select with button addon"> </select>
+                                                                                                    <select class="form-select" id="ddlCars" name="ddlCars" aria-label="Example select with button addon"> </select>
 
                                                                                                 </div>
                                                                                             </div>
+                                                                                            <div class="d-flex align-items-center mt-2">
+                                                                                                <div class="input-group">
+                                                                                                    <h6 class="font-14 me-2 mb-0">พนักงานขับ</h6>
+                                                                                                    <select class="form-select" id="ddlEmployee" name="ddlEmployee" aria-label="Example select with button addon"> </select>
+
+                                                                                                </div>
+                                                                                            </div>
+
 
                                                                                             <div class="d-flex align-items-center mt-2">
                                                                                                 <div class="input-group">
                                                                                                     <h6 class="font-14 me-2 mb-0">แคร่หาง</h6>
-                                                                                                    <select class="form-select" id="ddlCarTails" aria-label="Example select with button addon">
+                                                                                                    <select class="form-select" id="ddlCarTails" name="ddlCarTails" aria-label="Example select with button addon">
                                                                                                     </select>
 
                                                                                                 </div>
@@ -344,7 +344,7 @@
                                                                                             <div class="d-flex align-items-center mt-2">
                                                                                                 <div class="input-group">
                                                                                                     <h6 class="font-14 me-2 mb-0">ตู้ที่ 1</h6>
-                                                                                                    <input type="text" class="form-control" placeholder="" disabled="" id="txtContainer1_1" />
+                                                                                                    <input type="text" class="form-control" placeholder="" name="txtContainer1_1" readonly="readonly" id="txtContainer1_1" />
                                                                                                     <input type="hidden" id="hdContainerId1_1" />
 
                                                                                                     <button type="button" class="input-group-text btn btn-primary me-2 mx-1" onclick="modalContainer(1)"><i class="mdi mdi-magnify search-icon"></i></button>
@@ -362,7 +362,7 @@
                                                                                             <div class="d-flex align-items-center mt-2">
                                                                                                 <div class="input-group">
                                                                                                     <h6 class="font-14 me-2 mb-0">ตู้ที่ 2</h6>
-                                                                                                    <input type="text" class="form-control" placeholder="" disabled="" id="txtContainer1_2">
+                                                                                                    <input type="text" class="form-control" placeholder="" readonly="readonly" id="txtContainer1_2">
                                                                                                     <input type="hidden" id="hdContainerId1_2" />
                                                                                                     <button type="button" class="input-group-text btn btn-primary me-2 mx-1" onclick="modalContainer(2)"><i class="mdi mdi-magnify search-icon"></i></button>
                                                                                                     <button type="button" class="input-group-text btn btn-danger mx-1" onclick="clearContainer()"><span class="mdi mdi-trash-can-outline search-icon"></span></button>
@@ -439,17 +439,14 @@
                                                                 <div class="tab-pane " id="profile-b1">
                                                                     <div class="card">
 
-                                                                        <div class="card-body pt-0 mt-3" data-simplebar style=height: 410px; overflow-y: auto;">
+                                                                        <div class="card-body pt-0 mt-3" data-simplebar style="height: 410px; overflow-y: auto;">
 
 
                                                                             <div class="row  mb-3" ">
-
-
-                                                                                @*   Col 1 detail job *@
                                                                                 <div class="col-md-6">
                                                                                     <div class="border border-light p-3 rounded mx-1 ">
 
-                                                                                        <form>
+                                                                                        <form id="jobCloseForm" class="needs-validation">
                                                                                             <div class="d-flex align-items-center">
 
 
@@ -557,246 +554,260 @@
                                                                                                         </tfoot>
                                                                                                     </table>
                                                                                                 </div>
-                                                                                                </div>
                                                                                             </div>
                                                                                         </div>
                                                                                     </div>
-                                                                                </div>   <!-- end col 2 -->
-
-                                                                            </div>
-
-                                                                            <div class="sticky-bottom border border-light p-3 d-flex justify-content-center align-items-center gap-2">
-
-                                                                                <button type="button" class="btn btn btn-light">ก่อนหน้า</button>
-                                                                                <button type="button" class="btn btn btn-success"  onclick="SaveJob('2')">ปิดงาน</button>
-                                                                                <button type="button" class="btn btn btn-danger">ยกเลิก</button>
-
-
-                                                                            </div>
+                                                                                </div>
+                                                                            </div>   <!-- end col 2 -->
 
                                                                         </div>
+
+                                                                        <div class="sticky-bottom border border-light p-3 d-flex justify-content-center align-items-center gap-2">
+
+                                                                            <button type="button" class="btn btn btn-light">ก่อนหน้า</button>
+                                                                            <button type="button" class="btn btn btn-success" onclick="SaveJob('2')">ปิดงาน</button>
+                                                                            <button type="button" class="btn btn btn-danger">ยกเลิก</button>
+
+
+                                                                        </div>
+
                                                                     </div>
                                                                 </div>
                                                             </div>
-                                                        </div> <!-- end preview-->
+                                                        </div>
+                                                    </div> <!-- end preview-->
 
 
-                                                    </div> <!-- end tab-content-->
+                                                </div> <!-- end tab-content-->
+                                            </div>
+                                        </div>
+                                    </div> <!-- end col -->
+                                </div> <!-- end section 2 -->
+                                <!-- end row -->
+                                <!-- Modal Cf Save -->
+                                <div id="standard-modal" class="modal fade" tabindex="-1" role="dialog" aria-labelledby="standard-modalLabel" aria-hidden="true">
+                                    <div class="modal-dialog">
+                                        <div class="modal-content">
+                                            <div class="modal-header">
+                                                <h4 class="modal-title" id="standard-modalLabel">ยืนยันบันทึกข้อมูล</h4>
+                                                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                                            </div>
+                                            <div class="modal-footer">
+                                                <button type="button" class="btn btn-light" data-bs-dismiss="modal">ปิด</button>
+                                                <button type="button" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#success-alert-modal">ยืนยัน</button>
+                                            </div>
+                                        </div><!-- /.modal-content -->
+                                    </div><!-- /.modal-dialog -->
+                                </div><!-- /.modal -->
+                                <!-- Modal Cf close job -->
+                                <div id="standard-modal" class="modal fade" tabindex="-1" role="dialog" aria-labelledby="standard-modalLabel" aria-hidden="true">
+                                    <div class="modal-dialog">
+                                        <div class="modal-content">
+                                            <div class="modal-header">
+                                                <h4 class="modal-title" id="standard-modalLabel">ยืนยันบันทึกข้อมูล</h4>
+                                                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                                            </div>
+                                            <div class="modal-footer">
+                                                <button type="button" class="btn btn-light" data-bs-dismiss="modal">ปิด</button>
+                                                <button type="button" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#success-alert-modal">ยืนยัน</button>
+                                            </div>
+                                        </div><!-- /.modal-content -->
+                                    </div><!-- /.modal-dialog -->
+                                </div><!-- /.modal -->
+                                <!-- Success Alert Modal -->
+                                <div id="success-alert-modal" class="modal fade" tabindex="-1" role="dialog" aria-hidden="true">
+                                    <div class="modal-dialog modal-sm">
+                                        <div class="modal-content modal-filled bg-success">
+                                            <div class="modal-body p-4">
+                                                <div class="text-center">
+                                                    <i class="ri-check-line h1"></i>
+                                                    <h4 class="mt-2">สำเร็จ!</h4>
+                                                    <button type="button" class="btn btn-light my-2" data-bs-dismiss="modal">ปิด</button>
                                                 </div>
                                             </div>
-                                        </div> <!-- end col -->
-                                    </div> <!-- end section 2 -->
-                                    <!-- end row -->
-                                    <!-- Modal Cf Save -->
-                                    <div id="standard-modal" class="modal fade" tabindex="-1" role="dialog" aria-labelledby="standard-modalLabel" aria-hidden="true">
-                                        <div class="modal-dialog">
-                                            <div class="modal-content">
-                                                <div class="modal-header">
-                                                    <h4 class="modal-title" id="standard-modalLabel">ยืนยันบันทึกข้อมูล</h4>
-                                                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
-                                                </div>
-                                                <div class="modal-footer">
-                                                    <button type="button" class="btn btn-light" data-bs-dismiss="modal">ปิด</button>
-                                                    <button type="button" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#success-alert-modal">ยืนยัน</button>
-                                                </div>
-                                            </div><!-- /.modal-content -->
-                                        </div><!-- /.modal-dialog -->
-                                    </div><!-- /.modal -->
-                                    <!-- Modal Cf close job -->
-                                    <div id="standard-modal" class="modal fade" tabindex="-1" role="dialog" aria-labelledby="standard-modalLabel" aria-hidden="true">
-                                        <div class="modal-dialog">
-                                            <div class="modal-content">
-                                                <div class="modal-header">
-                                                    <h4 class="modal-title" id="standard-modalLabel">ยืนยันบันทึกข้อมูล</h4>
-                                                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
-                                                </div>
-                                                <div class="modal-footer">
-                                                    <button type="button" class="btn btn-light" data-bs-dismiss="modal">ปิด</button>
-                                                    <button type="button" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#success-alert-modal">ยืนยัน</button>
-                                                </div>
-                                            </div><!-- /.modal-content -->
-                                        </div><!-- /.modal-dialog -->
-                                    </div><!-- /.modal -->
-                                    <!-- Success Alert Modal -->
-                                    <div id="success-alert-modal" class="modal fade" tabindex="-1" role="dialog" aria-hidden="true">
-                                        <div class="modal-dialog modal-sm">
-                                            <div class="modal-content modal-filled bg-success">
-                                                <div class="modal-body p-4">
-                                                    <div class="text-center">
-                                                        <i class="ri-check-line h1"></i>
-                                                        <h4 class="mt-2">สำเร็จ!</h4>
-                                                        <button type="button" class="btn btn-light my-2" data-bs-dismiss="modal">ปิด</button>
-                                                    </div>
-                                                </div>
-                                            </div><!-- /.modal-content -->
-                                        </div><!-- /.modal-dialog -->
-                                    </div><!-- /.modal -->
+                                        </div><!-- /.modal-content -->
+                                    </div><!-- /.modal-dialog -->
+                                </div><!-- /.modal -->
 
-                                    <div class="modal fade" id="pdfModal" tabindex="-1" aria-labelledby="pdfModalLabel" aria-hidden="true">
-                                        <div class="modal-dialog modal-xl">
-                                            <!-- modal-xl = ใหญ่ -->
-                                            <div class="modal-content">
-                                                <div class="modal-header">
-                                                    <h5 class="modal-title" id="pdfModalLabel">Preview PDF</h5>
-                                                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="ปิด"></button>
-                                                </div>
-                                                <div class="modal-body" style="height:80vh;">
-                                                    <iframe src="/pdf/uniway-job-ใบสั่งลากตู้.pdf" width="100%" height="100%" frameborder="0"></iframe>
-                                                </div>
+                                <div class="modal fade" id="pdfModal" tabindex="-1" aria-labelledby="pdfModalLabel" aria-hidden="true">
+                                    <div class="modal-dialog modal-xl">
+                                        <!-- modal-xl = ใหญ่ -->
+                                        <div class="modal-content">
+                                            <div class="modal-header">
+                                                <h5 class="modal-title" id="pdfModalLabel">Preview PDF</h5>
+                                                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="ปิด"></button>
+                                            </div>
+                                            <div class="modal-body" style="height:80vh;">
+                                                <iframe src="/pdf/uniway-job-ใบสั่งลากตู้.pdf" width="100%" height="100%" frameborder="0"></iframe>
                                             </div>
                                         </div>
                                     </div>
+                                </div>
 
-                                    <div class="modal fade" id="searchOrder" tabindex="-1" aria-labelledby="pdfModalLabel" aria-hidden="true">
-                                        <div class="modal-dialog modal-xl">
-                                            <!-- modal-xl = ใหญ่ -->
-                                            <div class="modal-content">
-                                                <div class="modal-header">
-                                                    <h5 class="modal-title" id="pdfModalLabel">Preview PDF</h5>
-                                                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="ปิด"></button>
-                                                </div>
-                                                <div class="modal-body" style="height:80vh;">
-                                                    <iframe src="/pdf/uniway-job-ใบสั่งลากตู้.pdf" width="100%" height="100%" frameborder="0"></iframe>
-                                                </div>
+                                <div class="modal fade" id="searchOrder" tabindex="-1" aria-labelledby="pdfModalLabel" aria-hidden="true">
+                                    <div class="modal-dialog modal-xl">
+                                        <!-- modal-xl = ใหญ่ -->
+                                        <div class="modal-content">
+                                            <div class="modal-header">
+                                                <h5 class="modal-title" id="pdfModalLabel">Preview PDF</h5>
+                                                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="ปิด"></button>
+                                            </div>
+                                            <div class="modal-body" style="height:80vh;">
+                                                <iframe src="/pdf/uniway-job-ใบสั่งลากตู้.pdf" width="100%" height="100%" frameborder="0"></iframe>
                                             </div>
                                         </div>
                                     </div>
+                                </div>
 
-                                    <!-- Moda Search Order -->
-                                    <div class="modal fade" id="modalBrowseOrder" tabindex="-1" aria-labelledby="exampleModalFullscreenLgLabel" aria-hidden="true">
-                                        <div class="modal-dialog modal-xl">
+                                <!-- Moda Search Order -->
+                                <div class="modal fade" id="modalBrowseOrder" tabindex="-1" aria-labelledby="exampleModalFullscreenLgLabel" aria-hidden="true">
+                                    <div class="modal-dialog modal-xl">
 
-                                            <div class="modal-content">
-                                                @* head *@
-                                                <div class="modal-header">
-                                                    <h5 class="modal-title" id="exampleModalFullscreenLgLabel">ค้นหาออเดอร์</h5>
-                                                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
-                                                </div>
-                                                @* body *@
-                                                <div class="modal-body">
-                                                    @* search *@
-                                                    <div class="row">
-                                                        <div class="col-lg-6">
+                                        <div class="modal-content">
+                                            @* head *@
+                                            <div class="modal-header">
+                                                <h5 class="modal-title" id="exampleModalFullscreenLgLabel">ค้นหาออเดอร์</h5>
+                                                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                                            </div>
+                                            @* body *@
+                                            <div class="modal-body">
+                                                @* search *@
+                                                <div class="row">
+                                                    <div class="col-lg-6">
 
-                                                            <div class="form-floating mb-3">
-                                                                <input class="form-control form-control-sm" id="floatingInput" placeholder="เลขที่ออเดอร์" />
-                                                                <label for="floatingInput">เลขที่ออเดอร์</label>
-                                                            </div>
-
+                                                        <div class="form-floating mb-3">
+                                                            <input class="form-control form-control-sm" id="floatingInput" placeholder="เลขที่ออเดอร์" />
+                                                            <label for="floatingInput">เลขที่ออเดอร์</label>
                                                         </div>
-                                                        <div class="col-lg-6">
 
-                                                            <div class="form-floating mb-3">
-                                                                <select class="form-select form-select-sm" id="floatingSelect" aria-label="สถานะออเดอร์">
-                                                                    <option>ทั้งหมด</option>
-                                                                    <option selected value="2">กำลังดำเนินการ</option>
-                                                                    <option value="3">เสร็จสิ้น</option>
-                                                                </select>
-                                                                <label for="floatingSelect">สถานะออเดอร์</label>
-                                                            </div>
+                                                    </div>
+                                                    <div class="col-lg-6">
 
+                                                        <div class="form-floating mb-3">
+                                                            <select class="form-select form-select-sm" id="floatingSelect" aria-label="สถานะออเดอร์">
+                                                                <option>ทั้งหมด</option>
+                                                                <option selected value="2">กำลังดำเนินการ</option>
+                                                                <option value="3">เสร็จสิ้น</option>
+                                                            </select>
+                                                            <label for="floatingSelect">สถานะออเดอร์</label>
+                                                        </div>
+
+                                                    </div>
+                                                </div>
+                                                <div class="row">
+                                                    <div class="col-lg-6">
+
+                                                        <div class="form-floating mb-3">
+                                                            <input class="form-control form-control-sm" id="floatingInput" placeholder="ลูกค้า" />
+                                                            <label for="floatingInput">ลูกค้า</label>
+                                                        </div>
+
+                                                    </div>
+                                                    <div class="col-lg-6">
+                                                        <div class="form-floating mb-3 position-relative" id="datepicker2">
+                                                            <input type="text" class="form-control form-control-sm" data-provide="datepicker" data-date-container="#datepicker2" data-date-format="d-M-yyyy" data-date-autoclose="true">
+                                                            <label for="floatingInput">วันที่ออเดอร์</label>
                                                         </div>
                                                     </div>
-                                                    <div class="row">
-                                                        <div class="col-lg-6">
-
-                                                            <div class="form-floating mb-3">
-                                                                <input class="form-control form-control-sm" id="floatingInput" placeholder="ลูกค้า" />
-                                                                <label for="floatingInput">ลูกค้า</label>
-                                                            </div>
-
-                                                        </div>
-                                                        <div class="col-lg-6">
-                                                            <div class="form-floating mb-3 position-relative" id="datepicker2">
-                                                                <input type="text" class="form-control form-control-sm" data-provide="datepicker" data-date-container="#datepicker2" data-date-format="d-M-yyyy" data-date-autoclose="true">
-                                                                <label for="floatingInput">วันที่ออเดอร์</label>
+                                                </div>
+                                                <div class="row mb-2">
+                                                    <div class="col-xl-8">
+                                                        <div class="row gy-2 gx-2 align-items-center justify-content-xl-start justify-content-between">
+                                                            <div class="col-auto">
+                                                                <button type="button" onclick="GenerateOrder()" class="btn btn-primary mb-2 me-2">ค้นหา</button>
                                                             </div>
                                                         </div>
                                                     </div>
-                                                    <div class="row mb-2">
-                                                        <div class="col-xl-8">
-                                                            <div class="row gy-2 gx-2 align-items-center justify-content-xl-start justify-content-between">
-                                                                <div class="col-auto">
-                                                                    <button type="button" onclick="GenerateOrder()" class="btn btn-primary mb-2 me-2">ค้นหา</button>
-                                                                </div>
-                                                            </div>
-                                                        </div>
-                                                    </div>
-
-                                                    <table id="tableOrders" class="table dt-responsive nowrap w-100">
-                                                        <thead class="table-light">
-                                                            <tr>
-
-                                                                <th>เลขที่ออเดอร์</th>
-                                                                <th>วันที่ออเดอร์</th>
-                                                                <th>ลูกค้า</th>
-                                                                <th style="width: 125px;">Action</th>
-                                                            </tr>
-                                                        </thead>
-                                                        <tbody>
-                                                        </tbody>
-                                                    </table>
                                                 </div>
-                                                @* foot *@
-                                                <div class="modal-footer">
-                                                    <a href="javascript:void(0);" class="btn btn-light" data-bs-dismiss="modal">Close</a>
-                                                </div>
+
+                                                <table id="tableOrders" class="table dt-responsive nowrap w-100">
+                                                    <thead class="table-light">
+                                                        <tr>
+
+                                                            <th>เลขที่ออเดอร์</th>
+                                                            <th>วันที่ออเดอร์</th>
+                                                            <th>ลูกค้า</th>
+                                                            <th style="width: 125px;">Action</th>
+                                                        </tr>
+                                                    </thead>
+                                                    <tbody>
+                                                    </tbody>
+                                                </table>
+                                            </div>
+                                            @* foot *@
+                                            <div class="modal-footer">
+                                                <a href="javascript:void(0);" class="btn btn-light" data-bs-dismiss="modal">Close</a>
                                             </div>
                                         </div>
                                     </div>
+                                </div>
 
-                                    <!-- Moda Contailner -->
-                                    <div class="modal fade" id="searchCont" tabindex="-1" aria-labelledby="searchContLabel" aria-hidden="true">
-                                        <div class="modal-dialog modal-lg">
-                                            <input type="hidden" id="hdContainerKey" />
-                                            <div class="modal-content">
-                                                @* head *@
-                                                <div class="modal-header">
-                                                    <h5 class="modal-title" id="exampleModalFullscreenLgLabel">รายการตู้ที่ยังไม่ออกใบสั่งาน</h5>
-                                                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
-                                                </div>
-                                                @* body *@
-                                                <div class="modal-body">
-                                                    <div class="card">
-                                                        <div class="card-header d-flex justify-content-between align-items-center">
-                                                            <p class="mb-0 text-muted">เลื่อกตู้ด้านล่างเพื่อออกใบสั่งงาน</p>
-
-
-                                                        </div>
-
-                                                        <div class="card-body pt-0 mb-2" data-simplebar style="max-height: 450px;" id="dvContainer">
+                                <!-- Moda Contailner -->
+                                <div class="modal fade" id="searchCont" tabindex="-1" aria-labelledby="searchContLabel" aria-hidden="true">
+                                    <div class="modal-dialog modal-lg">
+                                        <input type="hidden" id="hdContainerKey" />
+                                        <div class="modal-content">
+                                            @* head *@
+                                            <div class="modal-header">
+                                                <h5 class="modal-title" id="exampleModalFullscreenLgLabel">รายการตู้ที่ยังไม่ออกใบสั่งาน</h5>
+                                                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                                            </div>
+                                            @* body *@
+                                            <div class="modal-body">
+                                                <div class="card">
+                                                    <div class="card-header d-flex justify-content-between align-items-center">
+                                                        <p class="mb-0 text-muted">เลื่อกตู้ด้านล่างเพื่อออกใบสั่งงาน</p>
 
 
-
-                                                        </div>
                                                     </div>
 
+                                                    <div class="card-body pt-0 mb-2" data-simplebar style="" id="dvContainer">
+
+
+
+                                                    </div>
                                                 </div>
-                                                @* foot *@
-                                                <div class="modal-footer">
-                                                    <a href="javascript:void(0);" class="btn btn-light" data-bs-dismiss="modal">Close</a>
-                                                </div>
+
+                                            </div>
+
+                                            <!-- Success Alert Modal -->
+                                            <div id="success-alert-modal" class="modal fade" tabindex="-1" role="dialog" aria-hidden="true">
+                                                <div class="modal-dialog modal-sm">
+                                                    <div class="modal-content modal-filled bg-success">
+                                                        <div class="modal-body p-4">
+                                                            <div class="text-center">
+                                                                <i class="ri-check-line h1"></i>
+                                                                <h4 class="mt-2">Save Complete!</h4>
+                                                                <button type="button" class="btn btn-light my-2" data-bs-dismiss="modal">ok</button>
+                                                            </div>
+                                                        </div>
+                                                    </div><!-- /.modal-content -->
+                                                </div><!-- /.modal-dialog -->
+                                            </div><!-- /.modal -->
+                                            @* foot *@
+                                            <div class="modal-footer">
+                                                <a href="javascript:void(0);" class="btn btn-light" data-bs-dismiss="modal">Close</a>
                                             </div>
                                         </div>
                                     </div>
+                                </div>
 
-                                </div> <!-- end card-body -->
-                            </div> <!-- end card-->
-                        </div> <!-- end col-->
-                    </div>
-                    <!-- end row-->
+                            </div> <!-- end card-body -->
+                        </div> <!-- end card-->
+                    </div> <!-- end col-->
+                </div>
+                <!-- end row-->
 
-                </div> <!-- container -->
+            </div> <!-- container -->
 
-            </div> <!-- content -->
-            @Html.Partial("~/Views/Shared/footer.cshtml")
+        </div> <!-- content -->
+        @Html.Partial("~/Views/Shared/footer.cshtml")
 
-        </div>
+    </div>
 
-        <!-- ============================================================== -->
-        <!-- End Page content -->
-        <!-- ============================================================== -->
-
+    <!-- ============================================================== -->
+    <!-- End Page content -->
+    <!-- ============================================================== -->
     </div>
     <!-- END wrapper -->
     @Html.Partial("~/Views/Shared/right-sidebar.cshtml")
@@ -866,6 +877,8 @@
 
     <!-- App js -->
     <script src="~/assets/js/app.min.js"></script>
+    <script src="~/assets/js/validate/jquery.validate.min.js"></script>
+
 
     <script>
 
@@ -873,7 +886,7 @@
             document.getElementById("jobManageDiv").classList.remove("d-none");
 
             document.getElementById('txtJobId').value = ''; // Clear "เลขที่ใบสั่งงาน"
-            document.getElementById('txtJobDate').value = ''; // Clear "วันที่ปฏิบัติงาน"
+            $('#txtJobDate').datepicker('setDate', new Date());
             //document.getElementById('ddlEmployee').selectedIndex = 0
             $("#ddlEmployee").val('').trigger('change')
             $("#ddlCars").val('').trigger('change')
@@ -886,14 +899,16 @@
             document.getElementById('txtContainerCode1_2').innerText = ''; // Clear "ตู้ที่ 2" code display
             document.getElementById('hdContainer').value = ''; // Clear hidden container data
             document.getElementById('hdContainerCount1').value = '1'; // Reset container count if applicable
-
-            document.getElementById('txtContainer2_1').value = ''; 
-            document.getElementById('txtContainer2_2').value = ''; 
-            document.getElementById('txtContainer2_3').value = ''; 
-            document.getElementById('txtContainer2_4').value = ''; 
+            document.getElementById('txtContainerCode2_2').innerText = ''; // Clear "ตู้ที่ 1" code display
 
 
-            $('#hdMode').val('add'); 
+            document.getElementById('txtContainer2_1').value = '';
+            document.getElementById('txtContainer2_2').value = '';
+            document.getElementById('txtContainer2_3').value = '';
+            document.getElementById('txtContainer2_4').value = '';
+
+
+            $('#hdMode').val('add');
             // รีเซ็ตค่าในตารางค่าใช้จ่าย (เบิกล่วงหน้า)
             const tableJobExpenseBody = document.querySelector('#tableJobExpense tbody');
             if (tableJobExpenseBody) {
@@ -969,12 +984,19 @@
         $(document).ready(function () {
             GenerateDdl();
             GenerateJobExpense();
-        
+
             var orderId = getUrlParameter('id');
 
             if (!orderId) {
-                $('#hdMode').val('add');
-                //alert('add');
+
+                var docNo = getUrlParameter('docNo');
+                if (docNo != "") {
+                    $('#txtOrderDocNo').val(docNo);
+                    SelectOrderByDocNo();
+                }
+                else {
+                    $('#hdMode').val('add');
+                }
             }
             else if (orderId != "") {
                 $('#hdMode').val('edit');
@@ -992,6 +1014,115 @@
             $('#tableJobExpenseReal').on('input', 'input.job-expense-amount', function () {
                 updateTotalExpenseDisplayReal();
             });
+
+
+            $("#jobForm").validate({
+                ignore: "",
+                rules: {
+                    // ใช้ค่าใน attribute 'name' ของ input field
+                    txtJobDate: {
+                        required: true
+                    },
+                    ddlCars: {
+                        required: true,
+                        min: 1 // สำหรับ dropdown ควรตรวจสอบค่า min: 1 ถ้า option แรกเป็น value="0" หรือ value=""
+                    },
+                    ddlCarTails: {
+                        required: true,
+                        min: 1
+                    },
+                    txtContainer1_1: {
+                        required: true
+                    },
+                    // ตรวจสอบว่าต้องใส่ตู้ใดตู้หนึ่ง ถ้าใส่ตู้ที่ 1 ไม่ต้อง validate ตู้ที่ 2
+                    // ถ้าตู้ที่ 1 ไม่ถูกเลือก ตู้ที่ 2 ต้องถูกเลือกแทน
+                    txtContainer1_2: {
+                        required: {
+                            depends: function (element) {
+                                // ถ้า txtContainer1_1 ว่าง ('') ให้ return true เพื่อบังคับให้ txtContainer1_2 ต้องถูกกรอก
+                                return $('#txtContainer1_1').val() === '';
+                            }
+                        }
+                    }
+                    // เพิ่ม field อื่นๆ ที่ต้องการ validation ต่อได้เลย
+                },
+                messages: {
+                    // ข้อความแจ้งเตือนเมื่อไม่ผ่าน
+                    txtJobDate: "กรุณาระบุวันที่ปฏิบัติงาน",
+                    ddlCars: "กรุณาเลือกรถหัวลาก",
+                    ddlCarTails: "กรุณาเลือกแคร่หาง",
+                    txtContainer1_1: "กรุณาเลือกตู้ที่ 1 หรือตู้ที่ 2",
+                    txtContainer1_2: "กรุณาเลือกตู้ที่ 1 หรือตู้ที่ 2"
+                },
+                // ป้องกันไม่ให้เกิดการ Submit ฟอร์มแบบดั้งเดิม (สำคัญมากในการใช้ร่วมกับ AJAX)
+                submitHandler: function (form) {
+                    // เราจะไม่ใช้ submitHandler เพราะเราเรียก SaveJob() ด้วย onclick
+                    // แต่ให้กำหนดให้ไม่มีการกระทำใดๆ หรือจะลบส่วนนี้ทิ้งไปเลยก็ได้
+                    return false;
+                },
+                errorElement: 'div', // กำหนดให้ข้อความ Error เป็น <div>
+                errorPlacement: function (error, element) {
+                    error.addClass('invalid-feedback');
+
+                    // ตรวจสอบฟิลด์ตู้คอนเทนเนอร์ (ซึ่งอยู่ใน input-group ภายใต้ d-flex)
+                    if (element.attr('name') === 'txtContainer1_1' || element.attr('name') === 'txtContainer1_2') {
+                        // แทรก Error หลัง Container หลัก (Parent ของ Parent)
+                        // เพื่อให้ Error message ลงมาอยู่บรรทัดใหม่ด้านล่างอย่างเป็นระเบียบ
+                        error.insertAfter(element.closest('.d-flex.align-items-center.mt-2'));
+
+                    } else if (element.hasClass('select2-hidden-accessible')) {
+                        // สำหรับ Select2/Dropdowns (ถ้าคุณใช้ Select2)
+                        error.insertAfter(element.next('span.select2-container'));
+
+                    } else if (element.parent('.input-group').length) {
+                        // สำหรับ Input ที่อยู่ใน Input Group ทั่วไป
+                        error.insertAfter(element.parent());
+
+                    } else {
+                        // สำหรับ Input ทั่วไป
+                        error.insertAfter(element);
+                    }
+                },
+                highlight: function (element, errorClass, validClass) {
+                    // เมื่อเกิด Error: เพิ่มคลาส is-invalid และลบ is-valid
+                    $(element).addClass('is-invalid').removeClass('is-valid');
+                },
+                unhighlight: function (element, errorClass, validClass) {
+                    // เมื่อผ่าน Validation: ลบคลาส is-invalid และเพิ่ม is-valid (ถ้าต้องการ)
+                    $(element).removeClass('is-invalid').addClass('is-valid');
+                }
+            });
+
+            // กำหนดให้ validation ทำงานเมื่อมีการเปลี่ยนแปลงค่าใน select
+            $('#ddlEmployee, #ddlCars, #ddlCarTails').change(function () {
+                $(this).valid();
+            });
+
+            //// เนื่องจาก input เป็นแบบ disabled ให้กำหนด listener สำหรับปุ่มค้นหาตู้แทน
+            //$('button[onclick="modalContainer(1)"]').click(function () {
+            //    // เมื่อเลือกตู้เสร็จแล้วให้เรียก valid() เพื่อเช็คค่า
+            //    setTimeout(function () {
+            //        $('#txtContainer1_1').valid();
+            //    }, 100);
+            //});
+
+            //$('button[onclick="modalContainer(2)"]').click(function () {
+            //    // เมื่อเลือกตู้เสร็จแล้วให้เรียก valid() เพื่อเช็คค่า
+            //    setTimeout(function () {
+            //        $('#txtContainer1_2').valid();
+            //    }, 100);
+            //});
+
+            //// ปุ่มลบค่าตู้
+            //$('button[onclick="clearContainer()"]').click(function () {
+            //    $('#txtContainer1_1').val('');
+            //    $('#hdContainerId1_1').val('');
+            //    $('#txtContainerCode1_1').text('');
+            //    $('#txtContainer1_2').val('');
+            //    $('#hdContainerId1_2').val('');
+            //    $('#txtContainerCode1_2').text('');
+            //});
+
 
         });
 
@@ -1080,103 +1211,142 @@
         function GenerateDdl() {
 
             $('#ddlEmployee').select2({
-                tags: true,
+                // ลบการตั้งค่า ajax, tags, และ minimumInputLength ออก
                 theme: "bootstrap-5",
-                placeholder: 'พนักงานขับรถ', // Placeholder text for the dropdown
+                placeholder: 'พนักงานขับรถ',
 
-                ajax: {
-                    url: 'https://localhost:7034/Masterservice/GetEmployeeForSelect', // ตัวอย่าง: API ของ GitHub
-                    headers: { "Authorization": "Bearer " + window.localStorage.getItem("token") },
-                    dataType: 'json',
-                    delay: 250, // Debounce user input, preventing too many requests
-                    data: function (params) {
-                        return {
-                            searchTerm: params.term // Send the user's input as 'searchTerm' to the API
-                        };
-                    },
-                    processResults: function (data) {
-                        // Select2 expects results to be in 'data.results'
-
-                        const mappedResults = data.results.map(item => ({
-                            id: item.id,   // Replace 'YourLocationIDProperty' with the actual ID property name from your API
-                            text: item.text // Replace 'YourLocationNameProperty' with the actual text property name from your API
-                        }));
-
-                        return {
-                            results: mappedResults
-                        };
-                    },
-                    cache: true // Cache results for faster subsequent searches
-                },
-                minimumInputLength: 0 // Allows showing results even with no input
+                // *** สำคัญ: ตั้งค่าให้ Select2 เป็น Disabled/Read-Only ***
+                disabled: true
             });
-
-
+            // ----------------------
+            // #ddlCars initialization
+            // ----------------------
             $('#ddlCars').select2({
                 tags: true,
                 theme: "bootstrap-5",
-                placeholder: 'รถหัวลาก', // Placeholder text for the dropdown
+                placeholder: 'รถหัวลาก',
 
                 ajax: {
-                    url: 'https://localhost:7034/Masterservice/GetCarForSelect', // ตัวอย่าง: API ของ GitHub
+                    url: 'https://localhost:7034/Masterservice/GetCarForSelect',
                     headers: { "Authorization": "Bearer " + window.localStorage.getItem("token") },
                     dataType: 'json',
-                    delay: 250, // Debounce user input, preventing too many requests
+                    delay: 250,
                     data: function (params) {
-                        return {
-                            searchTerm: params.term // Send the user's input as 'searchTerm' to the API
-                        };
+                        return { searchTerm: params.term };
                     },
                     processResults: function (data) {
-                        // Select2 expects results to be in 'data.results'
+                        // *** สำคัญ: ต้องรับ driver_name ที่เพิ่มเข้ามาด้วย ***
                         const mappedResults = data.results.map(item => ({
-                            id: item.id,   // Replace 'YourLocationIDProperty' with the actual ID property name from your API
-                            text: item.text // Replace 'YourLocationNameProperty' with the actual text property name from your API
+                            id: item.id,
+                            text: item.text,
+                            driver_id: item.driver_id,
+                            driver_name: item.driver_name // รับชื่อพนักงานที่ส่งมาจาก C#
                         }));
 
-                        return {
-                            results: mappedResults
-                        };
+                        return { results: mappedResults };
                     },
-                    cache: true // Cache results for faster subsequent searches
+                    cache: true
                 },
-                minimumInputLength: 0 // Allows showing results even with no input
+                minimumInputLength: 0
             });
 
+            // -----------------------------------------------------
+            // *** Event Listener: เมื่อเลือก ddlCars ให้ตั้งค่า ddlEmployee ***
+            // -----------------------------------------------------
+            $('#ddlCars').on('select2:select', function (e) {
+                var data = e.params.data;
+                var driverId = data.driver_id;
+                var driverText = data.driver_name;
+
+                if (driverId) {
+
+                    var $ddlEmployee = $('#ddlEmployee');
+
+                    // 1. ล้างค่าเดิมใน ddlEmployee ก่อน
+                    $ddlEmployee.val(null).trigger('change');
+
+                    // 2. ตรวจสอบว่า Option ของ Driver นี้มีอยู่แล้วหรือไม่
+                    var isOptionExist = $ddlEmployee.find("option[value='" + driverId + "']").length > 0;
+
+                    // *** ส่วนสำคัญ: สร้างและเพิ่ม Option หากยังไม่มี ***
+                    if (!isOptionExist) {
+                        // สร้าง Option ใหม่: new Option(text, value, defaultSelected, isSelected)
+                        // isSelected = true คือ ถูกเลือกทันที
+                        var newOption = new Option(driverText, driverId, true, true);
+
+                        // Append Option เข้าไปใน Select Element
+                        $ddlEmployee.append(newOption);
+                    }
+                    // **********************************
+
+                    // 3. ตั้งค่าและ Trigger 'change' เพื่ออัปเดต Select2
+                    // แม้ว่าจะมี Option อยู่แล้ว การเรียก val().trigger('change') ก็ยังจำเป็น
+                    $ddlEmployee.val(driverId).trigger('change');
+
+                    console.log("✅ ddlEmployee ถูกตั้งค่าเป็น ID:", driverId, "Text:", driverText);
+
+                } else {
+                    // ถ้าไม่มี driver_id ให้ล้างค่า ddlEmployee
+                    $('#ddlEmployee').val(null).trigger('change');
+                    console.log("⚠️ รถคันนี้ไม่มี driver_id. ล้างค่า ddlEmployee แล้ว");
+                }
+            });
+
+            // ----------------------
+            // #ddlEmployee initialization
+            // ----------------------
+            $('#ddlEmployee').select2({
+                tags: true,
+                theme: "bootstrap-5",
+                placeholder: 'พนักงานขับรถ',
+
+                ajax: {
+                    url: 'https://localhost:7034/Masterservice/GetEmployeeForSelect',
+                    headers: { "Authorization": "Bearer " + window.localStorage.getItem("token") },
+                    dataType: 'json',
+                    delay: 250,
+                    data: function (params) {
+                        return { searchTerm: params.term };
+                    },
+                    processResults: function (data) {
+                        const mappedResults = data.results.map(item => ({
+                            id: item.id,
+                            text: item.text
+                        }));
+
+                        return { results: mappedResults };
+                    },
+                    cache: true
+                },
+                minimumInputLength: 0
+            });
+
+            // ----------------------
+            // #ddlCarTails initialization
+            // ----------------------
             $('#ddlCarTails').select2({
                 tags: true,
                 theme: "bootstrap-5",
-                placeholder: 'แคร่หาง', // Placeholder text for the dropdown
-
+                placeholder: 'แคร่หาง',
                 ajax: {
-                    url: 'https://localhost:7034/Masterservice/GetTailForSelect', // ตัวอย่าง: API ของ GitHub
+                    url: 'https://localhost:7034/Masterservice/GetTailForSelect',
                     headers: { "Authorization": "Bearer " + window.localStorage.getItem("token") },
                     dataType: 'json',
-                    delay: 250, // Debounce user input, preventing too many requests
+                    delay: 250,
                     data: function (params) {
-                        return {
-                            searchTerm: params.term // Send the user's input as 'searchTerm' to the API
-                        };
+                        return { searchTerm: params.term };
                     },
                     processResults: function (data) {
-                        // Select2 expects results to be in 'data.results'
                         const mappedResults = data.results.map(item => ({
-                            id: item.id,   // Replace 'YourLocationIDProperty' with the actual ID property name from your API
-                            text: item.text // Replace 'YourLocationNameProperty' with the actual text property name from your API
+                            id: item.id,
+                            text: item.text
                         }));
-
-                        return {
-                            results: mappedResults
-                        };
+                        return { results: mappedResults };
                     },
-                    cache: true // Cache results for faster subsequent searches
+                    cache: true
                 },
-                minimumInputLength: 0 // Allows showing results even with no input
+                minimumInputLength: 0
             });
-
-
-
-
         }
 
         function GenerateJobByJobId(jobId) {
@@ -1192,6 +1362,7 @@
                 dataType: "json",
                 success: function (response) {
                     console.log("renderJobs" + response.d);
+                    ClearDataTableRows('tableJob');
                     renderJob(response);
 
                     $('#txtOrderDocNo').val(response.orders.docNo)
@@ -1355,13 +1526,8 @@
                         }
                         $('#txtCustomerName').text(result.customer.customers_name || '');
                         $('#txtContainerCount').text(result.orderContainer.length || '0');
-                        let jobCount = 0;
-                        if (result.orderContainer && Array.isArray(result.orderContainer)) {
-                            // กรองเฉพาะ container ที่มี jobId และ jobId ไม่เท่ากับ 0
-                            jobCount = result.orderContainer.filter(container =>
-                                container.jobId != null && container.jobId !== 0
-                            ).length;
-                        }
+                        let jobCount = result.containerCount - result.orderContainer.length;
+
                         $('#txtJobCount').text(jobCount || '0');
                         $('#txtPickupLocation').text(result.pickupLocation.locationsName || '');
                         $('#txtPickupDate').text(formatDate(result.pickupDate) || '');
@@ -1384,6 +1550,9 @@
                         console.log('Failed ');
                     }
                 });
+            }
+            else {
+                alert('โปรดระบุเลขที่ออเดอร์');
             }
         }
 
@@ -1428,20 +1597,24 @@
                         $('#hdContainerId1_1').val(result.orderContainer[0].id);
                         $('#txtContainerCode1_1').text(result.orderContainer[0].containerType.nameTh);
                         $('#txtContainer2_1').val(result.orderContainer[0].preContainerNo);
+                        if ($('#txtContainer2_1').val() === "") {
+                            $('#txtContainer2_2').prop('disabled', true);
+                        }
                         $('#txtContainer2_2').val(result.orderContainer[0].actualContainerNo);
-                       
-          
+
+
                         $('#txtContainerCode2_1').text(result.orderContainer[0].containerType.nameTh);
                     } else {
                         $('#txtContainer1_1').val('');
                         $('#hdContainerId1_1').val('');
                     }
-
-                    if (result.orderContainer[0].containerType.nameTh.indexOf("20") >= 0) {
-                        $("#hdContainerCount1").val(1);
-                    }
-                    else {
-                        $("#hdContainerCount1").val(2);
+                    if (result.orderContainer != null) {
+                        if (result.orderContainer[0].containerType.nameTh.indexOf("20") >= 0) {
+                            $("#hdContainerCount1").val(1);
+                        }
+                        else {
+                            $("#hdContainerCount1").val(2);
+                        }
                     }
 
                     // Container 2
@@ -1452,9 +1625,16 @@
                         $('#txtContainer2_3').val(result.orderContainer[1].preContainerNo);
                         $('#txtContainer2_4').val(result.orderContainer[1].actualContainerNo);
                         $('#txtContainerCode2_2').text(result.orderContainer[1].containerType.nameTh);
+
+                        
+
                     } else {
                         $('#txtContainer1_2').val('');
                         $('#hdContainerId1_2').val('');
+                        if ($('#txtContainer2_3').val() === "") {
+                            $('#txtContainer2_4').prop('disabled', true);
+
+                        }
                     }
 
                     if (result.orderContainer && result.orderContainer.length > 0) {
@@ -1462,7 +1642,7 @@
                     }
                     // Container 2 (Close Job tab) - assuming the fourth input with class 'form-control'
                     if (result.orderContainer && result.orderContainer.length > 1) {
-                       // $('#profile-b1 .input-group input[type="text"]:eq(3)').val(result.orderContainer[1].containerNo); // This is highly dependent on structure
+                        // $('#profile-b1 .input-group input[type="text"]:eq(3)').val(result.orderContainer[1].containerNo); // This is highly dependent on structure
                     }
 
                     // Remarks
@@ -1824,7 +2004,7 @@
             });
 
             // *** ฟังก์ชันใหม่สำหรับคำนวณและอัปเดตผลรวมใน footer โดยไม่ต้อง redraw ตาราง ***
-          
+
 
 
             // *** Event Listener สำหรับการเปลี่ยนแปลงใน input field ***
@@ -1900,7 +2080,7 @@
                 }
             });
 
-          
+
 
 
             // *** Event Listener สำหรับการเปลี่ยนแปลงใน input field ***
@@ -1966,11 +2146,11 @@
             //$("#searchCount").modal
 
             $("#txtContainer1_1").val('');
-            $("hdContainerId1_1").val('');
+            $("#hdContainerId1_1").val('');
             $("#txtContainer1_2").val('');
-            $("hdContainerId1_2").val('');
-            $('#txtContainerCode1_1').text('');
-            $('#txtContainerCode1_2').text('');
+            $("#hdContainerId1_2").val('');
+            $("#txtContainerCode1_1").text('');
+            $("#txtContainerCode1_2").text('');
             $("#hdContainerCount1").val('');
             SelectOrder($('#hddOrderId').val());
         }
@@ -2047,34 +2227,42 @@
 
             }
             else {
+                if ($("#txtContainer1_1").val().trim() === "") {
+                    alert("กรุณาใส่ข้อมูลตู้ที่ 1 ก่อน");
+                   
 
-                conNo = $("#txtContainer1_2").val();
-                conName = $('#txtContainerCode1_2').text();
-                conId = $("#hdContainerId1_2").val();
+                }
+                else {
+                    conNo = $("#txtContainer1_2").val();
+                    conName = $('#txtContainerCode1_2').text();
+                    conId = $("#hdContainerId1_2").val();
 
-                if ($("#hdContainerCount1").val() != 2) {
-                    $("#txtContainer1_2").val(no);
-                    $("#hdContainerId1_2").val(id);
-                    $('#txtContainerCode1_2').text(con);
-                    $('#txtContainer2_3').val(no);
-                    $('#txtContainerCode2_2').text(con);
+                    if ($("#hdContainerCount1").val() != 2 && con.indexOf("20") >= 0) {
+                        $("#txtContainer1_2").val(no);
+                        $("#hdContainerId1_2").val(id);
+                        $('#txtContainerCode1_2').text(con);
+                        $('#txtContainer2_3').val(no);
+                        $('#txtContainerCode2_2').text(con);
 
-                    $('#searchCont').modal('hide');
-                    if (conName != "") {
-                        //$('#dvContainer').html($('#dvContainer').html().replace(con, conName));
-                        //$('#dvContainer').html($('#dvContainer').html().replace(conNo, no));
-                        //$('#dvContainer').html($('#dvContainer').html().replace(id, conId));
-                        const $clickedCard = $(btn).closest('.d-flex.align-items-center'); // หา div ที่เป็น card ทั้งหมด
-                        // 1. เปลี่ยนข้อความใน h4 (containerType.nameTh)
-                        $clickedCard.find('h4.fw-semibold').text(conName); // เพิ่ม "Selected" และเครื่องหมายถูก
-                        // 2. เปลี่ยนข้อความใน p (preContainerNo)
-                        $clickedCard.find('p.mb-0.text-muted').text(conNo);
-                        $(btn).attr('onclick', 'addContainer(this,\'' + conName + '\',' + conId + ',\'' + conNo + '\');');
-                    }
-                    else {
-                        btn.hidden = true;
+                        $('#searchCont').modal('hide');
+                        if (conName != "") {
+                            //$('#dvContainer').html($('#dvContainer').html().replace(con, conName));
+                            //$('#dvContainer').html($('#dvContainer').html().replace(conNo, no));
+                            //$('#dvContainer').html($('#dvContainer').html().replace(id, conId));
+                            const $clickedCard = $(btn).closest('.d-flex.align-items-center'); // หา div ที่เป็น card ทั้งหมด
+                            // 1. เปลี่ยนข้อความใน h4 (containerType.nameTh)
+                            $clickedCard.find('h4.fw-semibold').text(conName); // เพิ่ม "Selected" และเครื่องหมายถูก
+                            // 2. เปลี่ยนข้อความใน p (preContainerNo)
+                            $clickedCard.find('p.mb-0.text-muted').text(conNo);
+                            $(btn).attr('onclick', 'addContainer(this,\'' + conName + '\',' + conId + ',\'' + conNo + '\');');
+                        }
+                        else {
+                            btn.hidden = true;
+                        }
                     }
                 }
+
+
             }
 
 
@@ -2083,6 +2271,12 @@
 
 
         function SaveJob(status) {
+
+            if (!$("#jobForm").valid()) {
+                console.log("Form validation failed. Stopping save operation.");
+                return;
+            }
+
             var d = new Date();
             var month = d.getMonth() + 1;
             var day = d.getDate();
@@ -2099,6 +2293,10 @@
                 mode = "EditJob";
                 id = $('#hdJobId').val();
             }
+
+
+
+
 
             const empId = document.getElementById('ddlEmployee').value;
             const carId = document.getElementById('ddlCars').value;
@@ -2194,14 +2392,25 @@
                 contentType: "application/json; charset=utf-8",
                 data: JSON.stringify(dataToSend),
                 success: function (result) {
+                    alert('บันทึกข้อมูลสำเร็จ');
                     console.log(result);
-                    location.reload();
+                    SelectOrderByDocNo()
+                    showJobManageDiv();
+                    hideJobManageDiv();
+                    // location.reload();
                 },
                 error: function () {
                     alert('Failed to receive the Data');
                     console.log('Failed Save');
                 }
             });
+            //} else {
+            //    // Form is not valid, validation messages will be displayed automatically
+            //    console.log("Form validation failed. Cannot save data.");
+            //}
+
+
+
         }
 
         function getUrlParameter(name) {
@@ -2209,6 +2418,14 @@
             var regex = new RegExp('[\\?&]' + name + '=([^&#]*)');
             var results = regex.exec(location.search);
             return results === null ? '' : decodeURIComponent(results[1].replace(/\+/g, ' '));
+        }
+
+        function ClearDataTableRows(tableId) {
+            // 1. รับ instance ของ DataTable ด้วย ID
+            var table = $('#' + tableId).DataTable();
+
+            // 2. ลบแถวทั้งหมดในตาราง
+            table.clear().draw();
         }
 
 

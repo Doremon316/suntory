@@ -133,23 +133,39 @@
                                                 </form>
                                             </div>
                                         </div>
-                                        <div class="row">
-                                            <div class="row">
 
-                                                <div class="col-lg-4">
-                                                    <div class="form-floating mb-3 position-relative" id="datepicker1" >
-                                                        <input type="text" class="form-control" id="txtPickUpDateSerach" data-provide="datepicker" data-date-container="#datepicker1" data-date-format="d-M-yyyy" data-date-autoclose="true">
-                                                        <label for="txtPickUpDateSerach">วันที่รับตู้</label>
-                                                    </div>
+                                        <div class="row">
+
+                                            <div class="col-lg-4">
+                                                <div class="form-floating mb-3 position-relative" id="datepicker1">
+                                                    <input type="text" class="form-control" id="txtPickUpDateSerach" data-provide="datepicker" data-date-container="#datepicker1" data-date-format="d-M-yyyy" data-date-autoclose="true">
+                                                    <label for="txtPickUpDateSerach">วันที่รับตู้เริ่มต้น</label>
                                                 </div>
-                                                <div class="col-lg-4">
-                                                    <div class="form-floating mb-3 position-relative" id="datepicker2">
-                                                        <input type="text" class="form-control"  id="txtReturnDateSerach" data-provide="datepicker" data-date-container="#datepicker2" data-date-format="d-M-yyyy" data-date-autoclose="true">
-                                                        <label for="txtReturnDateSerach">วันที่ส่งตู้</label>
-                                                    </div>
+                                            </div>
+                                            <div class="col-lg-4">
+                                                <div class="form-floating mb-3 position-relative" id="datepicker2">
+                                                    <input type="text" class="form-control" id="txtPickUpDateEndSerach" data-provide="datepicker" data-date-container="#datepicker2" data-date-format="d-M-yyyy" data-date-autoclose="true">
+                                                    <label for="txtReturnDateSerach">วันที่รับตู้สิ้นสุด</label>
                                                 </div>
                                             </div>
                                         </div>
+
+                                        <div class="row">
+
+                                            <div class="col-lg-4">
+                                                <div class="form-floating mb-3 position-relative" id="datepicker3">
+                                                    <input type="text" class="form-control" id="txtReturnDateSerach" data-provide="datepicker" data-date-container="#datepicker3" data-date-format="d-M-yyyy" data-date-autoclose="true">
+                                                    <label for="txtPickUpDateSerach">วันที่ส่งตู้เริ่มต้น</label>
+                                                </div>
+                                            </div>
+                                            <div class="col-lg-4">
+                                                <div class="form-floating mb-3 position-relative" id="datepicker4">
+                                                    <input type="text" class="form-control" id="txtReturnDateEndSerach" data-provide="datepicker" data-date-container="#datepicker4" data-date-format="d-M-yyyy" data-date-autoclose="true">
+                                                    <label for="txtReturnDateSerach">วันที่ส่งตู้สิ้นสุด</label>
+                                                </div>
+                                            </div>
+                                        </div>
+
 
 
                                     </div>
@@ -211,7 +227,7 @@
                                                     <th>วันที่ส่งตู้</th>
                                                     <th>สถานที่ส่งตู้</th>
                                                     <th>สถานะออเดอร์</th>
-                                                   
+
                                                     <th style="width: 125px;">Action</th>
                                                 </tr>
                                             </thead>
@@ -374,7 +390,9 @@
 
             var status = $("#ddlOrderStatusSearch").val();
             var pickupDate = $('#txtPickUpDateSerach').val() || null;
+            var pickupDateEnd = $('#txtPickUpDateEndSerach').val() || null;
             var returnDate = $('#txtReturnDateSerach').val() || null;
+            var returnDateEnd = $('#txtReturnDateEndSerach').val() || null;
             //let formattedDate = $.format.date(pickupDate, "dd/MM/yyyy");
 
             var update_by = window.localStorage.getItem("userId");
@@ -406,9 +424,11 @@
                 BookingNo2: $('#txtBookingSerach').val(),
                 PickupLocationId:  null, // Convert to int
                 PickupDate: pickupDate ? toIsoDate(convertDateFormat(pickupDate)) : null,
+                PickupDateEnd: pickupDateEnd ? toIsoDate(convertDateFormat(pickupDateEnd)) : null,
                 PickupContact: '',
                 ReturnLocationId: $('#dllReturnLocation').val() ? parseInt($('#dllReturnLocation').val()) : null, // Convert to int
                 ReturnDate: returnDate ? toIsoDate(convertDateFormat(returnDate)) : null,
+                ReturnDateEnd: returnDateEnd ? toIsoDate(convertDateFormat(returnDateEnd)) : null,
                 ReturnContact: '',
                 Description: '', // Add a field for description if you have one, or leave empty
                 UpdateDate: new Date().toISOString(), // Set current date/time
