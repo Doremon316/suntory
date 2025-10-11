@@ -94,6 +94,7 @@
                                         <div class="row g-3">
                                             <input type="hidden" id="hdMode" />
                                             <input type="hidden" id="hdOrderId" />
+                                            <input type="hidden" id="hdContainerCountValidator" name="hdContainerCountValidator" value="1" />
                                             <!-- Order Info -->
                                             <div class="col-xxl-6">
                                                 <div class="border p-3 rounded">
@@ -107,13 +108,14 @@
                                                         </div>
                                                         <div class="col-md-6">
                                                             <div class="form-floating" id="datepicker2">
-                                                                <input type="text" class="form-control form-control-sm" id="txtOrderDate" placeholder="วันที่ออเดอร์" data-provide="datepicker" data-date-container="#datepicker2" data-date-format="d-M-yyyy" data-date-autoclose="true" />
+                                                                <input type="text" class="form-control form-control-sm" id="txtOrderDate" name="txtOrderDate" placeholder="วันที่ออเดอร์" data-provide="datepicker" data-date-container="#datepicker2" data-date-format="d-M-yyyy" data-date-autoclose="true" />
                                                                 <label for="orderDate">วันที่ออเดอร์</label>
                                                             </div>
                                                         </div>
                                                         <div class="col-md-8">
                                                             <div class="form-floating">
-                                                                <select class="form-select form-select-sm" id="ddlCustomer">
+                                                                <select class="form-select form-select-sm" id="ddlCustomer" name="ddlCustomer">
+                                                                    >
                                                                 </select>
                                                                 <label for="customer">ลูกค้า</label>
                                                             </div>
@@ -130,26 +132,27 @@
                                                         </div>
                                                         <div class="col-md-6">
                                                             <div class="form-floating">
-                                                                <input class="form-control form-control-sm" id="txtBooking1" placeholder="เบอร์บุ้คกิ้ง 1" />
+                                                                <input class="form-control form-control-sm" id="txtBooking1" placeholder="เบอร์บุ้คกิ้ง 1" name="txtBooking1" />
                                                                 <label for="booking1">เบอร์บุ้คกิ้ง 1</label>
                                                             </div>
                                                         </div>
                                                         <div class="col-md-6">
                                                             <div class="form-floating">
-                                                                <input class="form-control form-control-sm" id="txtBooking2" placeholder="เบอร์บุ้คกิ้ง 2" />
+                                                                <input class="form-control form-control-sm" id="txtBooking2" placeholder="เบอร์บุ้คกิ้ง 2" name="txtBooking2" />
                                                                 <label for="booking2">เบอร์บุ้คกิ้ง 2</label>
                                                             </div>
                                                         </div>
                                                         <div class="col-md-12">
                                                             <div class="form-floating">
-                                                                <select class="form-select" id="dllPickupLocation">
+                                                                <select class="form-select" id="dllPickupLocation" name="dllPickupLocation">
                                                                 </select>
                                                                 <label for="dllPickupLocation">สถานที่รับตู้</label>
                                                             </div>
                                                         </div>
                                                         <div class="col-md-6">
                                                             <div class="form-floating" id="datepicker2">
-                                                                <input type="text" class="form-control form-control-sm" id="txtPickupDate" placeholder="วันที่รับตู้" data-provide="datepicker" data-date-container="#datepicker2" data-date-format="d-M-yyyy" data-date-autoclose="true" />
+
+                                                                <input type="text" class="form-control form-control-sm" id="txtPickupDate" name="txtPickupDate" placeholder="วันที่รับตู้" data-provide="datepicker" data-date-container="#datepicker2" data-date-format="d-M-yyyy" data-date-autoclose="true" />
                                                                 <label for="pickupDate">วันที่รับตู้</label>
                                                             </div>
                                                         </div>
@@ -161,14 +164,15 @@
                                                         </div>
                                                         <div class="col-md-12">
                                                             <div class="form-floating">
-                                                                <select class="form-select form-select-sm" id="dllReturnLocation">
+                                                                <select class="form-select form-select-sm" id="dllReturnLocation" name="dllReturnLocation">
                                                                 </select>
                                                                 <label for="returnLocation">สถานที่คืนตู้</label>
                                                             </div>
                                                         </div>
                                                         <div class="col-md-6">
                                                             <div class="form-floating" id="datepicker2">
-                                                                <input type="text" class="form-control form-control-sm" id="txtReturnDate" placeholder="วันที่คืนตู้" data-provide="datepicker" data-date-container="#datepicker2" data-date-format="d-M-yyyy" data-date-autoclose="true" />
+
+                                                                <input type="text" class="form-control form-control-sm" id="txtReturnDate" name="txtReturnDate" placeholder="วันที่คืนตู้" data-provide="datepicker" data-date-container="#datepicker2" data-date-format="d-M-yyyy" data-date-autoclose="true" />
                                                                 <label for="returnDate">วันที่คืนตู้</label>
                                                             </div>
                                                         </div>
@@ -191,7 +195,7 @@
                                                         <label class="form-check-label" for="onlySelected">แสดงเฉพาะตู้ที่เลือก</label>
                                                     </div>
                                                     <div class="scrollable-table px-2" style=" max-height: 600px; overflow-y: auto;">
-
+                                                        <div id="containerErrorPlaceholder"></div>
                                                         <table id="tableContainter" class="table table-sm w-100 text-center align-middle">
                                                             <thead class="table-light">
                                                                 <tr>
@@ -305,8 +309,66 @@
 
     <!-- App js -->
     <script src="~/assets/js/app.min.js"></script>
+    <script src="~/assets/js/validate/jquery.validate.min.js"></script>
+
 
     <script type="text/javascript">
+
+        $.validator.addMethod("greaterThanPickupDate", function (value, element) {
+            // ต้องตรวจสอบเฉพาะเมื่อทั้งสองฟิลด์มีค่า
+            if (!value || !$('#txtPickupDate').val()) {
+                return true; // อนุญาตให้ผ่านถ้าฟิลด์ใดฟิลด์หนึ่งว่าง
+            }
+
+            // แปลงวันที่ให้อยู่ในรูปแบบที่เปรียบเทียบได้ (M/D/YYYY)
+            // เนื่องจาก datepicker ของคุณใช้ format "d-M-yyyy" เราต้องแปลงกลับ
+            const returnDateStr = $('#txtReturnDate').val();
+            const pickupDateStr = $('#txtPickupDate').val();
+
+            // ฟังก์ชันช่วยในการแปลง format "d-M-yyyy" เป็น Date Object
+            function parseDate(dateString) {
+                const parts = dateString.match(/(\d+)-(\w+)-(\d+)/);
+                if (!parts) return null;
+                const day = parseInt(parts[1], 10);
+                const year = parseInt(parts[3], 10);
+                const monthNames = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+                const month = monthNames.findIndex(m => m === parts[2]);
+
+                if (month === -1) return null;
+                return new Date(year, month, day);
+            }
+
+            const returnDate = parseDate(returnDateStr);
+            const pickupDate = parseDate(pickupDateStr);
+
+            // เปรียบเทียบวันที่ (วันที่คืนต้อง >= วันที่รับ)
+            return returnDate && pickupDate && returnDate.getTime() >= pickupDate.getTime();
+
+        }, "วันที่คืนตู้ต้องไม่มากกว่าวันที่รับตู้");
+
+        $.validator.addMethod("minContainerRequired", function (value, element, minRows) {
+
+            var containerTable = $('#tableContainter');
+            var containerSelectedCount = 0;
+
+            console.log("--- minContainerRequired FIRED ---"); // **ตรวจสอบว่าถูกเรียกใช้หรือไม่**
+
+            // วนลูปผ่าน Input ทุกตัวในตารางที่มี name="txtTouchSpin"
+            containerTable.find('input[name="txtTouchSpin"]').each(function () {
+                // ดึงค่าจาก input และแปลงเป็นตัวเลข
+                const quantity = parseInt($(this).val()) || 0;
+
+                if (quantity > 0) {
+                    containerSelectedCount++;
+                    return false; // **สำคัญ:** พบแล้ว หยุดการวนลูปทันที
+                }
+            });
+
+            const isValid = containerSelectedCount >= minRows;
+            console.log("Containers selected (Qty > 0): ", containerSelectedCount, " -> Result: ", isValid);
+            return isValid;
+
+        }, "กรุณาเลือกประเภทตู้คอนเทนเนอร์อย่างน้อย 1 ตู้");
 
         $(document).ready(function () {
             GenerateDdl();
@@ -320,17 +382,109 @@
             }
             else {
                 $('#hdMode').val('add');
+                $('#txtOrderDate').datepicker('setDate', new Date());
             }
 
 
-            //$("#OrderForm").validate({
-            //    rules: {
-            //        txtOrderDate: "required",
-            //    },
-            //    messages: {
-            //        txtOrderDate: "Please input Unit Code",
-            //    }
-            //});
+            $('#onlySelected').on('change', function () {
+                const isChecked = $(this).is(':checked');
+                const dataTable = $('#tableContainter').DataTable();
+
+                if (isChecked) {
+                    // Apply a custom filter to show only rows where the 'txtTouchSpin' value is > 0
+                    $.fn.dataTable.ext.search.push(
+                        function (settings, data, dataIndex) {
+                            // Check if the setting is for the correct table (optional but good practice)
+                            if (settings.nTable.id !== 'tableContainter') {
+                                return true;
+                            }
+
+                            // Get the row node (DOM element for the row)
+                            const rowNode = dataTable.row(dataIndex).node();
+
+                            // Find the touchspin input in the row and get its value
+                            const containerCount = parseInt($(rowNode).find('input[name="txtTouchSpin"]').val()) || 0;
+
+                            // Return true if quantity is greater than 0, otherwise false (hide the row)
+                            return containerCount > 0;
+                        }
+                    );
+                } else {
+                    // If unchecked, remove the custom filter
+                    $.fn.dataTable.ext.search.pop();
+                }
+
+                // Redraw the table to apply/remove the filter
+                dataTable.draw();
+            });
+
+            // เปิดการใช้งานและเพิ่ม validation rules
+            $("#OrderForm").validate({
+                rules: {
+                    // *** เพิ่ม Rules สำหรับฟิลด์ที่ต้องการตรวจสอบ ***
+                    txtOrderDate: "required",
+                    ddlCustomer: "required",
+                    txtBooking1: "required",
+                    txtBooking2: "required",
+                    dllPickupLocation: "required",
+                    dllReturnLocation: "required",
+
+                    // Rules เดิมสำหรับการเปรียบเทียบวันที่คืนตู้
+                    txtReturnDate: {
+                        required: true,
+                        greaterThanPickupDate: true
+                    },
+                    hdContainerCountValidator: { // <-- ใช้ 'name' ของ Hidden Field
+                        minContainerRequired: 1 // <-- กำหนดว่าต้องมีอย่างน้อย 1 แถว
+                    }
+
+
+                },
+                messages: {
+                    // *** เพิ่ม Custom Error Messages ***
+                    txtOrderDate: "กรุณาเลือกวันที่ออเดอร์",
+                    ddlCustomer: "กรุณาเลือกลูกค้า",
+                    txtBooking1: "กรุณาระบุเบอร์บุ้คกิ้ง 1",
+                    txtBooking2: "กรุณาระบุเบอร์บุ้คกิ้ง 2",
+                    dllPickupLocation: "กรุณาเลือกสถานที่รับตู้",
+                    dllReturnLocation: "กรุณาเลือกสถานที่คืนตู้",
+
+                    // Messages เดิมสำหรับการเปรียบเทียบวันที่คืนตู้
+                    txtReturnDate: {
+                        required: "กรุณาระบุวันที่คืนตู้",
+                        greaterThanPickupDate: "วันที่คืนตู้ต้องไม่เร็วกว่าวันที่รับตู้"
+                    },
+                    hdContainerCountValidator: {
+                        minContainerRequired: "กรุณาเลือกประเภทตู้คอนเทนเนอร์อย่างน้อย 1 ตู้"
+                    }
+                },
+
+                // ******************************************************
+                // *** เพิ่มส่วนนี้เพื่อกำหนดตำแหน่งของข้อความ Error ***
+                // ******************************************************
+                errorPlacement: function (error, element) {
+                    error.addClass('invalid-feedback'); // กำหนดคลาสตั้งแต่ต้น
+
+                    // 1. ตรวจสอบเงื่อนไขพิเศษ (Hidden Field) ก่อนเสมอ
+                    if (element.attr("name") === "hdContainerCountValidator") {
+                        // ต้องมั่นใจว่าได้เพิ่ม <div id="containerErrorPlaceholder"></div> ใน HTML
+                        error.insertAfter($('#containerErrorPlaceholder'));
+
+                        // **สำคัญ:** บังคับให้แสดงผล เพราะ Hidden Field ถูกซ่อนด้วย CSS
+                        error.addClass('d-block');
+                        return; // หยุดการทำงานทันที เมื่อจัดการ Hidden Field เสร็จแล้ว
+                    }
+
+                    // 2. ตรวจสอบฟิลด์ที่ใช้ form-floating
+                    if (element.parent().hasClass('form-floating')) {
+                        error.insertAfter(element.parent());
+                    }
+                    // 3. สำหรับฟิลด์ทั่วไปทั้งหมด
+                    else {
+                        error.insertAfter(element);
+                    }
+                },
+            });
 
 
         });
@@ -471,7 +625,7 @@
                     $('#txtOrderNo').val(data.docNo);
                     $('#txtOrderDate').datepicker('setDate', data.docDate);
 
-                   // $('#ddlCustomer').val(data.customerId);
+                    // $('#ddlCustomer').val(data.customerId);
                     if (data.customerId) {
 
                         $.ajax({
@@ -494,7 +648,7 @@
 
                     }
 
-                   
+
                     $('#ddlOrderType').val(data.orderTypeId);
                     $('#txtBooking1').val(data.bookingNo1);
                     $('#txtBooking2').val(data.bookingNo2);
@@ -632,13 +786,21 @@
                     "tableWidthFixed": false
                 },
                 "dom": '<"html5buttons"B>lTfgitp',
-                "buttons": []
+                "buttons": [],
+                "initComplete": function (settings, json) { // <-- เพิ่มส่วนนี้
+                    // **เรียกใช้ TouchSpin หลังจาก DataTable สร้างเสร็จแล้ว**
+                    $("input[name='txtTouchSpin']").TouchSpin();
+                }
             });
         }
 
         function SaveOrder() {
 
-
+            if (!$("#OrderForm").valid()) {
+                // ถ้าฟอร์มไม่ถูกต้อง จะแสดงข้อความ Error Message
+                // และหยุดการทำงานของฟังก์ชันทันที
+                return;
+            }
 
             var d = new Date();
             var month = d.getMonth() + 1;
@@ -689,7 +851,7 @@
 
             const containers = [];
             const dataTable = $('#tableContainter').DataTable(); // Get the DataTable instance
-
+            var count = 0;
             // Iterate through all rows in the DataTable (including hidden ones if 'onlySelected' is active)
             dataTable.rows().every(function () {
                 const rowData = this.data(); // Get the original data source for this row
@@ -710,30 +872,36 @@
                         ContainerStatus: status,
                         // OrderId will be set by the backend
                     });
+                    count = 1;
                 }
             });
 
             orderData.Containers = containers;
 
 
+            if (count == 1) {
+                $.ajax({
+                    type: 'POST',
+                    headers: { "Authorization": "Bearer " + window.localStorage.getItem("token") },
+                    url: AppConfig.ServiceBaseUrl + "/Transportservice/" + mode,
+                    contentType: "application/json; charset=utf-8",
+                    data: JSON.stringify(orderData),
+                    success: function (result) {
 
-            $.ajax({
-                type: 'POST',
-                headers: { "Authorization": "Bearer " + window.localStorage.getItem("token") },
-                url: AppConfig.ServiceBaseUrl + "/Transportservice/" + mode,
-                contentType: "application/json; charset=utf-8",
-                data: JSON.stringify(orderData),
-                success: function (result) {
+                        alert('บันทึกข้อมูลสำเร็จ');
+                        console.log(result);
+                        location.reload();
+                    },
+                    error: function () {
+                        alert('Failed to receive the Data');
+                        console.log('Failed ');
+                    }
 
-                    console.log(result);
-                    location.reload();
-                },
-                error: function () {
-                    alert('Failed to receive the Data');
-                    console.log('Failed ');
-                }
-
-            });
+                });
+            }
+            else {
+                alert('กรุณาเลือกประเภทตู้คอนเทนเนอร์อย่างน้อย 1 ตู้');
+            }
         }
 
         function getUrlParameter(name) {

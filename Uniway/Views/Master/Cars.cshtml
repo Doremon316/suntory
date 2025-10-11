@@ -10,6 +10,10 @@
 <head>
     @Html.Partial("~/Views/Shared/title-meta.cshtml")
 
+
+
+    <!-- Select2 Plugins css -->
+    <link href="~/assets/vendor/select2/css/select2.min.css" rel="stylesheet" type="text/css" />
     <!-- Datatables css -->
     <link href="~/assets/vendor/datatables.net-bs5/css/dataTables.bootstrap5.min.css" rel="stylesheet" type="text/css" />
     <link href="~/assets/vendor/datatables.net-responsive-bs5/css/responsive.bootstrap5.min.css" rel="stylesheet" type="text/css" />
@@ -71,14 +75,14 @@
                                         <div class="col-xl-8">
                                             <form class="row gy-2 gx-2 align-items-center justify-content-xl-start justify-content-between">
                                                 <div class="col-auto">
-                                                    <button type="button" class="btn btn-primary mb-2 me-2" onclick="GenerateCars()" ><i class="mdi mdi-magnify me-1"></i> ค้นหา</button>
+                                                    <button type="button" class="btn btn-primary mb-2 me-2" onclick="GenerateCars()"><i class="mdi mdi-magnify me-1"></i> ค้นหา</button>
                                                 </div>
-                                      
+
                                             </form>
                                         </div>
                                         <div class="col-xl-4">
                                             <div class="text-xl-end mt-xl-0 mt-2">
-                                                <button type="button" class="btn btn-danger mb-2" data-bs-toggle="modal" data-backdrop="static" data-bs-target="#modalAddCars" onclick="$('#hdMode').val('add');">เพิ่มหัวลาก</button>
+                                                <button type="button" class="btn btn-danger mb-2" data-bs-toggle="modal" data-backdrop="static" data-bs-target="#modalAddCars" onclick="addCarModal();">เพิ่มหัวลาก</button>
                                                 <button type="button" class="btn btn-light mb-2">Export</button>
                                             </div>
                                         </div><!-- end col-->
@@ -194,15 +198,11 @@
                                             <div class="mb-3 col-md-6">
                                                 <label for="txtMStatus" class="form-label">พขร.</label>
                                                 <select class="form-select" id="ddlDriver" name="ddlDriver" aria-label="ผู้ขับ">
-                                                    <option value="">-- เลือกผู้ขับ --</option>
-                                                    <option value="1">นาย ก</option>
-                                                    <option value="2">นาย ข</option>
-                                                    <option value="3">นาย ค</option>
                                                 </select>
                                             </div>
                                             <div class="mb-3 col-md-6">
                                                 <label for="txtMStatus" class="form-label">สถานะ</label>
-                                                <select class="form-select" id="dllStatus" aria-label="สถานะ">
+                                                <select class="form-select" id="ddlStatus" aria-label="สถานะ">
                                                     <option value="0">ใช้งาน</option>
                                                     <option value="1">ไม่ใช้งาน</option>
 
@@ -245,11 +245,24 @@
 
     </div>
     <!-- END wrapper -->
+    <!-- END wrapper -->
     @Html.Partial("~/Views/Shared/right-sidebar.cshtml")
 
     @Html.Partial("~/Views/Shared/footer-scripts.cshtml")
 
-    <!-- Datatable js -->
+    <!-- Bootstrap Datepicker Plugin js -->
+    <script src="~/assets/vendor/bootstrap-datepicker/js/bootstrap-datepicker.min.js"></script>
+
+    <!-- Select2 js  -->
+    <script src="~/assets/vendor/select2/js/select2.min.js"></script>
+
+    <!-- Dropzone File Upload js -->
+    <script src="~/assets/vendor/dropzone/dropzone-min.js"></script>
+
+    <!-- init js -->
+    <script src="~/assets/js/ui/component.fileupload.js"></script>
+
+    <!-- Datatables js -->
     <script src="~/assets/vendor/datatables.net/js/jquery.dataTables.min.js"></script>
     <script src="~/assets/vendor/datatables.net-bs5/js/dataTables.bootstrap5.min.js"></script>
     <script src="~/assets/vendor/datatables.net-responsive/js/dataTables.responsive.min.js"></script>
@@ -263,15 +276,51 @@
     <script src="~/assets/vendor/datatables.net-buttons/js/buttons.print.min.js"></script>
     <script src="~/assets/vendor/datatables.net-keytable/js/dataTables.keyTable.min.js"></script>
     <script src="~/assets/vendor/datatables.net-select/js/dataTables.select.min.js"></script>
-    <script src="~/assets/vendor/jquery-datatables-checkboxes/js/dataTables.checkboxes.min.js"></script>
-    <script src="~/assets/js/validate/jquery.validate.min.js"></script>
+
+
+
+    <!-- Daterangepicker Plugin js -->
+    <script src="~/assets/vendor/daterangepicker/moment.min.js"></script>
+    <script src="~/assets/vendor/daterangepicker/daterangepicker.js"></script>
+
+    <!-- Bootstrap Timepicker Plugin js -->
+    <script src="~/assets/vendor/bootstrap-timepicker/js/bootstrap-timepicker.min.js"></script>
+
+    <!-- Input Mask Plugin js -->
+    <script src="~/assets/vendor/jquery-mask-plugin/jquery.mask.min.js"></script>
+
+    <!-- Bootstrap Touchspin Plugin js -->
+    <script src="~/assets/vendor/bootstrap-touchspin/jquery.bootstrap-touchspin.min.js"></script>
+
+    <!-- Bootstrap Maxlength Plugin js -->
+    <script src="~/assets/vendor/bootstrap-maxlength/bootstrap-maxlength.min.js"></script>
+
+    <!-- Typehead Plugin js -->
+    <script src="~/assets/vendor/handlebars/handlebars.min.js"></script>
+    <script src="~/assets/vendor/typeahead.js/typeahead.bundle.min.js"></script>
+
+    <!-- Flatpickr Timepicker Plugin js -->
+    <script src="~/assets/vendor/flatpickr/flatpickr.min.js"></script>
+
+    <!-- Typehead Demo js -->
+    <script src="~/assets/js/pages/demo.typehead.js"></script>
+
+    <!-- Timepicker Demo js -->
+    <script src="~/assets/js/pages/demo.timepicker.js"></script>
+
+    <!-- Datatable Demo Aapp js -->
+    <script src="~/assets/js/pages/demo.datatable-init.js"></script>
 
     <!-- App js -->
     <script src="~/assets/js/app.min.js"></script>
+    <script src="~/assets/js/validate/jquery.validate.min.js"></script>
+
+
     <script type="text/javascript">
 
         $('#modalAddCars').on('hidden.bs.modal', function () {
             $(this).find('form').trigger('reset');
+
         })
 
         $(document).ready(function () {
@@ -302,11 +351,51 @@
 
         });
 
+        function addCarModal() {
+            $('#hdMode').val('add');
+            GenerateDdl();
+        }
+
+
+        function GenerateDdl() {
+
+            $('#ddlDriver').select2({
+                tags: true,
+                theme: "bootstrap-5",
+                placeholder: 'พนักงานขับรถ', // Placeholder text for the dropdown
+
+                ajax: {
+                    url: 'https://localhost:7034/Masterservice/GetEmployeeForSelect', // ตัวอย่าง: API ของ GitHub
+                    headers: { "Authorization": "Bearer " + window.localStorage.getItem("token") },
+                    dataType: 'json',
+                    delay: 250, // Debounce user input, preventing too many requests
+                    data: function (params) {
+                        return {
+                            searchTerm: params.term // Send the user's input as 'searchTerm' to the API
+                        };
+                    },
+                    processResults: function (data) {
+                        // Select2 expects results to be in 'data.results'
+
+                        const mappedResults = data.results.map(item => ({
+                            id: item.id,   // Replace 'YourLocationIDProperty' with the actual ID property name from your API
+                            text: item.text // Replace 'YourLocationNameProperty' with the actual text property name from your API
+                        }));
+
+                        return {
+                            results: mappedResults
+                        };
+                    },
+                    cache: true // Cache results for faster subsequent searches
+                },
+                minimumInputLength: 0 // Allows showing results even with no input
+            });
+        }
 
         function GenerateCars() {
 
-            var CarCode = $('#txtCarNoSearch').val(); 
-            var CarRegis = $('#txtCarRegisSearch').val(); 
+            var CarCode = $('#txtCarNoSearch').val();
+            var CarRegis = $('#txtCarRegisSearch').val();
             var d = new Date();
             var month = d.getMonth() + 1;
             var day = d.getDate();
@@ -317,7 +406,7 @@
                 (('' + day).length < 2 ? '0' : '') + day;
 
             var dataToSend = {
-                id : 0,
+                id: 0,
                 CarCode: CarCode,
                 CarRegis: CarRegis,
                 PurchaseDate: currentDate,
@@ -355,6 +444,7 @@
 
         function ShowModalEdit(id) {
 
+            GenerateDdl();
             var validator = $("#CarsForm").validate();
             validator.resetForm();
 
@@ -380,8 +470,12 @@
                     $('#txtModel').val(response.carModel);
                     $('#txtPrice').val(response.carPrice);
                     $('#txtVat').val(response.carVat);
-                    $('#floatingSelect').val(response.driverId);
-                    $('#dllStatus').val(response.status);
+                    if (response.driverId) {
+                        var newOption = new Option(response.employee.employeeCode + ' ' + response.employee.firstname + ' ' + response.employee.lastname, response.employee.empId, true, true);
+                        $('#ddlDriver').append(newOption).trigger('change');
+                    }
+                    $('#ddlStatus').val(response.status).trigger('change');
+
 
                 },
                 failure: function (response) {
@@ -442,7 +536,7 @@
             var Model = $('#txtModel').val();
             var Price = $('#txtPrice').val();
             var Vat = $('#txtVat').val();
-            var DriverId = $('#floatingSelect').val();
+            var DriverId = $('#ddlDriver').val();
             var update_date = currentDate;
             var update_by = window.localStorage.getItem("userId");
             var status = "1";
@@ -520,7 +614,10 @@
                 }, {
                     "data": "carBrand",
                 }, {
-                    "data": "driverId",
+                    "data": "employee.id",
+                    render: function (data, type, row) {
+                        return '<span class="">' + row.employee.employeeCode + ' ' + row.employee.firstname + ' ' + row.employee.lastname + '</span>';
+                    },
                 }, {
                     "data": "status",
                 }, {
@@ -540,7 +637,7 @@
                     "targets": 5,
                     data: 'status',
                     render: function (data, type, row) {
-                        if (row.status) {
+                        if (row.status == '1') {
                             return '<td><i class="mdi mdi-circle text-danger"></i>InActived</td>';
                         }
                         else {
