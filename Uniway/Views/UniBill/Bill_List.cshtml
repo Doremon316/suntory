@@ -79,13 +79,15 @@
                                                 <div class="form-floating mb-3">
                                                     <select class="form-select" id="statusId" aria-label="สถานะใบวางบิล">
                                                         <option selected value="0">ทั้งหมด</option>
-                                                        <option value="1">วางบิลแล้ว</option>
-                                                        <option value="2">ชำระแล้ว</option>
+                                                        <option value="1">รอดำเนินการ</option>
+                                                        <option value="2">รับชำระครบ</option>
+                                                        <option value="5">ออกใบเสร็จบางส่วน</option>
                                                         <option value="3">เกินกำหนด</option>
                                                     </select>
                                                     <label for="floatingSelect">สถานะใบวางบิล</label>
                                                 </div>
                                             </form>
+
                                         </div>
                                     </div>
                                     <div class="row d-none" id="advSearchDiv">
@@ -200,7 +202,10 @@
                                     <div class="row ">
                                         <div class="d-flex justify-content-between align-items-center">
                                             <div>
-                                                <a href="javascript:void(0);" class="btn btn-light mb-2 me-1" data-bs-toggle="modal" data-bs-target="#printJobModal" title="Print"><i class="uil uil-print"></i> </a>
+                                               
+                                                <button type="button" id="btnPrintManyBills" class="btn btn-light mb-2 me-1">
+                                                    <i class="uil uil-print"></i> 
+                                                </button>
                                                
                                                 <button type="button" id="btnMultiDelete" class="btn btn-danger mb-2 me-2">
                                                 <i class="uil uil-trash"></i>
@@ -279,6 +284,52 @@
                                             </div>
                                         </div>
                                     </div>
+                                    <!-- Modal: Confirm Print Bill -->
+                                    <div class="modal fade" id="confirmBillPrintModal" tabindex="-1" aria-labelledby="confirmBillPrintModalLabel" aria-hidden="true">
+                                        <div class="modal-dialog modal-sm">
+                                            <div class="modal-content">
+                                                <!-- Header -->
+                                                <div class="modal-header">
+                                                    <h5 class="modal-title" id="confirmBillPrintModalLabel">พิมพ์ใบวางบิล</h5>
+                                                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                                                </div>
+
+                                                <!-- Body -->
+                                                <div class="modal-body">
+                                                    <button type="button" class="btn btn-light" data-bs-dismiss="modal">ยกเลิก</button>
+                                                    <button type="button" class="btn btn-primary" id="btnConfirmBillPrint">พิมพ์</button>
+                                                </div>
+
+                                                <!-- Footer -->
+                                                <div class="modal-footer">
+                                                  
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <div class="modal fade" id="confirmBillMultiPrintModal" tabindex="-1" aria-labelledby="confirmBillPrintModalLabel" aria-hidden="true">
+                                        <div class="modal-dialog modal-sm">
+                                            <div class="modal-content">
+                                                <!-- Header -->
+                                                <div class="modal-header">
+                                                    <h5 class="modal-title" id="confirmBillPrintModalLabel">พิมพ์ใบวางบิล</h5>
+                                                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                                                </div>
+
+                                                <!-- Body -->
+                                                <div class="modal-body">
+                                                    <button type="button" class="btn btn-light" data-bs-dismiss="modal">ยกเลิก</button>
+                                                    <button type="button" class="btn btn-primary" id="btnConfirmMultiBillPrint">พิมพ์</button>
+                                                </div>
+
+                                                <!-- Footer -->
+                                                <div class="modal-footer">
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+
 
 
                                 </div> <!-- end card-body-->
@@ -434,36 +485,52 @@
                 dtResetAndFill($('#tblCustomerInvoice'), rows);
             }
 
-            function renderBillListTable(list){
-            const rows = (list||[]).map(x => {
-                const st = statusBadge(x.statusId);
-                const editUrl = `/Bill/Create?id=${x.billId ?? ''}`; // เปิดหน้าแก้ไขบิล
+            function renderBillListTable(list) {
 
-                return `
-                <tr data-bill-id="${x.billId ?? ''}">
-                    <td class="text-center">
-                    <input type="checkbox" class="chk-bill-row">
-                    </td>
-                    <td><a href="${editUrl}" class="text-body fw-bold">${x.billNo ?? '-'}</a></td>
-                    <td>${formatDateDDMMYYYY(x.billDate)}</td>
-                    <td>${x.customerName ?? '-'}</td>
-                    <td>${x.invoiceCount ?? 0}</td>
-                    <td>${formatNumber(x.invoiceSummary)}</td>
-                    <td>${formatDateDDMMYYYY(x.dueDate)}</td>
-                    <td><h5 class="my-0"><span class="${st.cls}">${x.statusName || st.text}</span></h5></td>
-                    <td>
-                    <a href="javascript:void(0);" class="font-18 text-primary me-2" title="Print"><i class="uil uil-print"></i></a>
-                    <a href="${editUrl}" class="font-18 text-primary me-2" title="Edit"><i class="uil uil-pen"></i></a>
-                    <a href="javascript:void(0);" class="font-18 text-danger btn-delete-bill" title="Delete"><i class="uil uil-trash"></i></a>
-                    </td>
-                </tr>`;
+                const rows = (list || []).map(x => {
+                    const st = statusBadge(x.statusId);
+                    const editUrl = `/Bill/Create?id=${x.billId ?? ''}`; // เปิดหน้าแก้ไขบิล
+
+                     // ✅ ถ้า isCanDelete = true ให้แสดงปุ่มลบ
+                    const deleteBtn = x.isCanDelete
+                        ? `<a href="javascript:void(0);" class="font-18 text-danger btn-delete-bill" title="Delete">
+                               <i class="uil uil-trash"></i>
+                           </a>`
+                        : '';
+
+                    return `
+                    <tr data-bill-id="${x.billId ?? ''}">
+                        <td class="text-center">
+                            <input type="checkbox" class="chk-bill-row" data-bill-id="${x.billId ?? ''}">
+                        </td>
+                        <td><a href="${editUrl}" class="text-body fw-bold">${x.billNo ?? '-'}</a></td>
+                        <td>${formatDateDDMMYYYY(x.billDate)}</td>
+                        <td>${x.customerName ?? '-'}</td>
+                        <td>${x.invoiceCount ?? 0}</td>
+                        <td>${formatNumber(x.invoiceSummary)}</td>
+                        <td>${formatDateDDMMYYYY(x.dueDate)}</td>
+                        <td><h5 class="my-0"><span class="${st.cls}">${x.statusName || st.text}</span></h5></td>
+                       <td>
+                            <a href="javascript:void(0);" class="font-18 text-primary me-2 btn-print-bill" title="Print">
+                                <i class="uil uil-print"></i>
+                            </a>
+                            <a href="${editUrl}" class="font-18 text-primary me-2" title="Edit">
+                                <i class="uil uil-pen"></i>
+                            </a>
+                            ${deleteBtn}
+                        </td>
+                    </tr>`;
                 }).join('');
-                dtResetAndFill($('#tblBillList'), rows);
 
-                // รีเซ็ต select-all และสถานะปุ่มลบหลายรายการ
-                $('#chkAllBills').prop('checked', false);
-                updateMultiDeleteButtonState();
-            }
+
+
+            dtResetAndFill($('#tblBillList'), rows);
+
+            // รีเซ็ต select-all และสถานะปุ่มลบหลายรายการ
+            $('#chkAllBills').prop('checked', false);
+            updateMultiDeleteButtonState();
+        }
+
             function deleteBill(id){
                 return $.ajax({
                     url: AppConfig.ServiceBaseUrl + '/api/bills/' + id, // ✅ มี slash
@@ -516,6 +583,7 @@
 
             // ปุ่มลบหลายรายการ
             $(document).on('click', '#btnMultiDelete', async function(){
+
                 const ids = $('#tblBillList tbody .chk-bill-row:checked')
                     .closest('tr')
                     .map(function(){ return $(this).data('bill-id'); })
@@ -599,6 +667,144 @@
 
             // Close  $(function(){
         });
+         //================================== Print function ==================================
+        // =============== 🧾 1) พิมพ์ใบเดียว ===============
+        function previewBillSinglePdf(billId) {
+            console.log("previewBillSinglePdf", billId);
+
+            if (!billId || billId <= 0) {
+                alert("ไม่พบเลขที่ Bill สำหรับพิมพ์");
+                return;
+            }
+
+            const url = `${AppConfig.ServiceBaseUrl}/api/pdf/billing-single?billId=${billId}`;
+
+            fetch(url, {
+                method: "GET",
+                headers: {
+                    "Authorization": "Bearer " + (window.localStorage.getItem("token") || "")
+                }
+            })
+            .then(response => {
+                if (!response.ok) {
+                    throw new Error(`ไม่สามารถสร้างเอกสารได้ (HTTP ${response.status})`);
+                }
+                return response.blob();
+            })
+            .then(blob => {
+                const pdfUrl = URL.createObjectURL(blob);
+                window.open(pdfUrl, "_blank"); // ✅ เปิด PDF preview ในแท็บใหม่
+            })
+            .catch(err => {
+                console.error("Error loading PDF preview:", err);
+                alert("เกิดข้อผิดพลาดขณะสร้างเอกสาร PDF");
+            });
+        }
+       
+        function previewBillManyPdf(billIds = []) {
+            console.log("previewBillManyPdf", billIds);
+
+            // ✅ ตรวจสอบ input
+            if (!Array.isArray(billIds) || billIds.length === 0) {
+                alert("กรุณาเลือกใบวางบิลอย่างน้อย 1 รายการเพื่อพิมพ์");
+                return;
+            }
+
+            const url = `${AppConfig.ServiceBaseUrl}/api/pdf/billing-many`;
+
+            fetch(url, {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json",
+                    "Authorization": "Bearer " + (window.localStorage.getItem("token") || "")
+                },
+                body: JSON.stringify(billIds)
+            })
+            .then(response => {
+                if (!response.ok) {
+                    throw new Error(`ไม่สามารถสร้างเอกสารได้ (HTTP ${response.status})`);
+                }
+                return response.blob();
+            })
+            .then(blob => {
+                const pdfUrl = URL.createObjectURL(blob);
+                window.open(pdfUrl, "_blank"); // ✅ เปิด PDF preview ในแท็บใหม่
+            })
+            .catch(err => {
+                console.error("Error loading Bill PDF:", err);
+                alert("เกิดข้อผิดพลาดขณะสร้างเอกสาร PDF");
+            });
+        }
+
+        let selectedBillId = null;  // สำหรับ single print
+        let selectedMultiBillId = null;  // สำหรับ single print
+        let isMultiBillPrint = false; // flag แยกโหมด
+
+        // === เปิด Modal จากปุ่ม Print เดี่ยว (ในแต่ละ row)
+        $(document).on('click', '.uil-print', function () {
+            const $tr = $(this).closest('tr');
+            selectedBillId = $tr.data('bill-id');
+            isMultiBillPrint = false;
+
+            const modal = new bootstrap.Modal(document.getElementById('confirmBillPrintModal'));
+            modal.show();
+        });
+
+        $('#btnPrintManyBills').on('click', function () {
+            
+
+            const ids = $('#tblBillList tbody .chk-bill-row:checked')
+                    .closest('tr')
+                    .map(function(){ return $(this).data('bill-id'); })
+                    .get();
+
+            console.log('Checked rows:', ids.length, 'IDs:', ids);
+
+            if (ids.length === 0) {
+                alert('กรุณาเลือกรายการใบวางบิลอย่างน้อย 1 รายการ');
+                return;
+            }
+
+            selectedMultiBillId = ids;
+
+            console.log('Preparing to print multiple bills:', selectedMultiBillId);
+            console.log('isMultiBillPrint:', isMultiBillPrint);
+
+            const modal = new bootstrap.Modal(document.getElementById('confirmBillMultiPrintModal'));
+            modal.show();
+        });
+
+        // === ปุ่มยืนยันพิมพ์ใน Modal
+        $('#btnConfirmMultiBillPrint').on('click', function () {
+            //const printType = parseInt($('#frmBillPrintOption input[name="printType"]:checked').val());
+
+            console.log('Confirm print:', { selectedMultiBillId, isMultiBillPrint });
+            previewBillManyPdf(selectedMultiBillId);
+            // ปิด Modal หลังพิมพ์
+            const modal = bootstrap.Modal.getInstance(document.getElementById('confirmBillMultiPrintModal'));
+            modal.hide();
+        });
+
+
+        // === ปุ่มยืนยันพิมพ์ใน Modal
+        $('#btnConfirmBillPrint').on('click', function () {
+            //const printType = parseInt($('#frmBillPrintOption input[name="printType"]:checked').val());
+
+            console.log('Confirm print:', { selectedBillId, isMultiBillPrint });
+
+            if (isMultiBillPrint) {
+                // ✅ เรียกพิมพ์หลายใบ
+                previewBillManyPdf(selectedBillId);
+            } else {
+                // ✅ เรียกพิมพ์ใบเดียว
+                previewBillSinglePdf(selectedBillId);
+            }
+
+            // ปิด Modal หลังพิมพ์
+            const modal = bootstrap.Modal.getInstance(document.getElementById('confirmBillPrintModal'));
+            modal.hide();
+        });
+
 
 
 

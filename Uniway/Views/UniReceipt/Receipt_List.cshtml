@@ -80,7 +80,7 @@
                                                     <select class="form-select" id="floatingSelect" aria-label="สถานะใบเสร็จ">
                                                         <option selected value="0">ทั้งหมด</option>
                                                         <option value="1">รับชำระแล้ว</option>
-                                                        <option value="2">ยกเลิก</option>
+                                                        <option value="3">ปิดงาน</option>
                                                     </select>
                                                     <label for="floatingSelect">สถานะใบเสร็จ</label>
                                                 </div>
@@ -183,7 +183,7 @@
                                     <div class="row ">
                                         <div class="d-flex justify-content-between align-items-center">
                                              <div>
-                                                <a href="javascript:void(0);" class="btn btn-light mb-2 me-1" data-bs-toggle="modal" data-bs-target="#printJobModal" title="Print"><i class="uil uil-print"></i> </a>
+                                                <button href="javascript:void(0);" id="btn-print-invoice" class="btn btn-light mb-2 me-1" onclick="openPrintModal('many', null, getSelectedInvoiceIds())" title="Print"><i class="uil uil-print"></i> </button>
                                                
                                                 <button type="button" id="btnMultiDelete" class="btn btn-danger mb-2 me-2">
                                                 <i class="uil uil-trash"></i>
@@ -204,8 +204,8 @@
                                                     <thead class="table-light">
                                                         <tr>
                                                             <th rowspan="2">ชื่อลูกค้า</th>
-                                                            <th colspan="2" style="text-align: center;">ใบวางบิลค้างทั้งหมด</th>
-                                                            <th colspan="2" style="text-align: center;">ใบวางบิลที่ครบกำหนด</th>
+                                                            <th colspan="2" style="text-align: center;">ใบกำกับภาษีค้างทั้งหมด</th>
+                                                            <th colspan="2" style="text-align: center;">ใบกำกับภาษีที่ครบกำหนด</th>
                                                             <th rowspan="2" style="width: 125px;">Action</th>
                                                         </tr>
                                                         <tr>
@@ -238,7 +238,7 @@
                                                             <th>เลขที่ใบเสร็จ</th>
                                                             <th>วันที่ใบเสร็จ</th>
                                                             <th>ลูกค้า</th>
-                                                            <th>จำนวน Bill รวม</th>
+                                                            <th>จำนวน ใบกำกับภาษี รวม</th>
                                                             <th>ยอดรวม</th>
                                                             <th>สถานะ</th>
                                                             <th style="width: 125px;">Action</th>
@@ -284,6 +284,42 @@
                                             <div class="modal-body" style="height:80vh;">
                                                 <iframe src="/pdf/uniway-Reciept-เอกสารแนบ.pdf" width="100%" height="100%" frameborder="0"></iframe>
                                             </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- 🧾 Modal: Print Options -->
+                                <div class="modal fade" id="printModal" tabindex="-1" aria-labelledby="printModalLabel" aria-hidden="true">
+                                    <div class="modal-dialog modal-sm">
+                                        <div class="modal-content">
+
+                                            <div class="modal-header py-2">
+                                                <h5 class="modal-title" id="printModalLabel">พิมพ์เอกสาร</h5>
+                                                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                                            </div>
+
+                                            <div class="modal-body">
+                                                <form id="frmPrintOption">
+                                                    <div class="form-check mb-2">
+                                                        <input class="form-check-input" type="radio" name="printType" id="printTypeAll" value="3" checked>
+                                                        <label class="form-check-label" for="printTypeAll">พิมพ์ทั้งหมด</label>
+                                                    </div>
+                                                    <div class="form-check mb-2">
+                                                        <input class="form-check-input" type="radio" name="printType" id="printTypeInvoice" value="1">
+                                                        <label class="form-check-label" for="printTypeInvoice">ใบเสร็จเท่านั้น</label>
+                                                    </div>
+                                                    <div class="form-check mb-2">
+                                                        <input class="form-check-input" type="radio" name="printType" id="printTypeAttach" value="2">
+                                                        <label class="form-check-label" for="printTypeAttach">เอกสารแนบเท่านั้น</label>
+                                                    </div>
+                                                </form>
+                                            </div>
+
+                                            <div class="modal-footer py-2">
+                                                <button type="button" class="btn btn-primary btn-sm" id="btnConfirmPrint">พิมพ์</button>
+                                                <button type="button" class="btn btn-light btn-sm" data-bs-dismiss="modal">ปิด</button>
+                                            </div>
+
                                         </div>
                                     </div>
                                 </div>
@@ -478,11 +514,18 @@
             // badge
             const badge = badgeHtml(status || '-', tone);
 
+            const canDelete = x.statusId === 1;
+
+            const deleteBtn = canDelete
+                        ? `<a href="javascript:void(0);" class="font-18 text-danger btn-del-item" 
+                        data-bs-toggle="tooltip" title="ลบ"><i class="uil uil-trash"></i></a>`
+                        : '';
+
             return `
             <tr data-receipt-id="${id}">
                 <td>
                 <div class="form-check">
-                    <input type="checkbox" class="form-check-input row-check" value="${id}">
+                    <input type="checkbox" data-receipt-id="${id}" class="form-check-input row-check" value="${id}">
                 </div>
                 </td>
                 <td><a href="${url}" class="text-body fw-bold">${x.receiptNo ?? '-'}</a></td>
@@ -492,15 +535,16 @@
                 <td class="text-center">${sum}</td>
                 <td>${badge}</td>
                 <td>
-                <a href="javascript:void(0);" class="font-18 text-primary me-2" data-bs-toggle="modal" data-bs-target="#pdfModal" title="Preview"><i class="uil uil-print"></i></a>
+                <a href="javascript:void(0);" class="font-18 text-primary me-2" onclick="openPrintModal('single', ${id})" title="พิมพ์ใบแสร็จ"><i class="uil uil-print"></i></a>
                 <a href="${url}" class="font-18 text-primary me-2" data-bs-toggle="tooltip" title="แก้ไข"><i class="uil uil-pen"></i></a>
-                <a href="javascript:void(0);" class="font-18 text-danger btn-del-item" data-bs-toggle="tooltip" title="ลบ"><i class="uil uil-trash"></i></a>
+                 ${deleteBtn}
                 </td>
             </tr>`;
         }).join('');
         }
 
         function updateTabCounters(customerList, recList){
+            console.log('Updating tab counters...', customerList, recList);
         // อัปเดตตัวเลขในหัวแท็บ (ถ้าต้องการ)
         const c = (customerList||[]).length;
         const r = (recList||[]).length;
@@ -521,8 +565,19 @@
             console.log('Search result:', customers, receipts);
 
             // render ตาราง
-            dtResetAndFill($('#tblCustomerList'), renderCustomerListRows(customers));
-            dtResetAndFill($('#tblRecList'),      renderRecListRows(receipts));
+
+           // console.log('Rendering tblCustomerList' , renderCustomerListRows(customers));
+            console.log('Rendering tblRecList' , renderRecListRows(receipts));
+
+            if(customers.length > 0){
+                 dtResetAndFill($('#tblCustomerList'), renderCustomerListRows(customers));
+            }
+             if(receipts.length > 0){
+                 dtResetAndFill($('#tblRecList'),      renderRecListRows(receipts));
+            }
+
+           // dtResetAndFill($('#tblCustomerList'), renderCustomerListRows(customers));
+           // dtResetAndFill($('#tblRecList'),      renderRecListRows(receipts));
 
             updateTabCounters(customers, receipts);
         }catch(err){
@@ -534,7 +589,7 @@
 
         /* ========= Events ========= */
         $(document).on('click', '#btnSearch', function(){
-        loadAndRenderReceiptSearch();
+            loadAndRenderReceiptSearch();
         });
 
         // (ถ้าอยากโหลดรอบแรกอัตโนมัติ ให้เปิดบรรทัดนี้)
@@ -658,6 +713,122 @@
         };
         }
 
+        //================================== Print function ==================================
+        // =============== 🧾 1) พิมพ์ใบเดียว ===============
+        function previewSinglePdf(receiptId, printType = 3) {
+            console.log("previewSinglePdf", receiptId, printType);
+            if (!receiptId || receiptId <= 0) {
+                alert("ไม่พบเลขที่ใบเสร็จ สำหรับพิมพ์");
+                return;
+            }
+
+            const payload = {
+                receiptId: receiptId,
+                ptintType: printType // 1 = invoice, 2 = attachment, 3 = set
+            };
+
+            fetch(AppConfig.ServiceBaseUrl + "/api/pdf/receipt-single", {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json",
+                    "Authorization": "Bearer " + (window.localStorage.getItem("token") || "")
+                },
+                body: JSON.stringify(payload)
+            })
+            .then(response => {
+                if (!response.ok) throw new Error("ไม่สามารถสร้างเอกสารได้");
+                return response.blob();
+            })
+            .then(blob => {
+                const url = URL.createObjectURL(blob);
+                window.open(url, "_blank");
+            })
+            .catch(err => {
+                console.error("Error loading PDF preview:", err);
+                alert("เกิดข้อผิดพลาดขณะสร้างเอกสาร PDF");
+            });
+        }
+        // =============== 📑 2) พิมพ์หลายใบ (Invoice-Many) ===============
+        function previewManyPdf(receiptIds = [], printType = 0) {
+            console.log("previewManyPdf", receiptIds, printType);
+
+            if (!receiptIds || receiptIds.length === 0) {
+                alert("กรุณาเลือก ใบเสร็จ อย่างน้อย 1 รายการ");
+                return;
+            }
+
+            const payload = {
+                ptintType: printType, // 0 = ตามที่ระบบกำหนด
+                receiptIds: receiptIds
+            };
+
+            fetch(AppConfig.ServiceBaseUrl + "/api/pdf/receipt-many", {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json",
+                    "Authorization": "Bearer " + (window.localStorage.getItem("token") || "")
+                },
+                body: JSON.stringify(payload)
+            })
+            .then(response => {
+                if (!response.ok) throw new Error("ไม่สามารถสร้างเอกสารได้");
+                return response.blob();
+            })
+            .then(blob => {
+                const url = URL.createObjectURL(blob);
+                window.open(url, "_blank"); // ✅ เปิดไฟล์ในแท็บใหม่
+            })
+            .catch(err => {
+                console.error("Error loading receipt-many PDF:", err);
+                alert("เกิดข้อผิดพลาดขณะสร้างเอกสารหลายใบ");
+            });
+        }
+        let selectedInvoiceIds = [];
+        let selectedPrintMode = "single"; // ค่า default = single / many
+        let selectedInvoiceId = null;
+
+        // ==== เปิด Modal สำหรับ Print (ใช้ได้ทั้งเดี่ยวและหลายใบ) ====
+        function openPrintModal(mode = "single", invoiceId = null, invoiceIds = []) {
+            selectedPrintMode = mode;
+            selectedInvoiceId = invoiceId;
+            selectedInvoiceIds = invoiceIds || [];
+            $('#printModal').modal('show');
+        }
+
+        // ==== เมื่อกดปุ่มพิมพ์ใน Modal ====
+        $('#btnConfirmPrint').on('click', function () {
+            const printType = +$('input[name="printType"]:checked').val() || 3;
+            $('#printModal').modal('hide');
+            selectedInvoiceIds = getSelectedInvoiceIds();
+            console.log("Selected Invoice IDs for many print:", selectedInvoiceIds);
+
+            if (selectedPrintMode === "single" && selectedInvoiceId) {
+                previewSinglePdf(selectedInvoiceId, printType);
+            }
+
+
+            else if (selectedPrintMode === "many" && selectedInvoiceIds.length > 0) {
+                previewManyPdf(selectedInvoiceIds, printType);
+            }
+            else {
+                alert("กรุณาเลือกรายการสำหรับพิมพ์");
+            }
+        });
+
+        // ตัวอย่างฟังก์ชันเลือกใบแจ้งหนี้หลายใบจาก checkbox
+        function getSelectedInvoiceIds() {
+            const ids = [];
+            $('#tblRecList input[type="checkbox"]:checked').each(function () {
+                const id = $(this).data('receipt-id');
+                const idattr = $(this).attr('data-receipt-id');
+                console.log("Checked ID:", id, idattr);
+                if (id) ids.push(id);
+            });
+            return ids;
+        }
+
+        
+
 
         //==========================================Utility Functions==========================================
 
@@ -693,15 +864,28 @@
         const d = new Date(+yy, +mm-1, +dd); return isNaN(d.getTime())?null:d.toISOString();
         }
         function dtResetAndFill($table, rowsHtml){
-            if ($.fn.DataTable && $.fn.DataTable.isDataTable($table)) {
-                $table.DataTable().destroy();
+
+            // if ($.fn.DataTable && $.fn.DataTable.isDataTable($table)) {
+            //     $table.DataTable().destroy();
+            // }
+            console.log($table.html());
+            console.log("tbody tr count:", $table.find('tbody tr').length);
+            if (!($table && $table.length)) return;
+
+            if ($.fn.DataTable.isDataTable($table)) {
+                const dt = $table.DataTable();
+                dt.clear().destroy();
             }
+
             const $tbody = $table.find('tbody');
             $tbody.empty().append(rowsHtml);
+
             if ($.fn.DataTable) {
                 $table.DataTable({ responsive:true });
             }
         }
+
+
         function badgeHtml(name, tone){
         const cls = tone === 'danger' ? 'badge-danger-lighten'
                     : tone === 'warning' ? 'badge-warning-lighten'

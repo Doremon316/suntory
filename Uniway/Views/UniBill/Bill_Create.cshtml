@@ -12,14 +12,15 @@
 
     if (loadBillId != null && loadBillId.ToString() != "-1")
     {
-        //ViewBag.Title = "Edit Commission Payment";
-        modeThai = "สร้าง";
+        ViewBag.Title = "แก้ไขข้อมูลใบวางบิล";
+        modeThai = "แก้ไข";
         mode = "Edit";
     }
     else
     {
-        //ViewBag.Title = "Create Commission Payment";
-        modeThai = "แก้ไข";
+        ViewBag.Title = "สร้างใบวางบิล";
+        modeThai = "สร้าง";
+        mode = "Create";
     }
 }
 
@@ -170,7 +171,7 @@
                                                                 <div class="col-md-4">
                                                                     <div class="d-flex align-items-center">
                                                                         <label class="form-label fw-semibold me-2 mb-0">สถานะ:</label>
-                                                                        <span id="statusName" class="badge badge-info-lighten"></span>
+                                                                        <span id="statusName" class="badge bg-light text-dark"></span>
                                                                     </div>
                                                                 </div>
                                                             </div>
@@ -468,6 +469,15 @@
                     loadBillForEdit(pageId); // ← โหลดเอกสาร
                 }
              });
+             function statusBadge(id){
+                switch(id){
+                    case 1: return 'badge badge-warning-lighten';
+                    case 2: return 'badge badge-success-lighten';
+                    case 3: return 'badge badge-danger-lighten';
+                    case 4: return 'badge badge-secondary-lighten';
+                    default:return 'badge bg-light text-dark';
+                }
+            }
              function GenerateDdl() {
 
                  console.log("GenerateDdl");
@@ -526,6 +536,11 @@
                     success: function (res) {
                         console.log("Bill loaded:", res);
                         fillBillForm(res);
+
+                         // ✅ ตรวจสอบสิทธิ์แก้ไข
+                        if (res.isCanDelete === false) {
+                            setBillViewMode(true);
+                        }
                     },
                     error: function (xhr) {
                         console.error("โหลดเอกสารไม่สำเร็จ", xhr);
@@ -533,6 +548,37 @@
                     }
                 });
             }
+
+            function setBillViewMode(isViewMode) {
+                console.log("Set Bill View Mode =", isViewMode);
+
+                const $form = $('#frmCommPayment');
+
+                if (isViewMode) {
+                    // 🔒 Disable ทุก input, textarea, select, button
+                    $form.find('input, textarea, select, button').prop('disabled', true);
+
+                    // ✅ เปิดเฉพาะปุ่มที่ต้องใช้ เช่น Print, Close
+                    $form.find('#btnPrint, #btnClose, .btn-print-bill').prop('disabled', false);
+
+                    // ✅ ซ่อนปุ่ม Save / Delete
+                    $('#btnSaveBill, .btn-delete-bill').hide();
+
+                    // ✅ เพิ่มข้อความแสดงสถานะ
+                    if ($('#viewModeNotice').length === 0) {
+                        // $form.prepend(`
+                        //     <div id="viewModeNotice" class="alert alert-warning mb-3">
+                        //         เอกสารนี้ไม่สามารถแก้ไขหรือลบได้ (สถานะปัจจุบัน: <b>${$('#statusName').text()}</b>)
+                        //     </div>
+                        // `);
+                    }
+                    } else {
+                        // 🔓 กลับเป็นโหมดแก้ไข
+                        $form.find('input, textarea, select, button').prop('disabled', false);
+                        $('#btnSaveBill, .btn-delete-bill').show();
+                        $('#viewModeNotice').remove();
+                    }
+                }
 
             function fillBillForm(res) {
                 console.log("Filling bill form:", res); 
@@ -552,6 +598,10 @@
                 loadUnusedInvoice(customerId);
 
                 // ใส่ข้อมูลอื่นๆ
+                $('#docNo').val(res.docNo || '');
+                $('#statusName').text(res.statusName || '');
+                //setDocStatus(res.statusName, res.statusId);
+
                 $('#docDate').val(formatDateYYYYMMDD(res.docDate));
                 $('#dueDate').val(formatDateYYYYMMDD(res.dueDate));
                 $('#description').val(res.description || '');
@@ -560,35 +610,49 @@
                 $('#totalVat').val(toCurrency(res.totalVat));
                 $('#grandTotal').val(toCurrency(res.grandTotal));
 
+                $('#ddlCustomer').prop('disabled', true);
                 // ใส่รายการ Invoice ที่เลือกไว้
                 renderBillInvoiceItems(res.invoices || []);
 
+                
+
                 isLoadingFromEdit = false;
+
+
             }
 
             function renderBillInvoiceItems(invoices) {
                 console.log("Rendering bill invoice items:", invoices);
                 const $tb = $('#tblBillItemList tbody');
-                $tb.empty();
+                //$tb.empty();
 
                 invoices.forEach((inv, idx) => {
-                    const row = `
-                        <tr data-invoice-id="${inv.invoiceId}">
-                            <td>${idx + 1}</td>
-                            <td>${inv.invoiceNo}</td>
-                            <td>${formatDateDDMMYYYY(inv.invoiceDate)}</td>
-                            <td>${inv.typeName}</td>
-                            <td class="text-end">${toCurrency(inv.amount)}</td>
-                            <td><input type="text" class="form-control form-control-sm remark" value="${inv.remark || ''}"/></td>
-                            <td class="text-end">
-                                <a href="javascript:void(0);" class="btn btn-sm btn-danger btn-remove-invoice"><i class="uil uil-trash"></i></a>
-                            </td>
-                        </tr>
-                    `;
-                    $tb.append(row);
+                    // const row = `
+                    //     <tr data-invoice-id="${inv.invoiceId}">
+                    //         <td>${inv.invoiceNo}</td>
+                    //         <td>${formatDateDDMMYYYY(inv.invoiceDate)}</td>
+                    //         <td>${inv.typeName}</td>
+                    //         <td class="text-center">${inv.containerCount}</td>
+                    //         <td class="text-end">${toCurrency(inv.amount)}</td>
+                    //         <td><input type="text" class="form-control form-control-sm remark" value="${inv.remark || ''}"/></td>
+                    //         <td class="text-end">
+                    //             <a href="javascript:void(0);" class="btn btn-sm btn-danger btn-remove-bill-item"><i class="uil uil-trash"></i></a>
+                    //         </td>
+                    //     </tr>
+                    // `;
+                    // //$tb.append(row);
+                    // $tbody.find('tr.table-light').first().before(row);
+
+                    addRowBillItemList(inv);
+
+                    if(isLoadingFromEdit){
+                        //เก็บครั่งแรก ถ้าเป็นการโหลด หน้าจอ
+                        billItemMap[inv.invoiceId] = inv;
+                        console.log("LoadingFromEdit : billItemMap", billItemMap);
+                    }
                 });
 
-                recalcBillTotals(); // คำนวณยอดรวม
+                recalcBillInvoiceTable();
             }
 
 
@@ -620,7 +684,7 @@
                              });
                          } else {
                              // No data
-                             $tbody.append('<tr><td colspan="7" class="text-center">ไม่พบใบแจ้งหนี้ที่ยังไม่วางบิล</td></tr>');
+                             //$tbody.append('<tr><td colspan="7" class="text-center">ไม่พบใบแจ้งหนี้ที่ยังไม่วางบิล</td></tr>');
                          }
                      },
                      error: function(xhr) {
@@ -697,6 +761,8 @@
              }
              // Append a single bill-item row into tblBillItemList before the summary row
              function addRowBillItemList(inv) {
+
+                 console.log("Adding bill item row:", inv);
                  const invoiceDate = inv.invoiceDate ? formatDateDDMMYYYY(inv.invoiceDate) : '-';
                  const total = typeof inv.grandTotal === 'number'
                      ? formatNumber(inv.grandTotal)
@@ -719,6 +785,7 @@
                  `;
                  const $tbody = $('#tblBillItemList tbody');
                  $tbody.find('tr.table-light').first().before(row);
+                // console.log("Row appended" );
 
              }
              // Event: Add invoice to bill items
@@ -1137,7 +1204,7 @@
 
              $('#statusName').text(name)        // ถ้าไม่มี statusName ก็ใช้ 'ร่าง' เป็น default
              .removeClass()                         // ลบคลาส default ออกก่อน (ถ้าต้องการเปลี่ยนสไตล์)
-             .addClass('badge ' + badgeClass(id)); // เพิ่มคลาส badge ตามสถานะ (ดูด้านล่าง)
+             .addClass('' + statusBadge(id)); // เพิ่มคลาส badge ตามสถานะ (ดูด้านล่าง)
          }
          function safeInt(str) {
              const n = parseInt(str?.toString().replace(/[^0-9\-]/g,''),10);
