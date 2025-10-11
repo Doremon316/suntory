@@ -268,7 +268,7 @@
                                         <div class=" col-xxl-7">
                                             <div class="card">
                                                 <div class="card-header d-flex justify-content-between align-items-center">
-                                                    <h4 class="header-title mb-0">รายการบิลที่ยังไม่ออกใบเสร็จ</h4>
+                                                    <h4 class="header-title mb-0">รายการใบกำกับภาษีที่ยังไม่ออกใบเสร็จ</h4>
                                                     <div class="text-xl-end mt-xl-0 mt-2 d-flex">
                                                         
                                                     </div>
@@ -281,13 +281,14 @@
                                                         <table id="tblBillList" class="table table-sm table-centered mb-0 font-14">
                                                             <thead class="table-light">
                                                                 <tr>
-                                                                    <th scope="col">วันที่วางบิล</th>
-                                                                    <th scope="col">เลขที่บิล</th>
-                                                                    <th scope="col">ชื่อลูกค้า</th>
+                                                                    <th scope="col">เลขที่ใบกำกับภาษี</th>
+                                                                   @*  <th scope="col">ชื่อลูกค้า</th> *@
                                                                     <th scope="col">วันที่วิ่งงาน</th>
                                                                     <th scope="col">สถานที่รับส่ง</th>
                                                                     <th scope="col">จำนวนเที่ยว</th>
                                                                     <th scope="col">ยอดเงินสุทธิ</th>
+                                                                    <th scope="col">เลขที่บิล</th>
+                                                                    <th scope="col">วันที่วางบิล</th>
                                                                     <th scope="col">Dua Date</th>
                                                                     <th scope="col">สถานะ</th>
                                                                     <th scope="col" class="text-end">Action</th>
@@ -315,8 +316,8 @@
                                                         <div class=" d-flex justify-content-between align-items-center mb-2">
                                                             <h4 class="header-title mb-0">รายการใบเสร็จ</h4>
                                                             <div class="text-xl-end mt-xl-0 mt-2 d-flex">
-                                                                <button type="button" data-bs-toggle="modal" data-bs-target="#pdfModal" class="btn btn-sm btn-primary me-2">Print Preview 01</button>
-                                                                <button type="button" data-bs-toggle="modal" data-bs-target="#pdfModal2" class="btn btn-sm btn-primary me-2">Print Preview 02</button>
+                                                            @*     <button type="button" data-bs-toggle="modal" data-bs-target="#pdfModal" class="btn btn-sm btn-primary me-2">Print Preview 01</button>
+                                                                <button type="button" data-bs-toggle="modal" data-bs-target="#pdfModal2" class="btn btn-sm btn-primary me-2">Print Preview 02</button> *@
                                                             </div>
                                                         </div>
                                                         <div class="card-body pt-0" data-simplebar style="max-height: 450px;">
@@ -325,13 +326,15 @@
                                                                 <table id="tblRecipeItemList" class="table table-sm table-centered font-14">
                                                                     <thead class="table-light">
                                                                         <tr>
-                                                                             <th scope="col">วันที่วางบิล</th>
-                                                                            <th scope="col">เลขที่บิล</th>
-                                                                            <th scope="col">ชื่อลูกค้า</th>
+                                                                          
+                                                                            <th scope="col">เลขที่ใบกำกับภาษี</th>
+                                                                           @*  <th scope="col">ชื่อลูกค้า</th> *@
                                                                             <th scope="col">วันที่วิ่งงาน</th>
                                                                             <th scope="col">สถานที่รับส่ง</th>
                                                                             <th scope="col">จำนวนเที่ยว</th>
                                                                             <th scope="col">ยอดเงินสุทธิ</th>
+                                                                            <th scope="col">เลขที่บิล</th>
+                                                                            <th scope="col">วันที่วางบิล</th>
                                                                             <th scope="col">Dua Date</th>
                                                                             <th scope="col">สถานะ</th>
                                                                             <th scope="col">อธิบายรายการ</th>
@@ -369,10 +372,10 @@
                                                     <div class="sticky-bottom bg-white border border-light p-3 d-flex justify-content-center align-items-center gap-2">
 
                                                         <button type="button" class="btn btn btn-success" data-bs-toggle="modal" data-bs-target="#save-confirm-modal">บันทึกข้อมูล</button>
-                                                        <button type="button" id="btnTestValidate" class="btn btn btn-success" data-bs-toggle="modal" >Validate Check</button>
-                                                        <button type="button" id="btnTestClear" class="btn btn btn-success" data-bs-toggle="modal" >Test Clear</button>
-                                                      
-                                                        <a href="/Bill/Bill-List" class="btn btn btn-light">กลับ</a>
+                                                       @*  <button type="button" id="btnTestValidate" class="btn btn btn-success" data-bs-toggle="modal" >Validate Check</button>
+                                                        <button type="button" id="btnTestClear" class="btn btn btn-success" data-bs-toggle="modal" >Test Clear</button> *@
+
+                                                            <a href="/Bill/Bill-List" id="btnBackPage" class="btn btn btn-light btnBackPage">กลับ</a>
 
 
 
@@ -745,60 +748,96 @@
 
         function buildBillListRow(b){
         // เก็บ cache
-            billCache.set(b.billId, b);
+            billCache.set(b.invoiceId, b);
             const loc = `${b.pickUpLocation ?? '-'} / ${b.pickUpReturn ?? '-'}`;
-            return `
-                <tr data-bill-id="${b.billId}">
-                <td>${fmtDate(b.billDate || b.docDate)}</td>
-                <td><a href="javascript:void(0);" class="text-body fw-bold">${b.billNo ?? '-'}</a></td>
-                <td>${b.customerName ?? '-'}</td>
-                <td>${fmtDate(b.orderDate)}</td>
-                <td>${loc}</td>
-                <td class="text-end">${b.transferCount ?? 0}</td>
-                <td class="text-end">${fmtNum(b.grandTotal)}</td>
-                <td>${fmtDate(b.dueDate)}</td>
-                <td>${badgeDue(b)}</td>
-                <td class="text-end">
-                    <a href="javascript:void(0);" class="btn btn-sm btn-primary btn-add-bill" title="เพิ่ม">เพิ่ม</a>
-                </td>
-                </tr>`;
+                return `
+                   <tr data-bill-id="${b.invoiceId}">
+                   <td><a href="javascript:void(0);" class="text-body fw-bold">${b.invoiceNo ?? '-'}</a></td>
+                   <td>${fmtDate(b.orderDate)}</td>
+                   <td>${loc}</td>
+                   <td class="text-end">${b.transferCount ?? 0}</td>
+                   <td class="text-end">${fmtNum(b.grandTotal)}</td>
+                   <td><a href="javascript:void(0);" class="text-body fw-bold">${b.billNo ?? '-'}</a></td>
+                    <td>${fmtDate(b.billDate || b.docDate)}</td>
+                   <td>${fmtDate(b.dueDate)}</td>
+                   <td>${badgeDue(b)}</td>
+                   <td class="text-end">
+                       <a href="javascript:void(0);" class="btn btn-sm btn-primary btn-add-bill" title="เพิ่ม">เพิ่ม</a>
+                   </td>
+                   </tr>`;
+            // return `
+            //     <tr data-bill-id="${b.invoiceId}">
+            //     <td>${fmtDate(b.billDate || b.docDate)}</td>
+            //     <td><a href="javascript:void(0);" class="text-body fw-bold">${b.billNo ?? '-'}</a></td>
+            //        <td><a href="javascript:void(0);" class="text-body fw-bold">${b.invoiceNo ?? '-'}</a></td>
+            //     <td>${b.customerName ?? '-'}</td>
+            //     <td>${fmtDate(b.orderDate)}</td>
+            //     <td>${loc}</td>
+            //     <td class="text-end">${b.transferCount ?? 0}</td>
+            //     <td class="text-end">${fmtNum(b.grandTotal)}</td>
+            //     <td>${fmtDate(b.dueDate)}</td>
+            //     <td>${badgeDue(b)}</td>
+            //     <td class="text-end">
+            //         <a href="javascript:void(0);" class="btn btn-sm btn-primary btn-add-bill" title="เพิ่ม">เพิ่ม</a>
+            //     </td>
+            //     </tr>`;
         }
 
         function buildReceiptItemRow(b){
+               console.log("buildReceiptItemRow b:", b);
             const loc = `${b.pickUpLocation ?? '-'} / ${b.pickUpReturn ?? '-'}`;
             const desc = (b.description ?? '');
-            return `
-                <tr data-bill-id="${b.billId}">
-                <td>${fmtDate(b.billDate || b.docDate)}</td>
-                <td><a href="javascript:void(0);" class="text-body fw-bold">${b.billNo ?? '-'}</a></td>
-                <td>${b.customerName ?? '-'}</td>
-                <td>${fmtDate(b.orderDate)}</td>
-                <td>${loc}</td>
-                <td class="text-end">${b.transferCount ?? 0}</td>
-                <td class="text-end">${fmtNum(b.grandTotal)}</td>
-                <td>${fmtDate(b.dueDate)}</td>
-                <td>${badgeDue(b)}</td>
-                <td><input type="text" class="form-control form-control-sm item-desc" value="${$('<div>').text(desc).html()}"></td>
-                <td class="text-end">
-                    <a href="javascript:void(0);" class="btn btn-sm btn-danger btn-remove-item" title="ลบออก"><i class="uil uil-trash"></i></a>
-                </td>
-                </tr>`;
+               return `
+                   <tr data-bill-id="${b.invoiceId}">
+                   <td><a href="javascript:void(0);" class="text-body fw-bold">${b.invoiceNo ?? '-'}</a></td>
+                   <td>${fmtDate(b.orderDate)}</td>
+                   <td>${loc}</td>
+                   <td class="text-end">${b.transferCount ?? 0}</td>
+                   <td class="text-end">${fmtNum(b.grandTotal)}</td>
+                   <td><a href="javascript:void(0);" class="text-body fw-bold">${b.billNo ?? '-'}</a></td>
+                   <td>${fmtDate(b.billDate || b.docDate)}</td>
+                   <td>${fmtDate(b.dueDate)}</td>
+                   <td>${badgeDue(b)}</td>
+                   <td><input type="text" class="form-control form-control-sm item-desc" value="${$('<div>').text(desc).html()}"></td>
+                   <td class="text-end">
+                          <button href="javascript:void(0);" class="btn btn-sm btn-danger btn-remove-item" title="ลบออก"><i class="uil uil-trash"></i></button>
+                   </td>
+                   </tr>`;
+            // return `
+            //     <tr data-bill-id="${b.invoiceId}">
+            //     <td>${fmtDate(b.billDate || b.docDate)}</td>
+            //     <td><a href="javascript:void(0);" class="text-body fw-bold">${b.billNo ?? '-'}</a></td>
+            //     <td><a href="javascript:void(0);" class="text-body fw-bold">${b.invoiceNo ?? '-'}</a></td>
+            //     <td>${b.customerName ?? '-'}</td>
+            //     <td>${fmtDate(b.orderDate)}</td>
+            //     <td>${loc}</td>
+            //     <td class="text-end">${b.transferCount ?? 0}</td>
+            //     <td class="text-end">${fmtNum(b.grandTotal)}</td>
+            //     <td>${fmtDate(b.dueDate)}</td>
+            //     <td>${badgeDue(b)}</td>
+            //     <td><input type="text" class="form-control form-control-sm item-desc" value="${$('<div>').text(desc).html()}"></td>
+            //     <td class="text-end">
+            //         <a href="javascript:void(0);" class="btn btn-sm btn-danger btn-remove-item" title="ลบออก"><i class="uil uil-trash"></i></a>
+            //     </td>
+            //     </tr>`;
         }
 
         /**********************
         * Renderers
         **********************/
         function renderBillList(list){
-
+            console.log("renderBillList list:", list);
             const $tb = $('#tblBillList tbody');
+            billCache.clear();
             $tb.empty();
             (list||[]).forEach(b => {
-                if (!selectedBillIds.has(b.billId)) $tb.append(buildBillListRow(b));
+                   if (!selectedBillIds.has(b.invoiceId)) $tb.append(buildBillListRow(b));
             });
 
             if ($tb.children().length === 0) {
                 $tb.append('<tr><td colspan="10" class="text-center">ไม่พบรายการบิล</td></tr>');
             }
+            console.log("billcache " ,billCache);
         }
 
         function renderReceiptItemList(list){
@@ -807,8 +846,8 @@
             $tb.empty();
 
             (list||[]).forEach(b => {
-                selectedBillIds.add(b.billId);
-                billCache.set(b.billId, b); // อัปเดต cache (มี description ได้)
+                   selectedBillIds.add(b.invoiceId);
+                   billCache.set(b.invoiceId, b); // อัปเดต cache (มี description ได้)
                 $tb.append(buildReceiptItemRow(b));
         });
 
@@ -836,15 +875,22 @@
         /**********************
         * Moves (ย้ายแถว)
         **********************/
-        function addRowToRecipeFromBill(billId){
-            const $row = $(`#tblBillList tbody tr[data-bill-id="${billId}"]`);
-            if (!$row.length) return;
-            const b = billCache.get(billId);
-            if (!b) return;
+        function addRowToRecipeFromBill(invoiceId){
+               console.log("addRowToRecipeFromBill billId:", invoiceId);
+
+               const $row = $(`#tblBillList tbody tr[data-bill-id="${invoiceId}"]`);
+            if (!$row.length) {return;}
+
+               const b = billCache.get(invoiceId);
+                console.log("billCache b:", b);
+
+            if (!b) {return;}
+
+               console.log("Process addRowToRecipeFromBill ");
 
             // ลบออกจาก BillList
             $row.remove();
-            selectedBillIds.add(billId);
+               selectedBillIds.add(invoiceId);
 
             // เพิ่มเข้า RecipeItemList (ก่อน summary)
             const $tb = $('#tblRecipeItemList tbody');
@@ -856,20 +902,20 @@
             updateReceiptTotals();
         }
 
-        function removeRowFromRecipeToBill(billId){
-            const $row = $(`#tblRecipeItemList tbody tr[data-bill-id="${billId}"]`);
+        function removeRowFromRecipeToBill(invoiceId){
+            const $row = $(`#tblRecipeItemList tbody tr[data-bill-id="${invoiceId}"]`);
             if (!$row.length) return;
-            const b = billCache.get(billId);
+            const b = billCache.get(invoiceId);
             if (!b) return;
 
             // เก็บคำอธิบาย (ถ้าพิมพ์ไว้)
             const desc = $row.find('.item-desc').val();
             b.description = desc;
-            billCache.set(billId, b);
+            billCache.set(invoiceId, b);
 
             // ลบออกจาก Recipe
             $row.remove();
-            selectedBillIds.delete(billId);
+            selectedBillIds.delete(invoiceId);
 
             // เพิ่มกลับ BillList (ท้ายตาราง)
             $('#tblBillList tbody').append(buildBillListRow(b));
@@ -918,11 +964,13 @@
             try{
                 selectedBillIds.clear();
 
-                const dto = await fetchReceiptData({ receiptId });
-                updateHeaderAll(dto);
+                const receipt = await fetchReceiptData({ receiptId });
+                updateHeaderAll(receipt);
 
-                renderBillList(dto.unusedBill || []);
-                renderReceiptItemList(dto.receiptItem || []);
+                renderBillList(receipt.unusedBill || []);
+                renderReceiptItemList(receipt.receiptItem || []);
+
+                setViewMode(receipt);
             }catch(err){
                 console.error(err);
                 alert('โหลดข้อมูลใบเสร็จไม่สำเร็จ');
@@ -942,14 +990,15 @@
 
         // เพิ่มจากรายการบิล (Unused) → ไปยังรายการใบเสร็จ
         $(document).on('click', '#tblBillList .btn-add-bill', function(){
-            const billId = $(this).closest('tr').data('bill-id');
-            addRowToRecipeFromBill(billId);
+               console.log("Click btn-add-bill");
+               const invoiceId = $(this).closest('tr').data('bill-id');
+               addRowToRecipeFromBill(invoiceId);
         });
 
         // ลบจากรายการใบเสร็จ → กลับไปยังรายการบิล (Unused)
         $(document).on('click', '#tblRecipeItemList .btn-remove-item', function(){
-            const billId = $(this).closest('tr').data('bill-id');
-            removeRowFromRecipeToBill(billId);
+               const invoiceId = $(this).closest('tr').data('bill-id');
+               removeRowFromRecipeToBill(invoiceId);
         });
 
         // ตัวอย่างปุ่มทดสอบล้าง (ตาม DOM มี #btnTestClear)
@@ -1109,16 +1158,16 @@
         const items = [];
         $('#tblRecipeItemList tbody tr').not('.table-light').each(function(){
             const $tr = $(this);
-            const billId = safeInt($tr.data('bill-id'), 0);
-            if (!billId) return; // ข้ามถ้าไม่มี id
+               const invoiceId = safeInt($tr.data('bill-id'), 0);
+               if (!invoiceId) return; // ข้ามถ้าไม่มี id
 
             // “ยอดเงินสุทธิ” (คอลัมน์ที่ 7)
             const grandText = $tr.find('td:eq(6)').text().trim().replace(/,/g,'');
-            const billAmount = safeFloat(grandText, 0);
+            const invoiceAmount = safeFloat(grandText, 0);
 
             items.push({
-            billId,
-            billAmount    // ส่งติดไปด้วยให้ชัดเจน (API รองรับ ถ้าไม่ส่งจะใช้ของบิล)
+               invoiceId,
+               invoiceAmount    // ส่งติดไปด้วยให้ชัดเจน (API รองรับ ถ้าไม่ส่งจะใช้ของบิล)
             });
         });
         return items;
@@ -1260,12 +1309,6 @@
             } else {
                 alert('กรุณาตรวจสอบข้อมูลให้ครบถ้วนอีกครั้งอีกครั้ง');
             }  
-
-
-            
-
-           
-
         }catch(err){
             console.error(err);
             const msg = err?.responseJSON?.message || err?.responseText || 'บันทึกไม่สำเร็จ';
@@ -1326,6 +1369,50 @@
             }
                
         }
+
+        function setViewMode(receipt) {
+            console.log("setViewMode() called — statusId:", receipt.statusId);
+
+            // ถ้า statusId != 1 → View Mode
+            const isEditable = (receipt.statusId === 1);
+
+            if (!isEditable) {
+                console.log("Entering view-only mode");
+
+                // 🔒 ปิดการแก้ไขทุก input, select, textarea ในฟอร์ม
+                   $('#frmMain')
+                    .find('input, select, textarea, button')
+                    .not('#btnBackPage, #btnPrintReceipt') // ยกเว้นปุ่มกลับ/ปุ่มพิมพ์
+                    .prop('disabled', true);
+
+                // 🔒 ปิดปุ่ม delete / add ภายในตาราง
+                $('#tblReceiptItemList .btn-delete, #tblReceiptItemList .btn-add').prop('disabled', true);
+                $('#tblReceiptItemList .btn-delete, #tblReceiptItemList .btn-add').addClass('disabled text-muted');
+
+                // 🔒 ปรับสีให้อ่านง่าย (เช่นเทา)
+                         $('#frmMain input, #frmMain select, #frmMain textarea')
+                    .css({ backgroundColor: '#f8f9fa', cursor: 'not-allowed' });
+
+                // เพิ่ม Badge แสดงโหมด
+                if ($('#viewModeBadge').length === 0) {
+                    $('#pageHeader').append(`
+                        <span id="viewModeBadge" class="badge bg-secondary ms-2">View Mode</span>
+                    `);
+                }
+            } else {
+                console.log("Editable mode (statusId = 1)");
+
+                // ✅ กลับมาโหมดแก้ไข
+                   $('#frmMain')
+                    .find('input, select, textarea, button')
+                    .prop('disabled', false);
+
+                $('#tblReceiptItemList .btn-delete, #tblReceiptItemList .btn-add').prop('disabled', false);
+                $('#tblReceiptItemList .btn-delete, #tblReceiptItemList .btn-add').removeClass('disabled text-muted');
+                $('#viewModeBadge').remove();
+            }
+        }
+
       
 
         //================================== utility function ==================================
