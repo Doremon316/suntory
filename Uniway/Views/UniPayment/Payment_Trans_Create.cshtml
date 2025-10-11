@@ -855,9 +855,13 @@
                 pageMode = 'edit';
                 pageId   = id;
                 $('#allowancePaymentId').val(id); // sync hidden เอาไว้ใช้ตอนเซฟ
+
+                console.log("Detected edit mode with id:", id);
             } else {
                 pageMode = 'create';
                 pageId   = 0;
+
+                console.log("Detected create mode");
             }
         }
         /***********************
@@ -877,6 +881,7 @@
                 console.log("Document ready");
                 console.log("mode:", pageMode );
                 console.log("pageId:",pageId);
+
                 //console.log("customerIdLoad:",customerIdLoad);
                  GenerateDdl().then(() => {
                         console.log("DDL generated");  

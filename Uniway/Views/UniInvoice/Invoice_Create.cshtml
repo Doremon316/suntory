@@ -1960,6 +1960,9 @@
                 items: []
                 };
 
+              
+                console.log("Assigned Containers:", assignedContainers);
+
                 // walk each non-light row and build its item DTO
                 $('#tblInvoiceItemList tbody tr')
                 .not('.table-light')
@@ -1971,13 +1974,24 @@
                     const qty  = safeFloat($tr.find('.item-cont-count').val());
                     const price = safeFloat($tr.find('.item-price').val());
                     const amt   = safeFloat( $tr.find('.item-total-amt').val());
-
                     const desc  = $tr.find('.item-desc').val().trim();
+
+                    
+                   
+                   
+
                     const containers = (assignedContainers[rowKey] || [])
                     .map(c => ({
                         id: 0,
-                        orderContainerId: c.orderContainerId // ✅ c คือ id ของตู้
+                        orderContainerId: c // ✅ c คือ id ของตู้
+                       // orderContainerId: c.orderContainerId // ✅ c คือ id ของตู้
+
                     }));
+
+                   
+                    console.log("rowKey:", rowKey);
+                    console.log("assignedContainers[rowKey]:", assignedContainers[rowKey]);
+                    console.log("containers for this item:", containers);
 
                     dto.items.push({
 
@@ -2707,6 +2721,7 @@
                 // รีเปิด select2 และ datepicker ถ้ามี
                 $form.find('select.select2').select2({ theme: 'bootstrap-5' });
             }
+            $('#docNo').prop('disabled', true);
         }
 
 
