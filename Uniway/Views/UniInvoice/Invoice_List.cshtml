@@ -897,7 +897,7 @@
             });
         }
 
-         $('#deleteSelectedBtn').on('click', function(e) {
+        $('#deleteSelectedBtn').on('click', function(e) {
             e.preventDefault();
             deleteMultiInvoice();
         });
@@ -1043,6 +1043,8 @@
                 alert("เกิดข้อผิดพลาดขณะสร้างเอกสาร PDF ตามช่วงวันที่");
             });
         } 
+
+
         let selectedInvoiceIds = [];
         let selectedPrintMode = "single"; // ค่า default = single / many
         let selectedInvoiceId = null;
