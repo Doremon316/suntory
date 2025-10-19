@@ -1,4 +1,4 @@
-﻿@{
+﻿@* @{
     ViewBag.Title = "Create Monthly Allowance  ";
     ViewBag.subTitle = "Payment";
     Layout = null;
@@ -25,6 +25,28 @@
         //ViewBag.Title = "Create Commission Payment";
         modeThai = "แก้ไข";
         mode = "edit";
+        ViewBag.Title = "Edit Monthly Allowance  ";
+    }
+} *@
+@{
+    ViewBag.Title = "Create Monthly Allowance";
+    ViewBag.subTitle = "Payment";
+    Layout = null;
+
+    var today = DateTime.Now.ToString("d-M-yyyy");
+    var mode = "create";
+    var modeThai = "สร้าง";
+
+    // อ่านค่า id จาก query string
+    long docId = 0;
+    long.TryParse(ViewContext.HttpContext.Request.Query["id"], out docId);
+
+    // ถ้ามี id (เช่น /Trans-Create?id=2) → ถือว่าเป็นโหมดแก้ไข
+    if (docId > 0)
+    {
+        mode = "edit";
+        modeThai = "แก้ไข";
+        ViewBag.Title = "Edit Monthly Allowance";
     }
 }
 
@@ -219,11 +241,11 @@
                                                 <div class="card-header d-flex justify-content-between align-items-center">
                                                     <h4 class="header-title mb-0">รายการจ่าย</h4>
                                                     <div class="text-xl-end mt-xl-0 mt-2 d-flex">
-                                                        <div class=" d-flex justify-content-between align-items-center mb-2">
+                                                       @*  <div class=" d-flex justify-content-between align-items-center mb-2">
                                                             <div class="text-xl-end mt-xl-0 mt-2 d-flex">
                                                                 <button type="button" data-bs-toggle="modal" data-bs-target="#pdfModal" class="btn btn-sm btn-primary me-2">Print Preview</button>
                                                             </div>
-                                                        </div>
+                                                        </div> *@
                                                         @* <div class=" d-flex justify-content-between align-items-center mb-2">
                                                             <div class="text-xl-end mt-xl-0 mt-2 d-flex">
                                                                 <button type="button" data-bs-toggle="modal" data-bs-target="#pdfModal2" class="btn btn-sm btn-primary me-2">Print Preview</button>
@@ -282,9 +304,9 @@
                                                     <div class="border border-light rounded p-3 mx-1">
                                                         <div class=" d-flex justify-content-between align-items-center mb-2">
                                                             <h4 class="header-title mb-0">รายการเดินรถ</h4>
-                                                            <div class="text-xl-end mt-xl-0 mt-2 d-flex">
+                                                          @*   <div class="text-xl-end mt-xl-0 mt-2 d-flex">
                                                                 <button type="button" data-bs-toggle="modal" data-bs-target="#pdfModal3" class="btn btn-sm btn-primary me-2">Print Preview</button>
-                                                            </div>
+                                                            </div> *@
                                                         </div>
                                                         <div class="card-body pt-0" data-simplebar style="max-height: 450px;">
                                                             <!-- ตาราง -->
@@ -321,8 +343,9 @@
                                                     <div class="sticky-bottom bg-white border border-light p-3 d-flex justify-content-center align-items-center gap-2">
 
                                                         <button type="button" class="btn btn btn-success" data-bs-toggle="modal" data-bs-target="#save-page-modal">บันทึกข้อมูล</button>
-                                                        <button type="button" class="btn btn btn-light">เริ่มใหม่</button>
-                                                        <a href="/Bill/Bill-List" class="btn btn btn-light">กลับ</a>
+                                                       @*  <button type="button" id="btnReload" class="btn btn btn-light">เริ่มใหม่</button> *@
+                                                        <a href="/Payment/Trans-Create" class="btn btn btn-light">เริ่มใหม่</a>
+                                                        <a href="/Payment/trans-list" class="btn btn btn-light">กลับ</a>
 
 
 
@@ -839,6 +862,7 @@
         var validator; // จะเก็บ instance ของ validator ไว้ใช้ภายนอก
         let pageId = @docId;
         let pageMode  = '@mode'; // 'Create' หรือ 'Edit'
+        let isFirstLoad = true;
 
         function getQueryParam(name) {
             const url = new URL(window.location.href);
@@ -855,12 +879,13 @@
                 pageMode = 'edit';
                 pageId   = id;
                 $('#allowancePaymentId').val(id); // sync hidden เอาไว้ใช้ตอนเซฟ
-
+                document.title = "Edit Monthly Allowance"; // ✅ เปลี่ยน title หน้าเว็บ
                 console.log("Detected edit mode with id:", id);
+
             } else {
+
                 pageMode = 'create';
                 pageId   = 0;
-
                 console.log("Detected create mode");
             }
         }
@@ -879,21 +904,33 @@
 
              $(document).ready(function () {
                 console.log("Document ready");
+                detectMode();
+
                 console.log("mode:", pageMode );
                 console.log("pageId:",pageId);
 
+
+
                 //console.log("customerIdLoad:",customerIdLoad);
                  GenerateDdl().then(() => {
-                        console.log("DDL generated");  
+                        console.log("DDL generated");
+
+                        if (pageMode === 'edit') {
+                            $('#ddlEmployee').prop('disabled', true);
+                            $('#ddlYear').prop('disabled', true);
+                            $('#ddlMonth').prop('disabled', true);
+                        }
+
                         initPage();
                  });
 
+                 
             });
 
             async function initPage() {
                 console.log("initPage");
 
-                detectMode();
+                // detectMode();
                 if (pageMode === 'edit' && pageId > 0) {
                     await loadByIdAndRender(pageId);
                 } else {
@@ -942,6 +979,30 @@
                     $('#ddlEmployee').val('-1').trigger('change');
                     prevCustomerId = $('#ddlEmployee').val(); // เก็บค่าที่เลือกก่อนหน้า
 
+
+                    //set up ddl year month
+                 // ปีและเดือนปัจจุบัน
+                const now = new Date();
+                const currentYear = now.getFullYear();
+                const currentMonth = now.getMonth() + 1; // เดือนเริ่มที่ 0 → +1
+
+                // เคลียร์ option เดิมก่อน
+                $('#ddlYear').empty();
+
+                // 🔁 เพิ่มปีจาก (ปัจจุบัน - 5) ถึง (ปัจจุบัน)
+                for (let y = currentYear ; y >= currentYear-5; y--) {
+                    $('#ddlYear').append(
+                        $('<option>', {
+                            value: y,
+                            text: y,
+                            selected: y === currentYear // ✅ default เป็นปีปัจจุบัน
+                        })
+                    );
+                }
+
+                // ✅ ตั้งค่าเดือนปัจจุบันใน dropdown
+                $('#ddlMonth').val(currentMonth);
+
                     resolve();
                 });
             }
@@ -967,6 +1028,21 @@
             };
 
             function loadAllowanceData() {
+                console.log("loadAllowanceData");
+
+                if (isFirstLoad) {
+                    if(pageMode === 'create') {
+                        isFirstLoad = false;
+                        return; // ข้ามการโหลดครั้งแรก
+                    }
+                   
+                }
+
+                if(pageMode === 'edit' && pageId > 0) {
+                    console.log("In edit mode, skipping loadAllowanceData");
+                    return; // ข้ามการโหลดถ้าเป็นโหมดแก้ไข
+                }
+
                 const employeeId = $('#ddlEmployee').val();
                 const year = $('#ddlYear').val();
                 const month = $('#ddlMonth').val();
@@ -1491,6 +1567,16 @@
                 });
             });
 
+            $('#btnReload').on('click', function () {
+            const url = window.location.origin + window.location.pathname;
+            window.history.replaceState({}, document.title, url);
+
+            // ให้เวลา browser อัปเดต URL ก่อนค่อย reload
+            setTimeout(() => {
+                location.reload();
+            }, 100);
+            });
+
             // =============== Hook modal open ===============
             $('#itemMasterModal').on('shown.bs.modal', function(){
                 loadItemMaster();
@@ -1666,22 +1752,52 @@
             * Orchestrators
             *************************/
             async function handleCreate() {
-                const payload = buildCreatePayload();
-                const res = await createAllowance(payload);
-                // เก็บ id ไว้สำหรับอัปเดตครั้งถัดไป
-                if (res && res.id) $('#allowancePaymentId').val(res.id);
-                if (res && res.docNo) $('#docNo').val(res.docNo);
-                alert('บันทึกสำเร็จ (สร้างใหม่)');
-                return res;
+                try {
+                  const payload = buildCreatePayload();
+
+                  const res = await createAllowance(payload);
+
+                  if (res && res.id) $('#allowancePaymentId').val(res.id);
+                  if (res && res.docNo) $('#docNo').val(res.docNo);
+
+                  alert('บันทึกสำเร็จ '+ res.docNo);
+                  location.reload(); // 🔁 โหลดหน้าใหม่
+
+                  return res;
+                } catch (err) {
+                  console.error('Error creating allowance:', err);
+                  alert('เกิดข้อผิดพลาดในการบันทึก กรุณาลองใหม่อีกครั้ง');
+                  return null;
+                }
             }
 
             async function handleUpdate() {
+              try {
                 const { id, body } = buildUpdatePayload();
                 const res = await updateAllowance(id, body);
+
                 if (res && res.docNo) $('#docNo').val(res.docNo);
-                alert('บันทึกสำเร็จ (แก้ไข)');
+
+                alert('บันทึกสำเร็จ :'  + res.docNo);
                 return res;
+              } catch (err) {
+                console.error('Error updating allowance:', err);
+
+                // ถ้า API มีข้อความ error ที่อ่านได้ ให้แสดงให้ผู้ใช้เห็น
+                const message = err?.response?.data?.message || err?.message || 'เกิดข้อผิดพลาดในการบันทึก กรุณาลองใหม่อีกครั้ง';
+                alert(`❌ บันทึกไม่สำเร็จ\n\n${message}`);
+
+                return null;
+              }
             }
+
+            // async function handleUpdate() {
+            //     const { id, body } = buildUpdatePayload();
+            //     const res = await updateAllowance(id, body);
+            //     if (res && res.docNo) $('#docNo').val(res.docNo);
+            //     alert('บันทึกสำเร็จ (แก้ไข)');
+            //     return res;
+            // }
 
             /*************************
             * Button binding (เรียกใช้เฉย ๆ)
@@ -1704,6 +1820,7 @@
             * โหลดด้วย Id (โหมด Edit)
             ***********************/
             async function loadByIdAndRender(id) {
+
                 console.log("loadByIdAndRender:", id);
                 const $loading = $('#loadingIndicator'); // ถ้ามี
                 try {
