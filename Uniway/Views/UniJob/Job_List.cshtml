@@ -370,13 +370,13 @@
                                     </div>
 
                                     <!-- Moda add invoice list -->
-                                    <div class="modal fade" id="printJobModal" tabindex="-1" aria-labelledby="addInvoiceListLabel" aria-hidden="true">
+                                    <div class="modal fade" id="printJobModal" tabindex="-1" aria-labelledby="addJobListLabel" aria-hidden="true">
                                         <div class="modal-dialog modal-md">
 
                                             <div class="modal-content">
                                                 @* head *@
                                                 <div class="modal-header">
-                                                    <h5 class="modal-title" id="addInvoiceListLabel">พิมพ์</h5>
+                                                    <h5 class="modal-title" id="addJobListLabel">พิมพ์</h5>
                                                     <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
                                                 </div>
                                                 @* body *@
@@ -386,13 +386,13 @@
                                                     <div class="row">
                                                         <div class="col-md-6">
                                                             <div class="form-floating mb-3 position-relative" id="datepicker-start">
-                                                                <input type="text" class="form-control" data-provide="datepicker" data-date-container="#datepicker-start" data-date-format="d-M-yyyy" data-date-autoclose="true">
+                                                                <input type="text" class="form-control" data-provide="datepicker" data-date-container="#datepicker-start"   data-date-format="yyyy-mm-dd" data-date-autoclose="true" id="printStartDate">
                                                                 <label for="datepicker-start-input">วันที่เริ่มต้น</label>
                                                             </div>
                                                         </div>
                                                         <div class="col-md-6">
                                                             <div class="form-floating mb-3 position-relative" id="datepicker-end">
-                                                                <input type="text" class="form-control" data-provide="datepicker" data-date-container="#datepicker-end" data-date-format="d-M-yyyy" data-date-autoclose="true">
+                                                                <input type="text" class="form-control" data-provide="datepicker" data-date-container="#datepicker-end"   data-date-format="yyyy-mm-dd" data-date-autoclose="true" id="printEndDate">
                                                                 <label for="datepicker-end-input">วันที่สิ้นสุด</label>
                                                             </div>
                                                         </div>
@@ -405,12 +405,12 @@
                                                                 <label class="me-3 fw-semibold">ลำดับการพิมพ์:</label>
 
                                                                 <div class="form-check form-check-inline">
-                                                                    <input type="radio" id="customRadio6" name="printOrder" class="form-check-input" checked>
+                                                                    <input type="radio" id="customRadio6" name="printOrder" class="form-check-input" value="truckno" checked>
                                                                     <label class="form-check-label" for="customRadio6">พขร.</label>
                                                                 </div>
 
                                                                 <div class="form-check form-check-inline">
-                                                                    <input type="radio" id="customRadio4" name="printOrder" class="form-check-input">
+                                                                    <input type="radio" id="customRadio4" name="printOrder"  class="form-check-input" value="docdate">
                                                                     <label class="form-check-label" for="customRadio4">วันที่</label>
                                                                 </div>
                                                             </div>
@@ -421,7 +421,7 @@
 
                                                 @* foot *@
                                                 <div class="modal-footer">
-                                                    <a href="javascript:void(0);" class="btn btn-primary me-2" data-bs-toggle="modal" data-bs-target="#pdfModal">พิมพ์</a>
+                                                    <a href="javascript:void(0);" class="btn btn-primary me-2" data-bs-toggle="modal" id="btnConfirmPrintMany">พิมพ์</a>
                                                     <a href="javascript:void(0);" class="btn btn-light" data-bs-dismiss="modal">Close</a>
                                                 </div>
                                             </div>
@@ -1144,7 +1144,8 @@
             }
 
 
-            const url = `${AppConfig.ServiceBaseUrl}/api/pdf/jobs-single?jobId=${JobId}`;
+            const url = AppConfig.ServiceBaseUrl + "/api/pdf/jobs-single?jobId=" + JobId;
+
 
             fetch(url, {
                 method: "GET",
@@ -1166,6 +1167,66 @@
                 });
         }
 
+        // =============== 📑 2) พิมพ์หลายใบ (Invoice-Many) ===============
+        function previewJobManyPdf() {
+            console.log("previewJobManyPdf");
+
+    
+            var docDateFrom = $("#printStartDate").val()         
+            var docDateTo = $("#printEndDate").val()
+     
+            // ✅ เพิ่มการตรวจสอบ: ถ้า docDateFrom หรือ docDateTo เป็นค่าว่าง ให้แสดงการแจ้งเตือนและหยุดการทำงาน
+            if (!docDateFrom || !docDateTo) {
+                alert("กรุณาเลือกวันเริ่มต้นและวันสิ้นสุด");
+                return; // หยุดการทำงานของ function
+            }
+
+            var selectedOrderValue = $('input[name="printOrder"]:checked').val();
+
+            // ตัวอย่างผลลัพธ์:
+            // ถ้าเลือก 'พขร.' (customRadio6) จะได้ค่าเป็น "driver"
+            // ถ้าเลือก 'วันที่' (customRadio4) จะได้ค่าเป็น "date"
+
+            if (selectedOrderValue) {
+                var sortBy = selectedOrderValue;
+                // คุณสามารถนำ selectedOrderValue ไปใช้ต่อ เช่น ส่งไปที่ Server
+            } else {
+                console.log("ไม่มีตัวเลือกถูกเลือก");
+            }
+
+            $('#printModal').modal('hide');
+     
+
+            const payload = {
+                docDateFrom: new Date(docDateFrom).toISOString(),
+                docDateTo: new Date(docDateTo).toISOString(),
+                sortBy: sortBy,
+                sortDirection: "asc"
+            };
+
+            fetch(AppConfig.ServiceBaseUrl + "/api/pdf/job-sort", {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json",
+                    "Authorization": "Bearer " + (window.localStorage.getItem("token") || "")
+                },
+                body: JSON.stringify(payload)
+            })
+                .then(response => {
+                    if (!response.ok) throw new Error("ไม่สามารถสร้างเอกสารได้");
+                    return response.blob();
+                })
+                .then(blob => {
+                    const url = URL.createObjectURL(blob);
+                    window.open(url, "_blank"); // ✅ เปิดไฟล์ในแท็บใหม่
+                })
+                .catch(err => {
+                    console.error("Error loading invoice-many PDF:", err);
+                    alert("เกิดข้อผิดพลาดขณะสร้างเอกสารหลายใบ");
+                });
+        }
+
+
         let selectedJobIds = [];
         let selectedPrintMode = "single"; // ค่า default = single / many
         let selectedJobId = null;
@@ -1173,7 +1234,7 @@
         // ==== เมื่อกดปุ่มพิมพ์ใน Modal ====
         $('#btnConfirmPrint').on('click', function () {
             const printType = +$('input[name="printType"]:checked').val() || 3;
-            $('#printModal').modal('hide');
+         
             selectedJobIds = getSelectedJobIds();
             console.log("Selected Job IDs for many print:", selectedJobIds);
 
@@ -1187,6 +1248,16 @@
             else {
                 alert("กรุณาเลือกรายการสำหรับพิมพ์");
             }
+
+            $('#printModal').modal('hide');
+        });
+
+        $('#btnConfirmPrintMany').on('click', function () {
+
+          
+            previewJobManyPdf();
+          
+
         });
 
         // ตัวอย่างฟังก์ชันเลือกใบแจ้งหนี้หลายใบจาก checkbox
@@ -1241,6 +1312,11 @@
             $('#selected-tab-title').text(selectedTabText); // แสดงชื่อในช่องสีแดง
         });
 
+        function toIsoDate(str) {
+            // สมมติ str = "dd/MM/yyyy"
+            const [d, m, y] = str.split('/');
+            return new Date(`${y}-${m}-${d}T00:00:00Z`).toISOString();
+        }
 
     </script>
 
