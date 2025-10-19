@@ -306,7 +306,7 @@
                                                         <div class=" d-flex justify-content-between align-items-center mb-2">
                                                             <h4 class="header-title mb-0">รายการใบเสร็จที่นำมาคำนวน Commision</h4>
                                                             <div class="text-xl-end mt-xl-0 mt-2 d-flex">
-                                                                <button type="button" data-bs-toggle="modal" data-bs-target="#pdfModal" class="btn btn-sm btn-primary me-2">Print Preview 01</button>
+                                                               @*  <button type="button" data-bs-toggle="modal" data-bs-target="#pdfModal" class="btn btn-sm btn-primary me-2">Print Preview 01</button> *@
                                                                     </div>
                                                         </div>
                                                         <div class="card-body pt-0" data-simplebar style="max-height: 450px;">
@@ -350,11 +350,12 @@
                                                     <div class="sticky-bottom bg-white border border-light p-3 d-flex justify-content-center align-items-center gap-2">
 
                                                         <button type="button" class="btn btn btn-success" data-bs-toggle="modal" data-bs-target="#save-confirm-modal">บันทึกข้อมูล</button>
-                                                        <button type="button" id="btnTestValidate" class="btn btn btn-success" data-bs-toggle="modal" >Validate Check</button>
-                                                        <button type="button" id="btnTestClear" class="btn btn btn-success" data-bs-toggle="modal" >Test Clear</button>
-                                                      
-                                                       <!--  <button type="button" class="btn btn btn-light">เริ่มใหม่</button>-->
-                                                        <a href="/Bill/Bill-List" class="btn btn btn-light">กลับ</a>
+                                                       @*  <button type="button" id="btnTestValidate" class="btn btn btn-success" data-bs-toggle="modal" >Validate Check</button>
+                                                        <button type="button" id="btnTestClear" class="btn btn btn-success" data-bs-toggle="modal" >Test Clear</button> *@
+
+                                                        @* <button type="button" id="btnReload" class="btn btn btn-light">เริ่มใหม่</button> *@
+                                                            <a href="/Payment/Comm-Create" class="btn btn btn-light">เริ่มใหม่</a>
+                                                            <a href="/Payment/comm-list" class="btn btn btn-light">กลับ</a>
                                                     </div>
 
                                                 </div>
@@ -1258,6 +1259,17 @@
         $('#btnTestClear').on('click', function(){
             clearPage();
         });
+
+                $('#btnReload').on('click', function () {
+            const url = window.location.origin + window.location.pathname;
+            window.history.replaceState({}, document.title, url);
+
+            // ให้เวลา browser อัปเดต URL ก่อนค่อย reload
+            setTimeout(() => {
+                location.reload();
+            }, 100);
+        });
+
 
         //================================== utility function ==================================
         function setSelect2Value($select, id, text) {

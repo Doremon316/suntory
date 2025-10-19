@@ -153,11 +153,8 @@
                                 <div class="row ">
                                     <div class="d-flex justify-content-between align-items-center">
                                         <div>
-                                            <a href="javascript:void(0);" class="btn btn-light mb-2 me-1"
-                                                data-bs-toggle="modal" data-bs-target="#pdfModal2" title="Print">
-                                                <i class="uil uil-print"></i>
-                                            </a>
-                                            <a href="javascript:void(0);" class="btn btn-danger mb-2"
+                                                <button href="javascript:void(0);" id="btn-print-invoice" class="btn btn-light mb-2 me-1" onclick="openPrintModal('many', null, getSelectedInvoiceIds())"><i class="uil uil-print"></i> </button>
+                                                <a href="javascript:void(0);" class="btn btn-danger mb-2"
                                                 data-bs-toggle="modal" id="deleteSelectedBtn"
                                                 title="Delete"><i class="uil uil-trash"></i> </a>
                                         </div>
@@ -170,8 +167,8 @@
                                                 <tr>
                                                     <th style="width: 20px;">
                                                         <div class="form-check">
-                                                            <input type="checkbox" class="form-check-input" id="selectAll">
-                                                            <label class="form-check-label" for="selectAll">&nbsp;</label>
+                                                            <input type="checkbox" class="form-check-input" id="customCheck1">
+                                                            <label class="form-check-label" for="customCheck1">&nbsp;</label>
                                                         </div>
                                                     </th>
                                                     <th>เลขที่เอกสาร</th>
@@ -283,6 +280,27 @@
                                             </div>
                                         </div>
                                     </div>
+                                <!-- 🧾 Modal: Print Options -->
+                                <div class="modal fade" id="printModal" tabindex="-1" aria-labelledby="printModalLabel" aria-hidden="true">
+                                    <div class="modal-dialog modal-sm">
+                                        <div class="modal-content">
+
+                                            <div class="modal-header py-2">
+                                                <h5 class="modal-title" id="printModalLabel">พิมพ์เอกสาร</h5>
+                                                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                                            </div>
+
+                                            <div class="modal-body">
+                                                <button type="button" class="btn btn-primary btn-sm" id="btnConfirmPrint">พิมพ์</button>
+                                                <button type="button" class="btn btn-light btn-sm" data-bs-dismiss="modal">ปิด</button>
+                                            </div>
+
+                                            <div class="modal-footer py-2">
+                                            </div>
+
+                                        </div>
+                                    </div>
+                                </div>
 
 
                                 </div> <!-- end card-body-->
@@ -442,8 +460,8 @@
                         return `
                         <div class="form-check">
                             <input type="checkbox"
-                                class="form-check-input row-select"
-                                data-id="${row.id}">
+                                class="form-check-input row-select  doc-check"
+                                data-id="${row.id}"  data-doc-id="${row.id}">
                         </div>`;
                     }
                 },
@@ -497,7 +515,7 @@
                     defaultContent: '',
                     render: function(_data, _type, row) {
                         return `
-                        <a href="javascript:void(0);" class="font-18 text-primary me-2" data-bs-toggle="modal"  data-bs-target="#pdfModal"  data-id="${row.id}"  title="Print"> 
+                        <a href="javascript:void(0);" class="font-18 text-primary me-2" onclick="openPrintModal('single', ${row.id})"   data-id="${row.id}"  title="Print">
                             <i class="uil uil-print"></i>
                         </a>
                         <a href="/payment/supp-edit/${row.id}" class="font-18 text-primary me-2" data-bs-toggle="tooltip" data-bs-placement="top"  title="Edit">
@@ -566,6 +584,132 @@
                 searchSupplierPayments(); // เรียก refresh list
             });
         }
+         //================================== Print function ==================================
+         // =============== 🧾 1) พิมพ์ใบเดียว ===============
+        function previewSinglePdf(docId, printType = 3) {
+
+            console.log("previewSinglePdf", docId);
+
+            if (!docId || docId <= 0) {
+                alert("ไม่พบเลขที่เอกสาร สำหรับพิมพ์");
+                return;
+            }
+
+            const payload = {
+                supplierPaymentId: docId
+            };
+
+            fetch(AppConfig.ServiceBaseUrl + "/api/pdf/supplier-pv-single", {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json",
+                    "Authorization": "Bearer " + (window.localStorage.getItem("token") || "")
+                },
+                body: JSON.stringify(payload)
+            })
+            .then(response => {
+                if (!response.ok) throw new Error("ไม่สามารถสร้างเอกสารได้");
+                return response.blob();
+            })
+            .then(blob => {
+                const url = URL.createObjectURL(blob);
+                window.open(url, "_blank");
+            })
+            .catch(err => {
+                console.error("Error loading supplier-pv-single preview:", err);
+                alert("เกิดข้อผิดพลาดขณะสร้างเอกสาร PDF");
+            });
+        }
+        // =============== 📑 2) พิมพ์หลายใบ (Invoice-Many) ===============
+        function previewManyPdf(docIds = []) {
+
+            console.log("previewManyPdf", docIds);
+
+            if (!docIds || docIds.length === 0) {
+                alert("กรุณาเลือกเอกสาร อย่างน้อย 1 รายการ");
+                return;
+            }
+
+            const payload = {
+                supplierPaymentIds: docIds
+            };
+
+            fetch(AppConfig.ServiceBaseUrl + "/api/pdf/supplier-pv-smany", {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json",
+                    "Authorization": "Bearer " + (window.localStorage.getItem("token") || "")
+                },
+                body: JSON.stringify(payload)
+            })
+            .then(response => {
+                if (!response.ok) throw new Error("ไม่สามารถสร้างเอกสารได้");
+                return response.blob();
+            })
+            .then(blob => {
+                const url = URL.createObjectURL(blob);
+                window.open(url, "_blank"); // ✅ เปิดไฟล์ในแท็บใหม่
+            })
+            .catch(err => {
+                console.error("Error loading comm-pv-smany PDF:", err);
+                alert("เกิดข้อผิดพลาดขณะสร้างเอกสารหลายใบ");
+            });
+        }
+         let selectedAllowanceIds = [];
+        let selectedPrintMode = "single"; // ค่า default = single / many
+        let selectedInvoiceId = null;
+
+        // ==== เปิด Modal สำหรับ Print (ใช้ได้ทั้งเดี่ยวและหลายใบ) ====
+        function openPrintModal(mode = "single", invoiceId = null, invoiceIds = []) {
+            selectedPrintMode = mode;
+            selectedInvoiceId = invoiceId;
+            selectedInvoiceIds = invoiceIds || [];
+            $('#printModal').modal('show');
+        }
+
+        // ==== เมื่อกดปุ่มพิมพ์ใน Modal ====
+        $('#btnConfirmPrint').on('click', function () {
+           // const printType = +$('input[name="printType"]:checked').val() || 3;
+            $('#printModal').modal('hide');
+            selectedInvoiceIds = getSelectedInvoiceIds();
+            console.log("Selected Invoice IDs for many print:", selectedInvoiceIds);
+
+            if (selectedPrintMode === "single" && selectedInvoiceId) {
+                previewSinglePdf(selectedInvoiceId);
+            }
+
+
+            else if (selectedPrintMode === "many" && selectedInvoiceIds.length > 0) {
+                previewManyPdf(selectedInvoiceIds);
+            }
+            else {
+                alert("กรุณาเลือกรายการสำหรับพิมพ์");
+            }
+        });
+
+        // ตัวอย่างฟังก์ชันเลือกใบแจ้งหนี้หลายใบจาก checkbox
+        function getSelectedInvoiceIds() {
+            const ids = [];
+            $('input.doc-check:checked').each(function () {
+                const id = $(this).data('id'); // ดึงค่าแบบ data()
+                if (id) ids.push(id);
+            });
+            return ids;
+        }
+
+        // === 1. เมื่อกด checkbox หัวตาราง ===
+        $('#customCheck1').on('change', function () {
+            const checked = $(this).prop('checked');
+            $('.doc-check').prop('checked', checked);
+        });
+
+        // === 2. เมื่อ checkbox แถวใดแถวหนึ่งเปลี่ยน ===
+        $(document).on('change', '.doc-check', function () {
+            const total = $('.doc-check').length;
+            const checked = $('.doc-check:checked').length;
+            // ถ้าเลือกครบทุกแถว ให้ติ๊กหัวตาราง, ถ้าไม่ครบให้เอาออก
+            $('#customCheck1').prop('checked', total === checked);
+        });
 
         //==========================================Utility Functions==========================================
 

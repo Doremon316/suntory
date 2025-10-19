@@ -282,9 +282,9 @@
                                                 <div class="modal-body">
 
                                                     @* วันที่เริ่มต้น *@
-                                                    <div class="row">
-                                                        <div class="form-floating mb-3 position-relative" id="datepicker2">
-                                                            <input type="month" name="month" id="floatingInputMM" class="form-control">
+                                                    <div class="col-md-12">
+                                                        <div class="form-floating mb-3">
+                                                            <input type="month" name="monthyear" id="floatingInputMM" class="form-control" placeholder="YYYY-MM">
                                                             <label for="floatingInputMM">ประจำเดือน</label>
                                                         </div>
                                                     </div>
@@ -292,7 +292,7 @@
 
                                                 @* foot *@
                                                 <div class="modal-footer">
-                                                    <a href="javascript:void(0);" class="btn btn-primary me-2" data-bs-toggle="modal" data-bs-target="#pdfModal3">พิมพ์</a>
+                                                    <a href="javascript:void(0);" class="btn btn-primary me-2 btnPrintMonthYear" name="btnPrintMonthYear" id="btnPrintMonthYear">พิมพ์</a>
                                                     <a href="javascript:void(0);" class="btn btn-light" data-bs-dismiss="modal">Close</a>
                                                 </div>
                                             </div>
@@ -478,6 +478,14 @@
 
                 // ✅ ตั้งค่าเดือนปัจจุบันใน dropdown
                 $('#ddlMonth').val(currentMonth);
+
+                // ดึงเดือนและปีปัจจุบัน
+                const today = new Date();
+                const year = today.getFullYear();
+                const month = String(today.getMonth() + 1).padStart(2, '0'); // +1 เพราะเดือนเริ่มที่ 0
+
+                // เซ็ตค่า default
+                $('#floatingInputMM').val(`${year}-${month}`);
 
         });
 
@@ -819,7 +827,63 @@
             previewInvoiceSortPdf(payload);
         });
 
-                 // === 1. เมื่อกด checkbox หัวตาราง ===
+
+        $('#btnPrintMonthYear').on('click', function () {
+
+
+            console.log("btnPrintMonthYear clicked");
+            const monthYearValue = $('#floatingInputMM').val();
+
+            if (!monthYearValue) {
+                alert("กรุณาเลือกเดือนก่อนพิมพ์");
+                return;
+            }
+
+            // แยกค่า YYYY-MM → year, month
+            const parts = monthYearValue.split('-');
+            const year = parseInt(parts[0]);
+            const month = parseInt(parts[1]);
+
+            const payload = {
+                month: month,
+                year: year
+            };
+
+            console.log("📦 payload", payload);
+
+            // disable ปุ่มชั่วคราวระหว่างโหลด
+            const $btn = $(this);
+            $btn.prop('disabled', true).text('กำลังสร้างเอกสาร...');
+
+            fetch(AppConfig.ServiceBaseUrl + "/api/pdf/driver-monthly-allowance", {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json",
+                    "Authorization": "Bearer " + (window.localStorage.getItem("token") || "")
+                },
+                body: JSON.stringify(payload)
+            })
+            .then(response => {
+                if (!response.ok) throw new Error("ไม่สามารถสร้างเอกสาร PDF ได้");
+                return response.blob();
+            })
+            .then(blob => {
+                const url = URL.createObjectURL(blob);
+                window.open(url, "_blank");
+            })
+            .catch(err => {
+                console.error("❌ Error creating monthly allowance PDF:", err);
+                alert("เกิดข้อผิดพลาดขณะสร้างเอกสาร PDF");
+            })
+            .finally(() => {
+                // เปิดปุ่มกลับมาใช้งานใหม่
+                $btn.prop('disabled', false).text('พิมพ์');
+            });
+        });
+
+        
+
+        // === 1. เมื่อกด checkbox หัวตาราง ===
         $('#customCheck1').on('change', function () {
             const checked = $(this).prop('checked');
             $('.doc-check').prop('checked', checked);
