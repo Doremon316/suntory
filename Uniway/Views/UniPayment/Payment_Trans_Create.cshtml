@@ -1,33 +1,4 @@
-﻿@* @{
-    ViewBag.Title = "Create Monthly Allowance  ";
-    ViewBag.subTitle = "Payment";
-    Layout = null;
-
-    
-    var today = DateTime.Now.ToString("d-M-yyyy");
-    var mode = "create";
-    var modeThai = "สร้าง";
-
-   
-  
-    long docId = -1;
-    var lr = ViewContext.HttpContext.Request.Query["id"];
-    long.TryParse(lr, out docId);
-
-
-    if (docId != null && docId.ToString() != "-1")
-    {
-        //ViewBag.Title = "Edit Commission Payment";
-        modeThai = "สร้าง";
-    }
-    else
-    {
-        //ViewBag.Title = "Create Commission Payment";
-        modeThai = "แก้ไข";
-        mode = "edit";
-        ViewBag.Title = "Edit Monthly Allowance  ";
-    }
-} *@
+﻿
 @{
     ViewBag.Title = "Create Monthly Allowance";
     ViewBag.subTitle = "Payment";

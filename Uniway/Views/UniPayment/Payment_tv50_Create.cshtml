@@ -2,6 +2,25 @@
     ViewBag.Title = "Create 50tawi";
     ViewBag.subTitle = "Payment";
     Layout = null;
+
+    var today = DateTime.Now.ToString("d-M-yyyy");
+
+    long whtaxId = 0;
+    long.TryParse(ViewContext.HttpContext.Request.Query["id"], out whtaxId);
+
+    var mode = "create";
+
+    if (whtaxId != null && whtaxId.ToString() != "-1")
+    {
+        ViewBag.Title = "Edit Witholdingtax Payment";
+        mode = "edit";
+    }
+    else
+    {
+        ViewBag.Title = "Create Witholdingtax Payment";
+        mode = "create";
+    }
+
 }
 
 @Html.Partial("~/Views/Shared/html.cshtml")
@@ -38,6 +57,36 @@
     <link href="~/assets/vendor/flatpickr/flatpickr.min.css" rel="stylesheet" type="text/css" />
 
     @Html.Partial("~/Views/Shared/head-css.cshtml")
+    <style type="text/css">
+        .error {
+            color: red;
+        }
+
+        .select2-selection__clear {
+            display: none;
+        }
+
+        .form-floating .select2-container--bootstrap-5 .select2-selection {
+            height: calc(2.5rem + 20px); /* หรือค่าที่เหมาะสมกับ form-floating-height ของคุณ */
+            padding: 1rem 0.75rem; /* หรือค่าที่เหมาะสม */
+        }
+
+        .form-floating .select2-container--bootstrap-5 .select2-selection__rendered {
+            margin-top: 0.6rem; /* ปรับเพื่อเลื่อนข้อความที่เลือกให้ต่ำลง */
+            margin-left: 0.25rem; /* ปรับระยะห่างด้านซ้าย */
+        }
+
+        /* สำหรับ multiple select อาจต้องปรับ min-height แทน height */
+        .form-floating .select2-container--bootstrap-5 .select2-selection--multiple {
+            min-height: calc(3.5rem + 2px); /* ปรับ min-height */
+            padding-top: 1.25rem; /* อาจต้องปรับให้สูงขึ้นเพื่อรองรับ label */
+        }
+
+        .select2-container--bootstrap .select2-selection.is-invalid {
+            border-color: #dc3545;
+            box-shadow: 0 0 0 0.2rem rgba(220,53,69,.25);
+        }
+    </style>
 </head>
 
 <body>
@@ -59,6 +108,7 @@
                     @Html.Partial("~/Views/Shared/page-title.cshtml")
 
                     <div class="row">
+                        <form id="frmPayment">
                         <div class="col-12">
                             <div class="card">
                                 <div class="card-body">
@@ -71,11 +121,11 @@
                                                 <div class="card-header d-flex justify-content-between align-items-center">
                                                     <h4 class="header-title">ข้อมูลแบบ</h4>
                                                     <div class="text-xl-end mt-xl-0 mt-2 d-flex">
-                                                        <div class=" d-flex justify-content-between align-items-center mb-2">
+                                                       @*  <div class=" d-flex justify-content-between align-items-center mb-2">
                                                             <div class="text-xl-end mt-xl-0 mt-2 d-flex">
                                                                 <button type="button" data-bs-toggle="modal" data-bs-target="#pdfModal2" class="btn btn-sm btn-primary me-2">Print Preview</button>
                                                             </div>
-                                                        </div>
+                                                        </div> *@
                                                         <a href="javascript:void(0);" data-bs-toggle="modal" data-bs-target="#signSettingModal" title="Print" class="btn btn-sm btn-light mb-2">
                                                             <i class="ri-settings-2-line"></i>
                                                         </a>
@@ -89,14 +139,14 @@
                                                         <!-- วันที่ใบกำกับ -->
                                                         <div class="col-md-6">
                                                             <div class="form-floating">
-                                                                <input class="form-control  form-control-sm" id="floatingInput1" value="" placeholder="" />
-                                                                <label for="floatingInput1">เลขที่ </label>
+                                                                    <input class="form-control  form-control-sm" id="docNo" name="docNo" value="" placeholder="" />
+                                                                    <label for="docNo">เลขที่ </label>
                                                             </div>
                                                         </div>
                                                         <div class="col-md-6">
                                                             <div class="form-floating">
-                                                                <input class="form-control  form-control-sm" id="floatingInput1" value="" placeholder="" />
-                                                                <label for="floatingInput1">เล่มที่</label>
+                                                                    <input class="form-control  form-control-sm" id="bookNo" name="bookNo" value="" placeholder="" />
+                                                                    <label for="bookNo">เล่มที่</label>
                                                             </div>
                                                         </div>
                                                         <!-- Duedate -->
@@ -105,14 +155,14 @@
                                                     <div class="row d-flex align-items-center mt-2">
                                                         <!-- วันที่ใบกำกับ -->
                                                         <div class="col-md-6">
-                                                            <div class="form-floating">
-                                                                <input class="form-control  form-control-sm" id="floatingInput1" value="" placeholder="" />
-                                                                <label for="floatingInput1">วันที่ออกเอกสาร</label>
-                                                            </div>
+                                                                <div class="form-floating position-relative" id="datepicker2">
+                                                                    <input type="text" value="@today" id="docDate" name="docDate" class="form-control form-control-sm" data-provide="datepicker" placeholder="dd/MM/yyyy" data-date-container="#datepicker2" data-date-format="d-M-yyyy" data-date-autoclose="true">
+                                                                    <label for="docDate">วันที่</label>
+                                                                </div>
                                                         </div>
                                                         <div class="col-md-6">
                                                             <div class="form-floating">
-                                                                <select class="form-select" id="floatingSelect" aria-label="ประเภทแบบ">
+                                                                    <select class="form-select" id="ddlFormTypes" name="ddlFormTypes" aria-label="ประเภทแบบ">
                                                                     <option selected value="1">ภ.ด.ง. 1ก</option>
                                                                     <option value="2">ภ.ด.ง. 1ก พิเศษ</option>
                                                                     <option value="3">ภ.ด.ง. 2</option>
@@ -121,7 +171,7 @@
                                                                     <option value="6">ภ.ด.ง. 3ก</option>
                                                                     <option value="7">ภ.ด.ง. 53</option>
                                                                 </select>
-                                                                <label for="floatingSelect">ประเภทแบบ</label>
+                                                                    <label for="ddlFormTypes">ประเภทแบบ</label>
                                                             </div>
                                                         </div>
                                                         <!-- Duedate -->
@@ -131,21 +181,21 @@
                                                     @* Bill header *@
                                                     <div class="row d-flex align-items-center mt-2">
                                                         <!-- badge สถานะ -->
-                                                        <div class="col-md-6">
+                                                     @*    <div class="col-md-6">
                                                             <div class="d-flex align-items-center">
                                                                 <label class="form-label fw-semibold me-2 mb-0">สถานะ:</label>
                                                                 <span class="badge badge-info-lighten">ร่าง</span>
                                                             </div>
-                                                        </div>
+                                                        </div> *@
                                                     </div>
                                                     
                                                     @* search customer *@
                                                     <div class="input-group input-group-sm mt-2">
                                                         <div class="form-floating flex-grow-1">
-                                                            <input type="text" class="form-control" id="floatingInput1" placeholder="ชื่อ-นามสกุล ผู้รับ">
-                                                            <label for="floatingInput1">ชื่อ-นามสกุล ผู้รับเงิน</label>
+                                                                <input type="text" class="form-control" id="recipientName" name="recipientName" placeholder="ชื่อ-นามสกุล ผู้รับ">
+                                                            <label for="receiptName">ชื่อ-นามสกุล ผู้รับเงิน</label>
                                                         </div>
-                                                        <button class="btn btn-primary px-2" type="button" title="ค้นหา">
+                                                            <button class="btn btn-primary px-2 btnSearcName" id="btnSearcName" type="button" title="ค้นหา">
                                                             <i class="mdi mdi-magnify"></i>
                                                         </button>
                                                     </div>
@@ -153,21 +203,18 @@
                                                         <!-- วันที่ใบกำกับ -->
                                                         <div class="col-md-12">
                                                             <div class="form-floating">
-                                                                <input class="form-control  form-control-sm" id="floatingInput1" value="" placeholder="" />
-                                                                <label for="floatingInput1">เลขประจำตัวผู้เสียภาษี</label>
+                                                                    <input class="form-control  form-control-sm" id="recipientTaxId" name="recipientTaxId" value="" placeholder="" />
+                                                                    <label for="recipientTaxId">เลขประจำตัวผู้เสียภาษี</label>
                                                             </div>
                                                         </div>
                                                         <!-- Duedate -->
                                                     </div>
                                                     <div class="form-floating mt-2">
                                                         <div class="form-floating">
-                                                            <textarea class="form-control form-control-sm" placeholder="อธิบายรายการ" id="floatingTextarea2" style="height: 75px"></textarea>
-                                                            <label for="floatingTextarea2">ที่อยู่</label>
+                                                                <textarea class="form-control form-control-sm" placeholder="ที่อยู่" id="recipientAddress" name="recipientAddress" style="height: 75px"></textarea>
+                                                                <label for="recipientAddress">ที่อยู่</label>
                                                         </div>
                                                     </div>
-                                                    
-                                                    
-
                                                 </div>
                                             </div>
                                         </div>
@@ -180,7 +227,7 @@
                                                 </div>
                                                 <div class="card-body pt-0" data-simplebar style="">
                                                     <div class="table-responsive">
-                                                        <table class="table table-sm table-centered mb-0 font-14">
+                                                        <table class="table table-sm table-centered mb-0 font-14" id="tblWhtaxItem">
                                                             <thead class="table-light">
                                                                 <tr>
                                                                     <th scope="col">ประเภท</th>
@@ -245,42 +292,45 @@
                                                     </div>
                                                     <div class="row d-flex align-items-center mt-2">
 
-                                                        <div class="col-md-4">
-                                                            <div class="form-floating">
-                                                                <input class="form-control  form-control-sm " id="floatingInput1" value="" placeholder="" />
-                                                                <label for="floatingInput1" class="text-wrap">จ่ายเข้า กบข/กสจ/กองทุนครูโรงเรียนเอกชน</label>
-                                                            </div>
-                                                        </div>
-                                                        <div class="col-md-4">
-                                                            <div class="form-floating">
-                                                                <input class="form-control  form-control-sm " id="floatingInput1" value="" placeholder="" />
-                                                                <label for="floatingInput1" class="text-wrap">จ่ายเข้า กองทุนประกันสังคม</label>
-                                                            </div>
-                                                        </div>
-                                                        <div class="col-md-4">
-                                                            <div class="form-floating">
-                                                                <input class="form-control  form-control-sm " id="floatingInput1" value="" placeholder="" />
-                                                                <label for="floatingInput1" class="text-wrap">จ่ายเข้า กองทุนสำรางเลี้ยงชีพ</label>
-                                                            </div>
-                                                        </div>
-                                                    </div>
-                                                    <div class="row d-flex align-items-center mt-2">
-                                                       
                                                         <div class="col-md-6">
                                                             <div class="form-floating">
-                                                                <select class="form-select" id="floatingSelect" aria-label="ผู้จ่ายเงิน">
+                                                                    <input class="form-control  form-control-sm " id="payTo01" name="payTo01" value="" placeholder="" />
+                                                                    <label for="payTo01" class="text-wrap">จ่ายเข้า กบข/กสจ/กองทุนครูโรงเรียนเอกชน</label>
+                                                            </div>
+                                                        </div>
+                                                        <div class="col-md-6">
+                                                            <div class="form-floating">
+                                                                    <input class="form-control  form-control-sm " id="payTo02" name="payTo02" value="" placeholder="" />
+                                                                    <label for="payTo02" class="text-wrap">จ่ายเข้า กองทุนประกันสังคม</label>
+                                                            </div>
+                                                        </div>
+                                                       
+                                                    </div>
+                                                    <div class="row d-flex align-items-center mt-2">
+                                                        <div class="col-md-6">
+                                                            <div class="form-floating">
+                                                                <input class="form-control  form-control-sm " id="payTo03" name="payTo03" value="" placeholder="" />
+                                                                <label for="payTo03" class="text-wrap">จ่ายเข้า กองทุนสำรางเลี้ยงชีพ</label>
+                                                            </div>
+                                                        </div>
+                                                        <div class="col-md-6">
+                                                            <div class="form-floating">
+                                                                <select class="form-select" id="ddlRecipientTypes" name="ddlRecipientTypes" aria-label="ผู้จ่ายเงิน">
                                                                     <option selected value="1">(1) หัก ณ ที่จ่าย</option>
                                                                     <option value="2">(2) ออกให้ตลอดไป</option>
                                                                     <option value="3">(3) ออกให้ครั้งเดียว</option>
                                                                     <option value="4">(4) อื่นๆ (ระบุ)</option>
                                                                 </select>
-                                                                <label for="floatingSelect">ผู้จ่ายเงิน</label>
+                                                                <label for="ddlRecipientTypes">ผู้จ่ายเงิน</label>
                                                             </div>
                                                         </div>
-                                                        <div class="col-md-6">
+
+                                                    </div>
+                                                    <div class="row d-flex align-items-center mt-2">
+                                                        <div class="col-md-12">
                                                             <div class="form-floating">
-                                                                <input class="form-control  form-control-sm" id="floatingInput1" value="" placeholder="" />
-                                                                <label for="floatingInput1">ระบุ</label>
+                                                                <input class="form-control  form-control-sm" id="description" value="" placeholder="" />
+                                                                    <label for="description">ระบุ</label>
                                                             </div>
                                                         </div>
 
@@ -292,9 +342,11 @@
 
                                         <div class="sticky-bottom bg-white border border-light p-3 d-flex justify-content-center align-items-center gap-2">
 
-                                            <button type="button" class="btn btn btn-success" data-bs-toggle="modal" data-bs-target="#standard-modal">บันทึกข้อมูล</button>
-                                            <button type="button" class="btn btn btn-light">เริ่มใหม่</button>
-                                            <a href="/Bill/Bill-List" class="btn btn btn-light">กลับ</a>
+                                                <button type="button" class="btn btn btn-success" data-bs-toggle="modal" data-bs-target="#confrim-save-modal">บันทึกข้อมูล</button>
+                                             <a href="/Payment/tv50-Create" class="btn btn btn-light">เริ่มใหม่</a>
+                                            @*     <button type="button" id="btnTestValidate" class="btn btn-warning"> ทดสอบ Validate  </button> *@
+                                            @* <button type="button" class="btn btn btn-light">เริ่มใหม่</button> *@
+                                             <a href="/Payment/tv50-list" class="btn btn btn-light">กลับ</a>
 
 
 
@@ -302,6 +354,20 @@
                                     </div> <!-- end section 1 -->
                                     <!-- end row -->
                                     <!-- Modal Cf Save -->
+                                    <div id="confrim-save-modal" class="modal fade" tabindex="-1" role="dialog" aria-labelledby="standard-modalLabel" aria-hidden="true">
+                                        <div class="modal-dialog">
+                                            <div class="modal-content">
+                                                <div class="modal-header">
+                                                    <h4 class="modal-title" id="standard-modalLabel">ยืนยันบันทึกข้อมูล</h4>
+                                                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                                                </div>
+                                                <div class="modal-footer">
+                                                    <button type="button" class="btn btn-light" data-bs-dismiss="modal">ปิด</button>
+                                                    <button type="button" id="btnSavePage" form="frmPayment" class="btn btn-primary" data-bs-toggle="modal">ยืนยัน</button>
+                                                </div>
+                                            </div><!-- /.modal-content -->
+                                        </div><!-- /.modal-dialog -->
+                                    </div><!-- /.modal -->
                                     <div id="standard-modal" class="modal fade" tabindex="-1" role="dialog" aria-labelledby="standard-modalLabel" aria-hidden="true">
                                         <div class="modal-dialog">
                                             <div class="modal-content">
@@ -837,6 +903,9 @@
                                 </div> <!-- end card-body -->
                             </div> <!-- end card-->
                         </div> <!-- end col-->
+
+
+                        </form>
                     </div>
                     <!-- end row-->
 
@@ -918,16 +987,535 @@
     <!-- Datatable Demo Aapp js -->
     <script src="~/assets/js/pages/demo.datatable-init.js"></script>
 
+    <!-- Validate -->
+    <script src="~/assets/js/validate/jquery.validate.min.js"></script>
+
     <!-- App js -->
     <script src="~/assets/js/app.min.js"></script>
 
+
     <script>
+         var validator; // จะเก็บ instance ของ validator ไว้ใช้ภายนอก
+        const pageId = Number('@whtaxId') || 0;       // > 0 = Update
+        const mode   = ('@mode' || '').toLowerCase();  // 'create' | 'edit'
+
+
+
         function showInvoiceManageDiv() {
           document.getElementById("invoiceManageDiv").classList.remove("d-none");
         }
          function hideInvoiceManageDiv() {
           document.getElementById("invoiceManageDiv").classList.add("d-none");
         }
+
+
+        $(function(){
+
+            $(document).ready(function () {
+            console.log("Document ready");
+
+            console.log("Mode : ",mode);
+            console.log("Page Id : ",pageId);
+
+            GenerateDdlWhtCreate().then(() => {
+
+                if(mode === 'edit' && pageId > 0){
+                     loadByIdAndRender(pageId);
+                }
+                 
+            });
+
+                $('#docDate').datepicker().datepicker('update', $('#docDate').val());
+            });
+        });
+
+        /***********************
+        * โหลดด้วย Id (โหมด Edit)
+        ***********************/
+        async function loadByIdAndRender(id) {
+
+            console.log("loadByIdAndRender:", id);
+            const $loading = $('#loadingIndicator'); // ถ้ามี
+            try {
+                $loading && $loading.show();
+
+                const res = await $.ajax({
+                url: `${AppConfig.ServiceBaseUrl}/WithholdingTax/${id}`,
+                type: 'GET',
+                headers: { "Authorization": "Bearer " + window.localStorage.getItem("token") },
+                contentType: 'application/json; charset=utf-8',
+                dataType: 'json'
+                });
+
+                console.log("loadById result:", res);
+
+                  // 3) เซ็ตหัวเอกสารลงฟอร์ม
+                $('#docNo').val(res.docNo || '');
+                $('#bookNo').val(res.bookNo || '');
+                $('#docDate').val(formatDateDDMMYYYY(res.docDate)); // แสดง dd/MM/yyyy
+
+                setSelect2Value($('#ddlFormTypes'), res.formTypeId, res.formTypeName || res.formTypeCode || '');
+                setSelect2Value($('#ddlRecipientTypes'), res.recipientTypeId, res.recipientTypeName || res.recipientTypeCode || ''); // ถ้ามีฟิลด์ recipient type ใน header
+
+                // $('#ddlStatus').val(res.statusId ?? 0).trigger('change');
+                $('#empId').val(res.empId ?? 0);
+                $('#recipientName').val(res.recipientName || '');
+                $('#recipientTaxId').val(res.recipientTaxId || '');
+                // หมายเหตุ: บางหน้าใช้ id="recipientAddr" (สั้น) ให้แมตช์ id จริงในฟอร์ม
+                ($('#recipientAddress').length ? $('#recipientAddress') : $('#recipientAddress')).val(res.recipientAddress || '');
+
+                $('#payTo01').val(res.payTo01 ?? 0);
+                $('#payTo02').val(res.payTo02 ?? 0);
+                $('#payTo03').val(res.payTo03 ?? 0);
+                $('#description').val(res.description || '');
+
+                // 4) เติมรายการลงตาราง (จับคู่ด้วย itemId)
+                //    - เคลียร์ค่าก่อน
+                $('#tblWhtaxItem tbody tr').each(function(){
+                    const $tr = $(this);
+                    if ($tr.hasClass('tr-summary')) return;
+                    $tr.data('itemrowid', 0);
+                    $tr.find('.txt-item-date').val('');
+                    $tr.find('.txt-paid').val('');
+                    $tr.find('.txt-tax').val('');
+                });
+
+                (res.items || []).filter(x => !x.isDeleted).forEach(it => {
+                    const $row = $(`#tblWhtaxItem tbody tr[data-id="${it.itemId}"]`);
+                    if ($row.length){
+                    // เก็บ id เดิมไว้ใช้ตอน PUT
+                    $row.data('itemrowid', it.id);
+                    // แสดงวันในรูป dd/MM/yyyy ถ้า itemDate เป็น ISO
+                    // const dView = formatDateDDMMYYYY(it.itemDate);
+                    // if (dView) $row.find('.txt-item-date').val(dView);
+                    $row.find('.txt-item-date').val(it.itemDate);
+                    $row.find('.txt-paid').val(it.paidAmount != null ? formatMoney(it.paidAmount) : '');
+                    $row.find('.txt-tax').val(it.taxSubmitted != null ? formatMoney(it.taxSubmitted) : '');
+                    }
+                });
+
+                // 5) Recalc sum
+                if (typeof recalcWhtSums === 'function') recalcWhtSums($('#tblWhtaxItem'));
+
+            } catch (err) {
+                console.error('loadById error:', err);
+                alert('โหลดเอกสารไม่สำเร็จ');
+            } finally {
+                $loading && $loading.hide();
+            }
+        }
+
+
+        function GenerateDdlWhtCreate() {
+          return new Promise(resolve => {
+
+            // ===== ddlFormTypes (Select2) =====
+            $('#ddlFormTypes').select2({
+              tags: false,
+              theme: "bootstrap-5",
+              placeholder: '',
+              ajax: {
+                url: AppConfig.ServiceBaseUrl + '/WithholdingTax/config',
+                headers: { "Authorization": "Bearer " + window.localStorage.getItem("token") },
+                dataType: 'json',
+                delay: 250,
+                data: function (params) { return { q: (params.term || '').trim() }; },
+                processResults: function (data, params) {
+                  const term = (params.term || '').toLowerCase();
+                  const arr = (data?.formTypes || [])
+                    .filter(x => term ? ((x.nameTh||'').toLowerCase().includes(term) || (x.code||'').toLowerCase().includes(term)) : true)
+                    .map(x => ({ id: x.id, text: x.nameTh || x.code || '' }));
+                  return { results: arr };
+                },
+                cache: true
+              },
+              minimumInputLength: 0
+            });
+            $('#ddlFormTypes').val(1).trigger('change');
+
+            // ===== ddlRecipientTypes (Select2) =====
+            $('#ddlRecipientTypes').select2({
+              tags: false,
+              theme: "bootstrap-5",
+              placeholder: '',
+              ajax: {
+                url: AppConfig.ServiceBaseUrl + '/WithholdingTax/config',
+                headers: { "Authorization": "Bearer " + window.localStorage.getItem("token") },
+                dataType: 'json',
+                delay: 250,
+                data: function (params) { return { q: (params.term || '').trim() }; },
+                processResults: function (data, params) {
+                  const term = (params.term || '').toLowerCase();
+                  const arr = (data?.recipientTypes || [])
+                    .filter(x => term ? ((x.nameTh||'').toLowerCase().includes(term) || (x.code||'').toLowerCase().includes(term)) : true)
+                    .map(x => ({ id: x.id, text: x.nameTh || x.code || '' }));
+                  return { results: arr };
+                },
+                cache: true
+              },
+              minimumInputLength: 0
+            });
+            $('#ddlRecipientTypes').val(1).trigger('change');
+
+            // ===== โหลดและเรนเดอร์ tblWhtaxItem จาก itemTypes =====
+            $.ajax({
+              url: AppConfig.ServiceBaseUrl + '/WithholdingTax/config',
+              headers: { "Authorization": "Bearer " + window.localStorage.getItem("token") },
+              dataType: 'json',
+              method: 'GET',
+              cache: false,
+              success: function (data) {
+                renderWhtItemRows($('#tblWhtaxItem tbody'), data?.itemTypes || []);
+                bindWhtTableEvents();
+                recalcWhtSums($('#tblWhtaxItem'));
+                resolve();
+              },
+              error: function (xhr) {
+                console.error(xhr?.responseText || xhr?.statusText || xhr);
+                renderWhtItemRows($('#tblWhtaxItem tbody'), []); // ว่างไว้ก่อน
+                resolve();
+              }
+            });
+
+          });
+        }
+
+        // ----- Validate: rule utilities -----
+        $.validator.addMethod(
+          "valueNotEquals",
+          function (value, element, arg) {
+            return this.optional(element) || value !== arg;
+          },
+          "กรุณาเลือกข้อมูล"
+        );
+        // เพิ่ม class rules ตามต้องการ
+        // ช่องจำนวนเงินทุกช่อง (ในตาราง) เป็น number (ไม่บังคับกรอก)
+        $.validator.addClassRules('txt-paid', { number: true });
+        $.validator.addClassRules('txt-tax',  { number: true });
+
+        // ตั้งค่า validate หลักบนฟอร์ม
+        var validator = $("#frmPayment").validate({
+          errorClass: "is-invalid",
+          validClass: "is-valid",
+          errorElement: "div",
+          errorPlacement: function (error, el) {
+            error.addClass("invalid-feedback");
+            if (el.hasClass("select2-hidden-accessible")) {
+              el.next(".select2-container").after(error);
+            }
+            else if (el.prop("tagName") === "SELECT") {
+              el.closest(".form-floating, .form-group").after(error);
+            }
+            else {
+              el.after(error);
+            }
+          },
+          highlight: function (element) {
+            const $el = $(element);
+            if ($el.hasClass("select2-hidden-accessible")) {
+              $el.next(".select2-container").find(".select2-selection").addClass("is-invalid");
+            } else {
+              $el.addClass("is-invalid");
+            }
+          },
+          unhighlight: function (element) {
+            const $el = $(element);
+            if ($el.hasClass("select2-hidden-accessible")) {
+              $el.next(".select2-container").find(".select2-selection").removeClass("is-invalid");
+            } else {
+              $el.removeClass("is-invalid");
+            }
+          },
+          rules: {
+            docNo:      { required: true, minlength: 1 },
+            bookNo:      { required: true, minlength: 1 },
+            docDate: {  required: true,    date: true    },
+            ddlFormTypes: { valueNotEquals: "" }, // ต้องเลือก
+            ddlRecipientTypes: { valueNotEquals: "" }, // ต้องเลือก
+            recipientName:  { required: true, minlength: 1 },
+            recipientTaxId:  { required: true, minlength: 1 },
+            recipientAddress:  { required: true, minlength: 1 }
+            // ถ้าต้องการบังคับช่องอื่นเพิ่มได้
+          },
+          messages: {
+            docNo:      { required: "กรุณากรอกเลขที่เอกสาร", minlength: "อย่างน้อย 1 ตัวอักษร" },
+            bookNo:      { required: "กรุณากรอกเลขที่หนังสือ", minlength: "อย่างน้อย 1 ตัวอักษร" },
+            docDate: {  required: "กรุณาระบุวันที่", date: "วันที่ไม่ถูกต้อง" },
+            ddlFormTypes: { valueNotEquals: "กรุณาเลือกประเภทแบบฟอร์ม" },
+            ddlRecipientTypes: { valueNotEquals: "กรุณาเลือกประเภทแบบการจ่าย" },
+            recipientName: { required: "กรุณากรอกชื่อผู้รับเงิน", minlength: "อย่างน้อย 1 ตัวอักษร"  },
+            recipientTaxId: { required: "กรุณากรอก Tax Id ผู้รับเงิน", minlength: "อย่างน้อย 1 ตัวอักษร"  },
+            recipientAddress: { required: "กรุณากรอกที่อยู่ผู้รับเงิน", minlength: "อย่างน้อย 1 ตัวอักษร"  }
+          },
+            submitHandler: function(form) {
+                // ถ้าผ่านทุกอย่าง จะมาที่นี่
+                form.submit();
+            }
+        });
+        // $('#btnTestValidate').on('click', function(){
+        //     console.log("Test validate clicked");
+        //     // validator.form() จะ return true/false และ highlight fields ให้
+        //     if( validator.form() ){
+        //         alert('ทุกฟิลด์ถูกต้อง ดีแล้วครับ 😊');
+        //     } else {
+        //         alert('มีฟิลด์ที่ยังไม่ถูกต้อง กรุณาตรวจสอบกรอบแดงอีกครั้ง');
+        //     }
+        // });
+        $(document).on('click', '#btnTestValidate', function (e) {
+          e.preventDefault();
+          console.log("Test validate clicked");
+
+          if (!validator || typeof validator.form !== 'function') {
+            console.warn('validator ยังไม่ถูกสร้าง หรืออยู่นอก scope');
+            alert('ยังไม่ได้ตั้งค่า validator ให้ฟอร์ม');
+            return;
+          }
+
+          if (validator.form()) {
+            alert('ทุกฟิลด์ถูกต้อง ดีแล้วครับ 😊');
+          } else {
+            alert('มีฟิลด์ที่ยังไม่ถูกต้อง กรุณาตรวจสอบกรอบแดงอีกครั้ง');
+          }
+        });
+
+        // ----- Build request body จากฟอร์ม -----
+        function buildPayload() {
+          const items = (typeof getWhtItemsFromTable === 'function') ? getWhtItemsFromTable() : [];
+
+          // รวมยอดเพื่อนำไปใส่หัวเอกสาร
+          const sums = sumPaidAndTax(items);
+
+          return {
+            docNo:           $('#docNo').val()?.trim() || "",
+            bookNo:          $('#bookNo').val()?.trim() || "",
+            docDate:         $('#docDate').val()             ? new Date($('#docDate').val()).toISOString() : null,
+            formTypeId:      Number($('#ddlFormTypes').val()) || 0,
+            statusId:        Number($('#ddlStatus').val())   || 0, // ถ้ามี ddlStatus
+            empId:           Number($('#empId').val())       || 0, // ถ้ามี empId ซ่อนไว้
+            recipientName:   $('#recipientName').val()?.trim() || "",
+            recipientTaxId:  $('#recipientTaxId').val()?.trim() || "",
+            recipientAddress:$('#recipientAddress').val()?.trim() || "",
+            totalPaidAmount:   sums.paid,
+            totalTaxSubmitted: sums.tax,
+            payTo01: Number($('#payTo01').val()) || 0,
+            payTo02: Number($('#payTo02').val()) || 0,
+            payTo03: Number($('#payTo03').val()) || 0,
+            description: $('#description').val()?.trim() || "",
+            recipientTypeId:      Number($('#ddlRecipientTypes').val()) || 0,
+            items: items.map(x => ({
+              id:           Number(x.id) || 0,
+              itemId:       Number(x.itemId) || 0,
+              itemName:     x.itemName || "",
+              itemDate:     toIsoDate(x.itemDate) || null,
+              paidAmount:   Number(x.paidAmount) || 0,
+              taxSubmitted: Number(x.taxSubmitted) || 0,
+              isDeleted:    !!x.isDeleted
+            }))
+          };
+        }
+        // ----- Click: Save -----
+        $('#btnSavePage').on('click', function (e) {
+          e.preventDefault();
+
+          // คำนวณยอดสรุปก่อน (เผื่อผู้ใช้เพิ่งพิมพ์เสร็จ)
+          if (typeof recalcWhtSums === 'function') {
+            recalcWhtSums($('#tblWhtaxItem'));
+          }
+
+          // ตรวจ validate ฟอร์ม
+          if (!$('#frmPayment').valid()) {
+            // โฟกัสช่องแรกที่ error
+            const $firstErr = $('#frmPayment').find('.is-invalid').first();
+            if ($firstErr.length) $firstErr.focus();
+            alert('มีฟิลด์ที่ยังไม่ถูกต้อง กรุณาตรวจสอบกรอบแดงอีกครั้ง');
+            return;
+          }
+
+          // ปิดปุ่มกันกดซ้ำ (ใส่ block UI ได้ตามระบบ)
+          //const $btn = $(this).prop('disabled', true).addClass('disabled');
+
+          saveOrUpdate()
+            .done(function (res) {
+              // TODO: เปลี่ยนเป็น toaster/notify ของโปรเจ็กต์
+              // และ redirect ไปหน้า view หรือ back to list
+              alert('บันทึกสำเร็จ');
+              // ตัวอย่าง redirect:
+              // window.location.href = '/WithholdingTax/Index';
+            })
+            .fail(function (xhr) {
+              console.error(xhr?.responseText || xhr?.statusText || xhr);
+              const msg = xhr?.responseJSON?.message || xhr?.responseText || 'บันทึกไม่สำเร็จ';
+              alert(msg);
+            });
+        });
+        // ----- Call API -----
+        function saveOrUpdate() {
+          console.log("saveOrUpdate called");
+          const payload = buildPayload();
+          console.log("Payload:", payload);
+
+
+          const isUpdate = (pageId > 0) || (mode === 'edit');
+          const method   = isUpdate ? 'PUT' : 'POST';
+
+         
+
+          // หมายเหตุ: Controller ก่อนหน้าที่ทำไว้คือ PUT /WithholdingTax/{id}
+          // เพื่อให้ยืดหยุ่น: ถ้ามี pageId ให้ส่งเป็น path param; ถ้าอยากใช้ PUT /WithholdingTax ตรง ๆ ก็เปลี่ยน URL ด้านล่างได้
+          const url = AppConfig.ServiceBaseUrl + (isUpdate ? (`/WithholdingTax/${pageId}`) : '/WithholdingTax');
+
+         console.log("URL:", url);
+         console.log("Method:", method);
+
+          return $.ajax({
+            url,
+            method,
+            headers: { "Authorization": "Bearer " + window.localStorage.getItem("token") },
+            contentType: 'application/json; charset=utf-8',
+            dataType: 'json',
+            data: JSON.stringify(payload)
+          });
+        }
+
+
+
+
+        /* ===== helpers สำหรับตาราง (เหมือนที่คุยกันก่อนหน้า) ===== */
+        // ฟังก์ชันช่วยแปลงรูปแบบวันจาก ISO มาเป็น dd/MM/yyyy
+        function formatDateDDMMYYYY(iso) {
+            const d = new Date(iso);
+            return [d.getDate(), d.getMonth()+1, d.getFullYear()]
+            .map(v=>String(v).padStart(2,'0')).join('/');
+        }
+        //
+        function toIsoDateIfNeeded(val) {
+          if (!val) return null;
+          // รองรับทั้ง yyyy-mm-dd (จาก <input type=date>) และ dd/mm/yyyy (จาก text)
+          if (/^\d{4}-\d{2}-\d{2}$/.test(val)) {
+            return val + "T00:00:00";
+          }
+          const m = String(val).match(/^(\d{1,2})\/(\d{1,2})\/(\d{4})$/);
+          if (m) {
+            const d = m[1].padStart(2, '0');
+            const mo = m[2].padStart(2, '0');
+            const y = m[3];
+            return `${y}-${mo}-${d}T00:00:00`;
+          }
+          // ถ้าเป็นอย่างอื่น ส่งคืนเดิม (ให้ backend parse)
+          return val;
+        }
+
+        function sumPaidAndTax(items) {
+          let paid = 0, tax = 0;
+          (items || []).forEach(it => {
+            paid += Number(it.paidAmount) || 0;
+            tax  += Number(it.taxSubmitted) || 0;
+          });
+          return { paid, tax };
+        }
+        function parseMoney(val) {
+          if (val == null) return 0;
+          const s = String(val).replaceAll(',', '').trim();
+          const n = parseFloat(s);
+          return isNaN(n) ? 0 : n;
+        }
+        function formatMoney(n) {
+          try { return (Number(n)||0).toLocaleString(undefined,{minimumFractionDigits:2,maximumFractionDigits:2}); }
+          catch { const num=(Number(n)||0).toFixed(2); return num.replace(/\B(?=(\d{3})+(?!\d))/g, ','); }
+        }
+        function escapeHtml(str) {
+          return String(str ?? '')
+            .replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;')
+            .replaceAll('"','&quot;').replaceAll("'","&#39;");
+        }
+        function renderWhtItemRows($tbody, itemTypes) {
+          let html = '';
+          (itemTypes||[]).forEach((it, idx) => {
+            const idxDisplay = (idx+1) + ') ';
+            html += `
+              <tr data-id="${it.id}">
+                <td><input type="text" class="form-control form-control-sm" disabled
+                           value="${idxDisplay}${escapeHtml(it.nameTh||'')}"></td>
+                <td><input type="text" class="form-control form-control-sm txt-item-date" placeholder="dd/mm/yyyy"></td>
+                <td><input type="text" class="form-control form-control-sm txt-paid text-end" placeholder="0.00"></td>
+                <td><input type="text" class="form-control form-control-sm txt-tax text-end" placeholder="0.00"></td>
+              </tr>`;
+          });
+          html += `
+            <tr class="table-light tr-summary">
+              <td colspan="2" style="text-align:right;"><b>รวมเงินที่จ่ายและภาษีที่นำส่ง</b></td>
+              <td><input type="text" class="form-control form-control-sm txt-paid-sum text-end" disabled value="0.00"></td>
+              <td><input type="text" class="form-control form-control-sm txt-tax-sum text-end" disabled value="0.00"></td>
+            </tr>`;
+          $tbody.html(html);
+        }
+        function recalcWhtSums($table) {
+          let paidSum=0, taxSum=0;
+          $table.find('tbody tr').each(function(){
+            const $tr=$(this);
+            if ($tr.hasClass('tr-summary')) return;
+            paidSum += parseMoney($tr.find('.txt-paid').val());
+            taxSum  += parseMoney($tr.find('.txt-tax').val());
+          });
+          $table.find('.txt-paid-sum').val(formatMoney(paidSum));
+          $table.find('.txt-tax-sum').val(formatMoney(taxSum));
+        }
+        function bindWhtTableEvents() {
+          const $table = $('#tblWhtaxItem');
+          $table.on('input change', '.txt-paid, .txt-tax', function(){ recalcWhtSums($table); });
+          $table.on('blur', '.txt-paid, .txt-tax', function(){
+            const n = parseMoney($(this).val());
+            $(this).val(n ? formatMoney(n) : '');
+            recalcWhtSums($table);
+          });
+        }
+
+         function setSelect2Value($select, id, text) {
+            // สร้าง option ที่ selected ทั้ง value และ defaultSelected
+
+            console.log("Setting Select2 value:", id, text);
+            const option = new Option(text, id, true, true);
+            // เพิ่มเข้าไปใน <select> แล้วบังคับให้ Select2 รีเฟรช
+            $select.append(option).trigger('change');
+        }
+
+        /* ===== ดึงข้อมูลจากตารางไปบันทึก (ใช้ตอน POST/PUT) ===== */
+        function toIsoDate(val){
+          if(!val) return null;
+
+          // yyyy-MM-dd หรือ yyyy-MM-ddTHH:mm
+          if (/^\d{4}-\d{2}-\d{2}([T ]\d{2}:\d{2}(:\d{2}(\.\d{1,7})?)?)?$/.test(val)) return val;
+
+          // dd/MM/yyyy
+          let m = String(val).match(/^(\d{1,2})\/(\d{1,2})\/(\d{4})$/);
+          if (m) return `${m[3]}-${m[2].padStart(2,'0')}-${m[1].padStart(2,'0')}T00:00:00`;
+
+          // dd-MM-yyyy
+          m = String(val).match(/^(\d{1,2})-(\d{1,2})-(\d{4})$/);
+          if (m) return `${m[3]}-${m[2].padStart(2,'0')}-${m[1].padStart(2,'0')}T00:00:00`;
+
+          // อย่างอื่น ส่งคืนเดิม
+          return val;
+        }
+
+        window.getWhtItemsFromTable = function () {
+          const rows=[];
+          $('#tblWhtaxItem tbody tr').each(function(){
+            const $tr=$(this);
+            if($tr.hasClass('tr-summary')) return;
+            rows.push({
+              id: 0,
+              itemId: Number($tr.data('id'))||0,
+              itemName: $tr.find('td:eq(0) input').val()||'',
+              // itemDate: (function(v){ return v? toIsoDate(v): null; })($tr.find('.txt-item-date').val()),
+              itemDate :  $tr.find('.txt-item-date').val()||'',
+              paidAmount: parseMoney($tr.find('.txt-paid').val()),
+              taxSubmitted: parseMoney($tr.find('.txt-tax').val()),
+              isDeleted: false
+            });
+          });
+          return rows;
+        };
     </script>
 
 </body>
