@@ -5,12 +5,12 @@
 
     var today = DateTime.Now.ToString("d-M-yyyy");
 
-    long whtaxId = 0;
+    long whtaxId = -1;
     long.TryParse(ViewContext.HttpContext.Request.Query["id"], out whtaxId);
 
     var mode = "create";
 
-    if (whtaxId != null && whtaxId.ToString() != "-1")
+    if (whtaxId != null && whtaxId > 0)
     {
         ViewBag.Title = "Edit Witholdingtax Payment";
         mode = "edit";
@@ -1052,7 +1052,9 @@
                   // 3) เซ็ตหัวเอกสารลงฟอร์ม
                 $('#docNo').val(res.docNo || '');
                 $('#bookNo').val(res.bookNo || '');
-                $('#docDate').val(formatDateDDMMYYYY(res.docDate)); // แสดง dd/MM/yyyy
+                //$('#docDate').val(formatDateDDMMYYYY(res.docDate)); // แสดง dd/MM/yyyy
+
+                setDocDateFromResponse(res.docDate,"docDate");
 
                 setSelect2Value($('#ddlFormTypes'), res.formTypeId, res.formTypeName || res.formTypeCode || '');
                 setSelect2Value($('#ddlRecipientTypes'), res.recipientTypeId, res.recipientTypeName || res.recipientTypeCode || ''); // ถ้ามีฟิลด์ recipient type ใน header
@@ -1104,6 +1106,30 @@
                 $loading && $loading.hide();
             }
         }
+
+        //==================== ชุด set date load  ====================
+         // 1) init datepicker ให้ตรงกับหน้าคุณ
+         $('#docDate').datepicker({
+             format: 'd-M-yyyy',        // 16-Oct-2025
+             autoclose: true,
+             container: '#datepicker2',
+             todayHighlight: true
+         });
+         // helper: แปลง ISO string → Date (กันกรณีมี Z)
+         function parseIsoToLocal(iso){
+             if (!iso) return null;
+             // รองรับทั้ง "2025-10-16T00:00:00" และ "2025-10-16T00:00:00Z"
+             const s = String(iso);
+             const d = new Date(s);
+             return isNaN(d) ? null : d;   // ให้ browser parse เป็น local
+         }
+         // ใช้ตอนโหลดเอกสาร
+         //setDocDateFromResponse(invoice.docDate,"docDate");
+         function setDocDateFromResponse(dateFromDb,dateId){
+             const d = parseIsoToLocal(dateFromDb);
+             $('#'+dateId).datepicker('setDate', d); // ← ให้ datepicker จัดรูปแบบให้
+         }
+         //==================== ====================
 
 
         function GenerateDdlWhtCreate() {

@@ -602,8 +602,10 @@
                 $('#statusName').text(res.statusName || '');
                 //setDocStatus(res.statusName, res.statusId);
 
-                $('#docDate').val(formatDateYYYYMMDD(res.docDate));
-                $('#dueDate').val(formatDateYYYYMMDD(res.dueDate));
+                // $('#docDate').val(formatDateYYYYMMDD(res.docDate));
+                // $('#dueDate').val(formatDateYYYYMMDD(res.dueDate));
+                setDocDateFromResponse(res.docDate,"docDate");
+                setDocDateFromResponse(res.dueDate,"dueDate");
                 $('#description').val(res.description || '');
                 $('#chkIsVatable').prop('checked', res.isVatable ?? false);
                 $('#totalAmount').val(toCurrency(res.totalAmount));
@@ -620,6 +622,37 @@
 
 
             }
+
+
+            //==================== ชุด set date load  ====================
+            // 1) init datepicker ให้ตรงกับหน้าคุณ
+            $('#docDate').datepicker({
+              format: 'd-M-yyyy',        // 16-Oct-2025
+              autoclose: true,
+              container: '#datepicker2',
+              todayHighlight: true
+            });
+            $('#dueDate').datepicker({
+              format: 'd-M-yyyy',        // 16-Oct-2025
+              autoclose: true,
+              container: '#datepicker2',
+              todayHighlight: true
+            });
+            // helper: แปลง ISO string → Date (กันกรณีมี Z)
+            function parseIsoToLocal(iso){
+              if (!iso) return null;
+              // รองรับทั้ง "2025-10-16T00:00:00" และ "2025-10-16T00:00:00Z"
+              const s = String(iso);
+              const d = new Date(s);
+              return isNaN(d) ? null : d;   // ให้ browser parse เป็น local
+            }
+            // ใช้ตอนโหลดเอกสาร
+            //setDocDateFromResponse(invoice.docDate,"docDate");
+            function setDocDateFromResponse(dateFromDb,dateId){
+              const d = parseIsoToLocal(dateFromDb);
+              $('#'+dateId).datepicker('setDate', d); // ← ให้ datepicker จัดรูปแบบให้
+            }
+            //==================== ====================
 
             function renderBillInvoiceItems(invoices) {
                 console.log("Rendering bill invoice items:", invoices);

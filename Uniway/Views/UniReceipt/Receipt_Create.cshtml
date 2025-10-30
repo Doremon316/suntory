@@ -707,7 +707,8 @@
 
         function updateHeaderAll(dto){
             $('#docNo').val(dto.docNo || 'ระบบจะสร้างอัตโนมัติ');
-            if (dto.docDate) $('#docDate').val(fmtDate(dto.docDate));
+            // if (dto.docDate) $('#docDate').val(fmtDate(dto.docDate));
+            if (dto.docDate) setDocDateFromResponse(dto.docDate,"docDate");
            //$('#ddlCustomer').val(dto.customerId ?? '-1'); // ไม่ trigger change
             isPreventChangeCustoner = true; // ป้องกันการเปลี่ยนแปลงที่ไม่ต้องการ
             setSelect2Value($('#ddlCustomer'), dto.customerId, dto.customerName);
@@ -727,8 +728,8 @@
             $('#bankAccountNo').val(dto.bankAccountNo || '');
             $('#bankBranch').val(dto.bankBranch || '');
             $('#chqNo').val(dto.chequeNo || '');
-            if (dto.payDate) $('#payDate').val(fmtDate(dto.payDate));
-
+            // if (dto.payDate) $('#payDate').val(fmtDate(dto.payDate));
+            if (dto.payDate) setDocDateFromResponse(dto.payDate,"payDate");
             // รวมยอด (ถ้ามีใน Header; ส่วนรวมของรายการอยู่ใน summary ใบเสร็จ)
             const $sum = getSummaryInput();
             if ($sum.length && dto.grandTotal != null) $sum.val(fmtNum(dto.grandTotal));
@@ -745,6 +746,35 @@
             const cls  = b.isOverDue ? 'badge-danger-lighten' : 'badge-success-lighten';
             return `<h5 class="my-0"><span class="badge ${cls}">${text}</span></h5>`;
         }
+        //==================== ชุด set date load  ====================
+        // 1) init datepicker ให้ตรงกับหน้าคุณ
+        $('#docDate').datepicker({
+            format: 'd-M-yyyy',        // 16-Oct-2025
+            autoclose: true,
+            container: '#datepicker2',
+            todayHighlight: true
+        });
+        $('#payDate').datepicker({
+            format: 'd-M-yyyy',        // 16-Oct-2025
+            autoclose: true,
+            container: '#datepicker2',
+            todayHighlight: true
+        });
+        // helper: แปลง ISO string → Date (กันกรณีมี Z)
+        function parseIsoToLocal(iso){
+            if (!iso) return null;
+            // รองรับทั้ง "2025-10-16T00:00:00" และ "2025-10-16T00:00:00Z"
+            const s = String(iso);
+            const d = new Date(s);
+            return isNaN(d) ? null : d;   // ให้ browser parse เป็น local
+        }
+        // ใช้ตอนโหลดเอกสาร
+        //setDocDateFromResponse(invoice.docDate,"docDate");
+        function setDocDateFromResponse(dateFromDb,dateId){
+            const d = parseIsoToLocal(dateFromDb);
+            $('#'+dateId).datepicker('setDate', d); // ← ให้ datepicker จัดรูปแบบให้
+        }
+        //==================== ====================
 
         function buildBillListRow(b){
         // เก็บ cache

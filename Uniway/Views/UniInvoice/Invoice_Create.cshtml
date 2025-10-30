@@ -249,7 +249,7 @@
 
                                                             <div class="row  mb-3">
 
-                                                                <div class="col-md-5">
+                                                                <div class="col-sm-12 col-md-12 col-lg-5">
                                                                     <div class="border border-light p-3 rounded mx-1">
 
                                                                         <div class="row">
@@ -336,7 +336,7 @@
 
                                                                 </div>
                                                             
-                                                                <div class="col-md-7">
+                                                                <div class="col-sm-12 col-md-12 col-lg-7">
                                                                     <div class="border border-light p-3 rounded mx-1">
                                                                         <div class=" d-flex justify-content-between align-items-center mb-2">
                                                                             <h4 class="header-title mb-0">รายการ</h4>
@@ -2577,6 +2577,8 @@
 
             }
 
+         
+
             // ─────────── load edit invoice data ───────────
            function loadEditInvoice(invoiceId) {
 
@@ -2593,7 +2595,9 @@
 
                 // ✅ 1. SET ค่าลงในฟอร์ม
                 $('#frmManageInvoice input[name="docNo"]').val(invoice.docNo);
-                $('#frmManageInvoice input[name="docDate"]').val(invoice.docDate?.split('T')[0]);
+                //$('#frmManageInvoice input[name="docDate"]').val(invoice.docDate?.split('T')[0]);
+                setDocDateFromResponse(invoice.docDate,"docDate");
+               
                 //$('#frmManageInvoice select[name="customerId"]').val(invoice.customerId).trigger('change');
                 //$('#frmManageInvoice input[name="customerName"]').val(invoice.customerName);
                  setSelect2Value($('#ddlCustomer'), invoice.customerId, invoice.customerName);
@@ -2682,6 +2686,30 @@
         document.addEventListener('DOMContentLoaded', function(){
            
         });
+
+        //==================== ชุด set date load  ====================
+        // 1) init datepicker ให้ตรงกับหน้าคุณ
+        $('#docDate').datepicker({
+          format: 'd-M-yyyy',        // 16-Oct-2025
+          autoclose: true,
+          container: '#datepicker2',
+          todayHighlight: true
+        });
+        // helper: แปลง ISO string → Date (กันกรณีมี Z)
+        function parseIsoToLocal(iso){
+          if (!iso) return null;
+          // รองรับทั้ง "2025-10-16T00:00:00" และ "2025-10-16T00:00:00Z"
+          const s = String(iso);
+          const d = new Date(s);
+          return isNaN(d) ? null : d;   // ให้ browser parse เป็น local
+        }
+        // ใช้ตอนโหลดเอกสาร
+        //setDocDateFromResponse(invoice.docDate,"docDate");
+        function setDocDateFromResponse(dateFromDb,dateId){
+          const d = parseIsoToLocal(dateFromDb);
+          $('#'+dateId).datepicker('setDate', d); // ← ให้ datepicker จัดรูปแบบให้
+        }
+        //==================== ====================
 
         function setInvoiceViewMode(statusId) {
             const $form = $('#frmManageInvoice');
