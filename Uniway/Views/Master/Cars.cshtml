@@ -522,8 +522,30 @@
                     $('#txtTaxDate').val(formatDateTo_DD_MMM_YYYY(response.taxDate));
                     $('#txtBrand').val(response.carBrand);
                     $('#txtModel').val(response.carModel);
-                    $('#txtPrice').val(response.carPrice);
-                    $('#txtVat').val(response.carVat);
+
+                    var carPrice = parseFloat(response.carPrice);
+                    if (!isNaN(carPrice)) {
+                        $("#txtPrice").val(carPrice.toLocaleString('en-US', {
+                            minimumFractionDigits: 2,
+                            maximumFractionDigits: 2
+                        }));
+                    } else {
+                        $("#txtPrice").val(response.credit_granted); // ให้แสดงค่าเดิมถ้าไม่ใช่ตัวเลข
+                    }
+
+
+                    var carVat = parseFloat(response.carVat);
+
+                    if (!isNaN(carVat)) {
+                        $("#txtVat").val(carVat.toLocaleString('en-US', {
+                            minimumFractionDigits: 2,
+                            maximumFractionDigits: 2
+                        }));
+                    } else {
+                        $("#txtVat").val(response.carVat); // ให้แสดงค่าเดิมถ้าไม่ใช่ตัวเลข
+                    }
+
+                  
                     if (response.driverId) {
 
                         // 1. Check if the option already exists (e.g., from GenerateDdl())
@@ -667,8 +689,8 @@
          
             var Brand = $('#txtBrand').val();
             var Model = $('#txtModel').val();
-            var Price = $('#txtPrice').val();
-            var Vat = $('#txtVat').val();
+            var Price = $('#txtPrice').val().replace(/,/g, '');
+            var Vat = $("#txtVat").val().replace(/,/g, ''); 
             var DriverId = $('#ddlDriver').val();
             var update_date = currentDate;
             var update_by = window.localStorage.getItem("userId");
