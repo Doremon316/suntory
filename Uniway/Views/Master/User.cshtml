@@ -10,13 +10,33 @@
 <head>
     @Html.Partial("~/Views/Shared/title-meta.cshtml")
 
-    <!-- Datatables css -->
+    <!-- Bootstrap Datepicker css -->
+    <link href="~/assets/vendor/bootstrap-datepicker/css/bootstrap-datepicker.min.css" rel="stylesheet" type="text/css" />
+
+    <!-- Select2 Plugins css -->
+    <link href="~/assets/vendor/select2/css/select2.min.css" rel="stylesheet" type="text/css" />
+
     <link href="~/assets/vendor/datatables.net-bs5/css/dataTables.bootstrap5.min.css" rel="stylesheet" type="text/css" />
     <link href="~/assets/vendor/datatables.net-responsive-bs5/css/responsive.bootstrap5.min.css" rel="stylesheet" type="text/css" />
     <link href="~/assets/vendor/datatables.net-fixedcolumns-bs5/css/fixedColumns.bootstrap5.min.css" rel="stylesheet" type="text/css" />
     <link href="~/assets/vendor/datatables.net-fixedheader-bs5/css/fixedHeader.bootstrap5.min.css" rel="stylesheet" type="text/css" />
     <link href="~/assets/vendor/datatables.net-buttons-bs5/css/buttons.bootstrap5.min.css" rel="stylesheet" type="text/css" />
     <link href="~/assets/vendor/datatables.net-select-bs5/css/select.bootstrap5.min.css" rel="stylesheet" type="text/css" />
+
+    <!-- Daterangepicker css -->
+    <link href="~/assets/vendor/daterangepicker/daterangepicker.css" rel="stylesheet" type="text/css" />
+
+    <!-- Bootstrap Touchspin css -->
+    <link href="~/assets/vendor/bootstrap-touchspin/jquery.bootstrap-touchspin.min.css" rel="stylesheet" type="text/css" />
+
+    <!-- Bootstrap Datepicker css -->
+    <link href="~/assets/vendor/bootstrap-datepicker/css/bootstrap-datepicker.min.css" rel="stylesheet" type="text/css" />
+
+    <!-- Bootstrap Timepicker css -->
+    <link href="~/assets/vendor/bootstrap-timepicker/css/bootstrap-timepicker.min.css" rel="stylesheet" type="text/css" />
+
+    <!-- Flatpickr Timepicker css -->
+    <link href="~/assets/vendor/flatpickr/flatpickr.min.css" rel="stylesheet" type="text/css" />
     <style type="text/css">
         .error {
             color: red;
@@ -52,8 +72,8 @@
                                         <div class="col-lg-6">
                                             <form>
                                                 <div class="form-floating mb-3">
-                                                    <input class="form-control" id="txtUserNameSearch" placeholder="User Name" />
-                                                    <label for="floatingInput">User name</label>
+                                                    <input class="form-control" id="txtUserNameSearch" placeholder="ชื่อผู้ใช้งาน" />
+                                                    <label for="floatingInput">ชื่อผู้ใช้งาน</label>
                                                 </div>
                                             </form>
                                         </div>
@@ -61,9 +81,9 @@
                                             <form>
                                                 <div class="form-floating mb-3">
                                                     <select class="form-select" id="ddlStatusSearch" aria-label="สถานะ">
-                                                        <option value="" selected>All</option>
-                                                        <option value="1">Actived</option>
-                                                        <option value="0">InActived</option>
+                                                        <option value="" selected>ทั้งหมด</option>
+                                                        <option value="1">ใช้งาน</option>
+                                                        <option value="0">ไม่ใช้งาน</option>
 
                                                     </select>
                                                     <label for="floatingSelect">สถานะ</label>
@@ -109,8 +129,8 @@
                                         </div>
                                         <div class="col-xl-4">
                                             <div class="text-xl-end mt-xl-0 mt-2">
-                                                <button type="button" class="btn btn-danger mb-2" data-bs-toggle="modal" data-backdrop="static" data-bs-target="#modalAddUser" onclick="$('#hdMode').val('add');">Add Customers</button>
-                                                <button type="button" class="btn btn-light mb-2">Export</button>
+                                                <button type="button" class="btn btn-danger mb-2" data-bs-toggle="modal" data-backdrop="static" data-bs-target="#modalAddUser" onclick="$('#hdMode').val('add');">เพิ่มข้อมูลผู้ใช้งาน</button>
+
                                             </div>
                                         </div><!-- end col-->
                                     </div>
@@ -120,15 +140,15 @@
                                     <input type="hidden" id="hdUserId" />
 
                                     <div class="table-responsive">
-                                        <table class="table table-centered table-striped dt-responsive nowrap w-100" id="tableUser">
+                                        <table class="table dt-responsive nowrap w-100" id="tableUser">
                                             <thead class="table-light">
                                                 <tr>
-                                                    <th>ID</th>
-                                                    <th>UserName</th>
+                                                    <th></th>
+                                                    <th>ชื่อผู้ใช้งาน</th>
                                                     <th>ชื่อ</th>
                                                     <th>นามสกุล</th>
-                                                    <th>Update Date</th>
-                                                    <th>Update by</th>
+                                                    <th>วันที่แก้ไขล่าสุด</th>
+                                                    <th>ชื่อผู้แก้ไข</th>
                                                     <th>สถานะ</th>
                                                     <th></th>
                                                 </tr>
@@ -154,46 +174,35 @@
                                     <form id="userForm" class="needs-validation">
                                         <div class="row g-2">
                                             <div class="mb-3 col-md-6">
-                                                <label for="txtUsername" class="form-label">User Name</label>
-                                                <input type="text" class="form-control" id="txtUsername" name="txtUsername" placeholder="User Name">
-                                                <div class="invalid-feedback">
-                                                    Please provide a valid username.
+                                                <div class="form-floating">
+                                                    <input class="form-control form-control-sm" id="txtUsername" name="txtUsername" placeholder="User Name" />
+                                                    <label for="txtUsername">ชื่อผู้ใช้งาน</label>
                                                 </div>
                                             </div>
                                             <div class="mb-3 col-md-6">
-                                                <label for="txtPassword" class="form-label">Password</label>
-                                                <input type="password" class="form-control" id="txtPassword" name="txtPassword" placeholder="Password">
-                                                <div class="invalid-feedback">
-                                                    Please provide a valid password.
+                                                <div class="form-floating">
+                                                    <input class="form-control form-control-sm" id="txtPassword" name="txtPassword" placeholder="รหัสผู้ใช้งาน" type="password" />
+                                                    <label for="txtPassword">รหัสผู้ใช้งาน</label>
                                                 </div>
                                             </div>
                                         </div>
 
                                         <div class="row g-2">
                                             <div class="mb-3 col-md-6">
-                                                <label for="txtFirstname" class="form-label">ชื่อ</label>
-                                                <input type="text" class="form-control" id="txtFirstname" name="txtFirstname" placeholder="First Name">
-                                                <div class="invalid-feedback">
-                                                    Please provide a valid firstname.
+                                                <div class="form-floating">
+                                                    <input class="form-control form-control-sm" id="txtFirstname" name="txtFirstname" placeholder="ชื่อ" />
+                                                    <label for="txtFirstname">ชื่อ</label>
                                                 </div>
                                             </div>
                                             <div class="mb-3 col-md-6">
-                                                <label for="txtLastname" class="form-label">นามสกุล</label>
-                                                <input type="text" class="form-control" id="txtLastname" name="txtLastname" placeholder="Last Name">
-                                                <div class="invalid-feedback">
-                                                    Please provide a valid lastname.
+                                                <div class="form-floating">
+                                                    <input class="form-control form-control-sm" id="txtLastname" name="txtLastname" placeholder="นามสกุล" />
+                                                    <label for="txtLastname">นามสกุล</label>
                                                 </div>
                                             </div>
                                         </div>
 
-                                        <div class="mb-2">
-                                            <div class="form-check">
-                                                <input type="checkbox" class="form-check-input" id="statusCheck">
-                                                <label class="form-check-label" for="statusCheck">Actived User</label>
-                                            </div>
-                                        </div>
-
-                                        <button type="button" id="btnSave" onclick="SaveUser()" class="btn btn-primary">Sign up</button>
+                                        <button type="button" id="btnSave" onclick="SaveUser()" class="btn btn-sm btn-success">บันทึกข้อมูล</button>
                                     </form>
                                 </div>
                             </div><!-- /.modal-content -->
@@ -232,7 +241,19 @@
 
     @Html.Partial("~/Views/Shared/footer-scripts.cshtml")
 
-    <!-- Datatable js -->
+    <!-- Bootstrap Datepicker Plugin js -->
+    <script src="~/assets/vendor/bootstrap-datepicker/js/bootstrap-datepicker.min.js"></script>
+
+    <!-- Select2 js  -->
+    <script src="~/assets/vendor/select2/js/select2.min.js"></script>
+
+    <!-- Dropzone File Upload js -->
+    <script src="~/assets/vendor/dropzone/dropzone-min.js"></script>
+
+    <!-- init js -->
+    <script src="~/assets/js/ui/component.fileupload.js"></script>
+
+    <!-- Datatables js -->
     <script src="~/assets/vendor/datatables.net/js/jquery.dataTables.min.js"></script>
     <script src="~/assets/vendor/datatables.net-bs5/js/dataTables.bootstrap5.min.js"></script>
     <script src="~/assets/vendor/datatables.net-responsive/js/dataTables.responsive.min.js"></script>
@@ -246,11 +267,44 @@
     <script src="~/assets/vendor/datatables.net-buttons/js/buttons.print.min.js"></script>
     <script src="~/assets/vendor/datatables.net-keytable/js/dataTables.keyTable.min.js"></script>
     <script src="~/assets/vendor/datatables.net-select/js/dataTables.select.min.js"></script>
-    <script src="~/assets/vendor/jquery-datatables-checkboxes/js/dataTables.checkboxes.min.js"></script>
-    <script src="~/assets/js/validate/jquery.validate.min.js"></script>
+
+
+
+    <!-- Daterangepicker Plugin js -->
+    <script src="~/assets/vendor/daterangepicker/moment.min.js"></script>
+    <script src="~/assets/vendor/daterangepicker/daterangepicker.js"></script>
+
+    <!-- Bootstrap Timepicker Plugin js -->
+    <script src="~/assets/vendor/bootstrap-timepicker/js/bootstrap-timepicker.min.js"></script>
+
+    <!-- Input Mask Plugin js -->
+    <script src="~/assets/vendor/jquery-mask-plugin/jquery.mask.min.js"></script>
+
+    <!-- Bootstrap Touchspin Plugin js -->
+    <script src="~/assets/vendor/bootstrap-touchspin/jquery.bootstrap-touchspin.min.js"></script>
+
+    <!-- Bootstrap Maxlength Plugin js -->
+    <script src="~/assets/vendor/bootstrap-maxlength/bootstrap-maxlength.min.js"></script>
+
+    <!-- Typehead Plugin js -->
+    <script src="~/assets/vendor/handlebars/handlebars.min.js"></script>
+    <script src="~/assets/vendor/typeahead.js/typeahead.bundle.min.js"></script>
+
+    <!-- Flatpickr Timepicker Plugin js -->
+    <script src="~/assets/vendor/flatpickr/flatpickr.min.js"></script>
+
+    <!-- Typehead Demo js -->
+    <script src="~/assets/js/pages/demo.typehead.js"></script>
+
+    <!-- Timepicker Demo js -->
+    <script src="~/assets/js/pages/demo.timepicker.js"></script>
+
+    <!-- Datatable Demo Aapp js -->
+    <script src="~/assets/js/pages/demo.datatable-init.js"></script>
 
     <!-- App js -->
     <script src="~/assets/js/app.min.js"></script>
+    <script src="~/assets/js/validate/jquery.validate.min.js"></script>
 
     @*<script src="http://ajax.googleapis.com/ajax/libs/jquery/2.0.0/jquery.min.js"></script>*@
     <script type="text/javascript">
@@ -275,11 +329,30 @@
                     txtLastname: "required"
                 },
                 messages: {
-                    txtUsername: "Please input username",
-                    txtPassword: "Please input password",
-                    txtFirstname: "Please input firstname",
-                    txtLastname: "Please input lastname"
+                    txtUsername: "กรุณาระบุชื่อผู้ใช้งาน",
+                    txtPassword: "กรุณาระบุรหัสผู้ใช้งาน",
+                    txtFirstname: "กรุณาระบุชื่อ",
+                    txtLastname: "กรุณาระบุนามสกุล",
 
+                },
+                // 1. กำหนดให้ข้อความ Error เป็น <div> แทน <label> (ซึ่งจะแสดงเป็นบล็อกใหม่)
+                errorElement: 'div',
+                // 2. กำหนดตำแหน่งที่จะวางข้อความ Error
+                errorPlacement: function (error, element) {
+                    // ค้นหา div ที่เป็น 'form-floating' ที่ครอบ input อยู่
+                    error.addClass('invalid-feedback'); // ใช้คลาสของ Bootstrap เพื่อจัดรูปแบบข้อความ Error
+                    // ใส่ข้อความ Error ไว้หลังจาก div ที่ครอบ input และ label
+                    error.insertAfter(element.parent());
+                },
+                // 3. ปรับปรุง UI เมื่อ Error หรือ Success (Bootstrap Styling)
+                highlight: function (element, errorClass, validClass) {
+                    $(element).addClass('is-invalid').removeClass('is-valid');
+                },
+                unhighlight: function (element, errorClass, validClass) {
+                    // *** แก้ไขตรงนี้ ***
+                    // ลบคลาส is-invalid และ is-valid ออกทั้งคู่
+                    // เพื่อไม่ให้มีกรอบ/เครื่องหมายถูกสีเขียว (is-valid) หรือสีแดง (is-invalid) แสดงขึ้นมา
+                    $(element).removeClass('is-invalid').removeClass('is-valid');
                 }
             });
 
@@ -375,26 +448,86 @@
 
         function DeleteUser(id) {
 
-            $.ajax({
-                type: 'POST',
-                headers: { "Authorization": "Bearer " + window.localStorage.getItem("token") },
-                url: AppConfig.ServiceBaseUrl + "/Masterservice/DeleteUser?id=" + id,
-                contentType: "application/json; charset=utf-8",
-                success: function (result) {
-                    console.log(result);
-                    GenerateUser();
+            bootbox.confirm({
+                title: "ยืนยันการลบข้อมูล",
+                message: "คุณต้องการลบข้อมูลลูกค้าหรือไม่ ?",
+                buttons: {
+                    cancel: {
+                        label: '<i class="fa fa-times"></i> ยกเลิก'
+                    },
+                    confirm: {
+                        label: '<i class="fa fa-check"></i> ตกลง'
+                    }
                 },
-                error: function () {
-                    alert('Failed to receive the Data');
-                    console.log('Failed ');
+                callback: function (result) {
+                    if (result) {
+                        $.ajax({
+                            type: 'POST',
+                            headers: { "Authorization": "Bearer " + window.localStorage.getItem("token") },
+                            url: AppConfig.ServiceBaseUrl + "/Masterservice/DeleteUser?id=" + id,
+                            contentType: "application/json; charset=utf-8",
+                            success: function (result) {
+                                console.log(result);
+                                GenerateUser();
+                            },
+                            error: function () {
+                                alert('Failed to receive the Data');
+                                console.log('Failed ');
+                            }
+                        });
+                    }
                 }
             });
 
+       
+
+        }
+
+        function RecoverUser(id) {
+
+            bootbox.confirm({
+                title: "ยืนยันการกู้คืนข้อมูล",
+                message: "คุณต้องการกู้คืนข้อมูลลูกค้าหรือไม่ ?",
+                buttons: {
+                    cancel: {
+                        label: '<i class="fa fa-times"></i> ยกเลิก'
+                    },
+                    confirm: {
+                        label: '<i class="fa fa-check"></i> ตกลง'
+                    }
+                },
+                callback: function (result) {
+                    if (result) {
+                        $.ajax({
+                            type: 'POST',
+                            headers: { "Authorization": "Bearer " + window.localStorage.getItem("token") },
+                            url: AppConfig.ServiceBaseUrl + "/Masterservice/RecoverUser?id=" + id,
+                            contentType: "application/json; charset=utf-8",
+                            success: function (result) {
+                                console.log(result);
+                                GenerateUser();
+                            },
+                            error: function () {
+                                alert('Failed to receive the Data');
+                                console.log('Failed ');
+                            }
+                        });
+
+                    }
+                }
+            });
+
+     
         }
 
         function SaveUser() {
 
-            $("#userForm").valid();
+            if (!$("#userForm").valid()) {
+                // ถ้าฟอร์มไม่ถูกต้อง จะแสดงข้อความ Error Message
+                // และหยุดการทำงานของฟังก์ชันทันที
+                return;
+            }
+
 
 
             var d = new Date();
@@ -492,6 +625,17 @@
                     "data": "lastname",
                 }, {
                     "data": "update_date",
+                    // Add a render function for docDate
+                    "render": function (data, type, row) {
+                        if (data) {
+                            var date = new Date(data);
+                            var day = String(date.getDate()).padStart(2, '0');
+                            var month = String(date.getMonth() + 1).padStart(2, '0'); // Months are 0-indexed
+                            var year = date.getFullYear();
+                            return day + '/' + month + '/' + year;
+                        }
+                        return '';
+                    }
                 }, {
                     "data": "update_by",
                 }, {
@@ -514,10 +658,10 @@
                     data: 'status',
                     render: function (data, type, row) {
                         if (row.status == "1") {
-                            return '<td><i class="mdi mdi-circle text-success"></i>Actived</td>';
+                            return '<td><i class="mdi mdi-circle text-success"></i>ใช้งาน</td>';
                         }
                         else {
-                            return '<td><i class="mdi mdi-circle text-danger"></i>InActived</td>';
+                            return '<td><i class="mdi mdi-circle text-danger"></i>ไม่ใช้งาน</td>';
                         }
                     },
                     "className": "table-action",
@@ -526,7 +670,15 @@
                     "targets": 7,
                     data: 'id',
                     render: function (data, type, row) {
-                        return ' <a href="javascript: void(0);" onclick="ShowModalEdit(' + row.id + ');" lass="action-icon"> <i class="mdi mdi-pencil"></i></a><a href="javascript: void(0);" onclick="DeleteUser(' + row.id + ')" class="action-icon"> <i class="mdi mdi-delete"></i></a>';
+
+                        if (row.status == "1") {
+                            return ' <a href="javascript: void(0);" onclick="ShowModalEdit(' + row.id + ');" lass="action-icon"> <i class="mdi mdi-pencil"></i></a><a href="javascript: void(0);" onclick="DeleteUser(' + row.id + ')" class="action-icon"> <i class="mdi mdi-delete"></i></a>';
+                        }
+                        else {
+                            return ' <a href="javascript: void(0);" onclick="ShowModalEdit(' + row.id + ');" lass="action-icon"> <i class="mdi mdi-pencil"></i></a><a href="javascript: void(0);" onclick="RecoverUser(' + row.id + ')" class="action-icon"> <i class="mdi mdi-delete-sweep"></i></a>';
+                        }
+
+
                     },
                     "className": "table-action",
 

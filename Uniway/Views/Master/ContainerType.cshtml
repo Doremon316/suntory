@@ -52,8 +52,13 @@
                                         <div class="col-lg-6">
                                             <form>
                                                 <div class="form-floating mb-3">
-                                                    <input class="form-control" id="txtCodeSearch" placeholder="ประเภท" />
-                                                    <label for="txtCodeSearch">ประเภท</label>
+                                                    <select class="form-select" id="ddlStatusSearch" aria-label="สถานะ">
+                                                        <option value="" selected>ทั้งหมด</option>
+                                                        <option value="1">ใช้งาน</option>
+                                                        <option value="0">ไม่ใช้งาน</option>
+
+                                                    </select>
+                                                    <label for="floatingSelect">สถานะ</label>
                                                 </div>
                                             </form>
                                         </div>
@@ -73,15 +78,15 @@
                                         <div class="col-xl-8">
                                             <form class="row gy-2 gx-2 align-items-center justify-content-xl-start justify-content-between">
                                                 <div class="col-auto">
-                                                    <button type="button" class="btn btn-primary mb-2 me-2" onclick="GenerateContainerType()" ><i class="mdi mdi-magnify me-1"></i> ค้นหา</button>
+                                                    <button type="button" class="btn btn-primary mb-2 me-2" onclick="GenerateContainerType()"><i class="mdi mdi-magnify me-1"></i> ค้นหา</button>
                                                 </div>
 
                                             </form>
                                         </div>
                                         <div class="col-xl-4">
                                             <div class="text-xl-end mt-xl-0 mt-2">
-                                                <button type="button" class="btn btn-danger mb-2" data-bs-toggle="modal" data-backdrop="static" data-bs-target="#modalAddContainerType" onclick="$('#hdMode').val('add');">Add ContainerType</button>
-                                                <button type="button" class="btn btn-light mb-2">Export</button>
+                                                <button type="button" class="btn btn-danger mb-2" data-bs-toggle="modal" data-backdrop="static" data-bs-target="#modalAddContainerType" onclick="$('#hdMode').val('add');">เพิ่มประเภทตู้</button>
+
                                             </div>
                                         </div><!-- end col-->
                                     </div>
@@ -97,6 +102,7 @@
                                                     <th></th>
                                                     <th>ประเภท</th>
                                                     <th>หน่วยนับ</th>
+                                                    <th>สถานะ</th>
                                                     <th></th>
                                                 </tr>
                                             </thead>
@@ -219,6 +225,25 @@
                     txtContainerTypename: "Please input ContainerType Name",
 
 
+                },
+                // 1. กำหนดให้ข้อความ Error เป็น <div> แทน <label> (ซึ่งจะแสดงเป็นบล็อกใหม่)
+                errorElement: 'div',
+                // 2. กำหนดตำแหน่งที่จะวางข้อความ Error
+                errorPlacement: function (error, element) {
+                    // ค้นหา div ที่เป็น 'form-floating' ที่ครอบ input อยู่
+                    error.addClass('invalid-feedback'); // ใช้คลาสของ Bootstrap เพื่อจัดรูปแบบข้อความ Error
+                    // ใส่ข้อความ Error ไว้หลังจาก div ที่ครอบ input และ label
+                    error.insertAfter(element.parent());
+                },
+                // 3. ปรับปรุง UI เมื่อ Error หรือ Success (Bootstrap Styling)
+                highlight: function (element, errorClass, validClass) {
+                    $(element).addClass('is-invalid').removeClass('is-valid');
+                },
+                unhighlight: function (element, errorClass, validClass) {
+                    // *** แก้ไขตรงนี้ ***
+                    // ลบคลาส is-invalid และ is-valid ออกทั้งคู่
+                    // เพื่อไม่ให้มีกรอบ/เครื่องหมายถูกสีเขียว (is-valid) หรือสีแดง (is-invalid) แสดงขึ้นมา
+                    $(element).removeClass('is-invalid').removeClass('is-valid');
                 }
             });
 
@@ -237,14 +262,16 @@
                 (('' + month).length < 2 ? '0' : '') + month + '-' +
                 (('' + day).length < 2 ? '0' : '') + day;
             var id = 0;
+            var status = $("#ddlStatusSearch").val();
 
             const ContainerTypeData = {
-              
+
                 Id: id,
-                Code: $('#txtCodeSearch').val(),
+                Code: "",
                 NameTh: $('#txtNameThSearch').val(),
                 UpdateDate: currentDate,
                 UpdateBy: update_by,
+                Status: status
             };
 
 
@@ -302,20 +329,76 @@
 
         function DeleteContainerType(id) {
 
-            $.ajax({
-                type: 'POST',
-                headers: { "Authorization": "Bearer " + window.localStorage.getItem("token") },
-                url: AppConfig.ServiceBaseUrl + "/Masterservice/DeleteContainerType?id=" + id,
-                contentType: "application/json; charset=utf-8",
-                success: function (result) {
-                    console.log(result);
-                    GenerateContainerType();
+            bootbox.confirm({
+                title: "ยืนยันการลบข้อมูล",
+                message: "คุณต้องการลบข้อมูลลูกค้าหรือไม่ ?",
+                buttons: {
+                    cancel: {
+                        label: '<i class="fa fa-times"></i> ยกเลิก'
+                    },
+                    confirm: {
+                        label: '<i class="fa fa-check"></i> ตกลง'
+                    }
                 },
-                error: function () {
-                    alert('Failed to receive the Data');
-                    console.log('Failed ');
+                callback: function (result) {
+                    if (result) {
+                        $.ajax({
+                            type: 'POST',
+                            headers: { "Authorization": "Bearer " + window.localStorage.getItem("token") },
+                            url: AppConfig.ServiceBaseUrl + "/Masterservice/DeleteContainerType?id=" + id,
+                            contentType: "application/json; charset=utf-8",
+                            success: function (result) {
+                                console.log(result);
+                                GenerateContainerType();
+                            },
+                            error: function () {
+                                alert('Failed to receive the Data');
+                                console.log('Failed ');
+                            }
+                        });
+                    }
                 }
             });
+
+
+
+        }
+
+
+        function RecoverContainerType(id) {
+
+            bootbox.confirm({
+                title: "ยืนยันการกู้คืนข้อมูล",
+                message: "คุณต้องการกู้คืนข้อมูลลูกค้าหรือไม่ ?",
+                buttons: {
+                    cancel: {
+                        label: '<i class="fa fa-times"></i> ยกเลิก'
+                    },
+                    confirm: {
+                        label: '<i class="fa fa-check"></i> ตกลง'
+                    }
+                },
+                callback: function (result) {
+                    if (result) {
+                        $.ajax({
+                            type: 'POST',
+                            headers: { "Authorization": "Bearer " + window.localStorage.getItem("token") },
+                            url: AppConfig.ServiceBaseUrl + "/Masterservice/RecoverContainerType?id=" + id,
+                            contentType: "application/json; charset=utf-8",
+                            success: function (result) {
+                                console.log(result);
+                                GenerateContainerType();
+                            },
+                            error: function () {
+                                alert('Failed to receive the Data');
+                                console.log('Failed ');
+                            }
+                        });
+                    }
+                }
+            });
+
+
 
         }
 
@@ -402,6 +485,8 @@
                 }, {
                     "data": "nameTh",
                 }, {
+                    "data": "status",
+                }, {
                     "data": "id",
                 }],
                 "columnDefs": [{
@@ -414,10 +499,32 @@
                     "className": "text-center",
 
                 }, {
+
                     "targets": 3,
+                    data: 'status',
+                    render: function (data, type, row) {
+                        if (row.status == "1") {
+                            return '<td><i class="mdi mdi-circle text-success"></i>ใช้งาน</td>';
+                        }
+                        else {
+                            return '<td><i class="mdi mdi-circle text-danger"></i>ไม่ใข้งาน</td>';
+                        }
+                    },
+                    "className": "table-action",
+
+                }, {
+                    "targets": 4,
                     data: 'id',
                     render: function (data, type, row) {
-                        return ' <a href="javascript: void(0);" onclick="ShowModalEdit(' + row.id + ');" lass="action-icon"> <i class="mdi mdi-pencil"></i></a><a href="javascript: void(0);" onclick="DeleteContainerType(' + row.id + ')" class="action-icon"> <i class="mdi mdi-delete"></i></a>';
+
+                        if (row.status == 1) {
+                            return ' <a href="javascript: void(0);" onclick="ShowModalEdit(' + row.id + ');" lass="action-icon"> <i class="mdi mdi-pencil"></i></a><a href="javascript: void(0);" onclick="DeleteContainerType(' + row.id + ')" class="action-icon"> <i class="mdi mdi-delete"></i></a>';
+                        }
+                        else {
+                            return ' <a href="javascript: void(0);" onclick="ShowModalEdit(' + row.id + ');" lass="action-icon"> <i class="mdi mdi-pencil"></i></a><a href="javascript: void(0);" onclick="RecoverContainerType(' + row.id + ')" class="action-icon"> <i class="mdi mdi-delete-sweep"></i></a>';
+                        }
+
+
                     },
                     "className": "table-action",
 

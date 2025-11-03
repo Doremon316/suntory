@@ -25,6 +25,26 @@
         .error {
             color: red;
         }
+
+        .select2-selection__clear {
+            display: none;
+        }
+
+        .form-floating .select2-container--bootstrap-5 .select2-selection {
+            height: calc(2.5rem + 30px); /* หรือค่าที่เหมาะสมกับ form-floating-height ของคุณ */
+            padding: 1rem 0.75rem; /* หรือค่าที่เหมาะสม */
+        }
+
+        .form-floating .select2-container--bootstrap-5 .select2-selection__rendered {
+            margin-top: 0.6rem; /* ปรับเพื่อเลื่อนข้อความที่เลือกให้ต่ำลง */
+            margin-left: 0.25rem; /* ปรับระยะห่างด้านซ้าย */
+        }
+
+        /* สำหรับ multiple select อาจต้องปรับ min-height แทน height */
+        .form-floating .select2-container--bootstrap-5 .select2-selection--multiple {
+            min-height: calc(3.5rem + 2px); /* ปรับ min-height */
+            padding-top: 1.25rem; /* อาจต้องปรับให้สูงขึ้นเพื่อรองรับ label */
+        }
     </style>
 
     @Html.Partial("~/Views/Shared/head-css.cshtml")
@@ -64,8 +84,13 @@
                                         <div class="col-lg-6">
                                             <form>
                                                 <div class="form-floating mb-3">
-                                                    <input class="form-control" id="txtCarRegisSearch" placeholder="เลขทะเบียน" />
-                                                    <label for="txtCarRegisSearch">เลขทะเบียน</label>
+                                                    <select class="form-select" id="ddlStatusSearch" aria-label="สถานะ">
+                                                        <option value="" selected>ทั้งหมด</option>
+                                                        <option value="1">ใช้งาน</option>
+                                                        <option value="0">ไม่ใช้งาน</option>
+
+                                                    </select>
+                                                    <label for="floatingSelect">สถานะ</label>
                                                 </div>
                                             </form>
                                         </div>
@@ -83,7 +108,7 @@
                                         <div class="col-xl-4">
                                             <div class="text-xl-end mt-xl-0 mt-2">
                                                 <button type="button" class="btn btn-danger mb-2" data-bs-toggle="modal" data-backdrop="static" data-bs-target="#modalAddCars" onclick="addCarModal();">เพิ่มหัวลาก</button>
-                                                <button type="button" class="btn btn-light mb-2">Export</button>
+
                                             </div>
                                         </div><!-- end col-->
                                     </div>
@@ -125,89 +150,96 @@
                                 <div class="modal-body">
                                     <form id="CarsForm" class="needs-validation">
                                         <div class="row g-2">
-                                            <div class="mb-3 col-md-6">
-                                                <label for="txtCarNo" class="form-label">เลขที่รถ</label>
-                                                <input type="text" class="form-control" id="txtCarNo" name="txtCarNo" placeholder="เลขที่รถ">
-                                                <div class="invalid-feedback">
-                                                    Please provide a valid .
-                                                </div>
-                                            </div>
-                                            <div class="mb-3 col-md-6">
-                                                <label for="txtCarRegis" class="form-label">ทะเบียนรถ</label>
-                                                <input type="text" class="form-control" id="txtCarRegis" name="txtCarRegis" placeholder="ทะเบียนรถ">
-                                                <div class="invalid-feedback">
-                                                    Please provide a valid .
-                                                </div>
-                                            </div>
-                                        </div>
 
-                                        <div class="row g-2">
                                             <div class="mb-3 col-md-6">
-                                                <label for="txtBuyDate" class="form-label">วันที่ซื้อ</label>
-                                                <input type="text" class="form-control" id="txtBuyDate" name="txtBuyDate" placeholder="วันที่ซื้อ">
-                                                <div class="invalid-feedback">
-                                                    Please provide a valid .
+                                                <div class="form-floating">
+                                                    <input class="form-control form-control-sm" id="txtCarNo" name="txtCarNo" placeholder="เลขที่รถ" />
+                                                    <label for="txtEmployeeCode">รหัสพนังาน</label>
                                                 </div>
+
                                             </div>
                                             <div class="mb-3 col-md-6">
-                                                <label for="txtTaxDate" class="form-label">วันที่ภาษี</label>
-                                                <input type="text" class="form-control" id="txtTaxDate" name="txtTaxDate" placeholder="วันที่ภาษี">
-                                                <div class="invalid-feedback">
-                                                    Please provide a valid .
+                                                <div class="form-floating">
+                                                    <input class="form-control form-control-sm" id="txtCarRegis" name="txtCarRegis" placeholder="เทะเบียนรถ" />
+                                                    <label for="txtEmployeeIdCard">เลขที่บัตรปชช.</label>
                                                 </div>
+
                                             </div>
+
+
                                         </div>
 
                                         <div class="row g-2">
 
                                             <div class="mb-3 col-md-6">
-                                                <label for="txtBrand" class="form-label">ยี่ห้อ</label>
-                                                <input type="text" class="form-control" id="txtBrand" name="txtBrand" placeholder="ยี่ห้อ">
-                                                <div class="invalid-feedback">
-
+                                                <div class="form-floating" id="datepicker2">
+                                                    <input type="text" class="form-control form-control-sm" id="txtBuyDate" name="txtBuyDate" placeholder="วันที่ซื้อ" data-provide="datepicker" data-date-container="#datepicker2" data-date-format="d-M-yyyy" data-date-autoclose="true" />
+                                                    <label for="txtBuyDate" class="form-label">วันที่ซื้อ</label>
                                                 </div>
+
+
+
                                             </div>
                                             <div class="mb-3 col-md-6">
-                                                <label for="txtModel" class="form-label">รุ่น</label>
-                                                <input type="text" class="form-control" id="txtModel" name="txtModel" placeholder="รุ่น">
-                                                <div class="invalid-feedback">
-
+                                                <div class="form-floating" id="datepicker2">
+                                                    <input type="text" class="form-control form-control-sm" id="txtTaxDate" name="txtTaxDate" placeholder="วันที่ภาษี" data-provide="datepicker" data-date-container="#datepicker2" data-date-format="d-M-yyyy" data-date-autoclose="true" />
+                                                    <label for="txtTaxDate" class="form-label">วันที่ภาษี</label>
                                                 </div>
+
                                             </div>
+                                        </div>
+
+                                        <div class="row g-2">
+
+                                            <div class="mb-3 col-md-6">
+                                                <div class="form-floating">
+                                                    <input class="form-control form-control-sm" id="txtBrand" name="txtBrand" placeholder="ยี่ห้อ" />
+                                                    <label for="txtBrand">ยี่ห้อ</label>
+                                                </div>
+
+                                            </div>
+                                            <div class="mb-3 col-md-6">
+                                                <div class="form-floating">
+                                                    <input class="form-control form-control-sm" id="txtModel" name="txtModel" placeholder="รุ่น" />
+                                                    <label for="txtModel">รุ่น</label>
+                                                </div>
+
+                                            </div>
+
                                         </div>
 
 
 
                                         <div class="row g-2">
-                                            <div class="mb-3 col-md-6">
-                                                <label for="txtPrice" class="form-label">ราคา</label>
-                                                <input type="text" class="form-control" id="txtPrice" name="txtPrice" placeholder="ราคา">
-                                                <div class="invalid-feedback">
 
+                                            <div class="mb-3 col-md-6">
+                                                <div class="form-floating">
+                                                    <input class="form-control form-control-sm" id="txtPrice" name="txtPrice" placeholder="ราคา" />
+                                                    <label for="txtPrice">ราคา</label>
                                                 </div>
+
                                             </div>
                                             <div class="mb-3 col-md-6">
-                                                <label for="txtVat" class="form-label">Vat</label>
-                                                <input type="text" class="form-control" id="txtVat" name="txtVat" placeholder="vat">
-                                                <div class="invalid-feedback">
+                                                <div class="form-floating">
+                                                    <input class="form-control form-control-sm" id="txtVat" name="txtVat" placeholder="Vat" />
+                                                    <label for="txtVat">Vat</label>
                                                 </div>
+
                                             </div>
+
                                         </div>
 
                                         <div class="row g-2">
-                                            <div class="mb-3 col-md-6">
-                                                <label for="txtMStatus" class="form-label">พขร.</label>
-                                                <select class="form-select" id="ddlDriver" name="ddlDriver" aria-label="ผู้ขับ">
-                                                </select>
-                                            </div>
-                                            <div class="mb-3 col-md-6">
-                                                <label for="txtMStatus" class="form-label">สถานะ</label>
-                                                <select class="form-select" id="ddlStatus" aria-label="สถานะ">
-                                                    <option value="0">ใช้งาน</option>
-                                                    <option value="1">ไม่ใช้งาน</option>
 
-                                                </select>
+                                            <div class="mb-3 col-md-6">
+                                                <div class="form-floating">
+                                                    <select class="form-select" id="ddlDriver" name="ddlDriver" aria-label="ผู้ขับ">
+                                                    </select>
+                                                    <label for="ddlDriver">พขร.</label>
+                                                </div>
+
                                             </div>
+
                                         </div>
 
                                         <button type="button" id="btnSave" onclick="SaveCars()" class="btn btn-primary">Save</button>
@@ -344,6 +376,25 @@
                     txtTaxDate: "Please input TaxDate",
                     ddlDriver: "กรุณาเลือกผู้ขับ"
 
+                },
+                // 1. กำหนดให้ข้อความ Error เป็น <div> แทน <label> (ซึ่งจะแสดงเป็นบล็อกใหม่)
+                errorElement: 'div',
+                // 2. กำหนดตำแหน่งที่จะวางข้อความ Error
+                errorPlacement: function (error, element) {
+                    // ค้นหา div ที่เป็น 'form-floating' ที่ครอบ input อยู่
+                    error.addClass('invalid-feedback'); // ใช้คลาสของ Bootstrap เพื่อจัดรูปแบบข้อความ Error
+                    // ใส่ข้อความ Error ไว้หลังจาก div ที่ครอบ input และ label
+                    error.insertAfter(element.parent());
+                },
+                // 3. ปรับปรุง UI เมื่อ Error หรือ Success (Bootstrap Styling)
+                highlight: function (element, errorClass, validClass) {
+                    $(element).addClass('is-invalid').removeClass('is-valid');
+                },
+                unhighlight: function (element, errorClass, validClass) {
+                    // *** แก้ไขตรงนี้ ***
+                    // ลบคลาส is-invalid และ is-valid ออกทั้งคู่
+                    // เพื่อไม่ให้มีกรอบ/เครื่องหมายถูกสีเขียว (is-valid) หรือสีแดง (is-invalid) แสดงขึ้นมา
+                    $(element).removeClass('is-invalid').removeClass('is-valid');
                 }
             });
 
@@ -395,7 +446,9 @@
         function GenerateCars() {
 
             var CarCode = $('#txtCarNoSearch').val();
-            var CarRegis = $('#txtCarRegisSearch').val();
+            var status = $("#ddlStatusSearch").val();
+            var CarRegis = "";
+            var status = ''
             var d = new Date();
             var month = d.getMonth() + 1;
             var day = d.getDate();
@@ -418,7 +471,7 @@
                 DriverId: 0,
                 UpdateDate: currentDate,
                 UpdateBy: update_by,
-                Status: "1"
+                Status: status
             };
 
 
@@ -464,17 +517,26 @@
                     console.log("renderCars" + response.d);
                     $('#txtCarNo').val(response.carCode);
                     $('#txtCarRegis').val(response.carRegis);
-                    $('#txtBuyDate').val(response.purchaseDate);
-                    $('#TaxDate').val(response.taxDate);
+
+                    $('#txtBuyDate').val(formatDateTo_DD_MMM_YYYY(response.purchaseDate));
+                    $('#txtTaxDate').val(formatDateTo_DD_MMM_YYYY(response.taxDate));
                     $('#txtBrand').val(response.carBrand);
                     $('#txtModel').val(response.carModel);
                     $('#txtPrice').val(response.carPrice);
                     $('#txtVat').val(response.carVat);
                     if (response.driverId) {
-                        var newOption = new Option(response.employee.employeeCode + ' ' + response.employee.firstname + ' ' + response.employee.lastname, response.employee.empId, true, true);
-                        $('#ddlDriver').append(newOption).trigger('change');
+
+                        // 1. Check if the option already exists (e.g., from GenerateDdl())
+                        // 2. If not, add the new option for the selected driver
+                        if (!$('#ddlDriver').find("option[value='" + response.employee.id + "']").length) {
+                            var newOption = new Option(response.employee.employeeCode + ' ' + response.employee.firstname + ' ' + response.employee.lastname, response.employee.id, true, true);
+                            $('#ddlDriver').append(newOption);
+                        }
+
+                        // 3. Set the value of the dropdown using the ID
+                        $('#ddlDriver').val(response.employee.id).trigger('change');
                     }
-                    $('#ddlStatus').val(response.status).trigger('change');
+                   
 
 
                 },
@@ -488,20 +550,83 @@
 
         function DeleteCars(id) {
 
-            $.ajax({
-                type: 'POST',
-                headers: { "Authorization": "Bearer " + window.localStorage.getItem("token") },
-                url: AppConfig.ServiceBaseUrl + "/Masterservice/DeleteCars?id=" + id,
-                contentType: "application/json; charset=utf-8",
-                success: function (result) {
-                    console.log(result);
-                    GenerateCars();
+
+            function DeleteTarif(id) {
+
+                bootbox.confirm({
+                    title: "ยืนยันการลบข้อมูล",
+                    message: "คุณต้องการลบข้อมูลหรือไม่ ?",
+                    buttons: {
+                        cancel: {
+                            label: '<i class="fa fa-times"></i> ยกเลิก'
+                        },
+                        confirm: {
+                            label: '<i class="fa fa-check"></i> ยืนยัน'
+                        }
+                    },
+                    callback: function (result) {
+                        if (result) {
+                            $.ajax({
+                                type: 'POST',
+                                headers: { "Authorization": "Bearer " + window.localStorage.getItem("token") },
+                                url: AppConfig.ServiceBaseUrl + "/Masterservice/DeleteCars?id=" + id,
+                                contentType: "application/json; charset=utf-8",
+                                success: function (result) {
+                                    console.log(result);
+                                    GenerateCars();
+                                },
+                                error: function () {
+                                    alert('Failed to receive the Data');
+                                    console.log('Failed ');
+                                }
+                            });
+                        }
+                    }
+                });
+
+
+            }
+
+
+
+        }
+
+
+        function RecoverCars(id) {
+
+            bootbox.confirm({
+                title: "ยืนยันการกู้คืนข้อมูล",
+                message: "คุณต้องการกู้คืนข้อมูลหรือไม่ ?",
+                buttons: {
+                    cancel: {
+                        label: '<i class="fa fa-times"></i> ยกเลิก'
+                    },
+                    confirm: {
+                        label: '<i class="fa fa-check"></i> ยืนยัน'
+                    }
                 },
-                error: function () {
-                    alert('Failed to receive the Data');
-                    console.log('Failed ');
+                callback: function (result) {
+                    if (result) {
+
+                        $.ajax({
+                            type: 'POST',
+                            headers: { "Authorization": "Bearer " + window.localStorage.getItem("token") },
+                            url: AppConfig.ServiceBaseUrl + "/Masterservice/RecoverCars?id=" + id,
+                            contentType: "application/json; charset=utf-8",
+                            success: function (result) {
+                                console.log(result);
+                                GenerateCars();
+                            },
+                            error: function () {
+                                alert('Failed to receive the Data');
+                                console.log('Failed ');
+                            }
+                        });
+                    }
                 }
             });
+
+
 
         }
 
@@ -530,8 +655,16 @@
 
             var CarNo = $('#txtCarNo').val();
             var CarRegis = $('#txtCarRegis').val();
-            var BuyDate = currentDate;
-            var TaxDate = currentDate;
+       
+            var BuyDate = $('#txtBuyDate').val()
+                ? new Date($('#txtBuyDate').val()).toISOString()
+                : null;
+
+            var TaxDate = $('#txtTaxDate').val()
+                ? new Date($('#txtTaxDate').val()).toISOString()
+                : null;
+
+         
             var Brand = $('#txtBrand').val();
             var Model = $('#txtModel').val();
             var Price = $('#txtPrice').val();
@@ -541,12 +674,7 @@
             var update_by = window.localStorage.getItem("userId");
             var status = "1";
 
-            if ($('#statusCheck').is(':checked')) {
-                status = "1";
-            }
-            else {
-                status = "0";
-            }
+         
 
             var dataToSend = {
                 id: id,
@@ -637,11 +765,11 @@
                     "targets": 5,
                     data: 'status',
                     render: function (data, type, row) {
-                        if (row.status == '1') {
-                            return '<td><i class="mdi mdi-circle text-danger"></i>InActived</td>';
+                        if (row.status == '0') {
+                            return '<td><i class="mdi mdi-circle text-danger"></i>ไม่ใช้งาน</td>';
                         }
                         else {
-                            return '<td><i class="mdi mdi-circle text-success"></i>Actived</td>';
+                            return '<td><i class="mdi mdi-circle text-success"></i>ใช้งาน</td>';
 
                         }
                     },
@@ -651,7 +779,12 @@
                     "targets": 6,
                     data: 'id',
                     render: function (data, type, row) {
-                        return ' <a href="javascript: void(0);" onclick="ShowModalEdit(' + row.id + ');" lass="action-icon"> <i class="mdi mdi-pencil"></i></a><a href="javascript: void(0);" onclick="DeleteCars(' + row.id + ')" class="action-icon"> <i class="mdi mdi-delete"></i></a>';
+                        if (row.status == "1") {
+                            return ' <a href="javascript: void(0);" onclick="ShowModalEdit(' + row.id + ');" lass="action-icon"> <i class="mdi mdi-pencil"></i></a><a href="javascript: void(0);" onclick="DeleteCars(' + row.id + ')" class="action-icon"> <i class="mdi mdi-delete"></i></a>';
+                        }
+                        else {
+                            return ' <a href="javascript: void(0);" onclick="ShowModalEdit(' + row.id + ');" lass="action-icon"> <i class="mdi mdi-pencil"></i></a><a href="javascript: void(0);" onclick="RecoverCars(' + row.id + ')" class="action-icon"> <i class="mdi mdi-delete-sweep"></i></a>';
+                        }
                     },
                     "className": "table-action",
 
@@ -668,6 +801,35 @@
                 "dom": '<"html5buttons"B>lTfgitp',
                 "buttons": []
             });
+        }
+
+
+        function formatDateTo_DD_MMM_YYYY(dateString) {
+            if (!dateString) return '';
+
+            // Array ของชื่อเดือนแบบย่อ (ภาษาอังกฤษ)
+            var monthNames = ["Jan", "Feb", "Mar", "Apr", "May", "Jun",
+                "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+
+            var date = new Date(dateString);
+
+            if (isNaN(date.getTime())) {
+                return dateString;
+            }
+
+            // ดึงค่า วัน เดือน ปี
+            var day = date.getDate().toString().padStart(2, '0'); // DD (มี 0 นำหน้า)
+            var monthIndex = date.getMonth(); // 0-11
+            var year = date.getFullYear(); // YYYY
+
+            // ประกอบร่างเป็นรูปแบบ DD-MMM-YYYY
+            return day + '-' + monthNames[monthIndex] + '-' + year;
+        }
+
+        function toIsoDate(str) {
+            // สมมติ str = "dd/MM/yyyy"
+            const [d, m, y] = str.split('/');
+            return new Date(`${y}-${m}-${d}T00:00:00Z`).toISOString();
         }
     </script>
 

@@ -66,8 +66,13 @@
                                         <div class="col-lg-6">
                                             <form>
                                                 <div class="form-floating mb-3">
-                                                    <input class="form-control" id="txtCustomerNameSearch" placeholder="ชื่อลูกค้า" />
-                                                    <label for="txtCustomerNameSearch">ชื่อลูกค้า</label>
+                                                    <select class="form-select" id="ddlStatusSearch" aria-label="สถานะ">
+                                                        <option value="" selected>ทั้งหมด</option>
+                                                        <option value="1">ใช้งาน</option>
+                                                        <option value="0">ไม่ใช้งาน</option>
+
+                                                    </select>
+                                                    <label for="floatingSelect">สถานะ</label>
                                                 </div>
                                             </form>
                                         </div>
@@ -77,15 +82,15 @@
                                         <div class="col-xl-8">
                                             <form class="row gy-2 gx-2 align-items-center justify-content-xl-start justify-content-between">
                                                 <div class="col-auto">
-                                                    <button type="button" class="btn btn-primary mb-2 me-2" onclick="GenerateCustomer()" ><i class="mdi mdi-magnify me-1"></i> ค้นหา</button>
+                                                    <button type="button" class="btn btn-primary mb-2 me-2" onclick="GenerateCustomer()"><i class="mdi mdi-magnify me-1"></i> ค้นหา</button>
                                                 </div>
-                                                
+
                                             </form>
                                         </div>
                                         <div class="col-xl-4">
                                             <div class="text-xl-end mt-xl-0 mt-2">
-                                                <button type="button" class="btn btn-danger mb-2" data-bs-toggle="modal" data-backdrop="static" data-bs-target="#modalAddCustomer" onclick="$('#hdMode').val('add');">Add Customers</button>
-                                                <button type="button" class="btn btn-light mb-2">Export</button>
+                                                <button type="button" class="btn btn-danger mb-2" data-bs-toggle="modal" data-backdrop="static" data-bs-target="#modalAddCustomer" onclick="$('#hdMode').val('add');">เพิ่มข้อมูลลูกค้า</button>
+
                                             </div>
                                         </div><!-- end col-->
                                     </div>
@@ -208,14 +213,6 @@
                                             </div>
                                         </div>
 
-
-
-                                        <div class="mb-2">
-                                            <div class="form-check">
-                                                <input type="checkbox" class="form-check-input" id="statusCheck">
-                                                <label class="form-check-label" for="statusCheck">Actived Customer</label>
-                                            </div>
-                                        </div>
                                         <div class="sticky-bottom bg-white p-3 d-flex justify-content-center align-items-center gap-2">
                                             <button type="button" class="btn btn btn-success" onclick="SaveCustomer()">บันทึกข้อมูล</button>
 
@@ -384,6 +381,25 @@
                     txtPostCode: "Please input postcode",
 
 
+                },
+                // 1. กำหนดให้ข้อความ Error เป็น <div> แทน <label> (ซึ่งจะแสดงเป็นบล็อกใหม่)
+                errorElement: 'div',
+                // 2. กำหนดตำแหน่งที่จะวางข้อความ Error
+                errorPlacement: function (error, element) {
+                    // ค้นหา div ที่เป็น 'form-floating' ที่ครอบ input อยู่
+                    error.addClass('invalid-feedback'); // ใช้คลาสของ Bootstrap เพื่อจัดรูปแบบข้อความ Error
+                    // ใส่ข้อความ Error ไว้หลังจาก div ที่ครอบ input และ label
+                    error.insertAfter(element.parent());
+                },
+                // 3. ปรับปรุง UI เมื่อ Error หรือ Success (Bootstrap Styling)
+                highlight: function (element, errorClass, validClass) {
+                    $(element).addClass('is-invalid').removeClass('is-valid');
+                },
+                unhighlight: function (element, errorClass, validClass) {
+                    // *** แก้ไขตรงนี้ ***
+                    // ลบคลาส is-invalid และ is-valid ออกทั้งคู่
+                    // เพื่อไม่ให้มีกรอบ/เครื่องหมายถูกสีเขียว (is-valid) หรือสีแดง (is-invalid) แสดงขึ้นมา
+                    $(element).removeClass('is-invalid').removeClass('is-valid');
                 }
             });
 
@@ -468,15 +484,15 @@
                 (('' + month).length < 2 ? '0' : '') + month + '-' +
                 (('' + day).length < 2 ? '0' : '') + day;
             var id = 0;
-     
+
             var CustomerCode = $("#txtCustomerCodeSearch").val();
-            var CustomerName = $("#txtCustomerNameSearch").val();
-          
-         
-           
+            var CustomerName = "";
+            var status = $("#ddlStatusSearch").val();
+
+
             var update_date = currentDate;
             var update_by = window.localStorage.getItem("userId");
-            var status = "1";
+
 
 
             var dataToSend = {
@@ -594,16 +610,37 @@
                     $("#txtAddress").val(response.address);
                     $("#txtProvince").val(response.province);
                     $("#txtPostCode").val(response.zip_code);
-                    $("#txtCredit").val(response.credit_granted);
-                    $("#txtCreditLimit").val(response.credit_limit);
-                    $("#txtTrailCredit").val(response.trial_credit_limit);
+                    //$("#txtCredit").val(response.credit_granted);
+                    var creditGranted = parseFloat(response.credit_granted);
+                    if (!isNaN(creditGranted)) {
+                        $("#txtCredit").val(creditGranted.toLocaleString('en-US', {
+                            minimumFractionDigits: 2,
+                            maximumFractionDigits: 2
+                        }));
+                    } else {
+                        $("#txtCredit").val(response.credit_granted); // ให้แสดงค่าเดิมถ้าไม่ใช่ตัวเลข
+                    }
 
-                    if (response.status == '1') {
-                        $("#statusCheck").prop('checked', false)
+                    var creditLimit = parseFloat(response.credit_limit);
+                    if (!isNaN(creditLimit)) {
+                        $("#txtCreditLimit").val(creditLimit.toLocaleString('en-US', {
+                            minimumFractionDigits: 2,
+                            maximumFractionDigits: 2
+                        }));
+                    } else {
+                        $("#txtCreditLimit").val(response.credit_limit); // ให้แสดงค่าเดิมถ้าไม่ใช่ตัวเลข
                     }
-                    else {
-                        $("#statusCheck").prop('checked', true)
+
+                    var trialCreditLimit = parseFloat(response.trial_credit_limit);
+                    if (!isNaN(trialCreditLimit)) {
+                        $("#txtTrailCredit").val(trialCreditLimit.toLocaleString('en-US', {
+                            minimumFractionDigits: 2,
+                            maximumFractionDigits: 2
+                        }));
+                    } else {
+                        $("#txtTrailCredit").val(response.trial_credit_limit); // ให้แสดงค่าเดิมถ้าไม่ใช่ตัวเลข
                     }
+
 
                 },
                 failure: function (response) {
@@ -633,13 +670,13 @@
 
             bootbox.confirm({
                 title: "ยืนยันการลบข้อมูล",
-                message: "คุณต้องการลบข้อมูลค่าขนส่งหรือไม่ ?",
+                message: "คุณต้องการลบข้อมูลหรือไม่ ?",
                 buttons: {
                     cancel: {
-                        label: '<i class="fa fa-times"></i> Cancel'
+                        label: '<i class="fa fa-times"></i> ยกเลิก'
                     },
                     confirm: {
-                        label: '<i class="fa fa-check"></i> Confirm'
+                        label: '<i class="fa fa-check"></i> ยืนยัน'
                     }
                 },
                 callback: function (result) {
@@ -672,10 +709,10 @@
                 message: "คุณต้องการลบข้อมูลลูกค้าหรือไม่ ?",
                 buttons: {
                     cancel: {
-                        label: '<i class="fa fa-times"></i> Cancel'
+                        label: '<i class="fa fa-times"></i> ยกเลิก'
                     },
                     confirm: {
-                        label: '<i class="fa fa-check"></i> Confirm'
+                        label: '<i class="fa fa-check"></i> ตกลง'
                     }
                 },
                 callback: function (result) {
@@ -684,6 +721,42 @@
                             type: 'POST',
                             headers: { "Authorization": "Bearer " + window.localStorage.getItem("token") },
                             url: AppConfig.ServiceBaseUrl + "/Masterservice/DeleteCustomer?id=" + id,
+                            contentType: "application/json; charset=utf-8",
+                            success: function (result) {
+                                console.log(result);
+                                GenerateCustomer();
+                            },
+                            error: function () {
+                                alert('Failed to receive the Data');
+                                console.log('Failed ');
+                            }
+                        });
+                    }
+                }
+            });
+
+
+        }
+
+        function RecoverCustomer(id) {
+
+            bootbox.confirm({
+                title: "ยืนยันการกู้คืนข้อมูล",
+                message: "คุณต้องการกู้คืนข้อมูลลูกค้าหรือไม่ ?",
+                buttons: {
+                    cancel: {
+                        label: '<i class="fa fa-times"></i> ยกเลิก'
+                    },
+                    confirm: {
+                        label: '<i class="fa fa-check"></i> ตกลง'
+                    }
+                },
+                callback: function (result) {
+                    if (result) {
+                        $.ajax({
+                            type: 'POST',
+                            headers: { "Authorization": "Bearer " + window.localStorage.getItem("token") },
+                            url: AppConfig.ServiceBaseUrl + "/Masterservice/RecoverCustomer?id=" + id,
                             contentType: "application/json; charset=utf-8",
                             success: function (result) {
                                 console.log(result);
@@ -734,19 +807,14 @@
             var Address = $("#txtAddress").val();
             var Province = $("#txtProvince").val();
             var PostCode = $("#txtPostCode").val();
-            var Credit = $("#txtCredit").val();
-            var CreditLimit = $("#txtCreditLimit").val();
-            var TrailCredit = $("#txtTrailCredit").val();
+            var Credit = $("#txtCredit").val().replace(/,/g, '');
+            var CreditLimit = $("#txtCreditLimit").val().replace(/,/g, '');
+            var TrailCredit = $("#txtTrailCredit").val().replace(/,/g, '');
             var update_date = currentDate;
             var update_by = window.localStorage.getItem("userId");
             var status = "1";
 
-            if ($('#statusCheck').is(':checked')) {
-                status = "1";
-            }
-            else {
-                status = "0";
-            }
+
 
             var dataToSend = {
                 id: id,
@@ -879,15 +947,47 @@
                     "className": "text-center",
 
                 }, {
+                    // *** credit_granted (Index 3) ***
+                    "targets": 3,
+                    data: 'credit_granted',
+                    render: function (data, type, row) {
+                        var number = parseFloat(data);
+                        if (isNaN(number)) {
+                            return data;
+                        }
+                        return number.toLocaleString('en-US', {
+                            minimumFractionDigits: 2,
+                            maximumFractionDigits: 2
+                        });
+                    },
+                    "className": "text-right"
+
+                }, {
+                    // *** NEW: credit_limit (Index 4) ***
+                    "targets": 4,
+                    data: 'credit_limit',
+                    render: function (data, type, row) {
+                        var number = parseFloat(data);
+                        if (isNaN(number)) {
+                            return data;
+                        }
+                        return number.toLocaleString('en-US', {
+                            minimumFractionDigits: 2,
+                            maximumFractionDigits: 2
+                        });
+                    },
+                    "className": "text-right"
+
+                }, {
 
                     "targets": 5,
                     data: 'status',
                     render: function (data, type, row) {
                         if (row.status == "1") {
-                            return '<td><i class="mdi mdi-circle text-success"></i>Actived</td>';
+                            return '<td><i class="mdi mdi-circle text-success"></i>ใช้งาน</td>';
                         }
                         else {
-                            return '<td><i class="mdi mdi-circle text-danger"></i>InActived</td>';
+                            return '<td><i class="mdi mdi-circle text-danger"></i>ไม่ใข้งาน</td>';
                         }
                     },
                     "className": "table-action",
@@ -896,7 +996,15 @@
                     "targets": 6,
                     data: 'id',
                     render: function (data, type, row) {
-                        return ' <a href="javascript: void(0);" onclick="ShowModalEdit(' + row.id + ');" lass="action-icon"> <i class="mdi mdi-pencil"></i></a> <a href="javascript: void(0);" onclick="ShowModalTarif(' + row.id + ');" lass="action-icon"> <i class="mdi mdi-truck"></i></a> <a href="javascript: void(0);" onclick="DeleteCustomer(' + row.id + ')" class="action-icon"> <i class="mdi mdi-delete"></i></a>';
+
+                        if (row.status == 1) {
+                            return ' <a href="javascript: void(0);" onclick="ShowModalEdit(' + row.id + ');" lass="action-icon"> <i class="mdi mdi-pencil"></i></a> <a href="javascript: void(0);" onclick="ShowModalTarif(' + row.id + ');" lass="action-icon"> <i class="mdi mdi-truck"></i></a> <a href="javascript: void(0);" onclick="DeleteCustomer(' + row.id + ')" class="action-icon"> <i class="mdi mdi-delete"></i></a>';
+                        }
+                        else {
+                            return ' <a href="javascript: void(0);" onclick="ShowModalEdit(' + row.id + ');" lass="action-icon"> <i class="mdi mdi-pencil"></i></a><a href="javascript: void(0);" onclick="RecoverCustomer(' + row.id + ')" class="action-icon"> <i class="mdi mdi-delete-sweep"></i></a>';
+                        }
+
+
                     },
                     "className": "table-action",
 

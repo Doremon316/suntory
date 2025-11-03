@@ -56,7 +56,19 @@
                                                 </div>
                                             </form>
                                         </div>
-                                  
+                                        <div class="col-lg-6">
+                                            <form>
+                                                <div class="form-floating mb-3">
+                                                    <select class="form-select" id="ddlStatusSearch" aria-label="สถานะ">
+                                                        <option value="" selected>ทั้งหมด</option>
+                                                        <option value="1">ใช้งาน</option>
+                                                        <option value="0">ไม่ใช้งาน</option>
+
+                                                    </select>
+                                                    <label for="floatingSelect">สถานะ</label>
+                                                </div>
+                                            </form>
+                                        </div>
                                     </div>
 
                                     <div class="row mb-2">
@@ -65,15 +77,10 @@
                                                 <div class="col-auto">
                                                     <button type="button" class="btn btn-primary mb-2 me-2" onclick="GenerateTails()"><i class="mdi mdi-magnify me-1"></i> ค้นหา</button>
                                                 </div>
-                                        
+
                                             </form>
                                         </div>
-                                        <div class="col-xl-4">
-                                            <div class="text-xl-end mt-xl-0 mt-2">
-                                                <button type="button" class="btn btn-danger mb-2" data-bs-toggle="modal" data-backdrop="static" data-bs-target="#modalAddTails" onclick="$('#hdMode').val('add');">เพิ่มแคร่หาง</button>
-                                                <button type="button" class="btn btn-light mb-2">Export</button>
-                                            </div>
-                                        </div><!-- end col-->
+
                                     </div>
 
 
@@ -121,7 +128,7 @@
                                         </div>
 
 
-         
+
 
 
                                         <button type="button" id="btnSave" onclick="SaveTails()" class="btn btn-primary">Save</button>
@@ -201,6 +208,25 @@
                     txtTailNo: "Please input txtTailNo"
 
 
+                },
+                // 1. กำหนดให้ข้อความ Error เป็น <div> แทน <label> (ซึ่งจะแสดงเป็นบล็อกใหม่)
+                errorElement: 'div',
+                // 2. กำหนดตำแหน่งที่จะวางข้อความ Error
+                errorPlacement: function (error, element) {
+                    // ค้นหา div ที่เป็น 'form-floating' ที่ครอบ input อยู่
+                    error.addClass('invalid-feedback'); // ใช้คลาสของ Bootstrap เพื่อจัดรูปแบบข้อความ Error
+                    // ใส่ข้อความ Error ไว้หลังจาก div ที่ครอบ input และ label
+                    error.insertAfter(element.parent());
+                },
+                // 3. ปรับปรุง UI เมื่อ Error หรือ Success (Bootstrap Styling)
+                highlight: function (element, errorClass, validClass) {
+                    $(element).addClass('is-invalid').removeClass('is-valid');
+                },
+                unhighlight: function (element, errorClass, validClass) {
+                    // *** แก้ไขตรงนี้ ***
+                    // ลบคลาส is-invalid และ is-valid ออกทั้งคู่
+                    // เพื่อไม่ให้มีกรอบ/เครื่องหมายถูกสีเขียว (is-valid) หรือสีแดง (is-invalid) แสดงขึ้นมา
+                    $(element).removeClass('is-invalid').removeClass('is-valid');
                 }
             });
 
@@ -212,9 +238,11 @@
         function GenerateTails() {
 
             var TailNo = $('#txtTailNoSearch').val();
+            var status = $("#ddlStatusSearch").val();
 
             var dataToSend = {
-                TailNo: TailNo
+                TailNo: TailNo,
+                Status: status
             };
 
             $.ajax({
@@ -269,20 +297,76 @@
 
         function DeleteTails(id) {
 
-            $.ajax({
-                type: 'POST',
-                headers: { "Authorization": "Bearer " + window.localStorage.getItem("token") },
-                url: AppConfig.ServiceBaseUrl + "/Masterservice/DeleteTails?id=" + id,
-                contentType: "application/json; charset=utf-8",
-                success: function (result) {
-                    console.log(result);
-                    GenerateTails();
+            bootbox.confirm({
+                title: "ยืนยันการลบข้อมูล",
+                message: "คุณต้องการลบข้อมูลหรือไม่ ?",
+                buttons: {
+                    cancel: {
+                        label: '<i class="fa fa-times"></i> ยกเลิก'
+                    },
+                    confirm: {
+                        label: '<i class="fa fa-check"></i> ยืนยัน'
+                    }
                 },
-                error: function () {
-                    alert('Failed to receive the Data');
-                    console.log('Failed ');
+                callback: function (result) {
+                    if (result) {
+                        $.ajax({
+                            type: 'POST',
+                            headers: { "Authorization": "Bearer " + window.localStorage.getItem("token") },
+                            url: AppConfig.ServiceBaseUrl + "/Masterservice/DeleteTails?id=" + id,
+                            contentType: "application/json; charset=utf-8",
+                            success: function (result) {
+                                console.log(result);
+                                GenerateTails();
+                            },
+                            error: function () {
+                                alert('Failed to receive the Data');
+                                console.log('Failed ');
+                            }
+                        });
+                    }
                 }
             });
+
+     
+
+        }
+
+
+        function RecoverTails(id) {
+
+            bootbox.confirm({
+                title: "ยืนยันการกู้คืนข้อมูล",
+                message: "คุณต้องการกู้คืนข้อมูลลูกค้าหรือไม่ ?",
+                buttons: {
+                    cancel: {
+                        label: '<i class="fa fa-times"></i> ยกเลิก'
+                    },
+                    confirm: {
+                        label: '<i class="fa fa-check"></i> ตกลง'
+                    }
+                },
+                callback: function (result) {
+                    if (result) {
+                        $.ajax({
+                            type: 'POST',
+                            headers: { "Authorization": "Bearer " + window.localStorage.getItem("token") },
+                            url: AppConfig.ServiceBaseUrl + "/Masterservice/RecoverTails?id=" + id,
+                            contentType: "application/json; charset=utf-8",
+                            success: function (result) {
+                                console.log(result);
+                                GenerateTails();
+                            },
+                            error: function () {
+                                alert('Failed to receive the Data');
+                                console.log('Failed ');
+                            }
+                        });
+                    }
+                }
+            });
+
+          
 
         }
 
@@ -309,12 +393,12 @@
             }
 
 
-            var TailNo = $('#txtTailNo').val();        
+            var TailNo = $('#txtTailNo').val();
             var update_date = currentDate;
             var update_by = window.localStorage.getItem("userId");
             var isDelete = false;
 
-         
+
 
             var dataToSend = {
                 id: id,
@@ -370,7 +454,7 @@
                 }, {
                     "data": "tailNo",
                 }, {
-                    "data": "isDeleted",
+                    "data": "status",
                 }, {
                     "data": "id",
                 }],
@@ -386,14 +470,14 @@
                 }, {
 
                     "targets": 2,
-                    data: 'isDeleted',
+                    data: 'status',
                     render: function (data, type, row) {
-                        if (row.isDeleted) {
-                            return '<td><i class="mdi mdi-circle text-danger"></i>InActived</td>';
+                        if (row.status == 0) {
+                            return '<td><i class="mdi mdi-circle text-danger"></i>ไม่ใช้งาน</td>';
                         }
                         else {
 
-                            return '<td><i class="mdi mdi-circle text-success"></i>Actived</td>';
+                            return '<td><i class="mdi mdi-circle text-success"></i>ใช้งาน</td>';
                         }
                     },
                     "className": "table-action",
@@ -402,7 +486,12 @@
                     "targets": 3,
                     data: 'id',
                     render: function (data, type, row) {
-                        return ' <a href="javascript: void(0);" onclick="ShowModalEdit(' + row.id + ');" lass="action-icon"> <i class="mdi mdi-pencil"></i></a><a href="javascript: void(0);" onclick="DeleteTails(' + row.id + ')" class="action-icon"> <i class="mdi mdi-delete"></i></a>';
+                        if (row.status == 1) {
+                            return ' <a href="javascript: void(0);" onclick="ShowModalEdit(' + row.id + ');" lass="action-icon"> <i class="mdi mdi-pencil"></i></a><a href="javascript: void(0);" onclick="DeleteTails(' + row.id + ')" class="action-icon"> <i class="mdi mdi-delete"></i></a>';
+                        }
+                        else {
+                            return ' <a href="javascript: void(0);" onclick="ShowModalEdit(' + row.id + ');" lass="action-icon"> <i class="mdi mdi-pencil"></i></a><a href="javascript: void(0);" onclick="RecoverTails(' + row.id + ')" class="action-icon"> <i class="mdi mdi-delete-sweep"></i></a>';
+                        }
                     },
                     "className": "table-action",
 

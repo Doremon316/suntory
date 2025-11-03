@@ -60,8 +60,13 @@
                                         <div class="col-lg-6">
                                             <form>
                                                 <div class="form-floating mb-3">
-                                                    <input class="form-control" id="txtLocationsNameSearch" placeholder="สถานที่" />
-                                                    <label for="txtLocationNameSearch">สถานที่</label>
+                                                    <select class="form-select" id="ddlStatusSearch" aria-label="สถานะ">
+                                                        <option value="" selected>ทั้งหมด</option>
+                                                        <option value="1">ใช้งาน</option>
+                                                        <option value="0">ไม่ใช้งาน</option>
+
+                                                    </select>
+                                                    <label for="floatingSelect">สถานะ</label>
                                                 </div>
                                             </form>
                                         </div>
@@ -79,8 +84,8 @@
                                             <div class="col-lg-6">
                                                 <form>
                                                     <div class="form-floating mb-3">
-                                                        <input class="form-control" id="txtContractTelSearch" placeholder="เบอร์ผู้ติดต่อ" />
-                                                        <label for="txtLastNameSearch">เบอร์ผู้ติดต่อ</label>
+                                                        <input class="form-control" id="txtLocationsNameSearch" placeholder="สถานที่" />
+                                                        <label for="txtLocationNameSearch">สถานที่</label>
                                                     </div>
                                                 </form>
                                             </div>
@@ -105,8 +110,8 @@
                                         </div>
                                         <div class="col-xl-4">
                                             <div class="text-xl-end mt-xl-0 mt-2">
-                                                <button type="button" class="btn btn-danger mb-2" data-bs-toggle="modal" data-backdrop="static" data-bs-target="#modalAddLocations" onclick="$('#hdMode').val('add');">Add Yard</button>
-                                                <button type="button" class="btn btn-light mb-2">Export</button>
+                                                <button type="button" class="btn btn-danger mb-2" data-bs-toggle="modal" data-backdrop="static" data-bs-target="#modalAddLocations" onclick="$('#hdMode').val('add');">เพิ่มสถานที่</button>
+
                                             </div>
                                         </div><!-- end col-->
                                     </div>
@@ -125,6 +130,7 @@
                                                     <th>ชื่อผู้ติดต่อ</th>
                                                     <th>โทรศัพท์</th>
                                                     <th>ประเภท</th>
+                                                    <th>สถานะ</th>
                                                     <th></th>
                                                 </tr>
                                             </thead>
@@ -234,8 +240,8 @@
                                                 </div>
                                             </div>
                                         </div>
-
-                                        <button type="button" id="btnSave" onclick="SaveYard()" class="btn btn-primary">Sign up</button>
+                                        <button type="button" class="btn btn btn-success" onclick="SaveLocations()">บันทึกข้อมูล</button>
+                                     
                                     </form>
                                 </div>
                             </div><!-- /.modal-content -->
@@ -322,6 +328,25 @@
                     txtContractName: "Please input Contract Name",
                     txtContractTel: "Please input Contract Tel."
 
+                },
+                // 1. กำหนดให้ข้อความ Error เป็น <div> แทน <label> (ซึ่งจะแสดงเป็นบล็อกใหม่)
+                errorElement: 'div',
+                // 2. กำหนดตำแหน่งที่จะวางข้อความ Error
+                errorPlacement: function (error, element) {
+                    // ค้นหา div ที่เป็น 'form-floating' ที่ครอบ input อยู่
+                    error.addClass('invalid-feedback'); // ใช้คลาสของ Bootstrap เพื่อจัดรูปแบบข้อความ Error
+                    // ใส่ข้อความ Error ไว้หลังจาก div ที่ครอบ input และ label
+                    error.insertAfter(element.parent());
+                },
+                // 3. ปรับปรุง UI เมื่อ Error หรือ Success (Bootstrap Styling)
+                highlight: function (element, errorClass, validClass) {
+                    $(element).addClass('is-invalid').removeClass('is-valid');
+                },
+                unhighlight: function (element, errorClass, validClass) {
+                    // *** แก้ไขตรงนี้ ***
+                    // ลบคลาส is-invalid และ is-valid ออกทั้งคู่
+                    // เพื่อไม่ให้มีกรอบ/เครื่องหมายถูกสีเขียว (is-valid) หรือสีแดง (is-invalid) แสดงขึ้นมา
+                    $(element).removeClass('is-invalid').removeClass('is-valid');
                 }
             });
 
@@ -340,10 +365,10 @@
                 (('' + month).length < 2 ? '0' : '') + month + '-' +
                 (('' + day).length < 2 ? '0' : '') + day;
             var id = 0;
-          
+
 
             var update_by = window.localStorage.getItem("userId");
-            var status = "1";
+            var status = $("#ddlStatusSearch").val();
 
 
 
@@ -359,10 +384,10 @@
                 Telephone: "",         // txtTel maps to Telephone
                 Email: "",           // txtEmail maps to Email
                 ContactName: $('#txtContractNameSearch').val(), // txtContractName maps to ContactName
-                ContactTel: $('#txtContractTelSearch').val(),   // txtContractTel maps to ContactTel
+                ContactTel: "",   // txtContractTel maps to ContactTel
                 UpdateDate: currentDate,
                 UpdateBy: update_by,
-                Status: "1",
+                Status: status,
             };
 
 
@@ -397,7 +422,7 @@
 
             $.ajax({
                 type: "POST",
-                url: AppConfig.ServiceBaseUrl + "/Masterservice/GetYardById?id=" + id,
+                url: AppConfig.ServiceBaseUrl + "/Masterservice/GetLocationsById?id=" + id,
                 // use token
                 headers: { "Authorization": "Bearer " + window.localStorage.getItem("token") },
                 //data: JSON.stringify({ name: 'test' }),
@@ -406,9 +431,9 @@
                 success: function (response) {
                     console.log("renderLocations" + response.d);
 
-                    $('#txtLocationsCode').val(response.yardCode || ''); // ใช้ || '' เพื่อป้องกัน undefined/null
-                    $('#txtLocationsType').val(response.yardType || '');
-                    $('#txtLocationsname').val(response.yardName || '');
+                    $('#txtLocationsCode').val(response.locationsCode || ''); // ใช้ || '' เพื่อป้องกัน undefined/null
+                    $('#txtLocationsType').val(response.locationsType || '');
+                    $('#txtLocationsname').val(response.locationsName || '');
                     $('#txtAddress').val(response.address || '');
                     $('#txtProvince').val(response.province || '');
                     $('#txtPostCode').val(response.zipCode || ''); // สังเกตว่า C# เป็น ZipCode
@@ -430,20 +455,75 @@
 
         function DeleteLocations(id) {
 
-            $.ajax({
-                type: 'POST',
-                headers: { "Authorization": "Bearer " + window.localStorage.getItem("token") },
-                url: AppConfig.ServiceBaseUrl + "/Masterservice/DeleteLocations?id=" + id,
-                contentType: "application/json; charset=utf-8",
-                success: function (result) {
-                    console.log(result);
-                    GenerateLocations();
+            bootbox.confirm({
+                title: "ยืนยันการลบข้อมูล",
+                message: "คุณต้องการลบข้อมูลลูกค้าหรือไม่ ?",
+                buttons: {
+                    cancel: {
+                        label: '<i class="fa fa-times"></i> ยกเลิก'
+                    },
+                    confirm: {
+                        label: '<i class="fa fa-check"></i> ตกลง'
+                    }
                 },
-                error: function () {
-                    alert('Failed to receive the Data');
-                    console.log('Failed ');
+                callback: function (result) {
+                    if (result) {
+                        $.ajax({
+                            type: 'POST',
+                            headers: { "Authorization": "Bearer " + window.localStorage.getItem("token") },
+                            url: AppConfig.ServiceBaseUrl + "/Masterservice/DeleteLocations?id=" + id,
+                            contentType: "application/json; charset=utf-8",
+                            success: function (result) {
+                                console.log(result);
+                                GenerateLocations();
+                            },
+                            error: function () {
+                                alert('Failed to receive the Data');
+                                console.log('Failed ');
+                            }
+                        });
+
+                    }
                 }
             });
+
+         
+        }
+
+        function RecoverLocations(id) {
+
+            bootbox.confirm({
+                title: "ยืนยันการกู้คืนข้อมูล",
+                message: "คุณต้องการกู้คืนข้อมูลลูกค้าหรือไม่ ?",
+                buttons: {
+                    cancel: {
+                        label: '<i class="fa fa-times"></i> ยกเลิก'
+                    },
+                    confirm: {
+                        label: '<i class="fa fa-check"></i> ตกลง'
+                    }
+                },
+                callback: function (result) {
+                    if (result) {
+                        $.ajax({
+                            type: 'POST',
+                            headers: { "Authorization": "Bearer " + window.localStorage.getItem("token") },
+                            url: AppConfig.ServiceBaseUrl + "/Masterservice/RecoverLocations?id=" + id,
+                            contentType: "application/json; charset=utf-8",
+                            success: function (result) {
+                                console.log(result);
+                                GenerateLocations();
+                            },
+                            error: function () {
+                                alert('Failed to receive the Data');
+                                console.log('Failed ');
+                            }
+                        });
+                    }
+                }
+            });
+
+         
 
         }
 
@@ -545,6 +625,8 @@
                 }, {
                     "data": "locationsType",
                 }, {
+                    "data": "status",
+                }, {
                     "data": "id",
                 }],
                 "columnDefs": [{
@@ -557,10 +639,32 @@
                     "className": "text-center",
 
                 }, {
+
                     "targets": 6,
+                    data: 'status',
+                    render: function (data, type, row) {
+                        if (row.status == "1") {
+                            return '<td><i class="mdi mdi-circle text-success"></i>ใช้งาน</td>';
+                        }
+                        else {
+                            return '<td><i class="mdi mdi-circle text-danger"></i>ไม่ใข้งาน</td>';
+                        }
+                    },
+                    "className": "table-action",
+
+                }, {
+                    "targets": 7,
                     data: 'id',
                     render: function (data, type, row) {
-                        return ' <a href="javascript: void(0);" onclick="ShowModalEdit(' + row.id + ');" lass="action-icon"> <i class="mdi mdi-pencil"></i></a><a href="javascript: void(0);" onclick="DeleteLocations(' + row.id + ')" class="action-icon"> <i class="mdi mdi-delete"></i></a>';
+
+                        if (row.status == 1) {
+                            return ' <a href="javascript: void(0);" onclick="ShowModalEdit(' + row.id + ');" lass="action-icon"> <i class="mdi mdi-pencil"></i></a><a href="javascript: void(0);" onclick="DeleteLocations(' + row.id + ')" class="action-icon"> <i class="mdi mdi-delete"></i></a>';
+                        }
+                        else {
+                            return ' <a href="javascript: void(0);" onclick="ShowModalEdit(' + row.id + ');" lass="action-icon"> <i class="mdi mdi-pencil"></i></a><a href="javascript: void(0);" onclick="RecoverLocations(' + row.id + ')" class="action-icon"> <i class="mdi mdi-delete-sweep"></i></a>';
+                        }
+
+                      
                     },
                     "className": "table-action",
 
