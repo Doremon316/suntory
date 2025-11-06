@@ -254,7 +254,7 @@
                                                             <div class=" d-flex justify-content-between align-items-center mb-2">
                                                                 <h4 class="header-title mb-0">รายการวางบิล</h4>
                                                                 <div class="text-xl-end mt-xl-0 mt-2 d-flex">
-                                                                    <button type="button" data-bs-toggle="modal" data-bs-target="#pdfModal" class="btn btn-sm btn-primary me-2">Print Preview</button>
+                                                                    @* <button type="button" data-bs-toggle="modal" data-bs-target="#pdfModal" class="btn btn-sm btn-primary me-2">Print Preview</button> *@
                                                                 </div>
                                                             </div>
                                                             <div class="card-body pt-0" data-simplebar style="max-height: 450px;">
@@ -300,6 +300,8 @@
                                                             <!-- e <button type="button" id="btnTestValidate" class="btn btn btn-success" >Validate Check</button>
                                                              <button type="button" id="btnTestClear" class="btn btn btn-success" >Test Clear</button>
                                                              <button type="button" class="btn btn btn-light">Reset</button>-->
+                                                            @* <button type="button" id="btnResetForm" class="btn btn btn-light">เริ่มใหม่</button> *@
+                                                            <a href="/Bill/Create" class="btn btn btn-light">เริ่มใหม่</a>
                                                             <a href="/Bill/Bill-List" class="btn btn btn-light">กลับ</a>
 
 
@@ -1039,9 +1041,9 @@
                  alert('มีฟิลด์ที่ยังไม่ถูกต้อง กรุณาตรวจสอบกรอบแดงอีกครั้ง');
              }
              });
-             $('#btnTestClear').on('click', function(){
-                 clearPage();
-             });
+             // $('#btnResetForm').on('click', function(){
+             //     clearPage();
+             // });
              //=================== Save Page ===================
              // ---------------- Build payload from table ----------------
              function buildBillBaseDtoFromTable() {
