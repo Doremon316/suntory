@@ -58,7 +58,7 @@
                                                         <option value="0">ไม่ใช้งาน</option>
 
                                                     </select>
-                                                    <label for="floatingSelect">สถานะ</label>
+                                                    <label for="ddlStatusSearch">สถานะ</label>
                                                 </div>
                                             </form>
                                         </div>
@@ -73,6 +73,7 @@
 
 
                                     </div>
+
 
                                     <div class="row mb-2">
                                         <div class="col-xl-8">
@@ -102,6 +103,7 @@
                                                     <th></th>
                                                     <th>ประเภท</th>
                                                     <th>หน่วยนับ</th>
+                                                    <th>ขนาดตู้</th>
                                                     <th>สถานะ</th>
                                                     <th></th>
                                                 </tr>
@@ -127,21 +129,36 @@
                                     <form id="ContainerTypeForm" class="needs-validation">
                                         <div class="row g-2">
                                             <div class="mb-3 col-md-6">
-                                                <label for="txtContainerTypeCode" class="form-label">ประเภท</label>
-                                                <input type="text" class="form-control" id="txtContainerTypeCode" name="txtContainerTypeCode" placeholder="ประเภท">
-                                                <div class="invalid-feedback">
-                                                    Please provide a valid .
+                                                <div class="form-floating">
+                                                    <input class="form-control form-control-sm" id="txtContainerTypeCode" name="txtContainerTypeCode" placeholder="ประเภท" />
+                                                    <label for="txtContainerTypeCode">ประเภท</label>
                                                 </div>
+
                                             </div>
                                             <div class="mb-3 col-md-6">
-                                                <label for="txtContainerTypeName" class="form-label">หน่วยนับ</label>
-                                                <input type="text" class="form-control" id="txtContainerTypeName" name="txtContainerTypeName" placeholder="หน่วยนับ">
-                                                <div class="invalid-feedback">
-                                                    Please provide a valid .
+                                                <div class="form-floating">
+                                                    <input class="form-control form-control-sm" id="txtContainerTypeName" name="txtContainerTypeName" placeholder="หน่วยนับ" />
+                                                    <label for="txtContainerTypeName">หน่วยนับ</label>
                                                 </div>
+
+                                            </div>
+                                        </div>
+                                        <div class="row g-2">
+                                            <div class="mb-3 col-md-6">
+                                                <div class="form-floating">
+                                                    <select class="form-select" id="ddlType" name="ddlType" aria-label="ขนาดตู้">
+                                                        <option value="true">ตู้สั้น</option>
+                                                        <option value="false">ตู้ยาว</option>
+                                                    </select>
+                                                    <label for="ddlType">ขนาดตู้.</label>
+                                                </div>
+
                                             </div>
 
+
                                         </div>
+
+
 
 
                                         <button type="button" id="btnSave" onclick="SaveContainerType()" class="btn btn-primary">บันทึกข้อมูล</button>
@@ -221,8 +238,8 @@
 
                 },
                 messages: {
-                    txtContainerTypeCode: "Please input ContainerType Code",
-                    txtContainerTypename: "Please input ContainerType Name",
+                    txtContainerTypeCode: "โปรดระบุประเภท",
+                    txtContainerTypename: "โปรดระบุหน่วยนับ",
 
 
                 },
@@ -317,6 +334,8 @@
 
                     $('#txtContainerTypeCode').val(response.code || ''); // ใช้ || '' เพื่อป้องกัน undefined/null
                     $('#txtContainerTypeName').val(response.nameTh || '');
+                    var isShortString = String(response.isShort);
+                    $('#ddlType').val(isShortString);
 
                 },
                 failure: function (response) {
@@ -427,24 +446,29 @@
             var update_by = window.localStorage.getItem("userId");
             var status = "1";
 
-
+            // *** ส่วนที่แก้ไข: การแปลงค่า IsShort ***
+            var isShortValue = $('#ddlType').val();
+            // ถ้า isShortValue คือ "true" ผลลัพธ์จะเป็น boolean true, นอกนั้นเป็น false
+            var isShortBoolean = (isShortValue === "true");
 
             const ContainerTypeData = {
-                // Frontend ID        : Backend Model Property
+                // Frontend ID       : Backend Model Property
                 Id: id,
                 Code: $('#txtContainerTypeCode').val(),
                 NameTh: $('#txtContainerTypeName').val(),
+                IsShort: isShortBoolean, // ใช้ค่า boolean ที่แปลงแล้ว
                 UpdateDate: currentDate,
                 UpdateBy: update_by,
             };
 
-            if ($('#txtContainerTypeCode').val() != "" && $('#txtContainerTypename').val() != "") {
+            if ($('#txtContainerTypeCode').val() != "" && $('#txtContainerTypeName').val() != "") {
 
                 $.ajax({
                     type: 'POST',
                     headers: { "Authorization": "Bearer " + window.localStorage.getItem("token") },
                     url: AppConfig.ServiceBaseUrl + "/Masterservice/" + mode,
                     contentType: "application/json; charset=utf-8",
+                    // JSON.stringify จะแปลง boolean true/false ให้เป็นคำว่า true/false โดยไม่มีเครื่องหมายคำพูด (")
                     data: JSON.stringify(ContainerTypeData),
                     success: function (result) {
                         $('#success-alert-modal').modal('show');
@@ -485,6 +509,8 @@
                 }, {
                     "data": "nameTh",
                 }, {
+                    "data": "isShort",
+                }, {
                     "data": "status",
                 }, {
                     "data": "id",
@@ -501,6 +527,20 @@
                 }, {
 
                     "targets": 3,
+                    data: 'isShort',
+                    render: function (data, type, row) {
+                        if (row.isShort) {
+                            return '<td>ตู้สั้น</td>';
+                        }
+                        else {
+                            return '<td>ตู้ยาว</td>';
+                        }
+                    },
+                    "className": "table-action",
+
+                }, {
+
+                    "targets": 4,
                     data: 'status',
                     render: function (data, type, row) {
                         if (row.status == "1") {
@@ -513,7 +553,7 @@
                     "className": "table-action",
 
                 }, {
-                    "targets": 4,
+                    "targets": 5,
                     data: 'id',
                     render: function (data, type, row) {
 

@@ -154,14 +154,14 @@
                                             <div class="mb-3 col-md-6">
                                                 <div class="form-floating">
                                                     <input class="form-control form-control-sm" id="txtCarNo" name="txtCarNo" placeholder="เลขที่รถ" />
-                                                    <label for="txtEmployeeCode">รหัสพนังาน</label>
+                                                    <label for="txtCarNo">เลขที่รถ</label>
                                                 </div>
 
                                             </div>
                                             <div class="mb-3 col-md-6">
                                                 <div class="form-floating">
-                                                    <input class="form-control form-control-sm" id="txtCarRegis" name="txtCarRegis" placeholder="เทะเบียนรถ" />
-                                                    <label for="txtEmployeeIdCard">เลขที่บัตรปชช.</label>
+                                                    <input class="form-control form-control-sm" id="txtCarRegis" name="txtCarRegis" placeholder="ทะเบียนรถ" />
+                                                    <label for="txtCarRegis">ทะเบียนรถ</label>
                                                 </div>
 
                                             </div>
@@ -246,7 +246,7 @@
                                             <button type="button" class="btn btn btn-success" onclick="SaveCars()">บันทึกข้อมูล</button>
 
                                         </div>
-                                      
+
                                     </form>
                                 </div>
                             </div><!-- /.modal-content -->
@@ -420,7 +420,7 @@
                 placeholder: 'พนักงานขับรถ', // Placeholder text for the dropdown
 
                 ajax: {
-                    url: 'https://localhost:7034/Masterservice/GetEmployeeForSelect', // ตัวอย่าง: API ของ GitHub
+                    url: AppConfig.ServiceBaseUrl + "/Masterservice/GetEmployeeForSelect", // ตัวอย่าง: API ของ GitHub
                     headers: { "Authorization": "Bearer " + window.localStorage.getItem("token") },
                     dataType: 'json',
                     delay: 250, // Debounce user input, preventing too many requests
@@ -549,7 +549,7 @@
                         $("#txtVat").val(response.carVat); // ให้แสดงค่าเดิมถ้าไม่ใช่ตัวเลข
                     }
 
-                  
+
                     if (response.driverId) {
 
                         // 1. Check if the option already exists (e.g., from GenerateDdl())
@@ -562,7 +562,7 @@
                         // 3. Set the value of the dropdown using the ID
                         $('#ddlDriver').val(response.employee.id).trigger('change');
                     }
-                   
+
 
 
                 },
@@ -576,46 +576,43 @@
 
         function DeleteCars(id) {
 
-
-            function DeleteTarif(id) {
-
-                bootbox.confirm({
-                    title: "ยืนยันการลบข้อมูล",
-                    message: "คุณต้องการลบข้อมูลหรือไม่ ?",
-                    buttons: {
-                        cancel: {
-                            label: '<i class="fa fa-times"></i> ยกเลิก'
-                        },
-                        confirm: {
-                            label: '<i class="fa fa-check"></i> ยืนยัน'
-                        }
+            bootbox.confirm({
+                title: "ยืนยันการลบข้อมูล",
+                message: "คุณต้องการลบข้อมูลหรือไม่ ?",
+                buttons: {
+                    cancel: {
+                        label: '<i class="fa fa-times"></i> ยกเลิก'
                     },
-                    callback: function (result) {
-                        if (result) {
-                            $.ajax({
-                                type: 'POST',
-                                headers: { "Authorization": "Bearer " + window.localStorage.getItem("token") },
-                                url: AppConfig.ServiceBaseUrl + "/Masterservice/DeleteCars?id=" + id,
-                                contentType: "application/json; charset=utf-8",
-                                success: function (result) {
-                                    console.log(result);
-                                    GenerateCars();
-                                },
-                                error: function () {
-                                    alert('Failed to receive the Data');
-                                    console.log('Failed ');
-                                }
-                            });
-                        }
+                    confirm: {
+                        label: '<i class="fa fa-check"></i> ยืนยัน'
                     }
-                });
-
-
-            }
-
+                },
+                callback: function (result) {
+                    if (result) {
+                        $.ajax({
+                            type: 'POST',
+                            headers: { "Authorization": "Bearer " + window.localStorage.getItem("token") },
+                            url: AppConfig.ServiceBaseUrl + "/Masterservice/DeleteCars?id=" + id,
+                            contentType: "application/json; charset=utf-8",
+                            success: function (result) {
+                                console.log(result);
+                                GenerateCars();
+                            },
+                            error: function () {
+                                alert('Failed to receive the Data');
+                                console.log('Failed ');
+                            }
+                        });
+                    }
+                }
+            });
 
 
         }
+
+
+
+            
 
 
         function RecoverCars(id) {
@@ -681,7 +678,7 @@
 
             var CarNo = $('#txtCarNo').val();
             var CarRegis = $('#txtCarRegis').val();
-       
+
             var BuyDate = $('#txtBuyDate').val()
                 ? new Date($('#txtBuyDate').val()).toISOString()
                 : null;
@@ -690,17 +687,17 @@
                 ? new Date($('#txtTaxDate').val()).toISOString()
                 : null;
 
-         
+
             var Brand = $('#txtBrand').val();
             var Model = $('#txtModel').val();
             var Price = $('#txtPrice').val().replace(/,/g, '');
-            var Vat = $("#txtVat").val().replace(/,/g, ''); 
+            var Vat = $("#txtVat").val().replace(/,/g, '');
             var DriverId = $('#ddlDriver').val();
             var update_date = currentDate;
             var update_by = window.localStorage.getItem("userId");
             var status = "1";
 
-         
+
 
             var dataToSend = {
                 id: id,
@@ -770,8 +767,15 @@
                 }, {
                     "data": "employee.id",
                     render: function (data, type, row) {
-                        return '<span class="">' + row.employee.employeeCode + ' ' + row.employee.firstname + ' ' + row.employee.lastname + '</span>';
-                    },
+                        // --- เพิ่มการตรวจสอบ NULL ที่นี่ ---
+                        if (row.employee && row.employee.employeeCode) {
+                            // ถ้ามี employee และมี employeeCode
+                            return '<span class="">' + row.employee.employeeCode + ' ' + row.employee.firstname + ' ' + row.employee.lastname + '</span>';
+                        } else {
+                            // ถ้าไม่มี employee หรือ employeeCode ให้แสดงข้อความแจ้งแทน
+                            return '<span class="text-muted">ไม่ระบุคนขับ / No Driver</span>';
+                        }
+                    }
                 }, {
                     "data": "status",
                 }, {

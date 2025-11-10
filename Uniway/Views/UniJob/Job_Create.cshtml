@@ -1238,7 +1238,7 @@
                 placeholder: 'รถหัวลาก',
 
                 ajax: {
-                    url: 'https://localhost:7034/Masterservice/GetCarForSelect',
+                    url: AppConfig.ServiceBaseUrl + "/Masterservice/GetCarForSelect",
                     headers: { "Authorization": "Bearer " + window.localStorage.getItem("token") },
                     dataType: 'json',
                     delay: 250,
@@ -1312,7 +1312,7 @@
                 placeholder: 'พนักงานขับรถ',
 
                 ajax: {
-                    url: 'https://localhost:7034/Masterservice/GetEmployeeForSelect',
+                    url: AppConfig.ServiceBaseUrl + "/Masterservice/GetEmployeeForSelect",
                     headers: { "Authorization": "Bearer " + window.localStorage.getItem("token") },
                     dataType: 'json',
                     delay: 250,
@@ -1340,7 +1340,7 @@
                 theme: "bootstrap-5",
                 placeholder: 'แคร่หาง',
                 ajax: {
-                    url: 'https://localhost:7034/Masterservice/GetTailForSelect',
+                    url:  AppConfig.ServiceBaseUrl + "/Masterservice/GetTailForSelect",
                     headers: { "Authorization": "Bearer " + window.localStorage.getItem("token") },
                     dataType: 'json',
                     delay: 250,
@@ -1815,6 +1815,7 @@
 
         function renderContainer(dataSource) {
             var htmlCard = "";
+            var containerSize = "";
             $('#dvContainer').empty();
             dataSource.forEach(function (item) {
 
@@ -1834,14 +1835,20 @@
 
                 //}
 
+                if (item.containerType.isShort) {
+                    containerSize = "ตู้สั้น";
+                }
+                else {
+                    containerSize = "ตู้ยาว";
+                }
 
                 //htmlCard += '</div>';
                 htmlCard += '</div>';
                 htmlCard += '<div class="flex-grow-1 ms-2">';
-                htmlCard += '<h4 class="mt-0 mb-1 font-16 fw-semibold">' + item.containerType.nameTh + '</h4>';
+                htmlCard += '<h4 class="mt-0 mb-1 font-16 fw-semibold">' + item.containerType.nameTh + ' (' + containerSize + ')</h4>';
                 htmlCard += '<p class="mb-0 text-muted">' + item.preContainerNo + '</p> ';
                 htmlCard += '</div > ';
-                htmlCard += '<button  type="button" class="btn btn-sm btn-light"  onclick="addContainer(this,\'' + item.containerType.nameTh + '\',' + item.id + ',\'' + item.preContainerNo + '\');"> ';
+                htmlCard += '<button  type="button" class="btn btn-sm btn-light"  onclick="addContainer(this,\'' + item.containerType.nameTh + ' (' + containerSize + ')' + '\',' + item.id + ',\'' + item.preContainerNo + '\');"> ';
                 htmlCard += '<i class="mdi mdi-plus"></i> ';
                 htmlCard += '</button>';
                 htmlCard += '</div> ';
@@ -2216,7 +2223,7 @@
                 conName = $("#txtContainerCode1_1").val();
                 conId = $("#hdContainerId1_1").val();
 
-                if (con.indexOf("20") >= 0) {
+                if (con.indexOf("ตู้สั้น") >= 0) {
 
                     $("#hdContainerCount1").val(1);
                     $("#txtContainer1_1").val(no);
@@ -2286,7 +2293,7 @@
                     conName = $('#txtContainerCode1_2').text();
                     conId = $("#hdContainerId1_2").val();
 
-                    if ($("#hdContainerCount1").val() != 2 && con.indexOf("20") >= 0) {
+                    if ($("#hdContainerCount1").val() != 2 && con.indexOf("ตู้สั้น") >= 0) {
                         $("#txtContainer1_2").val(no);
                         $("#hdContainerId1_2").val(id);
                         $('#txtContainerCode1_2').text(con);

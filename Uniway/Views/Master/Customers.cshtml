@@ -450,7 +450,7 @@
                 placeholder: 'ค้นหาหรือเลือก Locations', // Placeholder text for the dropdown
                 allowClear: true, // Allows the user to clear the selected item
                 ajax: {
-                    url: 'https://localhost:7034/Masterservice/GetLocationsForSelect', // ตัวอย่าง: API ของ GitHub
+                    url: AppConfig.ServiceBaseUrl + "/Masterservice/GetLocationsForSelect", // ตัวอย่าง: API ของ GitHub
                     headers: { "Authorization": "Bearer " + window.localStorage.getItem("token") },
                     dataType: 'json',
                     delay: 250, // Debounce user input, preventing too many requests
@@ -547,7 +547,7 @@
 
                     $.ajax({
                         type: "POST",
-                        url: 'https://localhost:7034/Masterservice/GetLocationsList', // ตัวอย่าง:
+                        url: AppConfig.ServiceBaseUrl + "/Masterservice/GetLocationsList", // ตัวอย่าง:
                         headers: { "Authorization": "Bearer " + window.localStorage.getItem("token") },
                         //data: JSON.stringify({ name: 'test' }),
                         contentType: "application/json; charset=utf-8",
