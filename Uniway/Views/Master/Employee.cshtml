@@ -179,10 +179,13 @@
                                             </div>
                                             <div class="mb-3 col-md-6">
                                                 <div class="form-floating">
-                                                    <input class="form-control form-control-sm" id="txtEmployeeIdCard" name="txtEmployeeIdCard" placeholder="เลขที่บัตรปชช." />
+                                                    <input class="form-control form-control-sm"
+                                                           id="txtEmployeeIdCard"
+                                                           name="txtEmployeeIdCard"
+                                                           placeholder="เลขที่บัตรปชช."
+                                                           type="tel" maxlength="13" inputmode="numeric" pattern="\d{13}" oninput="this.value = this.value.replace(/[^0-9]/g, '').substring(0, 13);" />
                                                     <label for="txtEmployeeIdCard">เลขที่บัตรปชช.</label>
                                                 </div>
-
                                             </div>
                                         </div>
 
@@ -273,10 +276,13 @@
                                             </div>
                                             <div class="mb-3 col-md-6">
                                                 <div class="form-floating">
-                                                    <input class="form-control form-control-sm" id="txtZipCode" name="txtZipCode" placeholder="รหัสไปรษณีย์" />
+                                                    <input class="form-control form-control-sm"
+                                                           id="txtZipCode"
+                                                           name="txtZipCode"
+                                                           placeholder="รหัสไปรษณีย์"
+                                                           type="tel" maxlength="5" inputmode="numeric" pattern="\d{5}" oninput="this.value = this.value.replace(/[^0-9]/g, '').substring(0, 5);" />
                                                     <label for="txtZipCode">รหัสไปรษณีย์</label>
                                                 </div>
-
                                             </div>
                                         </div>
 
@@ -288,13 +294,7 @@
                                                 </div>
 
                                             </div>
-                                            <div class="mb-3 col-md-6">
-                                                <div class="form-floating">
-                                                    <input class="form-control form-control-sm" id="txtRemark" name="txtRemark" placeholder="หมายเหตุ" />
-                                                    <label for="txtRemark">หมายเหตุ</label>
-                                                </div>
 
-                                            </div>
                                         </div>
                                         <button type="button" id="btnSave" onclick="SaveEmployee()" class="btn btn-sm btn-success">บันทึกข้อมูล</button>
 
@@ -611,7 +611,7 @@
                 }
             });
 
-      
+
 
         }
 

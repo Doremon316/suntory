@@ -167,10 +167,13 @@
 
                                             <div class="mb-3 col-md-6">
                                                 <div class="form-floating">
-                                                    <input class="form-control form-control-sm" id="txtPrice" name="txtPrice" placeholder="จำนวน" />
+                                                    <input class="form-control form-control-sm"
+                                                           id="txtPrice"
+                                                           name="txtPrice"
+                                                           placeholder="จำนวน"
+                                                           type="text" inputmode="decimal" oninput="this.value = this.value.replace(/[^0-9.]/g, '').replace(/(\..*)\./g, '$1');" />
                                                     <label for="txtPrice">จำนวนเงิน</label>
                                                 </div>
-
                                             </div>
                                         </div>
 

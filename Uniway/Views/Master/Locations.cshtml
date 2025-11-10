@@ -202,7 +202,11 @@
                                             </div>
                                             <div class="mb-3 col-md-6">
                                                 <label for="txtPostCode" class="form-label">รหัสไปรษณีย์</label>
-                                                <input type="text" class="form-control" id="txtPostCode" name="txtPostCode" placeholder="รหัสไปรษณีย์">
+                                                <input type="tel" class="form-control"
+                                                       id="txtPostCode"
+                                                       name="txtPostCode"
+                                                       placeholder="รหัสไปรษณีย์"
+                                                       maxlength="5" inputmode="numeric" pattern="\d{5}" oninput="this.value = this.value.replace(/[^0-9]/g, '').substring(0, 5);">
                                                 <div class="invalid-feedback">
 
                                                 </div>

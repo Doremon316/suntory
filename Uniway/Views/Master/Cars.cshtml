@@ -214,17 +214,23 @@
 
                                             <div class="mb-3 col-md-6">
                                                 <div class="form-floating">
-                                                    <input class="form-control form-control-sm" id="txtPrice" name="txtPrice" placeholder="ราคา" />
+                                                    <input class="form-control form-control-sm"
+                                                           id="txtPrice"
+                                                           name="txtPrice"
+                                                           placeholder="ราคา"
+                                                           type="text" inputmode="decimal" oninput="this.value = this.value.replace(/[^0-9.]/g, '').replace(/(\..*)\./g, '$1');" />
                                                     <label for="txtPrice">ราคา</label>
                                                 </div>
-
                                             </div>
                                             <div class="mb-3 col-md-6">
                                                 <div class="form-floating">
-                                                    <input class="form-control form-control-sm" id="txtVat" name="txtVat" placeholder="Vat" />
+                                                    <input class="form-control form-control-sm"
+                                                           id="txtVat"
+                                                           name="txtVat"
+                                                           placeholder="Vat"
+                                                           type="text" inputmode="decimal" oninput="this.value = this.value.replace(/[^0-9.]/g, '').replace(/(\..*)\./g, '$1');" />
                                                     <label for="txtVat">Vat</label>
                                                 </div>
-
                                             </div>
 
                                         </div>
@@ -355,9 +361,19 @@
     <script type="text/javascript">
 
         $('#modalAddCars').on('hidden.bs.modal', function () {
-            $(this).find('form').trigger('reset');
+            var form = $(this).find('form');
 
-        })
+            // 1. รีเซ็ตฟอร์ม
+            form.trigger('reset');
+
+            // 2. ลบคลาส validation ของ Bootstrap
+            form.removeClass('was-validated');
+
+            // 3. จัดการการรีเซ็ตค่าของ Select (ddlDriver)
+            //    เลือกค่าแรก (ถ้ามี) หรือตั้งค่าเป็นว่าง
+            $('#ddlDriver').val(''); // ตั้งค่าให้เป็น String ว่าง (มักจะเลือกออปชันที่มี value="")
+
+        });
 
         $(document).ready(function () {
             GenerateCars();
