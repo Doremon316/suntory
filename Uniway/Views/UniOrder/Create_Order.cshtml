@@ -217,7 +217,7 @@
 
                                     <div class="sticky-bottom bg-white border-top p-3 d-flex justify-content-center gap-2">
                                         <button type="button" class="btn btn-sm btn-success" data-bs-toggle="modal" data-bs-target="#standard-modal" onclick="SaveOrder()">บันทึกข้อมูล</button>
-                                        <button type="button" class="btn btn-sm btn-light">เริ่มใหม่</button>
+                                        <button type="button" class="btn btn-sm btn-light" onclick="ResetForm()">เริ่มใหม่</button>
                                         <a href="/Order/Orders-List" class="btn btn-sm btn-light">กลับ</a>
                                     </div>
                                 </div>
@@ -521,7 +521,7 @@
                 placeholder: 'สถานที่รับตู้', // Placeholder text for the dropdown
 
                 ajax: {
-                    url: 'https://localhost:7034/Masterservice/GetLocationsForSelect', // ตัวอย่าง: API ของ GitHub
+                    url: AppConfig.ServiceBaseUrl + "/Masterservice/GetLocationsForSelect", // ตัวอย่าง: API ของ GitHub
                     headers: { "Authorization": "Bearer " + window.localStorage.getItem("token") },
                     dataType: 'json',
                     delay: 250, // Debounce user input, preventing too many requests
@@ -554,7 +554,7 @@
                 placeholder: 'สถานที่คืนตู้', // Placeholder text for the dropdown
 
                 ajax: {
-                    url: 'https://localhost:7034/Masterservice/GetLocationsForSelect', // ตัวอย่าง: API ของ GitHub
+                    url: AppConfig.ServiceBaseUrl + '/Masterservice/GetLocationsForSelect', // ตัวอย่าง: API ของ GitHub
                     headers: { "Authorization": "Bearer " + window.localStorage.getItem("token") },
                     dataType: 'json',
                     delay: 250, // Debounce user input, preventing too many requests
@@ -586,7 +586,7 @@
                 placeholder: 'ลูกค้า', // Placeholder text for the dropdown
 
                 ajax: {
-                    url: 'https://localhost:7034/Masterservice/GetCustomerForSelect', // ตัวอย่าง: API ของ GitHub
+                    url: AppConfig.ServiceBaseUrl + '/Masterservice/GetCustomerForSelect', // ตัวอย่าง: API ของ GitHub
                     headers: { "Authorization": "Bearer " + window.localStorage.getItem("token") },
                     dataType: 'json',
                     delay: 250, // Debounce user input, preventing too many requests
@@ -756,6 +756,19 @@
                     "data": "containerTypeId",
                 }],
                 "columnDefs": [{
+                    "targets": 0,
+                    data: 'containerName',
+                    render: function (data, type, row) {
+                        if (row.isShort) {
+                            return row.containerName + ' (ตู้สั้น)';
+                        }
+                        else {
+                            return row.containerName + ' (ตู้ยาว)';
+                        }
+                    },
+                    "className": 'dt-left',
+
+                }, {
                     "targets": 1,
                     data: 'containerCount',
                     render: function (data, type, row) {
@@ -904,12 +917,73 @@
             }
         }
 
-        function getUrlParameter(name) {
-            name = name.replace(/[\[]/, '\\[').replace(/[\]]/, '\\]');
-            var regex = new RegExp('[\\?&]' + name + '=([^&#]*)');
-            var results = regex.exec(location.search);
-            return results === null ? '' : decodeURIComponent(results[1].replace(/\+/g, ' '));
+
+        function ResetForm() {
+            // 1. Get the form element by its ID
+            const form = document.getElementById('OrderForm');
+
+            // Check if the form exists before proceeding
+            if (!form) {
+                console.error('Form with ID "OrderForm" not found.');
+                return;
+            }
+
+            // 2. Reset text/date inputs and clear selections in the "Order Info" section
+
+            // Clear text inputs
+            document.getElementById('txtOrderNo').value = ''; // Note: This is disabled, so clearing may not be strictly necessary, but good practice.
+            document.getElementById('txtOrderDate').value = '';
+            document.getElementById('txtBooking1').value = '';
+            document.getElementById('txtBooking2').value = '';
+            document.getElementById('txtPickupContact').value = '';
+            document.getElementById('txtReturnDate').value = '';
+            document.getElementById('txtPickupDate').value = '';
+            document.getElementById('txtReturnContact').value = '';
+
+            // Reset dropdowns to their default state/first option
+            document.getElementById('ddlCustomer').selectedIndex = 0;
+
+            // Reset ddlOrderType to "ทั้งหมด" (All), which is the first option (index 0)
+            document.getElementById('ddlOrderType').selectedIndex = 0;
+
+            document.getElementById('dllPickupLocation').selectedIndex = 0;
+            document.getElementById('dllReturnLocation').selectedIndex = 0;
+
+            // 3. Reset the "จำนวนตู้" (Container Count) section
+
+            // Uncheck the "แสดงเฉพาะตู้ที่เลือก" (Show only selected containers) checkbox
+            const onlySelectedCheckbox = document.getElementById('onlySelected');
+            if (onlySelectedCheckbox) {
+                onlySelectedCheckbox.checked = false;
+            }
+
+            // Optionally, reset the container count inputs in the table
+            // This part is dynamic, assuming container inputs are text fields or number fields
+            const containerInputs = document.querySelectorAll('#tableContainter tbody input[type="text"], #tableContainter tbody input[type="number"]');
+            containerInputs.forEach(input => {
+                // Set number inputs to 0 or text inputs to empty string
+                if (input.type === 'number') {
+                    input.value = '0';
+                } else {
+                    input.value = '';
+                }
+            });
+
+            // If your form uses a standard submit and you want to clear all non-hidden inputs:
+            // form.reset(); // This is the simplest way but might not handle all custom floating label resets or default values correctly.
+
+            console.log('Form data has been reset.');
         }
+    </script>
+
+    function getUrlParameter(name) {
+    name = name.replace(/[\[]/, '\\[').replace(/[\]]/, '\\]');
+    var regex = new RegExp('[\\?&]' + name + '=([^&#]*)');
+    var results = regex.exec(location.search);
+    return results === null ? '' : decodeURIComponent(results[1].replace(/\+/g, ' '));
+    }
+
+
 
 
     </script>

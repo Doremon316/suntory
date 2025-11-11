@@ -84,10 +84,10 @@
                                                         <option value="2">ออเดอร์ใหม่</option>
                                                         <option value="3">อยู่ระหว่างขนส่ง</option>
                                                         <option value="3">ขนส่งเสร็จสิ้น</option>
-                                                        <option value="3">ออกใบกำกับแล้ว</option>
+                                                        @*<option value="3">ออกใบกำกับแล้ว</option>
                                                         <option value="3">วางบิลแล้ว</option>
                                                         <option value="3">รับชำระแล้ว</option>
-                                                        <option value="3">ยกเลิก</option>
+                                                        <option value="3">ยกเลิก</option>*@
                                                     </select>
                                                     <label for="ddlOrderStatusSearch">สถานะออเดอร์</label>
                                                 </div>
@@ -200,7 +200,7 @@
                                         <div class="d-flex justify-content-between align-items-center">
                                             <div>
                                                 @* <a href="javascript:void(0);" class="btn btn-light mb-2 me-1" data-bs-toggle="modal" data-bs-target="#printJobModal" title="Print"><i class="uil uil-print"></i> </a> *@
-                                                <a href="javascript:void(0);" class="btn btn-danger mb-2" data-bs-toggle="modal" data-bs-target="#printJobModal" title="Print"><i class="uil uil-trash"></i> </a>
+                                                <a href="javascript:void(0);" class="btn btn-danger mb-2" onclick="DeleteSelectedOrders()" title="delete"><i class="uil uil-trash"></i> </a>
                                             </div>
                                             @* <div id="selected-tab-title" style="text-align: center;" class="fw-bold text-primary mb-3 d-md-none px-2"></div> *@
                                         </div>
@@ -377,7 +377,10 @@
 
         $(document).ready(function () {
             GenerateOrder();
-
+            $('#customCheck1').on('click', function () {
+                // Toggle the 'checked' state of all checkboxes in the table body
+                $('#tableOrders tbody input[type="checkbox"]').prop('checked', this.checked);
+            });
         });
 
 
@@ -472,10 +475,10 @@
                 message: "คุณต้องการลบข้อมูลออเดอร์หรือไม่ ?",
                 buttons: {
                     cancel: {
-                        label: '<i class="fa fa-times"></i> Cancel'
+                        label: '<i class="fa fa-times"></i> ยกเลิก'
                     },
                     confirm: {
-                        label: '<i class="fa fa-check"></i> Confirm'
+                        label: '<i class="fa fa-check"></i> ตกลง'
                     }
                 },
                 callback: function (result) {
@@ -499,6 +502,76 @@
             });
 
 
+        }
+
+        function DeleteSelectedOrders() {
+            // 1. Collect selected IDs
+            const selectedIds = [];
+            // Select all checkboxes in the table body whose id starts with 'chk_' and are checked
+            $('#tableOrders tbody input[type="checkbox"]:checked').each(function () {
+                // The value attribute of the checkbox holds the order ID
+                selectedIds.push($(this).val());
+            });
+
+            // 2. Check if any orders were selected
+            if (selectedIds.length === 0) {
+                bootbox.alert({
+                    title: "แจ้งเตือน",
+                    message: "กรุณาเลือกข้อมูลออเดอร์ที่ต้องการลบ",
+                    buttons: {
+                        ok: {
+                            label: 'ตกลง'
+                        }
+                    }
+                });
+                return; // Stop the function if no IDs are selected
+            }
+
+            // 3. Confirm bulk deletion
+            const deleteMessage = "คุณต้องการลบข้อมูลออเดอร์ที่เลือกไว้ **" + selectedIds.length + "** รายการหรือไม่ ?";
+
+            bootbox.confirm({
+                title: "ยืนยันการลบข้อมูล",
+                message: deleteMessage,
+                buttons: {
+                    cancel: {
+                        label: '<i class="fa fa-times"></i> ยกเลิก'
+                    },
+                    confirm: {
+                        label: '<i class="fa fa-check"></i> ตกลง'
+                    }
+                },
+                callback: function (result) {
+                    if (result) {
+                        // 4. Perform deletion for each selected ID
+                        selectedIds.forEach(function (id) {
+                            // Call the existing single-delete function for each ID
+                            // NOTE: This will result in N AJAX calls. For better performance, 
+                            // consider creating a single 'BulkDeleteOrders' endpoint on the server.
+
+                            $.ajax({
+                                type: 'POST',
+                                headers: { "Authorization": "Bearer " + window.localStorage.getItem("token") },
+                                // Assuming your single delete endpoint works for batch processing
+                                url: AppConfig.ServiceBaseUrl + "/Transportservice/DeleteOrders?id=" + id,
+                                contentType: "application/json; charset=utf-8",
+                                success: function (res) {
+                                    // The success handler for each individual delete might be redundant
+                                    // if you plan to refresh the table only once.
+                                    console.log('Successfully deleted ID: ' + id);
+                                },
+                                error: function () {
+                                    console.error('Failed to delete ID: ' + id);
+                                }
+                            });
+                        });
+
+                        // 5. Refresh the data table after all deletions (add a small delay for AJAX completion)
+                        // Assuming 'GenerateOrder()' is the function that fetches data and calls renderOrder()
+                        setTimeout(GenerateOrder, 500);
+                    }
+                }
+            });
         }
 
 

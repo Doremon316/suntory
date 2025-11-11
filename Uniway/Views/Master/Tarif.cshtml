@@ -1,0 +1,924 @@
+﻿
+@{
+    ViewBag.Title = "Tarif";
+    ViewBag.subTitle = "Master";
+    Layout = null;
+}
+
+@Html.Partial("~/Views/Shared/html.cshtml")
+
+<head>
+    @Html.Partial("~/Views/Shared/title-meta.cshtml")
+
+
+
+    <!-- Select2 Plugins css -->
+    <link href="~/assets/vendor/select2/css/select2.min.css" rel="stylesheet" type="text/css" />
+    <!-- Datatables css -->
+    <link href="~/assets/vendor/datatables.net-bs5/css/dataTables.bootstrap5.min.css" rel="stylesheet" type="text/css" />
+    <link href="~/assets/vendor/datatables.net-responsive-bs5/css/responsive.bootstrap5.min.css" rel="stylesheet" type="text/css" />
+    <link href="~/assets/vendor/datatables.net-fixedcolumns-bs5/css/fixedColumns.bootstrap5.min.css" rel="stylesheet" type="text/css" />
+    <link href="~/assets/vendor/datatables.net-fixedheader-bs5/css/fixedHeader.bootstrap5.min.css" rel="stylesheet" type="text/css" />
+    <link href="~/assets/vendor/datatables.net-buttons-bs5/css/buttons.bootstrap5.min.css" rel="stylesheet" type="text/css" />
+    <link href="~/assets/vendor/datatables.net-select-bs5/css/select.bootstrap5.min.css" rel="stylesheet" type="text/css" />
+    <style type="text/css">
+        .error {
+            color: red;
+        }
+
+        .select2-selection__clear {
+            display: none;
+        }
+
+        .form-floating .select2-container--bootstrap-5 .select2-selection {
+            height: calc(2.5rem + 30px); /* หรือค่าที่เหมาะสมกับ form-floating-height ของคุณ */
+            padding: 1rem 0.75rem; /* หรือค่าที่เหมาะสม */
+        }
+
+        .form-floating .select2-container--bootstrap-5 .select2-selection__rendered {
+            margin-top: 0.6rem; /* ปรับเพื่อเลื่อนข้อความที่เลือกให้ต่ำลง */
+            margin-left: 0.25rem; /* ปรับระยะห่างด้านซ้าย */
+        }
+
+        /* สำหรับ multiple select อาจต้องปรับ min-height แทน height */
+        .form-floating .select2-container--bootstrap-5 .select2-selection--multiple {
+            min-height: calc(3.5rem + 2px); /* ปรับ min-height */
+            padding-top: 1.25rem; /* อาจต้องปรับให้สูงขึ้นเพื่อรองรับ label */
+        }
+    </style>
+
+    @Html.Partial("~/Views/Shared/head-css.cshtml")
+</head>
+
+<body>
+    <!-- Begin page -->
+    <div class="wrapper">
+
+        @Html.Partial("~/Views/Shared/uni-menu.cshtml")
+
+        <!-- ============================================================== -->
+        <!-- Start Page Content here -->
+        <!-- ============================================================== -->
+
+        <div class="content-page">
+            <div class="content">
+
+                <!-- Start Content-->
+                <div class="container-fluid">
+
+                    @Html.Partial("~/Views/Shared/page-title.cshtml")
+
+                    <div class="row">
+                        <div class="col-12">
+                            <div class="card">
+                                <div class="card-body">
+                                    <div class="row">
+                                        <div class="col-lg-6">
+                                            <form>
+                                                <div class="form-floating mb-3">
+                                                    <div class="form-floating">
+                                                        <select class="form-select" id="ddlCustomerSearch" name="ddlCustomer" aria-label="ลูกค้า">
+                                                        </select>
+                                                        <label for="ddlCustomerSearch">ลูกค้า</label>
+                                                    </div>
+                                                </div>
+                                            </form>
+                                        </div>
+                                        <div class="col-lg-6">
+                                            <form>
+                                                <div class="form-floating mb-3">
+                                                    <select class="form-select" id="ddlStatusSearch" aria-label="สถานะ">
+                                                        <option value="" selected>ทั้งหมด</option>
+                                                        <option value="1">ใช้งาน</option>
+                                                        <option value="0">ไม่ใช้งาน</option>
+
+                                                    </select>
+                                                    <label for="floatingSelect">สถานะ</label>
+                                                </div>
+                                            </form>
+                                        </div>
+                                    </div>
+
+                                    <div class="row mb-2">
+                                        <div class="col-xl-8">
+                                            <form class="row gy-2 gx-2 align-items-center justify-content-xl-start justify-content-between">
+                                                <div class="col-auto">
+                                                    <button type="button" class="btn btn-primary mb-2 me-2" onclick="GenerateTarif()"><i class="mdi mdi-magnify me-1"></i> ค้นหา</button>
+                                                </div>
+
+                                            </form>
+                                        </div>
+                                        <div class="col-xl-4">
+                                            <div class="text-xl-end mt-xl-0 mt-2">
+                                                <button type="button" class="btn btn-danger mb-2" data-bs-toggle="modal" data-backdrop="static" data-bs-target="#modalAddTarif" onclick="addTarifModal();">เพิ่มค่าลากตู้</button>
+
+                                            </div>
+                                        </div><!-- end col-->
+                                    </div>
+
+
+                                    <input type="hidden" id="hdMode" />
+                                    <input type="hidden" id="hdTarifId" />
+
+                                    <div class="table-responsive">
+                                        <table class="table dt-responsive nowrap w-100" id="tableTarif">
+                                            <thead class="table-light">
+                                                <tr>
+                                                    <th></th>
+                                                    <th>ลูกค้า</th>
+                                                    <th>สถานที่รับตู้</th>
+                                                    <th>สถานที่คืนตู้</th>
+                                                    <th>จำนวนเงิน</th>
+                                                    <th>สถานะ</th>
+                                                    <th></th>
+                                                </tr>
+                                            </thead>
+                                            <tbody>
+                                            </tbody>
+                                        </table>
+                                    </div>
+                                </div> <!-- end card-body-->
+                            </div> <!-- end card-->
+                        </div> <!-- end col -->
+                    </div>
+                    <!-- end row -->
+                    <!--  Modal content for the Large example -->
+                    <div class="modal fade" id="modalAddTarif" tabindex="-1" role="dialog" aria-labelledby="myLargeModalLabel" aria-hidden="true">
+                        <div class="modal-dialog modal-lg">
+                            <div class="modal-content">
+                                <div class="modal-header">
+                                    <h4 class="modal-title" id="myLargeModalLabel">เพิ่มค่าลากตู้</h4>
+                                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                                </div>
+                                <div class="modal-body">
+                                    <form id="TarifForm" class="needs-validation">
+                                        <div class="row g-2">
+
+
+                                            <div class="mb-3 col-md-6">
+                                                <div class="form-floating">
+                                                    <select class="form-select" id="ddlCustomer" name="ddlCustomer" aria-label="ลูกค้า">
+                                                    </select>
+                                                    <label for="ddlCustomer">ลูกค้า</label>
+                                                </div>
+
+                                            </div>
+
+
+                                            <div class="mb-3 col-md-6">
+                                                <div class="form-floating">
+                                                    <input class="form-control form-control-sm"
+                                                           id="txtPrice"
+                                                           name="txtPrice"
+                                                           placeholder="จำนวน"
+                                                           type="text" inputmode="decimal" oninput="this.value = this.value.replace(/[^0-9.]/g, '').replace(/(\..*)\./g, '$1');" />
+                                                    <label for="txtPrice">จำนวนเงิน</label>
+                                                </div>
+                                            </div>
+                                        </div>
+
+                                        <div class="row g-2">
+
+                                            <div class="mb-3 col-md-6">
+                                                <div class="form-floating">
+                                                    <select class="form-select" id="ddlPickupLocation" name="ddlPickupLocation" aria-label="จาก">
+                                                    </select>
+                                                    <label for="ddlPickupLocation">สถานที่รับตู้</label>
+                                                </div>
+
+                                            </div>
+                                            <div class="mb-3 col-md-6">
+                                                <div class="form-floating">
+                                                    <select class="form-select" id="ddlReturnLocation" name="ddlReturnLocation" aria-label="ถึง">
+                                                    </select>
+                                                    <label for="ddlReturnLocation">สถานที่คืนตู้</label>
+                                                </div>
+
+                                            </div>
+                                        </div>
+
+                                        <div class="sticky-bottom bg-white p-3 d-flex justify-content-center align-items-center gap-2">
+                                            <button type="button" class="btn btn btn-success" onclick="SaveTarif()">บันทึกข้อมูล</button>
+
+                                        </div>
+
+                                
+                                    </form>
+                                </div>
+                            </div><!-- /.modal-content -->
+                        </div><!-- /.modal-dialog -->
+                    </div><!-- /.modal -->
+                    <!-- Success Alert Modal -->
+                    <div id="success-alert-modal" class="modal fade" tabindex="-1" role="dialog" aria-hidden="true">
+                        <div class="modal-dialog modal-sm">
+                            <div class="modal-content modal-filled bg-success">
+                                <div class="modal-body p-4">
+                                    <div class="text-center">
+                                        <i class="ri-check-line h1"></i>
+                                        <h4 class="mt-2">Save Complete!</h4>
+                                        <button type="button" class="btn btn-light my-2" data-bs-dismiss="modal">ok</button>
+                                    </div>
+                                </div>
+                            </div><!-- /.modal-content -->
+                        </div><!-- /.modal-dialog -->
+                    </div><!-- /.modal -->
+
+
+                </div> <!-- container -->
+
+            </div> <!-- content -->
+            @Html.Partial("~/Views/Shared/footer.cshtml")
+
+        </div>
+
+        <!-- ============================================================== -->
+        <!-- End Page content -->
+        <!-- ============================================================== -->
+
+    </div>
+    <!-- END wrapper -->
+    <!-- END wrapper -->
+    @Html.Partial("~/Views/Shared/right-sidebar.cshtml")
+
+    @Html.Partial("~/Views/Shared/footer-scripts.cshtml")
+
+    <!-- Bootstrap Datepicker Plugin js -->
+    <script src="~/assets/vendor/bootstrap-datepicker/js/bootstrap-datepicker.min.js"></script>
+
+    <!-- Select2 js  -->
+    <script src="~/assets/vendor/select2/js/select2.min.js"></script>
+
+    <!-- Dropzone File Upload js -->
+    <script src="~/assets/vendor/dropzone/dropzone-min.js"></script>
+
+    <!-- init js -->
+    <script src="~/assets/js/ui/component.fileupload.js"></script>
+
+    <!-- Datatables js -->
+    <script src="~/assets/vendor/datatables.net/js/jquery.dataTables.min.js"></script>
+    <script src="~/assets/vendor/datatables.net-bs5/js/dataTables.bootstrap5.min.js"></script>
+    <script src="~/assets/vendor/datatables.net-responsive/js/dataTables.responsive.min.js"></script>
+    <script src="~/assets/vendor/datatables.net-responsive-bs5/js/responsive.bootstrap5.min.js"></script>
+    <script src="~/assets/vendor/datatables.net-fixedcolumns-bs5/js/fixedColumns.bootstrap5.min.js"></script>
+    <script src="~/assets/vendor/datatables.net-fixedheader/js/dataTables.fixedHeader.min.js"></script>
+    <script src="~/assets/vendor/datatables.net-buttons/js/dataTables.buttons.min.js"></script>
+    <script src="~/assets/vendor/datatables.net-buttons-bs5/js/buttons.bootstrap5.min.js"></script>
+    <script src="~/assets/vendor/datatables.net-buttons/js/buttons.html5.min.js"></script>
+    <script src="~/assets/vendor/datatables.net-buttons/js/buttons.flash.min.js"></script>
+    <script src="~/assets/vendor/datatables.net-buttons/js/buttons.print.min.js"></script>
+    <script src="~/assets/vendor/datatables.net-keytable/js/dataTables.keyTable.min.js"></script>
+    <script src="~/assets/vendor/datatables.net-select/js/dataTables.select.min.js"></script>
+
+
+
+    <!-- Daterangepicker Plugin js -->
+    <script src="~/assets/vendor/daterangepicker/moment.min.js"></script>
+    <script src="~/assets/vendor/daterangepicker/daterangepicker.js"></script>
+
+    <!-- Bootstrap Timepicker Plugin js -->
+    <script src="~/assets/vendor/bootstrap-timepicker/js/bootstrap-timepicker.min.js"></script>
+
+    <!-- Input Mask Plugin js -->
+    <script src="~/assets/vendor/jquery-mask-plugin/jquery.mask.min.js"></script>
+
+    <!-- Bootstrap Touchspin Plugin js -->
+    <script src="~/assets/vendor/bootstrap-touchspin/jquery.bootstrap-touchspin.min.js"></script>
+
+    <!-- Bootstrap Maxlength Plugin js -->
+    <script src="~/assets/vendor/bootstrap-maxlength/bootstrap-maxlength.min.js"></script>
+
+    <!-- Typehead Plugin js -->
+    <script src="~/assets/vendor/handlebars/handlebars.min.js"></script>
+    <script src="~/assets/vendor/typeahead.js/typeahead.bundle.min.js"></script>
+
+    <!-- Flatpickr Timepicker Plugin js -->
+    <script src="~/assets/vendor/flatpickr/flatpickr.min.js"></script>
+
+    <!-- Typehead Demo js -->
+    <script src="~/assets/js/pages/demo.typehead.js"></script>
+
+    <!-- Timepicker Demo js -->
+    <script src="~/assets/js/pages/demo.timepicker.js"></script>
+
+    <!-- Datatable Demo Aapp js -->                    }, {
+    <script src="~/assets/js/pages/demo.datatable-init.js"></script>
+
+    <!-- App js -->
+    <script src="~/assets/js/app.min.js"></script>
+    <script src="~/assets/js/validate/jquery.validate.min.js"></script>
+
+
+    <script type="text/javascript">
+
+        $('#modalAddTarif').on('hidden.bs.modal', function () {
+            $(this).find('form').trigger('reset');
+
+        })
+
+        $(document).ready(function () {
+            GenerateTarif();
+
+            $('#ddlCustomerSearch').select2({
+                tags: false,
+                theme: "bootstrap-5",
+                placeholder: 'ลูกค้า', // Placeholder text for the dropdown
+
+                ajax: {
+                    url: AppConfig.ServiceBaseUrl + '/Masterservice/GetCustomerForSelect', // ตัวอย่าง: API ของ GitHub
+                    headers: { "Authorization": "Bearer " + window.localStorage.getItem("token") },
+                    dataType: 'json',
+                    delay: 250, // Debounce user input, preventing too many requests
+                    data: function (params) {
+                        return {
+                            searchTerm: params.term // Send the user's input as 'searchTerm' to the API
+                        };
+                    },
+                    processResults: function (data) {
+                        // Select2 expects results to be in 'data.results'
+                        return {
+                            results: data.results
+                        };
+                    },
+                    cache: true // Cache results for faster subsequent searches
+                },
+                minimumInputLength: 0 // Allows showing results even with no input
+            });
+
+            $("#TarifForm").validate({
+                rules: {
+                    ddlCustomer: "required",
+                    txtPrice: "required",
+                    ddlPickupLocation: "required",
+                    ddlReturnLocation: "required",
+                },
+                messages: {
+                    ddlCustomer: "กรุณาเลือกลูกค้า",
+                    txtPrice: "กรุณาระบุจำนวนเงิน",
+                    ddlPickupLocation: "กรุณาเลือกสถานที่รับตู้",
+                    ddlReturnLocation: "กรุณาเลือกสถานที่คืนตู้",
+
+
+                },
+                // 1. กำหนดให้ข้อความ Error เป็น <div> แทน <label> (ซึ่งจะแสดงเป็นบล็อกใหม่)
+                errorElement: 'div',
+                // 2. กำหนดตำแหน่งที่จะวางข้อความ Error
+                errorPlacement: function (error, element) {
+                    // ค้นหา div ที่เป็น 'form-floating' ที่ครอบ input อยู่
+                    error.addClass('invalid-feedback'); // ใช้คลาสของ Bootstrap เพื่อจัดรูปแบบข้อความ Error
+                    // ใส่ข้อความ Error ไว้หลังจาก div ที่ครอบ input และ label
+                    error.insertAfter(element.parent());
+                },
+                // 3. ปรับปรุง UI เมื่อ Error หรือ Success (Bootstrap Styling)
+                highlight: function (element, errorClass, validClass) {
+                    $(element).addClass('is-invalid').removeClass('is-valid');
+                },
+                unhighlight: function (element, errorClass, validClass) {
+                    // *** แก้ไขตรงนี้ ***
+                    // ลบคลาส is-invalid และ is-valid ออกทั้งคู่
+                    // เพื่อไม่ให้มีกรอบ/เครื่องหมายถูกสีเขียว (is-valid) หรือสีแดง (is-invalid) แสดงขึ้นมา
+                    $(element).removeClass('is-invalid').removeClass('is-valid');
+                }
+            });
+
+
+
+        });
+
+        function addTarifModal() {
+            // 1. ตั้งค่าโหมดเป็น 'add'
+            $('#hdMode').val('add');
+
+            // 2. ล้างข้อมูลในฟอร์มทั้งหมด
+            // **ใช้ .trigger('reset') ใน jQuery เพื่อล้างฟอร์ม**
+            $('#TarifForm').trigger('reset');
+
+            // 3. จัดการ Select2 Dropdowns (สำคัญมากสำหรับ AJAX/Select2)
+            // สำหรับ Select2 ที่ใช้ AJAX การเรียก .val('') อย่างเดียวไม่พอ
+            // เราต้องใช้ .val(null).trigger('change') เพื่อล้างค่าและ Placeholder
+            $('#ddlCustomer').val(null).trigger('change');
+            $('#ddlPickupLocation').val(null).trigger('change');
+            $('#ddlReturnLocation').val(null).trigger('change');
+
+            // 4. รีเซ็ต Validation (ถ้าคุณใช้ jQuery Validation)
+            // หากฟอร์มเคยแสดง Error มาก่อน ต้องรีเซ็ตสถานะ Error
+            var validator = $("#TarifForm").validate();
+            if (validator) {
+                validator.resetForm();
+            }
+
+            // 5. สร้าง/โหลด Dropdown Data
+            GenerateDdl();
+
+            // 6. เปิด Modal
+            $('#modalAddTarif').modal('show');
+        }
+
+
+        function GenerateDdl() {
+
+            $('#ddlPickupLocation').select2({
+                tags: false,
+                theme: "bootstrap-5",
+                placeholder: 'สถานที่รับตู้', // Placeholder text for the dropdown
+
+                ajax: {
+                    url: AppConfig.ServiceBaseUrl + "/Masterservice/GetLocationsForSelect", // ตัวอย่าง: API ของ GitHub
+                    headers: { "Authorization": "Bearer " + window.localStorage.getItem("token") },
+                    dataType: 'json',
+                    delay: 250, // Debounce user input, preventing too many requests
+                    data: function (params) {
+                        return {
+                            searchTerm: params.term // Send the user's input as 'searchTerm' to the API
+                        };
+                    },
+                    processResults: function (data) {
+                        // Select2 expects results to be in 'data.results'
+
+                        const mappedResults = data.results.map(item => ({
+                            id: item.id,   // Replace 'YourLocationIDProperty' with the actual ID property name from your API
+                            text: item.text // Replace 'YourLocationNameProperty' with the actual text property name from your API
+                        }));
+
+                        return {
+                            results: mappedResults
+                        };
+                    },
+                    cache: true // Cache results for faster subsequent searches
+                },
+                minimumInputLength: 0 // Allows showing results even with no input
+            });
+
+
+            $('#ddlReturnLocation').select2({
+                tags: false,
+                theme: "bootstrap-5",
+                placeholder: 'สถานที่คืนตู้', // Placeholder text for the dropdown
+
+                ajax: {
+                    url: AppConfig.ServiceBaseUrl + '/Masterservice/GetLocationsForSelect', // ตัวอย่าง: API ของ GitHub
+                    headers: { "Authorization": "Bearer " + window.localStorage.getItem("token") },
+                    dataType: 'json',
+                    delay: 250, // Debounce user input, preventing too many requests
+                    data: function (params) {
+                        return {
+                            searchTerm: params.term // Send the user's input as 'searchTerm' to the API
+                        };
+                    },
+                    processResults: function (data) {
+                        // Select2 expects results to be in 'data.results'
+                        const mappedResults = data.results.map(item => ({
+                            id: item.id,   // Replace 'YourLocationIDProperty' with the actual ID property name from your API
+                            text: item.text // Replace 'YourLocationNameProperty' with the actual text property name from your API
+                        }));
+
+                        return {
+                            results: mappedResults
+                        };
+                    },
+                    cache: true // Cache results for faster subsequent searches
+                },
+                minimumInputLength: 0 // Allows showing results even with no input
+            });
+
+
+            $('#ddlCustomer').select2({
+                tags: false,
+                theme: "bootstrap-5",
+                placeholder: 'ลูกค้า', // Placeholder text for the dropdown
+
+                ajax: {
+                    url: AppConfig.ServiceBaseUrl + '/Masterservice/GetCustomerForSelect', // ตัวอย่าง: API ของ GitHub
+                    headers: { "Authorization": "Bearer " + window.localStorage.getItem("token") },
+                    dataType: 'json',
+                    delay: 250, // Debounce user input, preventing too many requests
+                    data: function (params) {
+                        return {
+                            searchTerm: params.term // Send the user's input as 'searchTerm' to the API
+                        };
+                    },
+                    processResults: function (data) {
+                        // Select2 expects results to be in 'data.results'
+                        return {
+                            results: data.results
+                        };
+                    },
+                    cache: true // Cache results for faster subsequent searches
+                },
+                minimumInputLength: 0 // Allows showing results even with no input
+            });
+
+        }
+
+        function GenerateTarif() {
+
+            var CustomerId = $('#ddlCustomerSearch').val();
+            var status = $("#ddlStatusSearch").val();
+            var d = new Date();
+            var month = d.getMonth() + 1;
+            var day = d.getDate();
+
+            var update_by = window.localStorage.getItem("userId");
+            var currentDate = d.getFullYear() + '-' +
+                (('' + month).length < 2 ? '0' : '') + month + '-' +
+                (('' + day).length < 2 ? '0' : '') + day;
+
+            var dataToSend = {
+                id: 0,
+                CustomersId: CustomerId,
+                LocationFrom: 0,
+                LocationTo: 0,
+                Price: 0,
+                UpdateDate: currentDate,
+                UpdateBy: '',
+                Status: status
+            };
+
+
+            $.ajax({
+                type: "POST",
+                url: AppConfig.ServiceBaseUrl + "/Masterservice/GetTarifList",
+                // use token
+                headers: { "Authorization": "Bearer " + window.localStorage.getItem("token") },
+                data: JSON.stringify(dataToSend),
+                contentType: "application/json; charset=utf-8",
+                dataType: "json",
+                success: function (response) {
+                    console.log("renderCars" + response.d);
+                    renderTarif(response);
+                },
+                failure: function (response) {
+                    alert(response.d);
+                }
+
+            });
+
+        }
+
+        function ShowModalEdit(id) {
+
+            GenerateDdl();
+            var validator = $("#TarifForm").validate();
+            validator.resetForm();
+
+            $('#hdMode').val('edit');
+            $('#hdTarifId').val(id);
+            $('#modalAddTarif').modal('show');
+
+            $.ajax({
+                type: "POST",
+                url: AppConfig.ServiceBaseUrl + "/Masterservice/GetTarifById?id=" + id,
+                // use token
+                headers: { "Authorization": "Bearer " + window.localStorage.getItem("token") },
+                //data: JSON.stringify({ name: 'test' }),
+                contentType: "application/json; charset=utf-8",
+                dataType: "json",
+                success: function (response) {
+
+
+                    console.log("renderTarif" + response.d);
+                    const customerId = response.customersId;
+                    const customerName = response.customer.customers_name; // ใช้ชื่อหรือแสดง ID ถ้าไม่มีชื่อ
+
+                    if (customerId) {
+                        const $ddlCustomer = $("#ddlCustomer");
+
+                        // 1. สร้าง Option Element (ใช้ customerName และ customerId)
+                        const newOptionCustomer = new Option(customerName, customerId, true, true);
+
+                        // 2. เพิ่ม Option เข้าไปใน Select2
+                        $ddlCustomer.append(newOptionCustomer).trigger('change');
+
+                        // 3. ตั้งค่าและเรียก trigger 'change'
+                        // $ddlCustomer.val(customerId).trigger('change');
+                    }
+
+                    if (response.pickupLocation && response.pickupLocation.id && response.pickupLocation.locationsName) {
+                        const $ddlPickup = $("#ddlPickupLocation");
+
+                        // 1. สร้าง Option Element
+                        const newOptionPickup = new Option(response.pickupLocation.locationsName, response.pickupLocation.id, true, true);
+
+                        // 2. เพิ่ม Option เข้าไปใน Select2 (Select2 จะลบ Option เดิมเองหากมีการเรียกซ้ำ)
+                        $ddlPickup.append(newOptionPickup).trigger('change');
+
+                        // 3. ตั้งค่าและเรียก trigger 'change' (จริงๆ แล้วขั้นตอนที่ 1 และ 2 ก็เพียงพอ)
+                        // $ddlPickup.val(response.pickupLocation.id).trigger('change'); 
+                    }
+
+                    // --- 2. Return Location ---
+                    if (response.returnLocation && response.returnLocation.id && response.returnLocation.locationsName) {
+                        const $ddlReturn = $("#ddlReturnLocation");
+
+                        // 1. สร้าง Option Element
+                        const newOptionReturn = new Option(response.returnLocation.locationsName, response.returnLocation.id, true, true);
+
+                        // 2. เพิ่ม Option เข้าไปใน Select2
+                        $ddlReturn.append(newOptionReturn).trigger('change');
+
+                        // 3. ตั้งค่าและเรียก trigger 'change'
+                        // $ddlReturn.val(response.returnLocation.id).trigger('change');
+                    }
+
+
+                    var price = parseFloat(response.price);
+                    if (!isNaN(price)) {
+                        $("#txtPrice").val(price.toLocaleString('en-US', {
+                            minimumFractionDigits: 2,
+                            maximumFractionDigits: 2
+                        }));
+                    } else {
+                        $("#txtPrice").val(response.price); // ให้แสดงค่าเดิมถ้าไม่ใช่ตัวเลข
+                    }
+
+
+                },
+                failure: function (response) {
+                    alert(response.d);
+                }
+
+            });
+
+        }
+
+        function DeleteTarif(id) {
+
+            bootbox.confirm({
+                title: "ยืนยันการลบข้อมูล",
+                message: "คุณต้องการลบข้อมูลหรือไม่ ?",
+                buttons: {
+                    cancel: {
+                        label: '<i class="fa fa-times"></i> ยกเลิก'
+                    },
+                    confirm: {
+                        label: '<i class="fa fa-check"></i> ยืนยัน'
+                    }
+                },
+                callback: function (result) {
+                    if (result) {
+
+                        $.ajax({
+                            type: 'POST',
+                            headers: { "Authorization": "Bearer " + window.localStorage.getItem("token") },
+                            url: AppConfig.ServiceBaseUrl + "/Masterservice/DeleteTarif?id=" + id,
+                            contentType: "application/json; charset=utf-8",
+                            success: function (result) {
+                                console.log(result);
+                                GenerateTarif();
+                            },
+                            error: function () {
+                                alert('Failed to receive the Data');
+                                console.log('Failed ');
+                            }
+                        });
+                    }
+                }
+            });
+
+        }
+
+
+        function RecoverTarif(id) {
+
+            bootbox.confirm({
+                title: "ยืนยันการกู้คืนข้อมูล",
+                message: "คุณต้องการกู้คืนข้อมูลหรือไม่ ?",
+                buttons: {
+                    cancel: {
+                        label: '<i class="fa fa-times"></i> ยกเลิก'
+                    },
+                    confirm: {
+                        label: '<i class="fa fa-check"></i> ยืนยัน'
+                    }
+                },
+                callback: function (result) {
+                    if (result) {
+
+                        $.ajax({
+                            type: 'POST',
+                            headers: { "Authorization": "Bearer " + window.localStorage.getItem("token") },
+                            url: AppConfig.ServiceBaseUrl + "/Masterservice/RecoverTarif?id=" + id,
+                            contentType: "application/json; charset=utf-8",
+                            success: function (result) {
+                                console.log(result);
+                                GenerateTarif();
+                            },
+                            error: function () {
+                                alert('Failed to receive the Data');
+                                console.log('Failed ');
+                            }
+                        });
+                    }
+                }
+            });
+
+
+
+        }
+
+        function SaveTarif() {
+
+            if (!$("#TarifForm").valid()) {
+                // ถ้าฟอร์มไม่ถูกต้อง จะแสดงข้อความ Error Message
+                // และหยุดการทำงานของฟังก์ชันทันที
+                return;
+            }
+
+
+            var d = new Date();
+            var month = d.getMonth() + 1;
+            var day = d.getDate();
+
+            var currentDate = d.getFullYear() + '-' +
+                (('' + month).length < 2 ? '0' : '') + month + '-' +
+                (('' + day).length < 2 ? '0' : '') + day;
+            var id = 0;
+            var mode = "";
+            if ($('#hdMode').val() == 'add') {
+                mode = "SaveTarif";
+                id = 0
+            } else {
+                mode = "EditTarif";
+                id = $('#hdTarifId').val();
+            }
+
+
+            var CustomerId = $('#ddlCustomer').val();
+            var PickupLocation = $("#ddlPickupLocation").val();
+            var ReturnLocation = $("#ddlReturnLocation").val();
+            var Price = $('#txtPrice').val().replace(/,/g, '');
+            var update_date = currentDate;
+            var update_by = window.localStorage.getItem("userId");
+            var status = "1";
+
+
+            var dataToSend = {
+                id: id,
+                CustomersId: CustomerId,
+                LocationFrom: PickupLocation,
+                LocationTo: ReturnLocation,
+                Price: Price,
+                UpdateDate: update_date,
+                UpdateBy: update_by,
+                Status: status,
+            };
+
+
+           
+                $.ajax({
+                    type: 'POST',
+                    headers: { "Authorization": "Bearer " + window.localStorage.getItem("token") },
+                    url: AppConfig.ServiceBaseUrl + "/Masterservice/" + mode,
+                    contentType: "application/json; charset=utf-8",
+                    data: JSON.stringify(dataToSend),
+                    success: function (result) {
+                        $('#success-alert-modal').modal('show');
+                        if (mode == 'SaveTarif') {
+                      
+                        }
+                        else {
+                           
+                            $('#modalAddTarif').modal('toggle');
+                        }
+
+                        // เราต้องใช้ .val(null).trigger('change') เพื่อล้างค่าและ Placeholder
+                        $('#ddlCustomer').val(null).trigger('change');
+                        $('#ddlPickupLocation').val(null).trigger('change');
+                        $('#ddlReturnLocation').val(null).trigger('change');
+                        $("#TarifForm")[0].reset();
+
+                        console.log(result);
+                        GenerateTarif();
+                    },
+                    error: function () {
+                        alert('Failed to receive the Data');
+                        console.log('Failed ');
+                    }
+                });
+        
+        }
+
+        function renderTarif(dataSource) {
+
+            $.ajaxSetup({
+                cache: false
+            });
+
+            $('#tableTarif').dataTable({
+                "data": dataSource,
+                "columns": [{
+                    "data": "id",
+                }, {
+                    "data": "customer.customers_name",
+                }, {
+                    "data": "pickupLocation.locationsName",
+                }, {
+                    "data": "returnLocation.locationsName",
+                }, {
+                    "data": "price",
+                }, {
+                    "data": "status",
+                }, {
+                    "data": "id",
+                }],
+                "columnDefs": [{
+                    "targets": 0,
+                    data: 'id',
+                    render: function (data, type, row) {
+                        return '<input style="width:20px;height:20px;"  value="' + row.id + '" type="checkbox" id="chk_' + row.id + '">';
+                    },
+                    "width": "30px",
+                    "className": "text-center",
+
+                }, {
+                    "targets": 4, // นี่คือ index ของคอลัมน์ "price"
+                    data: 'price',
+                    render: function (data, type, row) {
+                        if (data === null || data === undefined) {
+                            return ''; // ถ้าไม่มีข้อมูล ให้คืนค่าว่าง
+                        }
+                        // ใช้ toLocaleString เพื่อจัดรูปแบบตัวเลข (เพิ่ม comma และทศนิยม)
+                        // 'en-US' จะใช้ comma (,) เป็นตัวคั่นหลักพัน และ dot (.) เป็นจุดทศนิยม
+                        // กำหนดให้มีทศนิยม 2 ตำแหน่ง
+                        return parseFloat(data).toLocaleString('en-US', {
+                            minimumFractionDigits: 2,
+                            maximumFractionDigits: 2
+                        });
+                    },
+                    "className": "text-right", // จัดให้อยู่ด้านขวาเพื่อความสวยงาม
+
+                }, {
+
+                    "targets": 5,
+                    data: 'status',
+                    render: function (data, type, row) {
+                        if (row.status == '0') {
+                            return '<td><i class="mdi mdi-circle text-danger"></i>ไม่ใช้งาน</td>';
+                        }
+                        else {
+                            return '<td><i class="mdi mdi-circle text-success"></i>ใช้งาน</td>';
+
+                        }
+                    },
+                    "className": "table-action",
+
+                }, {
+                    "targets": 6,
+                    data: 'id',
+                    render: function (data, type, row) {
+                        if (row.status == "1") {
+                            return ' <a href="javascript: void(0);" onclick="ShowModalEdit(' + row.id + ');" lass="action-icon"> <i class="mdi mdi-pencil"></i></a><a href="javascript: void(0);" onclick="DeleteTarif(' + row.id + ')" class="action-icon"> <i class="mdi mdi-delete"></i></a>';
+                        }
+                        else {
+                            return ' <a href="javascript: void(0);" onclick="ShowModalEdit(' + row.id + ');" lass="action-icon"> <i class="mdi mdi-pencil"></i></a><a href="javascript: void(0);" onclick="RecoverTarif(' + row.id + ')" class="action-icon"> <i class="mdi mdi-delete-sweep"></i></a>';
+                        }
+                    },
+                    "className": "table-action",
+
+                }],
+                "bDestroy": true,
+                "bSort": true,
+                "paging": true,
+                "filter": true,
+                "info": false,
+                "dom": 'Zlfrtip',
+                "colResize": {
+                    "tableWidthFixed": false
+                },
+                "dom": '<"html5buttons"B>lTfgitp',
+                "buttons": []
+            });
+        }
+
+
+        function formatDateTo_DD_MMM_YYYY(dateString) {
+            if (!dateString) return '';
+
+            // Array ของชื่อเดือนแบบย่อ (ภาษาอังกฤษ)
+            var monthNames = ["Jan", "Feb", "Mar", "Apr", "May", "Jun",
+                "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+
+            var date = new Date(dateString);
+
+            if (isNaN(date.getTime())) {
+                return dateString;
+            }
+
+            // ดึงค่า วัน เดือน ปี
+            var day = date.getDate().toString().padStart(2, '0'); // DD (มี 0 นำหน้า)
+            var monthIndex = date.getMonth(); // 0-11
+            var year = date.getFullYear(); // YYYY
+
+            // ประกอบร่างเป็นรูปแบบ DD-MMM-YYYY
+            return day + '-' + monthNames[monthIndex] + '-' + year;
+        }
+
+        function toIsoDate(str) {
+            // สมมติ str = "dd/MM/yyyy"
+            const [d, m, y] = str.split('/');
+            return new Date(`${y}-${m}-${d}T00:00:00Z`).toISOString();
+        }
+    </script>
+
+</body>
+
+</html>

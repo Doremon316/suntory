@@ -17,6 +17,22 @@
     <link href="~/assets/vendor/datatables.net-fixedheader-bs5/css/fixedHeader.bootstrap5.min.css" rel="stylesheet" type="text/css" />
     <link href="~/assets/vendor/datatables.net-buttons-bs5/css/buttons.bootstrap5.min.css" rel="stylesheet" type="text/css" />
     <link href="~/assets/vendor/datatables.net-select-bs5/css/select.bootstrap5.min.css" rel="stylesheet" type="text/css" />
+
+    <!-- Daterangepicker css -->
+    <link href="~/assets/vendor/daterangepicker/daterangepicker.css" rel="stylesheet" type="text/css" />
+
+    <!-- Bootstrap Touchspin css -->
+    <link href="~/assets/vendor/bootstrap-touchspin/jquery.bootstrap-touchspin.min.css" rel="stylesheet" type="text/css" />
+
+    <!-- Bootstrap Datepicker css -->
+    <link href="~/assets/vendor/bootstrap-datepicker/css/bootstrap-datepicker.min.css" rel="stylesheet" type="text/css" />
+
+    <!-- Bootstrap Timepicker css -->
+    <link href="~/assets/vendor/bootstrap-timepicker/css/bootstrap-timepicker.min.css" rel="stylesheet" type="text/css" />
+
+    <!-- Flatpickr Timepicker css -->
+    <link href="~/assets/vendor/flatpickr/flatpickr.min.css" rel="stylesheet" type="text/css" />
+
     <style type="text/css">
         .error {
             color: red;
@@ -52,7 +68,7 @@
                                         <div class="col-lg-6">
                                             <form>
                                                 <div class="form-floating mb-3">
-                                                    <input class="form-control" id="txtEmployeeName" placeholder="ชื่อ" />
+                                                    <input class="form-control" id="txtEmployeeNameSearch" placeholder="ชื่อ" />
                                                     <label for="floatingInput">ชื่อ</label>
                                                 </div>
                                             </form>
@@ -60,7 +76,7 @@
                                         <div class="col-lg-6">
                                             <form>
                                                 <div class="form-floating mb-3">
-                                                    <input class="form-control" id="txtEmployeeLName" placeholder="นามสกุล" />
+                                                    <input class="form-control" id="txtEmployeeLNameSearch" placeholder="นามสกุล" />
                                                     <label for="floatingInput">นามสกุล</label>
                                                 </div>
                                             </form>
@@ -71,16 +87,29 @@
                                             <div class="col-lg-6">
                                                 <form>
                                                     <div class="form-floating mb-3">
-                                                        <input class="form-control" id="txtEmployeeCode" placeholder="รหัสพนักงาน" />
+                                                        <input class="form-control" id="txtEmployeeCodeSearch" placeholder="รหัสพนักงาน" />
                                                         <label for="docNo">รหัสพนักงาน</label>
                                                     </div>
                                                 </form>
                                             </div>
-                                    
+                                            <div class="col-lg-6">
+                                                <form>
+                                                    <div class="form-floating mb-3">
+                                                        <select class="form-select" id="ddlStatusSearch" aria-label="สถานะ">
+                                                            <option value="" selected>ทั้งหมด</option>
+                                                            <option value="1">ใช้งาน</option>
+                                                            <option value="0">ไม่ใช้งาน</option>
+
+                                                        </select>
+                                                        <label for="floatingSelect">สถานะ</label>
+                                                    </div>
+                                                </form>
+                                            </div>
 
                                         </div>
-                                        
-                                     
+
+
+
                                     </div>
 
                                     <div class="row mb-2">
@@ -100,7 +129,7 @@
                                         <div class="col-xl-4">
                                             <div class="text-xl-end mt-xl-0 mt-2">
                                                 <button type="button" class="btn btn-danger mb-2" data-bs-toggle="modal" data-backdrop="static" data-bs-target="#modalAddEmployee" onclick="$('#hdMode').val('add');">เพิ่มคนขับรถ</button>
-                                                <button type="button" class="btn btn-light mb-2">Export</button>
+
                                             </div>
                                         </div><!-- end col-->
                                     </div>
@@ -142,122 +171,133 @@
                                     <form id="EmployeeForm" class="needs-validation">
                                         <div class="row g-2">
                                             <div class="mb-3 col-md-6">
-                                                <label for="txtEmployeeCode" class="form-label">รหัสพนังาน</label>
-                                                <input type="text" class="form-control" id="txtEmployeeCode" name="txtEmployeeCode" placeholder="รหัสพนังาน">
-                                                <div class="invalid-feedback">
-                                                    Please provide a valid .
+                                                <div class="form-floating">
+                                                    <input class="form-control form-control-sm" id="txtEmployeeCode" name="txtEmployeeCode" placeholder="รหัสพนังาน" />
+                                                    <label for="txtEmployeeCode">รหัสพนังาน</label>
                                                 </div>
+
                                             </div>
                                             <div class="mb-3 col-md-6">
-                                                <label for="txtEmployeeIdCard" class="form-label">เลขที่บัตรปชช.</label>
-                                                <input type="text" class="form-control" id="txtEmployeeIdCard" name="txtEmployeeIdCard" placeholder="เลขที่บัตรปชช.">
-                                                <div class="invalid-feedback">
-                                                    Please provide a valid .
+                                                <div class="form-floating">
+                                                    <input class="form-control form-control-sm"
+                                                           id="txtEmployeeIdCard"
+                                                           name="txtEmployeeIdCard"
+                                                           placeholder="เลขที่บัตรปชช."
+                                                           type="tel" maxlength="13" inputmode="numeric" pattern="\d{13}" oninput="this.value = this.value.replace(/[^0-9]/g, '').substring(0, 13);" />
+                                                    <label for="txtEmployeeIdCard">เลขที่บัตรปชช.</label>
                                                 </div>
                                             </div>
                                         </div>
 
                                         <div class="row g-2">
                                             <div class="mb-3 col-md-6">
-                                                <label for="txtFirstname" class="form-label">ชื่อ</label>
-                                                <input type="text" class="form-control" id="txtFirstname" name="txtFirstname" placeholder="ชื่อ">
-                                                <div class="invalid-feedback">
-                                                    Please provide a valid firstname.
+
+                                                <div class="form-floating">
+                                                    <input class="form-control form-control-sm" id="txtFirstname" name="txtFirstname" placeholder="ชื่อ" />
+                                                    <label for="txtFirstname">ชื่อ</label>
                                                 </div>
+
                                             </div>
                                             <div class="mb-3 col-md-6">
-                                                <label for="txtLastname" class="form-label">นามสกุล</label>
-                                                <input type="text" class="form-control" id="txtLastname" name="txtLastname" placeholder="นามสกุล">
-                                                <div class="invalid-feedback">
-                                                    Please provide a valid lastname.
+                                                <div class="form-floating">
+                                                    <input class="form-control form-control-sm" id="txtLastname" name="txtLastname" placeholder="นามสกุล" />
+                                                    <label for="txtLastname">นามสกุล</label>
                                                 </div>
+
                                             </div>
                                         </div>
 
                                         <div class="row g-2">
                                             <div class="mb-3 col-md-6">
-                                                <label for="dllMStatus" class="form-label">สถานะสมรส</label>
-                                                <select class="form-select" id="dllMStatus" aria-label="สถานะออเดอร์">
-                                                    <option value="1">โสด</option>
-                                                    <option value="2">สมรส</option>
-                                                    <option value="3">หย่าร้าง</option>
-                                                </select>
+
+                                                <div class="form-floating">
+                                                    <select class="form-select" id="dllMStatus" name="dllMStatus" aria-label="สถานะ">
+                                                        <option value="1">โสด</option>
+                                                        <option value="2">สมรส</option>
+                                                        <option value="3">หย่าร้าง</option>
+                                                    </select>
+                                                    <label for="dllMStatus">สถานะ</label>
+                                                </div>
+
+
+
                                             </div>
                                             <div class="mb-3 col-md-3">
-                                                <label for="txtBirthday" class="form-label">วันเกิด</label>
-                                                <input type="text" class="form-control" id="txtBirthday" name="txtBirthday" placeholder="วันเกิด">
-                                                <div class="invalid-feedback">
 
+                                                <div class="form-floating" id="datepicker2">
+                                                    <input type="text" class="form-control form-control-sm" id="txtBirthday" name="txtBirthday" placeholder="วันที่วันเกิด" data-provide="datepicker" data-date-container="#datepicker2" data-date-format="d-M-yyyy" data-date-autoclose="true" />
+                                                    <label for="txtBirthday" class="form-label">วันเกิด</label>
                                                 </div>
+
                                             </div>
                                             <div class="mb-3 col-md-3">
-                                                <label for="txtAge" class="form-label">อายุ</label>
-                                                <input type="text" class="form-control" id="txtAge" name="txtAge" placeholder="อายุ">
-                                                <div class="invalid-feedback">
-
+                                                <div class="form-floating">
+                                                    <input class="form-control form-control-sm" id="txtAge" name="txtAge" placeholder="อายุ" />
+                                                    <label for="txtLastname">อายุ</label>
                                                 </div>
+
                                             </div>
                                         </div>
 
                                         <div class="row g-2">
                                             <div class="mb-3 col-md-6">
-                                                <label for="txtStartday" class="form-label">วันเริ่มจ้าง</label>
-                                                <input type="text" class="form-control" id="txtStartday" name="txtStartday" placeholder="วันเริ่มจ้าง">
-                                                <div class="invalid-feedback">
-
+                                                <div class="form-floating" id="datepicker2">
+                                                    <input class="form-control form-control-sm" id="txtStartday" name="txtStartday" placeholder="วันเริ่มจ้าง" data-provide="datepicker" data-date-container="#datepicker2" data-date-format="d-M-yyyy" data-date-autoclose="true" />
+                                                    <label for="txtStartday">วันเริ่มจ้าง</label>
                                                 </div>
+
                                             </div>
                                             <div class="mb-3 col-md-6">
-                                                <label for="txtRetireday" class="form-label">วันลาออก</label>
-                                                <input type="text" class="form-control" id="txtRetireday" name="txtRetireday" placeholder="วันลาออก">
-                                                <div class="invalid-feedback">
+                                                <div class="form-floating" id="datepicker2">
+                                                    <input class="form-control form-control-sm" id="txtRetireday" name="txtRetireday" placeholder="วันลาออก" data-provide="datepicker" data-date-container="#datepicker2" data-date-format="d-M-yyyy" data-date-autoclose="true" />
+                                                    <label for="txtRetireday">วันลาออก</label>
                                                 </div>
+
                                             </div>
                                         </div>
                                         <div class="row g-2">
                                             <div class="mb-3 col-md-12">
-                                                <label for="txtAddress" class="form-label">ที่อยู่</label>
-                                                <input type="text" class="form-control" id="txtAddress" name="txtAddress" placeholder="ที่อยู่">
-                                                <div class="invalid-feedback">
-
+                                                <div class="form-floating">
+                                                    <input class="form-control form-control-sm" id="txtAddress" name="txtAddress" placeholder="ที่อยู่" />
+                                                    <label for="txtAddress">ที่อยู่</label>
                                                 </div>
+
                                             </div>
 
                                         </div>
 
                                         <div class="row g-2">
                                             <div class="mb-3 col-md-6">
-                                                <label for="txtProvince" class="form-label">จังหวัด</label>
-                                                <input type="text" class="form-control" id="txtProvince" name="txtProvince" placeholder="จังหวัด">
-                                                <div class="invalid-feedback">
-
+                                                <div class="form-floating">
+                                                    <input class="form-control form-control-sm" id="txtProvince" name="txtProvince" placeholder="จังหวัด" />
+                                                    <label for="txtProvince">จังหวัด</label>
                                                 </div>
+
                                             </div>
                                             <div class="mb-3 col-md-6">
-                                                <label for="txtZipCode" class="form-label">รหัสไปรษณีย์</label>
-                                                <input type="text" class="form-control" id="txtZipCode" name="txtZipCode" placeholder="รหัสไปรษณีย์">
-                                                <div class="invalid-feedback">
+                                                <div class="form-floating">
+                                                    <input class="form-control form-control-sm"
+                                                           id="txtZipCode"
+                                                           name="txtZipCode"
+                                                           placeholder="รหัสไปรษณีย์"
+                                                           type="tel" maxlength="5" inputmode="numeric" pattern="\d{5}" oninput="this.value = this.value.replace(/[^0-9]/g, '').substring(0, 5);" />
+                                                    <label for="txtZipCode">รหัสไปรษณีย์</label>
                                                 </div>
                                             </div>
                                         </div>
 
                                         <div class="row g-2">
                                             <div class="mb-3 col-md-6">
-                                                <label for="txtTel" class="form-label">โทรศัพท์</label>
-                                                <input type="text" class="form-control" id="txtTel" name="txtTel" placeholder="โทรศัพท์">
-                                                <div class="invalid-feedback">
+                                                <div class="form-floating">
+                                                    <input class="form-control form-control-sm" id="txtTel" name="txtTel" placeholder="โทรศัพท์" />
+                                                    <label for="txtTel">โทรศัพท์</label>
+                                                </div>
 
-                                                </div>
                                             </div>
-                                            <div class="mb-3 col-md-6">
-                                                <label for="txtRemark" class="form-label">หมายเหตุ</label>
-                                                <input type="text" class="form-control" id="txtRemark" name="txtRemark" placeholder="หมายเหตุ">
-                                                <div class="invalid-feedback">
-                                                </div>
-                                            </div>
+
                                         </div>
+                                        <button type="button" id="btnSave" onclick="SaveEmployee()" class="btn btn-sm btn-success">บันทึกข้อมูล</button>
 
-                                        <button type="button" id="btnSave" onclick="SaveEmployee()" class="btn btn-primary">Save</button>
                                     </form>
                                 </div>
                             </div><!-- /.modal-content -->
@@ -296,7 +336,19 @@
 
     @Html.Partial("~/Views/Shared/footer-scripts.cshtml")
 
-    <!-- Datatable js -->
+    <!-- Bootstrap Datepicker Plugin js -->
+    <script src="~/assets/vendor/bootstrap-datepicker/js/bootstrap-datepicker.min.js"></script>
+
+    <!-- Select2 js  -->
+    <script src="~/assets/vendor/select2/js/select2.min.js"></script>
+
+    <!-- Dropzone File Upload js -->
+    <script src="~/assets/vendor/dropzone/dropzone-min.js"></script>
+
+    <!-- init js -->
+    <script src="~/assets/js/ui/component.fileupload.js"></script>
+
+    <!-- Datatables js -->
     <script src="~/assets/vendor/datatables.net/js/jquery.dataTables.min.js"></script>
     <script src="~/assets/vendor/datatables.net-bs5/js/dataTables.bootstrap5.min.js"></script>
     <script src="~/assets/vendor/datatables.net-responsive/js/dataTables.responsive.min.js"></script>
@@ -310,7 +362,43 @@
     <script src="~/assets/vendor/datatables.net-buttons/js/buttons.print.min.js"></script>
     <script src="~/assets/vendor/datatables.net-keytable/js/dataTables.keyTable.min.js"></script>
     <script src="~/assets/vendor/datatables.net-select/js/dataTables.select.min.js"></script>
-    <script src="~/assets/vendor/jquery-datatables-checkboxes/js/dataTables.checkboxes.min.js"></script>
+
+
+
+    <!-- Daterangepicker Plugin js -->
+    <script src="~/assets/vendor/daterangepicker/moment.min.js"></script>
+    <script src="~/assets/vendor/daterangepicker/daterangepicker.js"></script>
+
+    <!-- Bootstrap Timepicker Plugin js -->
+    <script src="~/assets/vendor/bootstrap-timepicker/js/bootstrap-timepicker.min.js"></script>
+
+    <!-- Input Mask Plugin js -->
+    <script src="~/assets/vendor/jquery-mask-plugin/jquery.mask.min.js"></script>
+
+    <!-- Bootstrap Touchspin Plugin js -->
+    <script src="~/assets/vendor/bootstrap-touchspin/jquery.bootstrap-touchspin.min.js"></script>
+
+    <!-- Bootstrap Maxlength Plugin js -->
+    <script src="~/assets/vendor/bootstrap-maxlength/bootstrap-maxlength.min.js"></script>
+
+    <!-- Typehead Plugin js -->
+    <script src="~/assets/vendor/handlebars/handlebars.min.js"></script>
+    <script src="~/assets/vendor/typeahead.js/typeahead.bundle.min.js"></script>
+
+    <!-- Flatpickr Timepicker Plugin js -->
+    <script src="~/assets/vendor/flatpickr/flatpickr.min.js"></script>
+
+    <!-- Typehead Demo js -->
+    <script src="~/assets/js/pages/demo.typehead.js"></script>
+
+    <!-- Timepicker Demo js -->
+    <script src="~/assets/js/pages/demo.timepicker.js"></script>
+
+    <!-- Datatable Demo Aapp js -->
+    <script src="~/assets/js/pages/demo.datatable-init.js"></script>
+
+    <!-- App js -->
+    <script src="~/assets/js/app.min.js"></script>
     <script src="~/assets/js/validate/jquery.validate.min.js"></script>
 
     <!-- App js -->
@@ -326,7 +414,7 @@
         function toggleAdvDiv() {
             document.getElementById("advSearchDiv").classList.toggle("d-none");
         }
-    
+
 
         $(document).ready(function () {
             GenerateEmployee();
@@ -336,7 +424,7 @@
                     txtEmployeeCode: "required",
                     txtEmployeeIdCard: "required",
                     txtFirstname: "required",
-                    txtLastname: "required",             
+                    txtLastname: "required",
                     txtBirthday: "required",
                     txtAge: "required",
                     txtStartday: "required",
@@ -346,31 +434,50 @@
                     txtTel: "required",
                 },
                 messages: {
-                    txtEmployeeCode: "Please input Employeename",
-                    txtEmployeeIdCard: "Please input Id Card",
-                    txtFirstname: "Please input Firstname",
-                    txtLastname: "Please input Lastname",
-                    txtBirthday: "Please input Birthday",
-                    txtAge: "Please input Age",
-                    txtStartday: "Please input Startday",
-                    txtAddress: "Please input Address",
-                    txtProvince: "Please input Province",
-                    txtZipCode: "Please input ZipCode",
-                    txtTel: "Please input Telephone",
+                    txtEmployeeCode: "กรุณาระบุรหัสพนักงาน",
+                    txtEmployeeIdCard: "กรุณาระบุรหัสบัตรประชาชน",
+                    txtFirstname: "กรุณาระบุชื่อ",
+                    txtLastname: "กรุณาระบุนามสกุล",
+                    txtBirthday: "กรุณาระบุวันเกิด",
+                    txtAge: "กรุณาระบุอายุ",
+                    txtStartday: "กรุณาระบุนวันเริ่มงาน",
+                    txtAddress: "กรุณาระบุที่อยู่",
+                    txtProvince: "กรุณาระบุจังหวัด",
+                    txtZipCode: "กรุณาระบุรหัสไปรษณีย์",
+                    txtTel: "กรุณาระบุเบอร์โทรศัพท์",
+                },
+                // 1. กำหนดให้ข้อความ Error เป็น <div> แทน <label> (ซึ่งจะแสดงเป็นบล็อกใหม่)
+                errorElement: 'div',
+                // 2. กำหนดตำแหน่งที่จะวางข้อความ Error
+                errorPlacement: function (error, element) {
+                    // ค้นหา div ที่เป็น 'form-floating' ที่ครอบ input อยู่
+                    error.addClass('invalid-feedback'); // ใช้คลาสของ Bootstrap เพื่อจัดรูปแบบข้อความ Error
+                    // ใส่ข้อความ Error ไว้หลังจาก div ที่ครอบ input และ label
+                    error.insertAfter(element.parent());
+                },
+                // 3. ปรับปรุง UI เมื่อ Error หรือ Success (Bootstrap Styling)
+                highlight: function (element, errorClass, validClass) {
+                    $(element).addClass('is-invalid').removeClass('is-valid');
+                },
+                unhighlight: function (element, errorClass, validClass) {
+                    // *** แก้ไขตรงนี้ ***
+                    // ลบคลาส is-invalid และ is-valid ออกทั้งคู่
+                    // เพื่อไม่ให้มีกรอบ/เครื่องหมายถูกสีเขียว (is-valid) หรือสีแดง (is-invalid) แสดงขึ้นมา
+                    $(element).removeClass('is-invalid').removeClass('is-valid');
                 }
             });
-
-
-
         });
+
+
 
 
         function GenerateEmployee() {
             var dataToSend = {
 
-                EmployeeCode: $('#txtEmployeeCode').val(),
-                Firstname: $('#txtEmployeeName').val(),
-                Lastname: $('#txtEmployeeLName').val()
+                EmployeeCode: $('#txtEmployeeCodeSearch').val(),
+                Firstname: $('#txtEmployeeNameSearch').val(),
+                Lastname: $('#txtEmployeeLNameSearch').val(),
+                Status: $('#ddlStatusSearch').val()
             };
 
             $.ajax({
@@ -416,15 +523,15 @@
                     $("#txtEmployeeIdCard").val(response.id13);
                     $("#txtFirstname").val(response.firstname);
                     $("#txtLastname").val(response.lastname);
-                    $("#txtBirthday").val(response.birthDate);
-                    $("#txtAge").val(response.Age);
-                    $("#txtStartday").val(response.startDate);
+                    $("#txtBirthday").val(formatDateTo_DD_MMM_YYYY(response.birthDate));
+                    $("#txtAge").val(response.age);
+                    $("#txtStartday").val(formatDateTo_DD_MMM_YYYY(response.startDate));
                     $("#txtAddress").val(response.address);
                     $("#txtProvince").val(response.province);
                     $("#txtZipCode").val(response.zipCode);
                     $("#txtTel").val(response.phoneNumber);
 
-               
+
 
                 },
                 failure: function (response) {
@@ -437,26 +544,84 @@
 
         function DeleteEmployee(id) {
 
-            $.ajax({
-                type: 'POST',
-                headers: { "Authorization": "Bearer " + window.localStorage.getItem("token") },
-                url: AppConfig.ServiceBaseUrl + "/Masterservice/DeleteEmployee?id=" + id,
-                contentType: "application/json; charset=utf-8",
-                success: function (result) {
-                    console.log(result);
-                    GenerateEmployee();
+            bootbox.confirm({
+                title: "ยืนยันการลบข้อมูล",
+                message: "คุณต้องการลบข้อมูลหรือไม่ ?",
+                buttons: {
+                    cancel: {
+                        label: '<i class="fa fa-times"></i> ยกเลิก'
+                    },
+                    confirm: {
+                        label: '<i class="fa fa-check"></i> ยืนยัน'
+                    }
                 },
-                error: function () {
-                    alert('Failed to receive the Data');
-                    console.log('Failed ');
+                callback: function (result) {
+                    if (result) {
+
+                        $.ajax({
+                            type: 'POST',
+                            headers: { "Authorization": "Bearer " + window.localStorage.getItem("token") },
+                            url: AppConfig.ServiceBaseUrl + "/Masterservice/DeleteEmployee?id=" + id,
+                            contentType: "application/json; charset=utf-8",
+                            success: function (result) {
+                                console.log(result);
+                                GenerateEmployee();
+                            },
+                            error: function () {
+                                alert('Failed to receive the Data');
+                                console.log('Failed ');
+                            }
+                        });
+                    }
                 }
             });
+        }
+
+        function RecoverEmployee(id) {
+
+            bootbox.confirm({
+                title: "ยืนยันการกู้คืนข้อมูล",
+                message: "คุณต้องการกู้คืนข้อมูลหรือไม่ ?",
+                buttons: {
+                    cancel: {
+                        label: '<i class="fa fa-times"></i> ยกเลิก'
+                    },
+                    confirm: {
+                        label: '<i class="fa fa-check"></i> ยืนยัน'
+                    }
+                },
+                callback: function (result) {
+                    if (result) {
+
+                        $.ajax({
+                            type: 'POST',
+                            headers: { "Authorization": "Bearer " + window.localStorage.getItem("token") },
+                            url: AppConfig.ServiceBaseUrl + "/Masterservice/RecoverEmployee?id=" + id,
+                            contentType: "application/json; charset=utf-8",
+                            success: function (result) {
+                                console.log(result);
+                                GenerateEmployee();
+                            },
+                            error: function () {
+                                alert('Failed to receive the Data');
+                                console.log('Failed ');
+                            }
+                        });
+                    }
+                }
+            });
+
+
 
         }
 
         function SaveEmployee() {
 
-            $("#EmployeeForm").valid();
+            if (!$("#EmployeeForm").valid()) {
+                // ถ้าฟอร์มไม่ถูกต้อง จะแสดงข้อความ Error Message
+                // และหยุดการทำงานของฟังก์ชันทันที
+                return;
+            }
 
 
             var d = new Date();
@@ -482,10 +647,20 @@
             var firstName = $('#txtFirstname').val();
             var lastName = $('#txtLastname').val();
             var maritalStatus = $('#dllMStatus').val(); // ค่าที่เลือกจาก dropdown
-            var birthday = $('#txtBirthday').val();
+            var birthday = $('#txtBirthday').val()
+                ? new Date($('#txtBirthday').val()).toISOString()
+                : null;
+
             var age = $('#txtAge').val();
-            var startDate = $('#txtStartday').val();
-            var retireDate = $('#txtRetireday').val();
+            var startDate = $('#txtStartday').val()
+                ? new Date($('#txtStartday').val()).toISOString()
+                : null;
+
+
+            var retireDate = $('#txtRetireday').val()
+                ? new Date($('#txtRetireday').val()).toISOString()
+                : null;
+
             var address = $('#txtAddress').val();
             var province = $('#txtProvince').val();
             var zipCode = $('#txtZipCode').val();
@@ -501,10 +676,10 @@
                 Firstname: firstName,
                 Lastname: lastName,
                 MarrieStatus: maritalStatus,
-                BirthDate: currentDate,
+                BirthDate: birthday,
                 Age: age,
-                StartDate: currentDate,
-                EndDate: currentDate,
+                StartDate: startDate,
+                EndDate: retireDate,
                 Address: address,
                 Province: province,
                 ZipCode: zipCode,
@@ -565,7 +740,7 @@
                 }, {
                     "data": "lastname",
                 }, {
-                    "data": "startDate",           
+                    "data": "startDate",
                 }, {
                     "data": "id",
                 }],
@@ -584,10 +759,10 @@
                     data: 'status',
                     render: function (data, type, row) {
                         if (row.status == "1") {
-                            return '<td><i class="mdi mdi-circle text-success"></i>Actived</td>';
+                            return '<td><i class="mdi mdi-circle text-success"></i>ใช้งาน</td>';
                         }
                         else {
-                            return '<td><i class="mdi mdi-circle text-danger"></i>InActived</td>';
+                            return '<td><i class="mdi mdi-circle text-danger"></i>ไม่ใช้งาน</td>';
                         }
                     },
                     "className": "table-action",
@@ -596,7 +771,12 @@
                     "targets": 5,
                     data: 'id',
                     render: function (data, type, row) {
-                        return ' <a href="javascript: void(0);" onclick="ShowModalEdit(' + row.id + ');" lass="action-icon"> <i class="mdi mdi-pencil"></i></a><a href="javascript: void(0);" onclick="DeleteEmployee(' + row.id + ')" class="action-icon"> <i class="mdi mdi-delete"></i></a>';
+                        if (row.status == "1") {
+                            return ' <a href="javascript: void(0);" onclick="ShowModalEdit(' + row.id + ');" lass="action-icon"> <i class="mdi mdi-pencil"></i></a><a href="javascript: void(0);" onclick="DeleteEmployee(' + row.id + ')" class="action-icon"> <i class="mdi mdi-delete"></i></a>';
+                        }
+                        else {
+                            return ' <a href="javascript: void(0);" onclick="ShowModalEdit(' + row.id + ');" lass="action-icon"> <i class="mdi mdi-pencil"></i></a><a href="javascript: void(0);" onclick="RecoverEmployee(' + row.id + ')" class="action-icon"> <i class="mdi mdi-delete-sweep"></i></a>';
+                        }
                     },
                     "className": "table-action",
 
@@ -613,6 +793,34 @@
                 "dom": '<"html5buttons"B>lTfgitp',
                 "buttons": []
             });
+        }
+
+        function formatDateTo_DD_MMM_YYYY(dateString) {
+            if (!dateString) return '';
+
+            // Array ของชื่อเดือนแบบย่อ (ภาษาอังกฤษ)
+            var monthNames = ["Jan", "Feb", "Mar", "Apr", "May", "Jun",
+                "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+
+            var date = new Date(dateString);
+
+            if (isNaN(date.getTime())) {
+                return dateString;
+            }
+
+            // ดึงค่า วัน เดือน ปี
+            var day = date.getDate().toString().padStart(2, '0'); // DD (มี 0 นำหน้า)
+            var monthIndex = date.getMonth(); // 0-11
+            var year = date.getFullYear(); // YYYY
+
+            // ประกอบร่างเป็นรูปแบบ DD-MMM-YYYY
+            return day + '-' + monthNames[monthIndex] + '-' + year;
+        }
+
+        function toIsoDate(str) {
+            // สมมติ str = "dd/MM/yyyy"
+            const [d, m, y] = str.split('/');
+            return new Date(`${y}-${m}-${d}T00:00:00Z`).toISOString();
         }
     </script>
 
