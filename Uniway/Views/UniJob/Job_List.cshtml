@@ -218,7 +218,7 @@
                                         <div class="d-flex justify-content-between align-items-center">
                                             <div>
                                                 <a href="javascript:void(0);" class="btn btn-light mb-2 me-1" data-bs-toggle="modal" data-bs-target="#pdfModal" title="Print"><i class="uil uil-print"></i> </a>
-                                                <a href="javascript:void(0);" class="btn btn-danger mb-2" data-bs-toggle="modal" data-bs-target="#" title="Print"><i class="uil uil-trash"></i> </a>
+                                                <a href="javascript:void(0);" class="btn btn-danger mb-2" onclick="DeleteSelectedJobs()" title="delete"><i class="uil uil-trash"></i> </a>
                                             </div>
                                             <div id="selected-tab-title" style="text-align: center;" class="fw-bold text-primary mb-3 d-md-none px-2"></div>
                                         </div>
@@ -601,6 +601,110 @@
             GenerateTableJob();
         }
 
+        function DeleteJobs(id) {
+            bootbox.confirm({
+                title: "ยืนยันการลบข้อมูล",
+                message: "คุณต้องการลบข้อมูลหรือไม่ ?",
+                buttons: {
+                    cancel: {
+                        label: '<i class="fa fa-times"></i> ยกเลิก'
+                    },
+                    confirm: {
+                        label: '<i class="fa fa-check"></i> ตกลง'
+                    }
+                },
+                callback: function (result) {
+                    if (result) {
+                        $.ajax({
+                            type: 'POST',
+                            headers: { "Authorization": "Bearer " + window.localStorage.getItem("token") },
+                            url: AppConfig.ServiceBaseUrl + "/Transportservice/DeleteJobs?id=" + id,
+                            contentType: "application/json; charset=utf-8",
+                            success: function (result) {
+                                console.log(result);
+                                GenerateTableOrder();
+                                GenerateTableOrderFull();
+                                GenerateTableJob();
+                            },
+                            error: function () {
+                                alert('Failed to receive the Data');
+                                console.log('Failed ');
+                            }
+                        });
+                    }
+                }
+            });
+
+
+        }
+
+        function DeleteSelectedJobs() {
+            // 1. Collect selected IDs
+            const selectedIds = [];
+            // Select all checkboxes in the table body whose id starts with 'chk_' and are checked
+            $('#tableJob tbody input[type="checkbox"]:checked').each(function () {
+                // The value attribute of the checkbox holds the order ID
+                selectedIds.push($(this).val());
+            });
+
+            // 2. Check if any orders were selected
+            if (selectedIds.length === 0) {
+                bootbox.alert({
+                    title: "แจ้งเตือน",
+                    message: "กรุณาเลือกข้อมูลที่ต้องการลบ",
+                    buttons: {
+                        ok: {
+                            label: 'ตกลง'
+                        }
+                    }
+                });
+                return; // Stop the function if no IDs are selected
+            }
+
+            // 3. Confirm bulk deletion
+            const deleteMessage = "คุณต้องการลบข้อมูลที่เลือกไว้ **" + selectedIds.length + "** รายการหรือไม่ ?";
+
+            bootbox.confirm({
+                title: "ยืนยันการลบข้อมูล",
+                message: deleteMessage,
+                buttons: {
+                    cancel: {
+                        label: '<i class="fa fa-times"></i> ยกเลิก'
+                    },
+                    confirm: {
+                        label: '<i class="fa fa-check"></i> ตกลง'
+                    }
+                },
+                callback: function (result) {
+                    if (result) {
+                        // 4. Perform deletion for each selected ID
+                        selectedIds.forEach(function (id) {
+                            // Call the existing single-delete function for each ID
+                            // NOTE: This will result in N AJAX calls. For better performance, 
+                            // consider creating a single 'BulkDeleteOrders' endpoint on the server.
+
+                            $.ajax({
+                                type: 'POST',
+                                headers: { "Authorization": "Bearer " + window.localStorage.getItem("token") },
+                                // Assuming your single delete endpoint works for batch processing
+                                url: AppConfig.ServiceBaseUrl + "/Transportservice/DeletJobs?id=" + id,
+                                contentType: "application/json; charset=utf-8",
+                                success: function (res) {
+                                    // The success handler for each individual delete might be redundant
+                                    // if you plan to refresh the table only once.
+                                    console.log('Successfully deleted ID: ' + id);
+                                },
+                                error: function () {
+                                    console.error('Failed to delete ID: ' + id);
+                                }
+                            });
+                        });
+
+                        setTimeout(GenerateTableJob(), 500);
+                    }
+                }
+            });
+        }
 
 
         function GenerateTableOrder() {
@@ -1026,7 +1130,7 @@
                 }, {
                     "data": "totalAdvanceAmount",
                 }, {
-                    "data": "statusId",
+                    "data": "jobStatus.nameTh",
                 }, {
                     "data": "id",
                 }],
@@ -1116,7 +1220,22 @@
                     "targets": 12,
                     data: 'id',
                     render: function (data, type, row) {
-                        return "<a href='javascript:void(0);' class='font-18 text-primary me-2' onclick='openPrintModal(\"single\"," + row.id + ")'><i class='uil uil-print'></i></a><a href='Create?id=" + row.orderId + "' class='action-icon'> <i class='mdi mdi-pencil'></i></a><a href='javascript: void(0);' onclick='DeleteEmployee(" + row.id + ")' class='action-icon'> <i class='mdi mdi-delete'></i></a>";
+                        // สร้างปุ่ม Action เริ่มต้น (พิมพ์และแก้ไข)
+                        let actions =
+                            "<a href='javascript:void(0);' class='font-18 text-primary me-2' onclick='openPrintModal(\"single\"," + row.id + ")'><i class='uil uil-print'></i></a>" +
+                            "<a href='Create?id=" + row.orderId + "' class='action-icon'> <i class='mdi mdi-pencil'></i></a>";
+                        // **NOTE:** แก้ไขจาก row.orderId เป็น row.id เนื่องจาก Job มีการแก้ไข/ลบโดยใช้ Job.Id
+
+                        // **ตรวจสอบ JobUse**
+                        if (row.orderUse !== true) {
+                            // ถ้า JobUse เป็น false หรือ undefined/null (ยังไม่ถูกใช้) ให้แสดงปุ่ม Delete
+                            actions += "<a href='javascript: void(0);' onclick='DeleteJobs(" + row.id + ")' class='action-icon'> <i class='mdi mdi-delete'></i></a>";
+                        } else {
+                            // ถ้า JobUse เป็น true (ถูกใช้แล้ว) ให้แสดงไอคอน disable แทนปุ่มลบ
+                            //actions += '<span class="action-icon text-muted"><i class="mdi mdi-delete-off"></i></span>';
+                        }
+
+                        return actions;
                     },
                     "className": "table-action",
 

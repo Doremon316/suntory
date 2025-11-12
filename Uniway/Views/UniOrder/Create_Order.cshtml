@@ -824,7 +824,7 @@
                 (('' + day).length < 2 ? '0' : '') + day;
             var id = 0;
             var mode = "";
-            if ($('#hdMode').val() == 'add') {
+            if ($('#hdMode').val() == 'add' || $('#hdMode').val() == '') {
                 mode = "SaveOrders";
                 id = 0
             } else {

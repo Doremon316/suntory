@@ -407,6 +407,8 @@
                 Customers_name: $('#txtCustomerSerach').val()
             };
 
+            const job = null;
+            
             const pickupLocation = {
                 LocationsName: $('#txtPickupLocationSerach').val()
             };
@@ -584,88 +586,106 @@
 
             $('#tableOrders').dataTable({
                 "data": dataSource,
-                "columns": [{
-                    "data": "id",
-                }, {
-                    "data": "docNo",
-                }, {
-                    "data": "docDate",
-                    // Add a render function for docDate
-                    "render": function (data, type, row) {
-                        if (data) {
-                            var date = new Date(data);
-                            var day = String(date.getDate()).padStart(2, '0');
-                            var month = String(date.getMonth() + 1).padStart(2, '0'); // Months are 0-indexed
-                            var year = date.getFullYear();
-                            return day + '/' + month + '/' + year;
+                "columns": [
+                    // ... (โค้ด Columns อื่นๆ)
+                    { "data": "id", },
+                    { "data": "docNo", },
+                    {
+                        "data": "docDate",
+                        "render": function (data, type, row) {
+                            if (data) {
+                                var date = new Date(data);
+                                var day = String(date.getDate()).padStart(2, '0');
+                                var month = String(date.getMonth() + 1).padStart(2, '0');
+                                var year = date.getFullYear();
+                                return day + '/' + month + '/' + year;
+                            }
+                            return '';
                         }
-                        return '';
-                    }
-                }, {
-                    "data": "customer.customers_name",
-                }, {
-                    "data": "bookingNo1",
-                    "render": function (data, type, row) {
-                        let displayValue = data || ''; // Start with bookingNo1, default to empty string if null
-                        if (row.bookingNo2) { // Only add bookingNo2 if it exists
-                            displayValue += '<br>' + row.bookingNo2; // Add a line break and bookingNo2
-                        }
-                        return displayValue;
-                    }
-                }, {
-                    "data": "pickupDate",
-                    "render": function (data, type, row) {
-                        if (data) {
-                            var date = new Date(data);
-                            var day = String(date.getDate()).padStart(2, '0');
-                            var month = String(date.getMonth() + 1).padStart(2, '0'); // Months are 0-indexed
-                            var year = date.getFullYear();
-                            return day + '/' + month + '/' + year;
-                        }
-                        return '';
-                    }
-                }, {
-                    "data": "pickupLocation.locationsName",
-                }, {
-                    "data": "returnDate",
-                    "render": function (data, type, row) {
-                        if (data) {
-                            var date = new Date(data);
-                            var day = String(date.getDate()).padStart(2, '0');
-                            var month = String(date.getMonth() + 1).padStart(2, '0'); // Months are 0-indexed
-                            var year = date.getFullYear();
-                            return day + '/' + month + '/' + year;
-                        }
-                        return '';
-                    }
-                }, {
-                    "data": "returnLocation.locationsName",
-                }, {
-                    "data": "status.nameTh" ,
-                    render: function (data, type, row) {
-                        return '<span class="badge badge-info-lighten">' + row.status.nameTh + '</span>';
                     },
-                }, {
-                    "data": "id",
-                },],
-                "columnDefs": [{
-                    "targets": 0,
-                    data: 'id',
-                    render: function (data, type, row) {
-                        return '<input style="width:20px;height:20px;"  value="' + row.id + '" type="checkbox" id="chk_' + row.id + '">';
+                    { "data": "customer.customers_name", },
+                    {
+                        "data": "bookingNo1",
+                        "render": function (data, type, row) {
+                            let displayValue = data || '';
+                            if (row.bookingNo2) {
+                                displayValue += '<br>' + row.bookingNo2;
+                            }
+                            return displayValue;
+                        }
                     },
-                    "width": "30px",
-                    "className": "text-center",
+                    {
+                        "data": "pickupDate",
+                        "render": function (data, type, row) {
+                            if (data) {
+                                var date = new Date(data);
+                                var day = String(date.getDate()).padStart(2, '0');
+                                var month = String(date.getMonth() + 1).padStart(2, '0');
+                                var year = date.getFullYear();
+                                return day + '/' + month + '/' + year;
+                            }
+                            return '';
+                        }
+                    },
+                    { "data": "pickupLocation.locationsName", },
+                    {
+                        "data": "returnDate",
+                        "render": function (data, type, row) {
+                            if (data) {
+                                var date = new Date(data);
+                                var day = String(date.getDate()).padStart(2, '0');
+                                var month = String(date.getMonth() + 1).padStart(2, '0');
+                                var year = date.getFullYear();
+                                return day + '/' + month + '/' + year;
+                            }
+                            return '';
+                        }
+                    },
+                    { "data": "returnLocation.locationsName", },
+                    {
+                        "data": "status.nameTh",
+                        render: function (data, type, row) {
+                            return '<span class="badge badge-info-lighten">' + row.status.nameTh + '</span>';
+                        }
+                    },
+                    { "data": "id", }, // คอลัมน์ Action
+                ],
+                "columnDefs": [
+                    // Target 0 (Checkbox)
+                    {
+                        "targets": 0,
+                        data: 'id',
+                        render: function (data, type, row) {
+                            return '<input style="width:20px;height:20px;" value="' + row.id + '" type="checkbox" id="chk_' + row.id + '">';
+                        },
+                        "width": "30px",
+                        "className": "text-center",
 
-                }, {
-                    "targets": 10,
-                    data: 'id',
-                    render: function (data, type, row) {
-                        return ' <a href="javascript: void(0);" onclick="ShowEdit(' + row.id + ');" lass="action-icon"> <i class="mdi mdi-pencil"></i></a><a href="javascript: void(0);" onclick="DeleteOrder(' + row.id + ')" class="action-icon"> <i class="mdi mdi-delete"></i></a>';
                     },
-                    "className": "table-action",
+                    // Target 10 (Action Column - ที่ต้องแก้ไข)
+                    {
+                        "targets": 10,
+                        data: 'id',
+                        render: function (data, type, row) {
+                            // สร้างปุ่ม Edit (มีเสมอ)
+                            let actions = ' <a href="javascript: void(0);" onclick="ShowEdit(' + row.id + ');" class="action-icon"> <i class="mdi mdi-pencil"></i></a>';
 
-                }],
+                            // **ตรวจสอบ OrderUse**
+                            if (row.orderUse !== true) {
+                                // ถ้า OrderUse เป็น false หรือ null/undefined (ยังไม่ถูกใช้) ให้แสดงปุ่ม Delete
+                                actions += '<a href="javascript: void(0);" onclick="DeleteOrder(' + row.id + ')" class="action-icon"> <i class="mdi mdi-delete"></i></a>';
+                            } else {
+                                // ถ้า OrderUse เป็น true (ถูกใช้แล้ว) ให้แสดงปุ่มแก้ไขอย่างเดียว
+                                // อาจเพิ่มปุ่ม Disable ที่ไม่ได้ทำอะไร เพื่อรักษารูปแบบ
+                                //actions += '<span class="action-icon text-muted"><i class="mdi mdi-delete-off"></i></span>';
+                            }
+
+                            return actions;
+                        },
+                        "className": "table-action",
+
+                    }
+                ],
                 "bDestroy": true,
                 "bSort": true,
                 "paging": true,
