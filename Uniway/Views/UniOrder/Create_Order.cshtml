@@ -729,12 +729,27 @@
                     // วนลูปผ่าน array 'data' เพื่อหา object ที่มี containerTypeId ตรงกัน
                     for (let i = 0; i < data.length; i++) {
                         if (containerTypeId == data[i].containerTypeId) {
+                            // กำหนดค่าใหม่
                             $(rowNode).find('input[name="txtTouchSpin"]').val(data[i].containerCount);
+
+                            // **เพิ่มโค้ดนี้เพื่ออัปเดตค่า Original Count**
+                            $(rowNode).find('input[name="txtTouchSpin"]').attr('data-original-count', data[i].containerCount); // <-- เพิ่มตรงนี้!
+
                             $(rowNode).find('select').val(data[i].containerStatus);
                             break;
                         }
                     }
                 }
+                //if (containerTypeId !== null) {
+                //    // วนลูปผ่าน array 'data' เพื่อหา object ที่มี containerTypeId ตรงกัน
+                //    for (let i = 0; i < data.length; i++) {
+                //        if (containerTypeId == data[i].containerTypeId) {
+                //            $(rowNode).find('input[name="txtTouchSpin"]').val(data[i].containerCount);
+                //            $(rowNode).find('select').val(data[i].containerStatus);
+                //            break;
+                //        }
+                //    }
+                //}
             });
         }
 
@@ -772,7 +787,10 @@
                     "targets": 1,
                     data: 'containerCount',
                     render: function (data, type, row) {
-                        return '<input name="txtTouchSpin" data-toggle="touchspin" type="text" value=' + row.containerCount + '>';
+                        // เพิ่ม data-original-count เข้าไปใน input
+                        return '<input name="txtTouchSpin" data-toggle="touchspin" type="text" ' +
+                            'value=' + row.containerCount +
+                            ' data-original-count=' + row.containerCount + '>'; // <-- เพิ่มตรงนี้!
                     },
                     "width": "120px"
 
@@ -810,73 +828,85 @@
         function SaveOrder() {
 
             if (!$("#OrderForm").valid()) {
-                // ถ้าฟอร์มไม่ถูกต้อง จะแสดงข้อความ Error Message
-                // และหยุดการทำงานของฟังก์ชันทันที
                 return;
             }
 
-            var d = new Date();
-            var month = d.getMonth() + 1;
-            var day = d.getDate();
+            var mode = $('#hdMode').val() === 'add' || $('#hdMode').val() === '' ? "SaveOrders" : "EditOrders";
+            var id = $('#hdMode').val() === 'add' || $('#hdMode').val() === '' ? 0 : $('#hdOrderId').val();
 
-            var currentDate = d.getFullYear() + '-' +
-                (('' + month).length < 2 ? '0' : '') + month + '-' +
-                (('' + day).length < 2 ? '0' : '') + day;
-            var id = 0;
-            var mode = "";
-            if ($('#hdMode').val() == 'add' || $('#hdMode').val() == '') {
-                mode = "SaveOrders";
-                id = 0
-            } else {
-                mode = "EditOrders";
-                id = $('#hdOrderId').val();
+            // ----------------------------------------------------
+            // **ส่วน Validation: ป้องกันการลดจำนวนตู้ในโหมด Edit**
+            // ----------------------------------------------------
+            if (mode === 'EditOrders') {
+                let validationFailed = false;
+
+                const dataTable = $('#tableContainter').DataTable();
+
+                dataTable.rows().every(function () {
+                    const rowNode = this.node();
+
+                    // ดึงค่าใหม่ที่ผู้ใช้กรอก
+                    const newQuantity = parseInt($(rowNode).find('input[name="txtTouchSpin"]').val()) || 0;
+
+                    // ดึงค่าเดิมจาก data-original-count (ต้องมีการตั้งค่าไว้ใน renderUnitContainer)
+                    const originalQuantity = parseInt($(rowNode).find('input[name="txtTouchSpin"]').attr('data-original-count')) || 0;
+
+                    if (newQuantity < originalQuantity) {
+                        validationFailed = true;
+                        return false; // หยุดการวนลูป
+                    }
+                });
+
+                if (validationFailed) {
+                    alert('ไม่สามารถลดจำนวนตู้คอนเทนเนอร์ให้น้อยกว่าจำนวนเดิมได้!');
+                    return; // หยุดการทำงานของ SaveOrder
+                }
             }
+            // ----------------------------------------------------
+            // **จบส่วน Validation**
+            // ----------------------------------------------------
+
 
             var update_by = window.localStorage.getItem("userId");
             var status = "1";
 
-
-
+            // ... (โค้ดสร้าง orderData)
             const orderData = {
-                // Assuming Id is not set for new orders, or retrieved for existing ones
-                // If you are editing an existing order, you would populate 'Id' here
-                // Id: $('#txtOrderNo').val() ? parseInt($('#txtOrderNo').val()) : 0, // Assuming order number can be used as ID if numeric
-                Id: id, // Start with 0 for new orders. If editing, populate this from your existing order data.
+                Id: id,
                 DocNo: $('#txtOrderNo').val(),
-                DocDate: $('#txtOrderDate').val() ? new Date($('#txtOrderDate').val()).toISOString() : null, // Convert to ISO string for backend
-                CustomerId: $('#ddlCustomer').val() ? parseInt($('#ddlCustomer').val()) : null, // Convert to int
-                OrderTypeId: $('#ddlOrderType').val() !== "ทั้งหมด" ? parseInt($('#ddlOrderType').val()) : null, // Convert to int
-                StatusId: 1, // You'll need to set a default or dynamic status ID
+                DocDate: $('#txtOrderDate').val() ? new Date($('#txtOrderDate').val()).toISOString() : null,
+                CustomerId: $('#ddlCustomer').val() ? parseInt($('#ddlCustomer').val()) : null,
+                OrderTypeId: $('#ddlOrderType').val() !== "ทั้งหมด" ? parseInt($('#ddlOrderType').val()) : null,
+                StatusId: 1,
                 BookingNo1: $('#txtBooking1').val(),
                 BookingNo2: $('#txtBooking2').val(),
-                PickupLocationId: $('#dllPickupLocation').val() ? parseInt($('#dllPickupLocation').val()) : null, // Convert to int
-                PickupDate: $('#txtPickupDate').val() ? new Date($('#txtPickupDate').val()).toISOString() : null, // Convert to ISO string
+                PickupLocationId: $('#dllPickupLocation').val() ? parseInt($('#dllPickupLocation').val()) : null,
+                PickupDate: $('#txtPickupDate').val() ? new Date($('#txtPickupDate').val()).toISOString() : null,
                 PickupContact: $('#txtPickupContact').val(),
-                ReturnLocationId: $('#dllReturnLocation').val() ? parseInt($('#dllReturnLocation').val()) : null, // Convert to int
-                ReturnDate: $('#txtReturnDate').val() ? new Date($('#txtReturnDate').val()).toISOString() : null, // Convert to ISO string
+                ReturnLocationId: $('#dllReturnLocation').val() ? parseInt($('#dllReturnLocation').val()) : null,
+                ReturnDate: $('#txtReturnDate').val() ? new Date($('#txtReturnDate').val()).toISOString() : null,
                 ReturnContact: $('#txtReturnContact').val(),
-                Description: '', // Add a field for description if you have one, or leave empty
-                UpdateDate: new Date().toISOString(), // Set current date/time
-                UpdateBy: 'System', // Replace with actual user if logged in
-                IsDeleted: false // Default to false
+                Description: '',
+                UpdateDate: new Date().toISOString(),
+                UpdateBy: 'System',
+                IsDeleted: false
             };
 
 
             const containers = [];
-            const dataTable = $('#tableContainter').DataTable(); // Get the DataTable instance
+            const dataTable = $('#tableContainter').DataTable();
             var count = 0;
+
             // Iterate through all rows in the DataTable (including hidden ones if 'onlySelected' is active)
             dataTable.rows().every(function () {
-                const rowData = this.data(); // Get the original data source for this row
-                const rowNode = this.node(); // Get the DOM node for this row
+                const rowData = this.data();
+                const rowNode = this.node();
 
-                // Extract values from the dynamically rendered input and select elements
-                const ContainerName = rowData.containerName; // This comes directly from your original data source
+                const ContainerName = rowData.containerName;
                 const quantity = parseInt($(rowNode).find('input[name="txtTouchSpin"]').val()) || 0;
-                const status = $(rowNode).find('select#example-select').val() || null; // Using ID, but a class or data-attribute is safer if multiple selects
+                const status = $(rowNode).find('select#example-select').val() || null;
                 const containerTypeId = parseInt($(rowNode).find('input[type="hidden"]').val()) || null;
 
-                // Only include containers with a quantity greater than 0
                 if (quantity > 0) {
                     containers.push({
                         ContainerName: ContainerName,
@@ -920,73 +950,77 @@
 
         function ResetForm() {
             // 1. Get the form element by its ID
-            const form = document.getElementById('OrderForm');
+            //const form = document.getElementById('OrderForm');
 
-            // Check if the form exists before proceeding
-            if (!form) {
-                console.error('Form with ID "OrderForm" not found.');
-                return;
-            }
+            //// Check if the form exists before proceeding
+            //if (!form) {
+            //    console.error('Form with ID "OrderForm" not found.');
+            //    return;
+            //}
 
-            // 2. Reset text/date inputs and clear selections in the "Order Info" section
+            //// 2. Reset text/date inputs and clear selections in the "Order Info" section
 
-            // Clear text inputs
-            document.getElementById('txtOrderNo').value = ''; // Note: This is disabled, so clearing may not be strictly necessary, but good practice.
-            document.getElementById('txtOrderDate').value = '';
-            document.getElementById('txtBooking1').value = '';
-            document.getElementById('txtBooking2').value = '';
-            document.getElementById('txtPickupContact').value = '';
-            document.getElementById('txtReturnDate').value = '';
-            document.getElementById('txtPickupDate').value = '';
-            document.getElementById('txtReturnContact').value = '';
+            //// Clear text inputs
+            //document.getElementById('txtOrderNo').value = ''; // Note: This is disabled, so clearing may not be strictly necessary, but good practice.
+            //document.getElementById('txtOrderDate').value = '';
+            //document.getElementById('txtBooking1').value = '';
+            //document.getElementById('txtBooking2').value = '';
+            //document.getElementById('txtPickupContact').value = '';
+            //document.getElementById('txtReturnDate').value = '';
+            //document.getElementById('txtPickupDate').value = '';
+            //document.getElementById('txtReturnContact').value = '';
 
-            // Reset dropdowns to their default state/first option
-            document.getElementById('ddlCustomer').selectedIndex = 0;
+            //// Reset dropdowns to their default state/first option
+            //document.getElementById('ddlCustomer').selectedIndex = 0;
 
-            // Reset ddlOrderType to "ทั้งหมด" (All), which is the first option (index 0)
-            document.getElementById('ddlOrderType').selectedIndex = 0;
+            //// Reset ddlOrderType to "ทั้งหมด" (All), which is the first option (index 0)
+            //document.getElementById('ddlOrderType').selectedIndex = 0;
 
-            document.getElementById('dllPickupLocation').selectedIndex = 0;
-            document.getElementById('dllReturnLocation').selectedIndex = 0;
+            //document.getElementById('dllPickupLocation').selectedIndex = 0;
+            //document.getElementById('dllReturnLocation').selectedIndex = 0;
 
-            // 3. Reset the "จำนวนตู้" (Container Count) section
+            //// 3. Reset the "จำนวนตู้" (Container Count) section
 
-            // Uncheck the "แสดงเฉพาะตู้ที่เลือก" (Show only selected containers) checkbox
-            const onlySelectedCheckbox = document.getElementById('onlySelected');
-            if (onlySelectedCheckbox) {
-                onlySelectedCheckbox.checked = false;
-            }
+            //// Uncheck the "แสดงเฉพาะตู้ที่เลือก" (Show only selected containers) checkbox
+            //const onlySelectedCheckbox = document.getElementById('onlySelected');
+            //if (onlySelectedCheckbox) {
+            //    onlySelectedCheckbox.checked = false;
+            //}
 
-            // Optionally, reset the container count inputs in the table
-            // This part is dynamic, assuming container inputs are text fields or number fields
-            const containerInputs = document.querySelectorAll('#tableContainter tbody input[type="text"], #tableContainter tbody input[type="number"]');
-            containerInputs.forEach(input => {
-                // Set number inputs to 0 or text inputs to empty string
-                if (input.type === 'number') {
-                    input.value = '0';
-                } else {
-                    input.value = '';
-                }
-            });
+            //// Optionally, reset the container count inputs in the table
+            //// This part is dynamic, assuming container inputs are text fields or number fields
+            //const containerInputs = document.querySelectorAll('#tableContainter tbody input[type="text"], #tableContainter tbody input[type="number"]');
+            //containerInputs.forEach(input => {
+            //    // Set number inputs to 0 or text inputs to empty string
+            //    if (input.type === 'number') {
+            //        input.value = '0';
+            //    } else {
+            //        input.value = '';
+            //    }
+            //});
+
+            window.location.reload();
 
             // If your form uses a standard submit and you want to clear all non-hidden inputs:
             // form.reset(); // This is the simplest way but might not handle all custom floating label resets or default values correctly.
 
             console.log('Form data has been reset.');
         }
-    </script>
 
-    function getUrlParameter(name) {
-    name = name.replace(/[\[]/, '\\[').replace(/[\]]/, '\\]');
-    var regex = new RegExp('[\\?&]' + name + '=([^&#]*)');
-    var results = regex.exec(location.search);
-    return results === null ? '' : decodeURIComponent(results[1].replace(/\+/g, ' '));
-    }
-
-
-
+        function getUrlParameter(name) {
+            name = name.replace(/[\[]/, '\\[').replace(/[\]]/, '\\]');
+            var regex = new RegExp('[\\?&]' + name + '=([^&#]*)');
+            var results = regex.exec(location.search);
+            return results === null ? '' : decodeURIComponent(results[1].replace(/\+/g, ' '));
+        }
 
     </script>
+
+
+
+
+
+
 
 </body>
 
