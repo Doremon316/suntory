@@ -715,41 +715,54 @@
 
         }
 
+        // ฟังก์ชันนี้ถูกเรียกจาก GenerateEditOrder(id) และรับ data.containers มาเป็นอาร์เรย์ 'data'
         function GenerateEditContainer(data) {
+
+            if (!data || data.length === 0) {
+                console.warn("GenerateEditContainer: No container data provided.");
+                return;
+            }
 
             $('#tableContainter').DataTable().rows().every(function () {
                 const rowNode = this.node();
-                const rowData = this.data();
-
                 const containerTypeId = $(rowNode).find('input[type="hidden"]').val();
-                const containerCount = $(rowNode).find('input[name="txtTouchSpin"]').val();
-                const containerStatus = $(rowNode).find('select').val();
 
                 if (containerTypeId !== null) {
-                    // วนลูปผ่าน array 'data' เพื่อหา object ที่มี containerTypeId ตรงกัน
-                    for (let i = 0; i < data.length; i++) {
-                        if (containerTypeId == data[i].containerTypeId) {
-                            // กำหนดค่าใหม่
-                            $(rowNode).find('input[name="txtTouchSpin"]').val(data[i].containerCount);
+                    const currentContainerData = data.find(item => item.containerTypeId == containerTypeId);
 
-                            // **เพิ่มโค้ดนี้เพื่ออัปเดตค่า Original Count**
-                            $(rowNode).find('input[name="txtTouchSpin"]').attr('data-original-count', data[i].containerCount); // <-- เพิ่มตรงนี้!
+                    if (currentContainerData) {
 
-                            $(rowNode).find('select').val(data[i].containerStatus);
-                            break;
+                        // ตรวจสอบจำนวนตู้ที่ถูกใช้แล้ว (ต้องให้ Backend ส่งค่า 'usedCount' มาด้วย)
+                        const usedCount = currentContainerData.usedCount || 0;
+
+                        const touchSpinInput = $(rowNode).find('input[name="txtTouchSpin"]');
+                        const selectStatus = $(rowNode).find('select');
+
+                        // 1. กำหนดค่าใหม่
+                        touchSpinInput.val(currentContainerData.containerCount);
+                        selectStatus.val(currentContainerData.containerStatus);
+
+                        // 2. อัปเดต Attribute
+                        touchSpinInput.attr('data-original-count', currentContainerData.containerCount);
+                        touchSpinInput.attr('data-used-count', usedCount); // เก็บค่า usedCount ไว้
+
+                        // 3. กำหนดเงื่อนไขการแก้ไข
+                        if (usedCount > 0) {
+                            // กำหนดค่าต่ำสุดที่ผู้ใช้สามารถลดได้
+                            touchSpinInput.attr('data-min', usedCount);
+                            // ถ้าใช้ touchspin library ให้เรียก trigger reinit ด้วย
+
+                            // ล็อกช่องสถานะ
+                            selectStatus.prop('disabled', true);
+                        } else {
+                            // ถ้ายังไม่ได้ใช้ กำหนดค่า min เป็น 0 หรือ 1 ตามปกติ
+                            touchSpinInput.attr('data-min', 0);
+                            selectStatus.prop('disabled', false);
                         }
+                    } else {
+                        console.warn(`Container type ID ${containerTypeId} not found in edit data.`);
                     }
                 }
-                //if (containerTypeId !== null) {
-                //    // วนลูปผ่าน array 'data' เพื่อหา object ที่มี containerTypeId ตรงกัน
-                //    for (let i = 0; i < data.length; i++) {
-                //        if (containerTypeId == data[i].containerTypeId) {
-                //            $(rowNode).find('input[name="txtTouchSpin"]').val(data[i].containerCount);
-                //            $(rowNode).find('select').val(data[i].containerStatus);
-                //            break;
-                //        }
-                //    }
-                //}
             });
         }
 
@@ -787,19 +800,40 @@
                     "targets": 1,
                     data: 'containerCount',
                     render: function (data, type, row) {
-                        // เพิ่ม data-original-count เข้าไปใน input
+                        // กำหนดให้เป็น disabled ถ้ามี jobId และ jobId > 0
+                        let isUsed = (row.jobId && row.jobId > 0);
+                        let isDisabled = isUsed ? 'disabled' : '';
+
                         return '<input name="txtTouchSpin" data-toggle="touchspin" type="text" ' +
                             'value=' + row.containerCount +
-                            ' data-original-count=' + row.containerCount + '>'; // <-- เพิ่มตรงนี้!
+                            ' data-original-count=' + row.containerCount +
+                            ' data-job-id=' + (row.jobId || 0) + // ส่ง jobId ไปด้วย
+                            ' ' + isDisabled + '>'; // <-- ล็อก input ถ้าถูกใช้แล้ว
                     },
                     "width": "120px"
 
                 }, {
-                    "targets": 2,
-                    data: 'containerStatus',
+                    "targets": 2, // คอลัมน์สำหรับ Container Status (Select)
+                    data: 'containerStatus', // ใช้ data จาก row (อาจเป็น null หรือค่าเดิม)
                     render: function (data, type, row) {
-                        return ' <select class="form-select" id="example-select"><option value="0" >Empty</option><option value="1" >Full</option></select>'
-                    }
+                        // ตรวจสอบว่าตู้ถูกใช้แล้วหรือไม่ (JobId > 0)
+                        let isDisabled = (row.jobId && row.jobId > 0) ? 'disabled' : '';
+
+                        // กำหนดค่าเริ่มต้นของสถานะ (ใช้ data ที่มาจาก row หรือกำหนดค่า default)
+                        // ตรวจสอบ data.containerStatus หรือใช้ data ตัวเดียว
+                        let statusValue = data || "0"; // ถ้าไม่มีค่า ให้ default เป็น "0" (Empty)
+
+                        let selectedEmpty = (statusValue == "0") ? 'selected' : '';
+                        let selectedFull = (statusValue == "1") ? 'selected' : '';
+
+                        // สร้าง Select Box เสมอ
+                        return ' <select class="form-select" id="example-select" ' + isDisabled + '>' +
+                            '<option value="0" ' + selectedEmpty + ' >Empty</option>' +
+                            '<option value="1" ' + selectedFull + ' >Full</option>' +
+                            '</select>';
+                    },
+                    "width": "120px" // อาจจะเพิ่มความกว้างเพื่อให้เห็น Select Box ชัดเจน
+
                 }, {
                     "targets": 3,
                     data: 'ContainerTypeId',
@@ -827,50 +861,27 @@
 
         function SaveOrder() {
 
+            // 1. ตรวจสอบ Form Validation อื่นๆ
             if (!$("#OrderForm").valid()) {
                 return;
             }
 
+            // 2. กำหนด Mode และ ID
             var mode = $('#hdMode').val() === 'add' || $('#hdMode').val() === '' ? "SaveOrders" : "EditOrders";
             var id = $('#hdMode').val() === 'add' || $('#hdMode').val() === '' ? 0 : $('#hdOrderId').val();
 
             // ----------------------------------------------------
-            // **ส่วน Validation: ป้องกันการลดจำนวนตู้ในโหมด Edit**
+            // **ส่วน Validation เดิมที่ถูกลบทิ้ง**
             // ----------------------------------------------------
-            if (mode === 'EditOrders') {
-                let validationFailed = false;
-
-                const dataTable = $('#tableContainter').DataTable();
-
-                dataTable.rows().every(function () {
-                    const rowNode = this.node();
-
-                    // ดึงค่าใหม่ที่ผู้ใช้กรอก
-                    const newQuantity = parseInt($(rowNode).find('input[name="txtTouchSpin"]').val()) || 0;
-
-                    // ดึงค่าเดิมจาก data-original-count (ต้องมีการตั้งค่าไว้ใน renderUnitContainer)
-                    const originalQuantity = parseInt($(rowNode).find('input[name="txtTouchSpin"]').attr('data-original-count')) || 0;
-
-                    if (newQuantity < originalQuantity) {
-                        validationFailed = true;
-                        return false; // หยุดการวนลูป
-                    }
-                });
-
-                if (validationFailed) {
-                    alert('ไม่สามารถลดจำนวนตู้คอนเทนเนอร์ให้น้อยกว่าจำนวนเดิมได้!');
-                    return; // หยุดการทำงานของ SaveOrder
-                }
-            }
+            /* // โค้ดที่ใช้ตรวจสอบ if (newQuantity < originalQuantity) และแสดง alert ต้องถูกลบออกทั้งหมด
+            // เพื่อให้การตรวจสอบทางธุรกิจที่แม่นยำด้วย job_id ใน C# ทำงานแทน
+            */
             // ----------------------------------------------------
-            // **จบส่วน Validation**
-            // ----------------------------------------------------
-
 
             var update_by = window.localStorage.getItem("userId");
             var status = "1";
 
-            // ... (โค้ดสร้าง orderData)
+            // 3. รวบรวมข้อมูล Order หลัก
             const orderData = {
                 Id: id,
                 DocNo: $('#txtOrderNo').val(),
@@ -892,17 +903,17 @@
                 IsDeleted: false
             };
 
-
+            // 4. รวบรวมข้อมูล Containers
             const containers = [];
             const dataTable = $('#tableContainter').DataTable();
             var count = 0;
 
-            // Iterate through all rows in the DataTable (including hidden ones if 'onlySelected' is active)
             dataTable.rows().every(function () {
                 const rowData = this.data();
                 const rowNode = this.node();
 
                 const ContainerName = rowData.containerName;
+                // ดึงค่าใหม่ที่ผู้ใช้กรอก
                 const quantity = parseInt($(rowNode).find('input[name="txtTouchSpin"]').val()) || 0;
                 const status = $(rowNode).find('select#example-select').val() || null;
                 const containerTypeId = parseInt($(rowNode).find('input[type="hidden"]').val()) || null;
@@ -922,6 +933,7 @@
             orderData.Containers = containers;
 
 
+            // 5. AJAX Call
             if (count == 1) {
                 $.ajax({
                     type: 'POST',
@@ -930,14 +942,24 @@
                     contentType: "application/json; charset=utf-8",
                     data: JSON.stringify(orderData),
                     success: function (result) {
-
                         alert('บันทึกข้อมูลสำเร็จ');
                         console.log(result);
                         location.reload();
                     },
-                    error: function () {
-                        alert('Failed to receive the Data');
-                        console.log('Failed ');
+                    // **แก้ไข Error Handling ตรงนี้ เพื่อแสดงข้อความจาก Backend (C#)**
+                    error: function (jqXHR, textStatus, errorThrown) {
+                        let errorMessage = 'Failed to receive the Data'; // ข้อความเริ่มต้น
+
+                        if (jqXHR.responseJSON && jqXHR.responseJSON.detail) {
+                            // รับข้อความจาก Backend C# (เช่น BadRequest)
+                            errorMessage = jqXHR.responseJSON.detail;
+                        } else if (jqXHR.responseText) {
+                            // กรณี Backend ส่งข้อความ Error มาเป็น Text ธรรมดา
+                            errorMessage = jqXHR.responseText.substring(0, 200);
+                        }
+
+                        alert(errorMessage);
+                        console.error('Error:', textStatus, errorThrown, jqXHR.responseText);
                     }
 
                 });

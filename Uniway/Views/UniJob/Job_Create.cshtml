@@ -2406,7 +2406,8 @@
                             url: AppConfig.ServiceBaseUrl + "/Transportservice/DeleteJobs?id=" + id,
                             contentType: "application/json; charset=utf-8",
                             success: function (result) {
-                                GenerateJobListByOrderId($('#hddOrderId').val());
+
+                                GenerateJobByOrderId($('#hddOrderId').val());
                                 console.log(result);
                              
                             },
