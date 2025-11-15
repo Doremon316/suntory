@@ -38,6 +38,12 @@
     <link href="~/assets/vendor/flatpickr/flatpickr.min.css" rel="stylesheet" type="text/css" />
 
     @Html.Partial("~/Views/Shared/head-css.cshtml")
+
+    <style type="text/css">
+        .error {
+            color: red;
+        }
+    </style>
 </head>
 
 <body>
@@ -473,7 +479,7 @@
                                                                                                     <div class="input-group">
                                                                                                         <h6 class="font-14 me-2 mb-0">ตู้ที่ 1</h6>
                                                                                                         <input type="text" class="form-control" placeholder="" disabled="" id="txtContainer2_1">
-                                                                                                        <input type="text" class="form-control" id="txtContainer2_2">
+                                                                                                        <input type="text" class="form-control" id="txtContainer2_2" name="txtContainer2_2">
                                                                                                         <button class="input-group-text btn btn-primary mx-1" type="button"><span class="mdi mdi-window-close search-icon"></span></button>
                                                                                                     </div>
                                                                                                 </div>
@@ -488,7 +494,7 @@
                                                                                                     <div class="input-group">
                                                                                                         <h6 class="font-14 me-2 mb-0">ตู้ที่ 2</h6>
                                                                                                         <input type="search" class="form-control" placeholder="" disabled="" id="txtContainer2_3">
-                                                                                                        <input type="search" class="form-control" placeholder="" id="txtContainer2_4">
+                                                                                                        <input type="search" class="form-control" placeholder="" id="txtContainer2_4" name="txtContainer2_4" >
                                                                                                         <button class="input-group-text btn btn-primary mx-1" type="button"><span class="mdi mdi-window-close search-icon"></span></button>
                                                                                                     </div>
                                                                                                 </div>
@@ -502,7 +508,7 @@
                                                                                             </div>
                                                                                             <div class="row">
                                                                                                 <div class="form-floating">
-                                                                                                    <textarea class="form-control" placeholder="ข้อมูลเพิ่มเติม" id="txtCloseDescription" style="height: 100px"></textarea>
+                                                                                                    <textarea class="form-control" placeholder="ข้อมูลเพิ่มเติม" id="txtCloseDescription" name="txtCloseDescription" style="height: 100px"></textarea>
                                                                                                     <label for="txtCloseDescription">หมายเหตุ</label>
                                                                                                 </div>
 
@@ -1115,16 +1121,29 @@
             $("#jobCloseForm").validate({
                 // กำหนด Rules การตรวจสอบความถูกต้อง
                 rules: {
-                    // ชื่อ field (ต้องใช้ attribute 'name' บน element input)
-                    // **หมายเหตุ:** input ของคุณตอนนี้ใช้ 'id' แต่ไม่มี 'name' 
-                    // คุณต้องเพิ่ม attribute 'name' ใน <input id="txtContainer2_2"> 
-                    // เช่น <input type="text" class="form-control" id="txtContainer2_2" name="txtContainer2_2">
+                    // Rule สำหรับ txtContainer2_2
                     txtContainer2_2: {
-                        required: true,      // บังคับให้ต้องกรอก                  
-                        maxlength: 20        // ตัวอย่าง: กำหนดความยาวสูงสุด 20 ตัวอักษร
+                        // จะถูกบังคับให้ต้องกรอก (required: true) ก็ต่อเมื่อเงื่อนไขใน depends เป็นจริง
+                        required: {
+                            depends: function (element) {
+                                // เงื่อนไข: ถ้า #txtContainer2_1 มีค่าอยู่ (ไม่ว่างเปล่า) ให้ return true
+                                return $('#txtContainer2_1').val().trim() !== '';
+                            }
+                        },
+                        maxlength: 20
+                    },
+
+                    // Rule สำหรับ txtContainer2_4
+                    txtContainer2_4: {
+                        // จะถูกบังคับให้ต้องกรอก (required: true) ก็ต่อเมื่อเงื่อนไขใน depends เป็นจริง
+                        required: {
+                            depends: function (element) {
+                                // เงื่อนไข: ถ้า #txtContainer2_3 มีค่าอยู่ (ไม่ว่างเปล่า) ให้ return true
+                                return $('#txtContainer2_3').val().trim() !== '';
+                            }
+                        },
+                        maxlength: 20
                     }
-                    // ถ้ามีฟิลด์อื่นที่ต้องการ Validate ก็เพิ่มตรงนี้
-                    // txtContainer2_4: { required: true } 
                 },
 
                 // กำหนดข้อความแจ้งเตือน (Messages)
@@ -1132,17 +1151,38 @@
                     txtContainer2_2: {
                         required: "กรุณาบันทึกหมายเลขตู้ที่ 1",
                         maxlength: "หมายเลขตู้ต้องไม่เกิน {0} ตัวอักษร"
+                    },
+                    txtContainer2_4: {
+                        required: "กรุณาบันทึกหมายเลขตู้ที่ 2",
+                        maxlength: "หมายเลขตู้ต้องไม่เกิน {0} ตัวอักษร"
                     }
                 },
 
-                // ตั้งค่าอื่น ๆ (เช่น การใช้กลุ่ม input-group)
                 errorPlacement: function (error, element) {
-                    // นำข้อความ error ไปวางไว้หลัง input-group
-                    if (element.parent('.input-group').length) {
+                    // เพิ่มคลาส invalid-feedback ของ Bootstrap 
+                    error.addClass('invalid-feedback');
+
+                    // ตรวจสอบว่าเป็นฟิลด์เลขตู้คอนเทนเนอร์ที่เราสนใจหรือไม่ (txtContainer2_2 หรือ txtContainer2_4)
+                    if (element.attr("name") === "txtContainer2_2" || element.attr("name") === "txtContainer2_4") {
+                        // ค้นหา parent ที่ใกล้ที่สุดคือ .input-group แล้ววางข้อความ Error ไว้หลังมัน
+                        // เพื่อให้ข้อความ Error ปรากฏใต้ช่องกรอกทั้งชุด
+                        error.insertAfter(element.closest('.input-group'));
+                    }
+                    // สำหรับฟิลด์อื่นๆ ที่อาจอยู่ใน input-group
+                    else if (element.parent('.input-group').length) {
                         error.insertAfter(element.parent());
-                    } else {
+                    }
+                    // สำหรับฟิลด์ทั่วไป
+                    else {
                         error.insertAfter(element);
                     }
+                },
+                // **สำคัญ: เพิ่มส่วนนี้เพื่อแสดง Error ให้ถูกต้องตามสไตล์ Bootstrap**
+                highlight: function (element, errorClass, validClass) {
+                    $(element).addClass('is-invalid').removeClass('is-valid');
+                },
+                unhighlight: function (element, errorClass, validClass) {
+                    $(element).removeClass('is-invalid').addClass('is-valid');
                 }
             });
 
@@ -2425,17 +2465,20 @@
 
         function SaveJob(status) {
 
-            if (status = '1') {
+            if (status == '1') {
                 if (!$("#jobForm").valid()) {
                     console.log("Form validation failed. Stopping save operation.");
                     return;
                 }
             }
             else {
+             
                 if (!$("#jobCloseForm").valid()) {
+                    
                     console.log("Form validation failed. Stopping save operation.");
                     return;
                 }
+               
             }
 
             var d = new Date();
