@@ -85,8 +85,8 @@
                                             <form>
                                                 <div class="form-floating mb-3">
                                                     <select class="form-select" id="ddlStatusSearch" aria-label="สถานะ">
-                                                        <option value="" selected>ทั้งหมด</option>
-                                                        <option value="1">ใช้งาน</option>
+                                                        <option value="">ทั้งหมด</option>
+                                                        <option value="1"  selected>ใช้งาน</option>
                                                         <option value="0">ไม่ใช้งาน</option>
 
                                                     </select>
@@ -383,17 +383,13 @@
                 rules: {
                     txtCarNo: "required",
                     txtCarRegis: "required",
-                    txtBuyDate: "required",
-                    txtTaxDate: "required",
                     ddlDriver: { // Add this for your dropdown
                         required: true
                     }
                 },
                 messages: {
-                    txtCarsname: "Please input CardNo",
-                    txtCarRegis: "Please input CarRegis",
-                    txtBuyDate: "Please input BuyDate",
-                    txtTaxDate: "Please input TaxDate",
+                    txtCarsname: "โปรดระบุเลขที่รถ",
+                    txtCarRegis: "โปรดระบุทะเบียนรถ",       
                     ddlDriver: "กรุณาเลือกผู้ขับ"
 
                 },
@@ -466,9 +462,8 @@
         function GenerateCars() {
 
             var CarCode = $('#txtCarNoSearch').val();
-            var status = $("#ddlStatusSearch").val();
             var CarRegis = "";
-            var status = ''
+            var status = $("#ddlStatusSearch").val();
             var d = new Date();
             var month = d.getMonth() + 1;
             var day = d.getDate();

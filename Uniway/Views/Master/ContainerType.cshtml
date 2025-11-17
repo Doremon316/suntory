@@ -53,8 +53,8 @@
                                             <form>
                                                 <div class="form-floating mb-3">
                                                     <select class="form-select" id="ddlStatusSearch" aria-label="สถานะ">
-                                                        <option value="" selected>ทั้งหมด</option>
-                                                        <option value="1">ใช้งาน</option>
+                                                        <option value="">ทั้งหมด</option>
+                                                        <option value="1" selected>ใช้งาน</option>
                                                         <option value="0">ไม่ใช้งาน</option>
 
                                                     </select>
@@ -65,11 +65,30 @@
                                         <div class="col-lg-6">
                                             <form>
                                                 <div class="form-floating mb-3">
-                                                    <input class="form-control" id="txtNameThSearch" placeholder="หน่วยนับ" />
-                                                    <label for="txtNameThSearch">หน่วยนับ</label>
+                                                    <input class="form-control" id="txtNameThSearch" placeholder="ชื่อ" />
+                                                    <label for="txtNameThSearch">ชื่อ</label>
                                                 </div>
                                             </form>
                                         </div>
+
+
+                                    </div>
+
+                                    <div class="row">
+                                        <div class="col-lg-6">
+                                            <form>
+                                                <div class="form-floating mb-3">
+                                                    <select class="form-select" id="ddlContainerTypeSearch" aria-label="ประเภท">
+                                                        <option value="" selected>ทั้งหมด</option>
+                                                        <option value="true">ตู้สั้น</option>
+                                                        <option value="false">ตู้ยาว</option>
+
+                                                    </select>
+                                                    <label for="ddlContainerTypeSearch">ประเภท</label>
+                                                </div>
+                                            </form>
+                                        </div>
+                               
 
 
                                     </div>
@@ -101,9 +120,9 @@
                                             <thead class="table-light">
                                                 <tr>
                                                     <th></th>
+                                                    <th>รหัส</th>
+                                                    <th>ชื่อ</th>
                                                     <th>ประเภท</th>
-                                                    <th>หน่วยนับ</th>
-                                                    <th>ขนาดตู้</th>
                                                     <th>สถานะ</th>
                                                     <th></th>
                                                 </tr>
@@ -131,14 +150,14 @@
                                             <div class="mb-3 col-md-6">
                                                 <div class="form-floating">
                                                     <input class="form-control form-control-sm" id="txtContainerTypeCode" name="txtContainerTypeCode" placeholder="ประเภท" />
-                                                    <label for="txtContainerTypeCode">ประเภท</label>
+                                                    <label for="txtContainerTypeCode">รหัส</label>
                                                 </div>
 
                                             </div>
                                             <div class="mb-3 col-md-6">
                                                 <div class="form-floating">
                                                     <input class="form-control form-control-sm" id="txtContainerTypeName" name="txtContainerTypeName" placeholder="หน่วยนับ" />
-                                                    <label for="txtContainerTypeName">หน่วยนับ</label>
+                                                    <label for="txtContainerTypeName">ชื่อ</label>
                                                 </div>
 
                                             </div>
@@ -146,11 +165,11 @@
                                         <div class="row g-2">
                                             <div class="mb-3 col-md-6">
                                                 <div class="form-floating">
-                                                    <select class="form-select" id="ddlType" name="ddlType" aria-label="ขนาดตู้">
+                                                    <select class="form-select" id="ddlType" name="ddlType" aria-label="ประเภท">
                                                         <option value="true">ตู้สั้น</option>
                                                         <option value="false">ตู้ยาว</option>
                                                     </select>
-                                                    <label for="ddlType">ขนาดตู้.</label>
+                                                    <label for="ddlType">ประเภท</label>
                                                 </div>
 
                                             </div>
@@ -280,12 +299,15 @@
                 (('' + day).length < 2 ? '0' : '') + day;
             var id = 0;
             var status = $("#ddlStatusSearch").val();
+            var selectedValue = $("#ddlContainerTypeSearch").val();
+            var isShort = (selectedValue === "true") ? true : (selectedValue === "false" ? false : null);
 
             const ContainerTypeData = {
 
                 Id: id,
                 Code: "",
                 NameTh: $('#txtNameThSearch').val(),
+                IsShort: isShort,
                 UpdateDate: currentDate,
                 UpdateBy: update_by,
                 Status: status
@@ -457,6 +479,7 @@
                 Code: $('#txtContainerTypeCode').val(),
                 NameTh: $('#txtContainerTypeName').val(),
                 IsShort: isShortBoolean, // ใช้ค่า boolean ที่แปลงแล้ว
+                Status: status,
                 UpdateDate: currentDate,
                 UpdateBy: update_by,
             };

@@ -216,7 +216,7 @@
 
                                     <div class="row ">
                                         <div class="d-flex justify-content-between align-items-center">
-                                            <div>
+                                            <div style="display:none;">
                                                 <a href="javascript:void(0);" class="btn btn-light mb-2 me-1" data-bs-toggle="modal" data-bs-target="#pdfModal" title="Print"><i class="uil uil-print"></i> </a>
                                                 <a href="javascript:void(0);" class="btn btn-danger mb-2" onclick="DeleteSelectedJobs()" title="delete"><i class="uil uil-trash"></i> </a>
                                             </div>
@@ -236,12 +236,7 @@
                                                 <table id="tableOrder" class="table dt-responsive nowrap w-100">
                                                     <thead class="table-light">
                                                         <tr>
-                                                            <th style="width: 20px;">
-                                                                <div class="form-check">
-                                                                    <input type="checkbox" class="form-check-input" id="customCheck1">
-                                                                    <label class="form-check-label" for="customCheck1">&nbsp;</label>
-                                                                </div>
-                                                            </th>
+
                                                             <th>เลขที่ออเดอร์</th>
                                                             <th>วันที่ออเดอร์</th>
                                                             <th>ลูกค้า</th>
@@ -270,12 +265,7 @@
                                                 <table id="tableOrderFull" class="table dt-responsive nowrap w-100">
                                                     <thead class="table-light">
                                                         <tr>
-                                                            <th style="width: 20px;">
-                                                                <div class="form-check">
-                                                                    <input type="checkbox" class="form-check-input" id="customCheck1">
-                                                                    <label class="form-check-label" for="customCheck1">&nbsp;</label>
-                                                                </div>
-                                                            </th>
+
                                                             <th>เลขที่ออเดอร์</th>
                                                             <th>วันที่ออเดอร์</th>
                                                             <th>ลูกค้า</th>
@@ -295,6 +285,7 @@
                                                 </table>
                                             </div>
                                         </div>
+
                                         <div class="tab-pane" id="joblist">
 
                                             <div class="tab-pane" id="basic-datatable-preview-jobclose">
@@ -386,13 +377,13 @@
                                                     <div class="row">
                                                         <div class="col-md-6">
                                                             <div class="form-floating mb-3 position-relative" id="datepicker-start">
-                                                                <input type="text" class="form-control" data-provide="datepicker" data-date-container="#datepicker-start"   data-date-format="yyyy-mm-dd" data-date-autoclose="true" id="printStartDate">
+                                                                <input type="text" class="form-control" data-provide="datepicker" data-date-container="#datepicker-start" data-date-format="yyyy-mm-dd" data-date-autoclose="true" id="printStartDate">
                                                                 <label for="datepicker-start-input">วันที่เริ่มต้น</label>
                                                             </div>
                                                         </div>
                                                         <div class="col-md-6">
                                                             <div class="form-floating mb-3 position-relative" id="datepicker-end">
-                                                                <input type="text" class="form-control" data-provide="datepicker" data-date-container="#datepicker-end"   data-date-format="yyyy-mm-dd" data-date-autoclose="true" id="printEndDate">
+                                                                <input type="text" class="form-control" data-provide="datepicker" data-date-container="#datepicker-end" data-date-format="yyyy-mm-dd" data-date-autoclose="true" id="printEndDate">
                                                                 <label for="datepicker-end-input">วันที่สิ้นสุด</label>
                                                             </div>
                                                         </div>
@@ -410,7 +401,7 @@
                                                                 </div>
 
                                                                 <div class="form-check form-check-inline">
-                                                                    <input type="radio" id="customRadio4" name="printOrder"  class="form-check-input" value="docdate">
+                                                                    <input type="radio" id="customRadio4" name="printOrder" class="form-check-input" value="docdate">
                                                                     <label class="form-check-label" for="customRadio4">วันที่</label>
                                                                 </div>
                                                             </div>
@@ -593,6 +584,16 @@
 
             var activeTab = $('.nav-link.active').text();
             $('#selected-tab-title').text(activeTab);
+
+            $('a[href="#orderlistFull"]').on('shown.bs.tab', function (e) {
+                // Redraw tableOrderFull
+                $('#tableOrderFull').DataTable().columns.adjust().responsive.recalc();
+            });
+
+            $('a[href="#joblist"]').on('shown.bs.tab', function (e) {
+                // Redraw tableJob
+                $('#tableJob').DataTable().columns.adjust().responsive.recalc();
+            });
         });
 
         function searchData() {
@@ -680,7 +681,7 @@
                         // 4. Perform deletion for each selected ID
                         selectedIds.forEach(function (id) {
                             // Call the existing single-delete function for each ID
-                            // NOTE: This will result in N AJAX calls. For better performance, 
+                            // NOTE: This will result in N AJAX calls. For better performance,
                             // consider creating a single 'BulkDeleteOrders' endpoint on the server.
 
                             $.ajax({
@@ -867,9 +868,8 @@
 
             $('#tableOrder').dataTable({
                 "data": dataSource,
+                "responsive": true,
                 "columns": [{
-                    "data": "id",
-                }, {
                     "data": "docNo",
                 }, {
                     "data": "docDate",
@@ -943,16 +943,7 @@
                     "data": "id",
                 },],
                 "columnDefs": [{
-                    "targets": 0,
-                    data: 'id',
-                    render: function (data, type, row) {
-                        return '<input style="width:20px;height:20px;"  value="' + row.id + '" type="checkbox" id="chk_' + row.id + '">';
-                    },
-                    "width": "30px",
-                    "className": "text-center",
-
-                }, {
-                    "targets": 11,
+                    "targets": 10,
                     data: 'id',
                     render: function (data, type, row) {
                         return '<a href="Create?docNo=' + row.docNo + '" class="action-icon"> <i class="mdi mdi-pencil"></i></a>';
@@ -982,9 +973,8 @@
 
             $('#tableOrderFull').dataTable({
                 "data": dataSource,
+                "responsive": true,
                 "columns": [{
-                    "data": "id",
-                }, {
                     "data": "docNo",
                 }, {
                     "data": "docDate",
@@ -1058,16 +1048,7 @@
                     "data": "id",
                 },],
                 "columnDefs": [{
-                    "targets": 0,
-                    data: 'id',
-                    render: function (data, type, row) {
-                        return '<input style="width:20px;height:20px;"  value="' + row.id + '" type="checkbox" id="chk_' + row.id + '">';
-                    },
-                    "width": "30px",
-                    "className": "text-center",
-
-                }, {
-                    "targets": 11,
+                    "targets": 10,
                     data: 'id',
                     render: function (data, type, row) {
                         return ' <a href="Create?id=' + row.id + '" class="action-icon"> <i class="mdi mdi-pencil"></i></a>';
@@ -1097,149 +1078,143 @@
 
             const dataTableInstance = $('#tableJob').DataTable({
                 "data": dataSource,
-                "columns": [{
-                    "data": "id",
-                }, {
-                    "data": "docNo",
-                }, {
-                    "data": "docDate",
-                    "render": function (data, type, row) {
-                        if (data) {
-                            var date = new Date(data);
-                            var day = String(date.getDate()).padStart(2, '0');
-                            var month = String(date.getMonth() + 1).padStart(2, '0'); // Months are 0-indexed
-                            var year = date.getFullYear();
-                            return day + '/' + month + '/' + year;
+                "responsive": true, // <--- **เปิดใช้งาน Responsive**
+                "columns": [
+                    { "data": "id", "responsivePriority": 10 }, // 0. ID
+                    { "data": "docNo", "responsivePriority": 2 }, // 1. เลขที่ใบสั่งงาน
+                    {
+                        "data": "docDate", // 2. วันที่ใบสั่งงาน
+                        "responsivePriority": 5,
+                        "render": function (data, type, row) {
+                            if (data) {
+                                var date = new Date(data);
+                                var day = String(date.getDate()).padStart(2, '0');
+                                var month = String(date.getMonth() + 1).padStart(2, '0'); // Months are 0-indexed
+                                var year = date.getFullYear();
+                                return day + '/' + month + '/' + year;
+                            }
+                            return '';
                         }
-                        return '';
-                    }
-                }, {
-                    "data": "employee.employeeCode",
-                }, {
-                    "data": "orders.docNo",
-                }, {
-                    "data": "orders.bookingNo1",
-                }, {
-                    "data": "orderContainer",
-                }, {
-                    "data": "orderContainer",
-                }, {
-                    "data": "orders.pickupLocation.locationsName",
-                }, {
-                    "data": "orders.pickupDate",
-                }, {
-                    "data": "totalAdvanceAmount",
-                }, {
-                    "data": "jobStatus.nameTh",
-                }, {
-                    "data": "id",
-                }],
-                "columnDefs": [{
-                    "targets": 0,
-                    data: 'id',
-                    render: function (data, type, row) {
-                        return '<input style="width:20px;height:20px;"  value="' + row.id + '" type="checkbox" id="chk_' + row.id + '">';
                     },
-                    "width": "30px",
-                    "className": "text-center",
-
-                }, {
-                    "targets": 6, // คอลัมน์สำหรับ containerType.nameTh
-                    render: function (data, type, row) {
-                        if (row.orderContainer && Array.isArray(row.orderContainer)) {
-                            const containerNames = row.orderContainer.map(container => {
-                                if (container && container.containerType && container.containerType.code) {
-                                    return container.containerType.code;
-                                }
-                                return '';
-                            }).filter(Boolean);
-
-                            // เปลี่ยนจาก .join(', ') เป็น .join('<br>')
-                            return containerNames.join('<br>');
-                        }
-                        return '';
+                    { "data": "employee.employeeCode", "responsivePriority": 3 }, // 3. ลูกค้า
+                    { "data": "orders.docNo", "responsivePriority": 15 }, // 4. เลขที่ออเดอร์
+                    { "data": "orders.bookingNo1", "responsivePriority": 18 }, // 5. เบอร์บุคกิ้ง
+                    { "data": "orderContainer", "responsivePriority": 25 }, // 6. ขนาดตู้ (ถูก Render ใน columnDefs)
+                    { "data": "orderContainer", "responsivePriority": 30 }, // 7. เบอร์ตู้ (ถูก Render ใน columnDefs)
+                    { "data": "orders.pickupLocation.locationsName", "responsivePriority": 35 }, // 8. สถานที่รับ - ส่งตู้ (ถูก Render ใน columnDefs)
+                    { "data": "orders.pickupDate", "responsivePriority": 40 }, // 9. วันที่นัดส่งตู้ (ถูก Render ใน columnDefs)
+                    { "data": "totalAdvanceAmount", "responsivePriority": 50 }, // 10. ค่าใช้จ่ายรวม
+                    { "data": "jobStatus.nameTh", "responsivePriority": 12 }, // 11. สถานะใบสั่งงาน
+                    { "data": "id", "responsivePriority": 1 } // 12. Action
+                ],
+                "columnDefs": [
+                    {
+                        "targets": 0, // คอลัมน์ Checkbox
+                        data: 'id',
+                        render: function (data, type, row) {
+                            return '<input style="width:20px;height:20px;" value="' + row.id + '" type="checkbox" id="chk_' + row.id + '">';
+                        },
+                        "width": "30px",
+                        "className": "text-center",
+                        "responsivePriority": 1, // <--- บังคับให้แสดงเสมอ
                     },
-                }, {
-                    "targets": 7, // คอลัมน์สำหรับ preContainerNo
-                    render: function (data, type, row) {
-                        if (row.orderContainer && Array.isArray(row.orderContainer)) {
-                            const preContainerNumbers = row.orderContainer.map(container => {
-                                if (container && container.preContainerNo) {
-                                    const value = container.preContainerNo;
-                                    if (!isNaN(value) && value !== null && value !== '') {
-                                        return Number(value).toLocaleString();
+                    {
+                        "targets": 6, // คอลัมน์สำหรับ containerType.code (ขนาดตู้)
+                        render: function (data, type, row) {
+                            if (row.orderContainer && Array.isArray(row.orderContainer)) {
+                                const containerNames = row.orderContainer.map(container => {
+                                    if (container && container.containerType && container.containerType.code) {
+                                        return container.containerType.code;
                                     }
-                                    return value;
-                                }
-                                return '';
-                            }).filter(Boolean);
-
-                            // เปลี่ยนจาก .join(', ') เป็น .join('<br>')
-                            return preContainerNumbers.join('<br>');
-                        }
-                        return '';
+                                    return '';
+                                }).filter(Boolean);
+                                return containerNames.join('<br>');
+                            }
+                            return '';
+                        },
                     },
-                }, {
-                    "targets": 8, // คอลัมน์สำหรับรวม PickupLocation และ ReturnLocation (อยู่ที่เดิม)
-                    "render": function (data, type, row) {
-                        let pickupLocation = '';
-                        let returnLocation = '';
-                        pickupLocation = row.orders.pickupLocation.locationsName;
-                        returnLocation = row.orders.returnLocation.locationsName;
-                        if (pickupLocation && returnLocation) {
-                            return `${pickupLocation}<br>${returnLocation}`;
-                        } else if (pickupLocation) {
-                            return pickupLocation;
-                        } else if (returnLocation) {
-                            return returnLocation;
-                        }
-                        return '';
-                    }
-                }, {
-                    "targets": 9, // คอลัมน์สำหรับรวม PickupLocation และ ReturnLocation (อยู่ที่เดิม)
-                    "render": function (data, type, row) {
-                        let pickupDate = '';
-                        let returnDate = '';
-
-
-                        const date = new Date(row.orders.pickupDate);
-                        pickupDate = `${String(date.getDate()).padStart(2, '0')}/${String(date.getMonth() + 1).padStart(2, '0')}/${date.getFullYear()}`;
-                        const date1 = new Date(row.orders.returnDate);
-                        returnDate = `${String(date1.getDate()).padStart(2, '0')}/${String(date1.getMonth() + 1).padStart(2, '0')}/${date1.getFullYear()}`;
-
-                        if (pickupDate && returnDate) {
-                            return `${pickupDate}<br>${returnDate}`;
-                        } else if (pickupDate) {
-                            return pickupDate;
-                        } else if (returnDate) {
-                            return returnDate;
-                        }
-                        return '';
-                    }
-                }, {
-                    "targets": 12,
-                    data: 'id',
-                    render: function (data, type, row) {
-                        // สร้างปุ่ม Action เริ่มต้น (พิมพ์และแก้ไข)
-                        let actions =
-                            "<a href='javascript:void(0);' class='font-18 text-primary me-2' onclick='openPrintModal(\"single\"," + row.id + ")'><i class='uil uil-print'></i></a>" +
-                            "<a href='Create?id=" + row.orderId + "' class='action-icon'> <i class='mdi mdi-pencil'></i></a>";
-                        // **NOTE:** แก้ไขจาก row.orderId เป็น row.id เนื่องจาก Job มีการแก้ไข/ลบโดยใช้ Job.Id
-
-                        // **ตรวจสอบ JobUse**
-                        if (row.orderUse !== true) {
-                            // ถ้า JobUse เป็น false หรือ undefined/null (ยังไม่ถูกใช้) ให้แสดงปุ่ม Delete
-                            actions += "<a href='javascript: void(0);' onclick='DeleteJobs(" + row.id + ")' class='action-icon'> <i class='mdi mdi-delete'></i></a>";
-                        } else {
-                            // ถ้า JobUse เป็น true (ถูกใช้แล้ว) ให้แสดงไอคอน disable แทนปุ่มลบ
-                            //actions += '<span class="action-icon text-muted"><i class="mdi mdi-delete-off"></i></span>';
-                        }
-
-                        return actions;
+                    {
+                        "targets": 7, // คอลัมน์สำหรับ preContainerNo (เบอร์ตู้)
+                        render: function (data, type, row) {
+                            if (row.orderContainer && Array.isArray(row.orderContainer)) {
+                                const preContainerNumbers = row.orderContainer.map(container => {
+                                    if (container && container.preContainerNo) {
+                                        const value = container.preContainerNo;
+                                        if (!isNaN(value) && value !== null && value !== '') {
+                                            return Number(value).toLocaleString();
+                                        }
+                                        return value;
+                                    }
+                                    return '';
+                                }).filter(Boolean);
+                                return preContainerNumbers.join('<br>');
+                            }
+                            return '';
+                        },
                     },
-                    "className": "table-action",
+                    {
+                        "targets": 8, // คอลัมน์สำหรับรวม PickupLocation และ ReturnLocation (สถานที่รับ - ส่งตู้)
+                        "render": function (data, type, row) {
+                            let pickupLocation = row.orders.pickupLocation.locationsName || '';
+                            let returnLocation = row.orders.returnLocation.locationsName || '';
 
-                }],
+                            if (pickupLocation && returnLocation) {
+                                return `${pickupLocation}<br>${returnLocation}`;
+                            } else if (pickupLocation) {
+                                return pickupLocation;
+                            } else if (returnLocation) {
+                                return returnLocation;
+                            }
+                            return '';
+                        }
+                    },
+                    {
+                        "targets": 9, // คอลัมน์สำหรับรวม Date (วันที่นัดส่งตู้)
+                        "render": function (data, type, row) {
+                            let pickupDate = '';
+                            let returnDate = '';
+
+                            const date = new Date(row.orders.pickupDate);
+                            pickupDate = `${String(date.getDate()).padStart(2, '0')}/${String(date.getMonth() + 1).padStart(2, '0')}/${date.getFullYear()}`;
+                            const date1 = new Date(row.orders.returnDate);
+                            returnDate = `${String(date1.getDate()).padStart(2, '0')}/${String(date1.getMonth() + 1).padStart(2, '0')}/${date1.getFullYear()}`;
+
+                            if (pickupDate && returnDate) {
+                                return `${pickupDate}<br>${returnDate}`;
+                            } else if (pickupDate) {
+                                return pickupDate;
+                            } else if (returnDate) {
+                                return returnDate;
+                            }
+                            return '';
+                        }
+                    },
+                    {
+                        "targets": 11, // สถานะใบสั่งงาน
+                        "render": function (data, type, row) {
+                            // หากไม่ได้ใช้ columnDefs เพื่อ render คอลัมน์นี้ ให้ลบออก
+                            // ถ้าคุณต้องการใช้ render function ใน columnDefs ให้ใส่เข้าไปแทน
+                            return '<span class="badge badge-info-lighten">' + row.jobStatus.nameTh + '</span>';
+                        }
+                    },
+                    {
+                        "targets": 12, // คอลัมน์ Action
+                        data: 'id',
+                        render: function (data, type, row) {
+                            let actions =
+                                "<a href='javascript:void(0);' class='font-18 text-primary me-2' onclick='openPrintModal(\"single\"," + row.id + ")'><i class='uil uil-print'></i></a>" +
+                                "<a href='Create?id=" + row.orderId + "' class='action-icon'> <i class='mdi mdi-pencil'></i></a>";
+
+                            if (row.orderUse !== true) {
+                                actions += "<a href='javascript: void(0);' onclick='DeleteJobs(" + row.id + ")' class='action-icon'> <i class='mdi mdi-delete'></i></a>";
+                            }
+
+                            return actions;
+                        },
+                        "className": "table-action",
+                        "responsivePriority": 1, // <--- บังคับให้แสดงเสมอ
+                    }
+                ],
                 "bDestroy": true,
                 "bSort": false,
                 "paging": false,
@@ -1249,8 +1224,6 @@
                 "buttons": [],
 
             });
-
-
         }
 
         //================================== Print function ==================================
@@ -1290,10 +1263,10 @@
         function previewJobManyPdf() {
             console.log("previewJobManyPdf");
 
-    
-            var docDateFrom = $("#printStartDate").val()         
+
+            var docDateFrom = $("#printStartDate").val()
             var docDateTo = $("#printEndDate").val()
-     
+
             // ✅ เพิ่มการตรวจสอบ: ถ้า docDateFrom หรือ docDateTo เป็นค่าว่าง ให้แสดงการแจ้งเตือนและหยุดการทำงาน
             if (!docDateFrom || !docDateTo) {
                 alert("กรุณาเลือกวันเริ่มต้นและวันสิ้นสุด");
@@ -1314,7 +1287,7 @@
             }
 
             $('#printModal').modal('hide');
-     
+
 
             const payload = {
                 docDateFrom: new Date(docDateFrom).toISOString(),
@@ -1353,7 +1326,7 @@
         // ==== เมื่อกดปุ่มพิมพ์ใน Modal ====
         $('#btnConfirmPrint').on('click', function () {
             const printType = +$('input[name="printType"]:checked').val() || 3;
-         
+
             selectedJobIds = getSelectedJobIds();
             console.log("Selected Job IDs for many print:", selectedJobIds);
 
@@ -1373,9 +1346,9 @@
 
         $('#btnConfirmPrintMany').on('click', function () {
 
-          
+
             previewJobManyPdf();
-          
+
 
         });
 

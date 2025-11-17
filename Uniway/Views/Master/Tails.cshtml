@@ -60,8 +60,8 @@
                                             <form>
                                                 <div class="form-floating mb-3">
                                                     <select class="form-select" id="ddlStatusSearch" aria-label="สถานะ">
-                                                        <option value="" selected>ทั้งหมด</option>
-                                                        <option value="1">ใช้งาน</option>
+                                                        <option value="">ทั้งหมด</option>
+                                                        <option value="1"  selected>ใช้งาน</option>
                                                         <option value="0">ไม่ใช้งาน</option>
 
                                                     </select>
@@ -121,16 +121,23 @@
                                 </div>
                                 <div class="modal-body">
                                     <form id="TailsForm" class="needs-validation">
+
+
                                         <div class="row g-2">
+
                                             <div class="mb-3 col-md-6">
-                                                <label for="txtTailNo" class="form-label">เลขที่</label>
-                                                <input type="text" class="form-control" id="txtTailNo" name="txtTailNo" placeholder="เลขที่">
-                                                <div class="invalid-feedback">
-                                                    Please provide a valid .
+                                                <div class="form-floating">
+                                                    <input class="form-control form-control-sm" id="txtTailNo" name="txtTailNo" placeholder="เลขที่" />
+                                                    <label for="txtTailNo">เลขที่</label>
                                                 </div>
+
                                             </div>
+                                           
 
                                         </div>
+
+
+                                       
 
 
 
@@ -210,7 +217,7 @@
 
                 },
                 messages: {
-                    txtTailNo: "Please input txtTailNo"
+                    txtTailNo: "โปรดระบุเลขที่"
 
 
                 },
@@ -383,7 +390,7 @@
             var d = new Date();
             var month = d.getMonth() + 1;
             var day = d.getDate();
-
+            var status = '1';
             var currentDate = d.getFullYear() + '-' +
                 (('' + month).length < 2 ? '0' : '') + month + '-' +
                 (('' + day).length < 2 ? '0' : '') + day;
@@ -411,6 +418,7 @@
                 UpdateDate: update_date,
                 UpdateBy: update_by,
                 IsDelete: isDelete,
+                Status : status
             };
 
 

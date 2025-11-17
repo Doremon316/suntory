@@ -81,8 +81,8 @@
                                             <form>
                                                 <div class="form-floating mb-3">
                                                     <select class="form-select" id="ddlStatusSearch" aria-label="สถานะ">
-                                                        <option value="" selected>ทั้งหมด</option>
-                                                        <option value="1">ใช้งาน</option>
+                                                        <option value="">ทั้งหมด</option>
+                                                        <option value="1"  selected>ใช้งาน</option>
                                                         <option value="0">ไม่ใช้งาน</option>
 
                                                     </select>
@@ -556,12 +556,7 @@
             var update_by = window.localStorage.getItem("userId");
             var status = "1";
 
-            if ($('#statusCheck').is(':checked')) {
-                status = "1";
-            }
-            else {
-                status = "0";
-            }
+       
 
             var dataToSend = {
                 id: id,

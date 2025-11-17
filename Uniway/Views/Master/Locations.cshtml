@@ -61,8 +61,8 @@
                                             <form>
                                                 <div class="form-floating mb-3">
                                                     <select class="form-select" id="ddlStatusSearch" aria-label="สถานะ">
-                                                        <option value="" selected>ทั้งหมด</option>
-                                                        <option value="1">ใช้งาน</option>
+                                                        <option value="">ทั้งหมด</option>
+                                                        <option value="1" selected>ใช้งาน</option>
                                                         <option value="0">ไม่ใช้งาน</option>
 
                                                     </select>
@@ -153,31 +153,28 @@
                                 </div>
                                 <div class="modal-body">
                                     <form id="LocationsForm" class="needs-validation">
+
                                         <div class="row g-2">
                                             <div class="mb-3 col-md-6">
                                                 <label for="txtLocationsCode" class="form-label">รหัส</label>
                                                 <input type="text" class="form-control" id="txtLocationsCode" name="txtLocationsCode" placeholder="รหัส">
-                                                <div class="invalid-feedback">
-                                                    Please provide a valid .
-                                                </div>
+
                                             </div>
                                             <div class="mb-3 col-md-6">
                                                 <label for="txtLocationsType" class="form-label">ประเภท</label>
                                                 <input type="text" class="form-control" id="txtLocationsType" name="txtLocationsType" placeholder="ประเภท">
-                                                <div class="invalid-feedback">
-                                                    Please provide a valid .
-                                                </div>
-                                            </div>
 
+                                            </div>
                                         </div>
+
+
                                         <div class="row g-2">
 
                                             <div class="mb-3 col-md-12">
                                                 <label for="txtLocationsname" class="form-label">ชื่อสถานที่</label>
                                                 <input type="text" class="form-control" id="txtLocationsname" name="txtLocationsname" placeholder="ชื่อสถานที่">
-                                                <div class="invalid-feedback">
-                                                    Please provide a valid .
-                                                </div>
+
+
                                             </div>
                                         </div>
 
@@ -186,19 +183,16 @@
                                             <div class="mb-3 col-md-12">
                                                 <label for="txtAddress" class="form-label">ที่อยู่</label>
                                                 <input type="text" class="form-control" id="txtAddress" name="txtAddress" placeholder="ที่อยู่">
-                                                <div class="invalid-feedback">
 
-                                                </div>
                                             </div>
 
                                         </div>
                                         <div class="row g-2">
                                             <div class="mb-3 col-md-6">
+
                                                 <label for="txtProvince" class="form-label">จังหวัด</label>
                                                 <input type="text" class="form-control" id="txtProvince" name="txtProvince" placeholder="จังหวัด">
-                                                <div class="invalid-feedback">
 
-                                                </div>
                                             </div>
                                             <div class="mb-3 col-md-6">
                                                 <label for="txtPostCode" class="form-label">รหัสไปรษณีย์</label>
@@ -216,36 +210,28 @@
                                             <div class="mb-3 col-md-6">
                                                 <label for="txtTel" class="form-label">โทรศัพท์</label>
                                                 <input type="text" class="form-control" id="txtTel" name="txtTel" placeholder="โทรศัพท์">
-                                                <div class="invalid-feedback">
 
-                                                </div>
                                             </div>
                                             <div class="mb-3 col-md-6">
                                                 <label for="txtEmail" class="form-label">Email</label>
                                                 <input type="text" class="form-control" id="txtEmail" name="txtEmail" placeholder="Email">
-                                                <div class="invalid-feedback">
 
-                                                </div>
                                             </div>
                                         </div>
                                         <div class="row g-2">
                                             <div class="mb-3 col-md-6">
                                                 <label for="txtContractName" class="form-label">ชื่อผู้ติดต่อ</label>
                                                 <input type="text" class="form-control" id="txtContractName" name="txtContractName" placeholder="ชื่อผู้ติดต่อ">
-                                                <div class="invalid-feedback">
 
-                                                </div>
                                             </div>
                                             <div class="mb-3 col-md-6">
                                                 <label for="txtContractTel" class="form-label">เบอร์ผู้ติดต่อ</label>
                                                 <input type="text" class="form-control" id="txtContractTel" name="txtContractTel" placeholder="เบอร์ผู้ติดต่อ">
-                                                <div class="invalid-feedback">
 
-                                                </div>
                                             </div>
                                         </div>
                                         <button type="button" class="btn btn btn-success" onclick="SaveLocations()">บันทึกข้อมูล</button>
-                                     
+
                                     </form>
                                 </div>
                             </div><!-- /.modal-content -->
@@ -318,44 +304,41 @@
         $(document).ready(function () {
             GenerateLocations();
 
-
-            $("#YardForm").validate({
+            $("#LocationsForm").validate({
                 rules: {
                     txtLocationsCode: "required",
                     txtLocationsname: "required",
                     txtContractName: "required",
                     txtContractTel: "required"
+                    // (เพิ่ม rule อื่น ๆ ที่จำเป็น)
                 },
                 messages: {
-                    txtLocationsCode: "Please input Locations Code",
-                    txtLocationsname: "Please input Locations Name",
-                    txtContractName: "Please input Contract Name",
-                    txtContractTel: "Please input Contract Tel."
-
+                    txtLocationsCode: "โปรดระบุรหัส",
+                    txtLocationsname: "โปรดระบุชื่อสถานที่",
+                    txtContractName: "โปรดระบุชื่อผู้ติดต่อ",
+                    txtContractTel: "โปรดระบุเบอร์ผู้ติดต่อ"
+                    // (เพิ่ม message อื่น ๆ ที่จำเป็น)
                 },
-                // 1. กำหนดให้ข้อความ Error เป็น <div> แทน <label> (ซึ่งจะแสดงเป็นบล็อกใหม่)
+                // 1. กำหนดให้ข้อความ Error เป็น <div> แทน <label>
                 errorElement: 'div',
-                // 2. กำหนดตำแหน่งที่จะวางข้อความ Error
+
+                // 2. *** แก้ไข errorPlacement ***
                 errorPlacement: function (error, element) {
-                    // ค้นหา div ที่เป็น 'form-floating' ที่ครอบ input อยู่
-                    error.addClass('invalid-feedback'); // ใช้คลาสของ Bootstrap เพื่อจัดรูปแบบข้อความ Error
-                    // ใส่ข้อความ Error ไว้หลังจาก div ที่ครอบ input และ label
-                    error.insertAfter(element.parent());
+                    error.addClass('invalid-feedback'); // ใช้คลาส Bootstrap
+
+                    // 💡 แก้ไข: วาง error message หลัง Input Field โดยตรง
+                    error.insertAfter(element);
                 },
-                // 3. ปรับปรุง UI เมื่อ Error หรือ Success (Bootstrap Styling)
+
+                // 3. ปรับปรุง UI (ใช้คลาส is-invalid/is-valid ของ Bootstrap)
                 highlight: function (element, errorClass, validClass) {
                     $(element).addClass('is-invalid').removeClass('is-valid');
                 },
                 unhighlight: function (element, errorClass, validClass) {
-                    // *** แก้ไขตรงนี้ ***
                     // ลบคลาส is-invalid และ is-valid ออกทั้งคู่
-                    // เพื่อไม่ให้มีกรอบ/เครื่องหมายถูกสีเขียว (is-valid) หรือสีแดง (is-invalid) แสดงขึ้นมา
                     $(element).removeClass('is-invalid').removeClass('is-valid');
                 }
             });
-
-
-
         });
 
 
@@ -491,7 +474,7 @@
                 }
             });
 
-         
+
         }
 
         function RecoverLocations(id) {
@@ -527,7 +510,7 @@
                 }
             });
 
-         
+
 
         }
 
@@ -668,7 +651,7 @@
                             return ' <a href="javascript: void(0);" onclick="ShowModalEdit(' + row.id + ');" lass="action-icon"> <i class="mdi mdi-pencil"></i></a><a href="javascript: void(0);" onclick="RecoverLocations(' + row.id + ')" class="action-icon"> <i class="mdi mdi-delete-sweep"></i></a>';
                         }
 
-                      
+
                     },
                     "className": "table-action",
 
