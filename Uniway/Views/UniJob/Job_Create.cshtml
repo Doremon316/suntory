@@ -1130,7 +1130,7 @@
                                 return $('#txtContainer2_1').val().trim() !== '';
                             }
                         },
-                        maxlength: 20
+                        maxlength: 50
                     },
 
                     // Rule สำหรับ txtContainer2_4
@@ -1142,7 +1142,7 @@
                                 return $('#txtContainer2_3').val().trim() !== '';
                             }
                         },
-                        maxlength: 20
+                        maxlength: 50
                     }
                 },
 
@@ -1654,6 +1654,8 @@
 
         function SelectJobEdit(id) {
 
+            clearAllJobFormAndClose();
+            //clearContainer();
             $.ajax({
                 type: 'POST',
                 headers: { "Authorization": "Bearer " + window.localStorage.getItem("token") },
@@ -1730,6 +1732,9 @@
                         if ($('#txtContainer2_3').val() === "") {
                             $('#txtContainer2_4').prop('disabled', true);
 
+                        }
+                        else {
+                            $('#txtContainer2_4').prop('disabled', false);
                         }
                     }
 
@@ -2303,6 +2308,72 @@
             SelectOrder($('#hddOrderId').val());
         }
 
+        // ฟังก์ชันล้างข้อมูลฟอร์ม "สร้างใบสั่งงาน" (Job Form)
+        function clearCreateJobForm() {
+            // 1. รีเซ็ตค่าในฟอร์มทั้งหมด (Input, Select, Textarea)
+            $('#jobForm').trigger('reset');
+
+            // 2. ตั้งค่า Dropdown ให้กลับไปเป็นค่าว่าง (หาก .trigger('reset') ไม่ทำงานกับ dropdowns)
+            $('#ddlCars').val('');
+            $('#ddlEmployee').val('');
+            $('#ddlCarTails').val('');
+
+            // 3. ล้างค่า Input, Hidden และ Label ที่เกี่ยวข้องกับตู้คอนเทนเนอร์ (ตู้ที่ 1, ตู้ที่ 2)
+            $('#txtContainer1_1').val('');
+            $('#hdContainerId1_1').val('');
+            $('#txtContainerCode1_1').html('');
+
+            $('#txtContainer1_2').val('');
+            $('#hdContainerId1_2').val('');
+            $('#txtContainerCode1_2').html('');
+
+            // 4. ล้าง Hidden Fields เพิ่มเติมและรีเซ็ตตัวนับ
+            $('#hdContainer').val('');
+            $('#hdContainerCount1').val('1');
+
+            // 5. ล้างข้อมูลการตรวจสอบ (Validation) และ Class สีแดง/เขียวของ Bootstrap ออกจากฟอร์ม
+            //if ($("#jobForm").validate()) {
+            //    $("#jobForm").validate().resetForm();
+            //    $('#jobForm').find('.form-control').removeClass('is-invalid is-valid');
+            //}
+
+            // 6. ล้างข้อมูลในตารางค่าใช้จ่าย (เบิกล่วงหน้า)
+            //$('#tableJobExpense tbody').empty();
+        }
+
+        // ฟังก์ชันล้างข้อมูลฟอร์ม "ปิดงาน" (Job Close Form)
+        function clearCloseJobForm() {
+            // 1. รีเซ็ตค่าในฟอร์มทั้งหมด
+            $('#jobCloseForm').trigger('reset');
+
+            // 2. ล้างค่า Input ที่อนุญาตให้แก้ไขได้ (สำหรับบันทึกหมายเลขตู้)
+            $('#txtContainer2_2').val('');
+            $('#txtContainer2_4').val('');
+
+            // 3. ล้าง Label แสดงผลหมายเลขตู้
+            $('#txtContainerCode2_1').html('');
+            $('#txtContainerCode2_2').html('');
+
+            // 4. ล้างค่าใน Textarea
+            $('#txtCloseDescription').val('');
+
+            // 5. ล้างข้อมูลการตรวจสอบ (Validation) และ Class สีแดง/เขียวของ Bootstrap ออกจากฟอร์ม
+            //if ($("#jobCloseForm").validate()) {
+            //    $("#jobCloseForm").validate().resetForm();
+            //    $('#jobCloseForm').find('.form-control').removeClass('is-invalid is-valid');
+            //}
+
+       
+        }
+
+        // ฟังก์ชันรวมสำหรับล้างข้อมูลทั้งหมดที่สามารถใช้เมื่อกดปุ่ม "ยกเลิก"
+        function clearAllJobFormAndClose() {
+            clearCreateJobForm();
+            clearCloseJobForm();
+            // หากมีฟังก์ชัน hideJobManageDiv() อยู่แล้ว สามารถเรียกใช้ต่อจากนี้ได้เลย
+            // hideJobManageDiv();
+        }
+
         function addContainer(btn, con, id, no) {
 
             var conName = "";
@@ -2470,8 +2541,16 @@
                     console.log("Form validation failed. Stopping save operation.");
                     return;
                 }
+
+              
+
             }
             else {
+
+                if (!$("#jobForm").valid()) {
+                    console.log("Form validation failed. Stopping save operation.");
+                    return;
+                }
              
                 if (!$("#jobCloseForm").valid()) {
                     

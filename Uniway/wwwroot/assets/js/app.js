@@ -9,6 +9,42 @@
 
     'use strict';
 
+
+    // ----------------------------------------------------
+    // --- เริ่มต้น: การตั้งค่า Token และจัดการ Error AJAX ทั่วทั้งโปรเจกต์ ---
+
+    // 1. ตั้งค่าเพื่อให้ส่ง Token ไปกับ AJAX Call ทั้งหมดโดยอัตโนมัติ
+    $.ajaxSetup({
+        beforeSend: function (xhr) {
+            const token = window.localStorage.getItem("token");
+            if (token) {
+                // ใส่ Token ในรูปแบบ Bearer (เป็นรูปแบบมาตรฐานที่นิยมใช้กับ JWT)
+                xhr.setRequestHeader("Authorization", "Bearer " + token);
+            }
+        }
+    });
+
+    // 2. ตั้งค่าเพื่อดักจับ Error 401 Unauthorized (เซสชันหมดอายุ)
+    $(document).ajaxError(function (event, xhr, settings, thrownError) {
+        if (xhr.status === 401) {
+            // ป้องกันการทำงานซ้ำ (ไม่ทำถ้าผู้ใช้อยู่หน้า Login อยู่แล้ว)
+            if (window.location.pathname.toLowerCase().indexOf('login') === -1) {
+
+                // แจ้งผู้ใช้และดำเนินการ Log Out
+                alert("เซสชันหมดอายุ กรุณาเข้าสู่ระบบอีกครั้ง");
+
+                // ล้าง Token ที่หมดอายุ
+                window.localStorage.removeItem("token");
+
+                // นำผู้ใช้กลับไปหน้า Login
+                window.location.href = "/Authentication/Login";
+            }
+        }
+    });
+
+    // --- สิ้นสุด: การตั้งค่า Token และจัดการ Error AJAX ทั่วทั้งโปรเจกต์ ---
+    // ----------------------------------------------------
+
     // Bootstrap Components
     function initComponents() {
 
