@@ -301,10 +301,13 @@
                                                              <button type="button" id="btnTestClear" class="btn btn btn-success" >Test Clear</button>
                                                              <button type="button" class="btn btn btn-light">Reset</button>-->
                                                             @* <button type="button" id="btnResetForm" class="btn btn btn-light">เริ่มใหม่</button> *@
-                                                            <a href="/Bill/Create" class="btn btn btn-light">เริ่มใหม่</a>
-                                                            <a href="/Bill/Bill-List" class="btn btn btn-light">กลับ</a>
+                                                           @*  <a href="/Bill/Create" class="btn btn btn-light">เริ่มใหม่</a>
+                                                            <a href="/Bill/Bill-List" class="btn btn btn-light">กลับ</a> *@
 
+                                                            <a href="@Url.Action("Create", "Bill")" class="btn btn btn-light">เริ่มใหม่</a>
+                                                            <a href="@Url.Action("Bill-List", "Bill")" class="btn btn btn-light">กลับ</a>
 
+                                                            
 
                                                         </div>
 

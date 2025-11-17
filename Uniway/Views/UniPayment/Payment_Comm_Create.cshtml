@@ -354,8 +354,11 @@
                                                         <button type="button" id="btnTestClear" class="btn btn btn-success" data-bs-toggle="modal" >Test Clear</button> *@
 
                                                         @* <button type="button" id="btnReload" class="btn btn btn-light">เริ่มใหม่</button> *@
-                                                            <a href="/Payment/Comm-Create" class="btn btn btn-light">เริ่มใหม่</a>
-                                                            <a href="/Payment/comm-list" class="btn btn btn-light">กลับ</a>
+                                                        @*     <a href="/Payment/Comm-Create" class="btn btn btn-light">เริ่มใหม่</a>
+                                                            <a href="/Payment/comm-list" class="btn btn btn-light">กลับ</a> *@
+
+                                                            <a href="@Url.Action("Comm-Create", "Payment")" class="btn btn btn-light">เริ่มใหม่</a>
+                                                            <a href="@Url.Action("comm-list", "Payment")" class="btn btn btn-light">กลับ</a>
                                                     </div>
 
                                                 </div>

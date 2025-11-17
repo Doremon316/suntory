@@ -406,7 +406,10 @@
                                                             <!--  <button type="button" id="btnTestValidate" class="btn btn btn-success" >Validate Check</button> 
                                                             <button type="button" id="btnTestClear" class="btn btn btn-success" >Test Clear</button>-->
                                                             <button type="button" id="btnResetForm" class="btn btn btn-light">เริ่มใหม่</button>
-                                                            <a href="/Invoice/Invoice-List" class="btn btn btn-light">กลับ</a>
+                                                            <@* a href="/Invoice/Invoice-List" class="btn btn btn-light">กลับ</a> *@
+                                                            <a href="@Url.Action("Invoice-List", "Invoice")" class="btn btn btn-light">กลับ</a>
+
+                                                           
 
 
 
@@ -2676,6 +2679,7 @@
                 manageInvoiceSubject.textContent = "แก้ไขใบกำกับภาษี";
                 mode = 'Edit'; 
                 loadEditInvoice(invoiceId);
+                recalcInvoiceTotals();
             });
 
 

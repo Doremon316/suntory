@@ -315,8 +315,11 @@
 
                                                         <button type="button" class="btn btn btn-success" data-bs-toggle="modal" data-bs-target="#save-page-modal">บันทึกข้อมูล</button>
                                                        @*  <button type="button" id="btnReload" class="btn btn btn-light">เริ่มใหม่</button> *@
-                                                        <a href="/Payment/Trans-Create" class="btn btn btn-light">เริ่มใหม่</a>
-                                                        <a href="/Payment/trans-list" class="btn btn btn-light">กลับ</a>
+                                                      @*   <a href="/Payment/Trans-Create" class="btn btn btn-light">เริ่มใหม่</a>
+                                                        <a href="/Payment/trans-list" class="btn btn btn-light">กลับ</a> *@
+
+                                                        <a href="@Url.Action("Trans-Create", "Payment")" class="btn btn btn-light">เริ่มใหม่</a>
+                                                        <a href="@Url.Action("trans-list", "Payment")" class="btn btn btn-light">กลับ</a>
 
 
 
