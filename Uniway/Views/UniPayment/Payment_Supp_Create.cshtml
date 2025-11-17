@@ -541,6 +541,7 @@
                     if (pageId && pageId > 0) 
                     {
                         loadSupplierPaymentData(pageId);
+                         $('#ddlSupplier').prop('disabled', true);   // ทำให้เลือกไม่ได้
                     }else{
                         setDocStatus('ร่าง', -1); // กำหนดสถานะเริ่มต้นเป็น "ร่าง"
                     }

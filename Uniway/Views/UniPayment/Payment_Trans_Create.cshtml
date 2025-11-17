@@ -887,9 +887,10 @@
                         console.log("DDL generated");
 
                         if (pageMode === 'edit') {
-                            $('#ddlEmployee').prop('disabled', true);
-                            $('#ddlYear').prop('disabled', true);
-                            $('#ddlMonth').prop('disabled', true);
+                            $('#ddlEmployee').prop('disabled', true); // ทำให้เลือกไม่ได้
+                            $('#ddlYear').prop('disabled', true); // ทำให้เลือกไม่ได้
+                            $('#ddlMonth').prop('disabled', true); // ทำให้เลือกไม่ได้
+                            
                         }
 
                         initPage();
