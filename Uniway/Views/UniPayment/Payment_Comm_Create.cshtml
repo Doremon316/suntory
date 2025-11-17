@@ -259,9 +259,9 @@
                                             <div class="card">
                                                 <div class="card-header d-flex justify-content-between align-items-center">
                                                     <h4 class="header-title mb-0">เลือกรายการใบเสร็จ</h4>
-                                                    <div class="text-xl-end mt-xl-0 mt-2 d-flex">
+                                                   @*  <div class="text-xl-end mt-xl-0 mt-2 d-flex">
                                                         <button type="button"  class="btn btn-sm btn-primary me-2 "><i class=""></i> เลือก</button>
-                                                    </div>
+                                                    </div> *@
                                                 </div>
 
                                                 <div class="card-body pt-0" data-simplebar style="max-height: 450px;">
@@ -285,7 +285,7 @@
                                                                 </tr>
                                                             </thead>
                                                             <tbody>
-                                                                <tr><td colspan="6" class="text-center">ไม่พบรายการใบเสร็จ</td></tr>
+                                                                    <tr class="no-receipt-row"><td colspan="6" class="text-center ">ไม่พบรายการใบเสร็จ</td></tr>
                                                             </tbody>
                                                         </table>
                                                     </div>
@@ -354,8 +354,11 @@
                                                         <button type="button" id="btnTestClear" class="btn btn btn-success" data-bs-toggle="modal" >Test Clear</button> *@
 
                                                         @* <button type="button" id="btnReload" class="btn btn btn-light">เริ่มใหม่</button> *@
-                                                            <a href="/Payment/Comm-Create" class="btn btn btn-light">เริ่มใหม่</a>
-                                                            <a href="/Payment/comm-list" class="btn btn btn-light">กลับ</a>
+                                                        @*     <a href="/Payment/Comm-Create" class="btn btn btn-light">เริ่มใหม่</a>
+                                                            <a href="/Payment/comm-list" class="btn btn btn-light">กลับ</a> *@
+
+                                                            <a href="@Url.Action("Comm-Create", "Payment")" class="btn btn btn-light">เริ่มใหม่</a>
+                                                            <a href="@Url.Action("comm-list", "Payment")" class="btn btn btn-light">กลับ</a>
                                                     </div>
 
                                                 </div>
@@ -521,6 +524,7 @@
                 if (pageId && pageId > 0) 
                 {
                     loadCommissionPaymentData(pageId);
+                     $('#ddlCustomer').prop('disabled', true);   // ทำให้เลือกไม่ได้
                 }else{
                     setDocStatus('ร่าง', -1); // กำหนดสถานะเริ่มต้นเป็น "ร่าง"
                 }
@@ -632,7 +636,7 @@
                          res.commissionPaymentRecieptDto.forEach((item, idx) => addReceiptRow(item, idx));
                     }else {
                         // ถ้าไม่มีรายการใบเสร็จ ให้แสดงข้อความ
-                        $tbody.append('<tr><td colspan="6" class="text-center">ไม่พบรายการใบเสร็จ</td></tr>');
+                         $tbody.append('<tr class="no-receipt-row"><td colspan="6" class="text-center">ไม่พบรายการใบเสร็จ</td></tr>');
                     }
                     // res.commissionPaymentRecieptDto.forEach((item, idx) => addReceiptRow(item, idx));
 
@@ -820,9 +824,13 @@
             // แสดงยอดสุทธิรวม
             $('#commissionTotal').val(total.toLocaleString('en-US',{minimumFractionDigits:2}));
         }
-
+        function removeNoReceiptRow() {
+             $('#tableReceiptList tbody tr.no-receipt-row').remove();
+        }
         // เมื่อกดลบในตาราง Commission (คืนแถวไปตารางใบเสร็จ)
         $('#tableCommissionList').on('click', '.delete-commission-row', function(){
+
+            removeNoReceiptRow();
 
             const $tr = $(this).closest('tr');
             const receiptId   = $tr.data('receipt-id');
@@ -866,6 +874,14 @@
 
                 //let bankId = parseInt($('#ddlBank').val()) || 0;
                 //const.log("btnSavePage clicked with bankId:", bankId);
+
+                // เช็คจำนวนแถวรายการในตาราง (ไม่รวมแถวสรุป)
+                const dataRowCount = $('#tableCommissionList tbody tr').not('.summary').length;
+
+                if (dataRowCount === 0) {
+                    alert('กรุณาเพิ่มรายการใบเสร็จอย่างน้อย 1 รายการก่อนบันทึก');
+                    return; // ยกเลิกไม่ให้บันทึกต่อ
+                }
 
                 console.log("btnSavePage clicked with mode:", mode);
                 if(mode === 'Edit'){
@@ -1082,6 +1098,7 @@
             // 1. เลือก Supplier และเลขที่เอกสาร
             //$('#ddlSupplier').val(data.supplierId);
             setSelect2Value($('#ddlCustomer'), data.customerId, data.customerName);
+
             $('#docNo').val(data.docNo);
             $('#statusName').val(setDocStatus(data.statusName, data.statusId));
 
@@ -1089,8 +1106,8 @@
             // $('#docDate').val(formatDateDDMMYYYY(data.docDate));
             // $('#payDate').val(formatDateDDMMYYYY(data.paymentDueDate));
 
-            setDocDateFromResponse(dto.docDate,"docDate");
-            setDocDateFromResponse(dto.paymentDueDate,"payDate");
+             setDocDateFromResponse(data.docDate,"docDate");
+             setDocDateFromResponse(data.paymentDueDate,"payDate");
 
             $('#customerTaxId').val(data.customerTaxId || '');
             $('#customerBranch').val(data.customerBranch || '');

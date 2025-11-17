@@ -194,10 +194,10 @@
                                                         <div class="form-floating flex-grow-1">
                                                                 <input type="text" class="form-control" id="recipientName" name="recipientName" placeholder="ชื่อ-นามสกุล ผู้รับ">
                                                             <label for="receiptName">ชื่อ-นามสกุล ผู้รับเงิน</label>
-                                                        </div>
+                                                       @*  </div>
                                                             <button class="btn btn-primary px-2 btnSearcName" id="btnSearcName" type="button" title="ค้นหา">
                                                             <i class="mdi mdi-magnify"></i>
-                                                        </button>
+                                                        </button> *@
                                                     </div>
                                                     <div class="row d-flex align-items-center mt-2">
                                                         <!-- วันที่ใบกำกับ -->
@@ -343,10 +343,13 @@
                                         <div class="sticky-bottom bg-white border border-light p-3 d-flex justify-content-center align-items-center gap-2">
 
                                                 <button type="button" class="btn btn btn-success" data-bs-toggle="modal" data-bs-target="#confrim-save-modal">บันทึกข้อมูล</button>
-                                             <a href="/Payment/tv50-Create" class="btn btn btn-light">เริ่มใหม่</a>
+                                             @* <a href="/Payment/tv50-Create" class="btn btn btn-light">เริ่มใหม่</a> *@
                                             @*     <button type="button" id="btnTestValidate" class="btn btn-warning"> ทดสอบ Validate  </button> *@
                                             @* <button type="button" class="btn btn btn-light">เริ่มใหม่</button> *@
-                                             <a href="/Payment/tv50-list" class="btn btn btn-light">กลับ</a>
+                                             @* <a href="/Payment/tv50-list" class="btn btn btn-light">กลับ</a> *@
+
+                                            <a href="@Url.Action("tv50-Create", "Payment")" class="btn btn btn-light">เริ่มใหม่</a>
+                                            <a href="@Url.Action("tv50-list", "Payment")" class="btn btn btn-light">กลับ</a>
 
 
 
