@@ -842,8 +842,17 @@
                         </a>`;
 
                     // ปุ่มแก้ไข
-                    const btnEdit = `
-                        <a href="/Invoice/Create?orderId=${row.orderId}"
+                    // const btnEdit = `
+                    //     <a href="/Invoice/Create?orderId=${row.orderId}"
+                    //         class="font-18 text-primary me-2"
+                    //         data-bs-toggle="tooltip"
+                    //         data-bs-placement="top"
+                    //         title="Edit">
+                    //         <i class="uil uil-pen"></i>
+                    //     </a>`;
+
+                     const btnEdit = `
+                        <a href="Create?orderId=${row.orderId}"
                             class="font-18 text-primary me-2"
                             data-bs-toggle="tooltip"
                             data-bs-placement="top"
