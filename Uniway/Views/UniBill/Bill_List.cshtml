@@ -469,7 +469,8 @@
             // ---------- renderers ----------
             function renderCustomerInvoiceTable(list){
                 const rows = (list||[]).map(x => {
-                    const urlCreate = `/Bill/Create?customerId=${x.customerId ?? ''}`;
+                    // const urlCreate = `/Bill/Create?customerId=${x.customerId ?? ''}`;
+                    const urlCreate = `Create?customerId=${x.customerId ?? ''}`;
                     return `
                     <tr>
                         <td>${x.customerName ?? '-'}</td>
@@ -489,7 +490,8 @@
 
                 const rows = (list || []).map(x => {
                     const st = statusBadge(x.statusId);
-                    const editUrl = `/Bill/Create?id=${x.billId ?? ''}`; // เปิดหน้าแก้ไขบิล
+                    //const editUrl = `/Bill/Create?id=${x.billId ?? ''}`; // เปิดหน้าแก้ไขบิล
+                    const editUrl = `Create?id=${x.billId ?? ''}`; // เปิดหน้าแก้ไขบิล
 
                      // ✅ ถ้า isCanDelete = true ให้แสดงปุ่มลบ
                     const deleteBtn = x.isCanDelete

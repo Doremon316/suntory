@@ -550,7 +550,8 @@
 
                 // สมมุติ: ค่าใช้จ่ายรวม = ยอดเบิก - เบี้ยเลี้ยง
                 const totalExpense = (Number(row.totalAmountPaid) || 0) - (Number(row.totalAllowanceNet) || 0);
-                const url = `/Payment/Trans-Create?id=${encodeURIComponent(row.docId)}`;
+                const url = `Trans-Create?id=${encodeURIComponent(row.docId)}`;
+                 // const url = `/Payment/Trans-Create?id=${encodeURIComponent(row.docId)}`;
                 const tr = `
                 <tr data-doc-id="${row.docId}">
                     <td>

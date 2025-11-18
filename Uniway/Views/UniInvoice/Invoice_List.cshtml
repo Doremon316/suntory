@@ -721,8 +721,13 @@
                     orderable: false,
                     defaultContent: '',
                     render: function(_data, _type, row) {
-                        return `
-                        <a href="/Invoice/Create?orderId=${row.orderId}" class="font-18 text-primary me-2" data-bs-toggle="tooltip" data-bs-placement="top"  title="Edit">
+                        // return `
+                        // <a href="/Invoice/Create?orderId=${row.orderId}" class="font-18 text-primary me-2" data-bs-toggle="tooltip" data-bs-placement="top"  title="Edit">
+                        //     <i class="uil uil-pen"></i>
+                        // </a>`;
+
+                          return `
+                        <a href="Create?orderId=${row.orderId}" class="font-18 text-primary me-2" data-bs-toggle="tooltip" data-bs-placement="top"  title="Edit">
                             <i class="uil uil-pen"></i>
                         </a>`;
                     }

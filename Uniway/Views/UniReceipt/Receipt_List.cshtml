@@ -479,7 +479,8 @@
             const sumAll = formatNumber(x.billSummaryAll ?? 0);
             const cntOver= x.billCountOverDue ?? 0;
             const sumOver= formatNumber(x.billSummaryOverDue ?? 0);
-            const createUrl = `/Receipt/Create?customerId=${encodeURIComponent(x.customerId)}`;
+            // const createUrl = `/Receipt/Create?customerId=${encodeURIComponent(x.customerId)}`;
+            const createUrl = `Create?customerId=${encodeURIComponent(x.customerId)}`;
             return `
             <tr data-customer-id="${x.customerId}">
                 <td>${x.customerName ?? '-'}</td>
@@ -503,7 +504,8 @@
         // คอลัมน์: [chk] | เลขที่ใบเสร็จ | วันที่ | ลูกค้า | จำนวนบิล | ยอดรวม | สถานะ | Action
         return list.map(x => {
             const id  = x.receiptId;
-            const url = `/Receipt/Create?id=${encodeURIComponent(id)}`;
+            // const url = `/Receipt/Create?id=${encodeURIComponent(id)}`;
+            const url = `Create?id=${encodeURIComponent(id)}`;
             const dateStr = formatDateDDMMYYYY(x.receiptDate);
             const sum = formatNumber(x.billSummary ?? 0);
             const cnt = x.billCount ?? 0;
