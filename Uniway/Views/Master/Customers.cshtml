@@ -739,7 +739,9 @@
 
         function SaveCustomer() {
 
-            $("#CustomerForm").valid();
+            if (!$("#CustomerForm").valid()) {
+                return;
+            }
 
 
             var d = new Date();
@@ -768,9 +770,10 @@
             var Address = $("#txtAddress").val();
             var Province = $("#txtProvince").val();
             var PostCode = $("#txtPostCode").val();
-            var Credit = $("#txtCredit").val().replace(/,/g, '');
-            var CreditLimit = $("#txtCreditLimit").val().replace(/,/g, '');
-            var TrailCredit = $("#txtTrailCredit").val().replace(/,/g, '');
+            // ดึงค่าและจัดการให้เป็น 0 ถ้าค่าว่างเปล่า
+            var Credit = $("#txtCredit").val().replace(/,/g, '') || '0';
+            var CreditLimit = $("#txtCreditLimit").val().replace(/,/g, '') || '0';
+            var TrailCredit = $("#txtTrailCredit").val().replace(/,/g, '') || '0';
             var update_date = currentDate;
             var update_by = window.localStorage.getItem("userId");
             var status = "1";

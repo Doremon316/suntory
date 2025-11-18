@@ -1654,7 +1654,8 @@
 
         function SelectJobEdit(id) {
 
-            clearAllJobFormAndClose();
+            //clearAllJobFormAndClose();
+           
             //clearContainer();
             $.ajax({
                 type: 'POST',
@@ -1672,8 +1673,20 @@
                     // Employee (Driver)
 
                     if (result.empId) {
-                        var newOption = new Option(result.employee.employeeCode + ' ' + result.employee.firstname + ' ' + result.employee.lastname, result.employee.empId, true, true);
-                        $('#ddlEmployee').append(newOption).trigger('change');
+                        // 1. สร้างข้อความสำหรับแสดงผลใน Dropdown
+                        const employeeDisplayText = result.employee.employeeCode + ' ' + result.employee.firstname + ' ' + result.employee.lastname;
+
+                        // 2. ใช้ result.empId (FK จาก Job) เป็นค่า (value) แทน result.employee.empId
+                        //    เพื่อหลีกเลี่ยงการใช้ Employee Code ถ้า result.employee.empId ถูก Mapping ผิด
+                        const employeeValueId = result.empId;
+
+                        // 3. สร้าง Option และเพิ่มเข้าไป
+                        var newOption = new Option(employeeDisplayText, employeeValueId, true, true);
+                        $('#ddlEmployee').append(newOption);
+
+                        // 4. ตั้งค่า Selected Value อย่างชัดเจน (Select2 Best Practice)
+                        //    บรรทัดนี้สำคัญมากในการยืนยันค่าใน Select2
+                        $('#ddlEmployee').val(employeeValueId).trigger('change');
                     }
 
 
