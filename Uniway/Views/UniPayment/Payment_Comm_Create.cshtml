@@ -1,5 +1,5 @@
 ﻿@{
-    ViewBag.Title = "Create Commission Payment";
+    ViewBag.Title = "สร้างรายการจ่ายค่า Commission";
     ViewBag.subTitle = "Payment";
     Layout = null;
     var today = DateTime.Now.ToString("d-M-yyyy");
@@ -7,12 +7,12 @@
     var mode = "Create";
     if (commPaymentId != null && commPaymentId.ToString() != "-1")
     {
-        ViewBag.Title = "Edit Commission Payment";
+        ViewBag.Title = "สร้างรายการจ่ายค่า Commission";
         mode = "Edit";
     }
     else
     {
-        ViewBag.Title = "Create Commission Payment";
+        ViewBag.Title = "แก้ไขรายการจ่ายค่า Commission";
         mode = "Create";
     }
 }
