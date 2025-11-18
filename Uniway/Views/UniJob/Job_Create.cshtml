@@ -2011,7 +2011,7 @@
                         if (row.orderContainer && Array.isArray(row.orderContainer)) {
                             const containerNames = row.orderContainer.map(container => {
                                 if (container && container.containerType && container.containerType.code) {
-                                    return container.containerType.code;
+                                    return container.containerType.nameTh;
                                 }
                                 return '';
                             }).filter(Boolean);
