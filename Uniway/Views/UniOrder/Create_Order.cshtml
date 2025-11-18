@@ -1,5 +1,5 @@
 ﻿@{
-    ViewBag.Title = "Create Order";
+    ViewBag.Title = "สร้างออเดอร์";
     ViewBag.subTitle = "Order";
     Layout = null;
 }
@@ -218,7 +218,7 @@
                                     <div class="sticky-bottom bg-white border-top p-3 d-flex justify-content-center gap-2">
                                         <button type="button" class="btn btn-sm btn-success" data-bs-toggle="modal" data-bs-target="#standard-modal" onclick="SaveOrder()">บันทึกข้อมูล</button>
                                         <button type="button" class="btn btn-sm btn-light" onclick="ResetForm()">เริ่มใหม่</button>
-                                        <a href="/Order/Orders-List" class="btn btn-sm btn-light">กลับ</a>
+                                        <a href="@Url.Action("Create-Order", "Order")" class="btn btn-sm btn-light">กลับ</a>
                                     </div>
                                 </div>
                             </div>

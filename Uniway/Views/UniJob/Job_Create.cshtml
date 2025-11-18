@@ -1,5 +1,5 @@
 ﻿@{
-    ViewBag.Title = "Create Job";
+    ViewBag.Title = "สร้างใบสั่งงาน";
     ViewBag.subTitle = "Job";
     Layout = null;
 }
@@ -427,7 +427,7 @@
 
                                                                                 <button type="button" class="btn btn btn-success" onclick="SaveJob('1')">บันทึกข้อมูล</button>
                                                                                 <button type="button" onclick="hideJobManageDiv()" class="btn btn btn-danger">ยกเลิก</button>
-                                                                                <a href="/Job/Job-List" class="btn btn btn-light">กลับ</a>
+                                                                                <a href="@Url.Action("Job-List", "Job")" class="btn btn btn-light">กลับ</a>
 
                                                                             </div>
 
@@ -1723,7 +1723,13 @@
                         $('#txtContainer2_3').val(result.orderContainer[1].preContainerNo);
                         $('#txtContainer2_4').val(result.orderContainer[1].actualContainerNo);
                         $('#txtContainerCode2_2').text(result.orderContainer[1].containerType.nameTh);
+                        if ($('#txtContainer2_3').val() === "") {
+                            $('#txtContainer2_4').prop('disabled', true);
 
+                        }
+                        else {
+                            $('#txtContainer2_4').prop('disabled', false);
+                        }
 
 
                     } else {
