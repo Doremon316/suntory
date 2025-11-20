@@ -137,24 +137,32 @@
                                             <div class="mb-3 col-md-6">
                                                 <label for="txtCustomerCode" class="form-label">รหัสลูกค้า</label>
                                                 <input type="text" class="form-control" id="txtCustomerCode" name="txtCustomerCode" placeholder="รหัสลูกค้า">
-                                              
+
                                             </div>
                                             <div class="mb-3 col-md-6">
                                                 <label for="txtCustomerName" class="form-label">ชื่อลูกค้า</label>
                                                 <input type="text" class="form-control" id="txtCustomerName" name="txtCustomerName" placeholder="ชื่อลูกค้า">
-                                              
+
                                             </div>
+                                        </div>
+                                        <div class="row g-2">
+                                            <div class="mb-3 col-md-6">
+                                                <label for="txtCustomerAbbr" class="form-label">ชื่อย่อลูกค้า</label>
+                                                <input type="text" class="form-control" id="txtCustomerAbbr" name="txtCustomerAbbr" placeholder="ชื่อย่อลูกค้า">
+
+                                            </div>
+                                        
                                         </div>
                                         <div class="row g-2">
                                             <div class="mb-3 col-md-6">
                                                 <label for="txtTaxId" class="form-label">เลขผู้เสียภาษี</label>
                                                 <input type="text" class="form-control" id="txtTaxId" name="txtTaxId" placeholder="เลขผู้เสียภาษี">
-                                               
+
                                             </div>
                                             <div class="mb-3 col-md-6">
                                                 <label for="txtType" class="form-label">ประเภท</label>
                                                 <input type="text" class="form-control" id="txtType" name="txtType" placeholder="ประเภท">
-                                               
+
                                             </div>
                                         </div>
 
@@ -163,7 +171,7 @@
                                             <div class="mb-3 col-md-12">
                                                 <label for="txtAddress" class="form-label">ที่อยู่</label>
                                                 <input type="text" class="form-control" id="txtAddress" name="txtAddress" placeholder="ที่อยู่">
-                                              
+
                                             </div>
 
                                         </div>
@@ -171,7 +179,7 @@
                                             <div class="mb-3 col-md-6">
                                                 <label for="txtProvince" class="form-label">จังหวัด</label>
                                                 <input type="text" class="form-control" id="txtProvince" name="txtProvince" placeholder="จังหวัด">
-                                             
+
                                             </div>
                                             <div class="mb-3 col-md-6">
                                                 <label for="txtPostCode" class="form-label">รหัสไปรษณีย์</label>
@@ -192,7 +200,7 @@
                                                        name="txtCredit"
                                                        placeholder="ให้เครดิต"
                                                        inputmode="decimal" oninput="this.value = this.value.replace(/[^0-9.]/g, '').replace(/(\..*)\./g, '$1');">
-                                               
+
                                             </div>
                                             <div class="mb-3 col-md-4">
                                                 <label for="txtCreditLimit" class="form-label">วงเงินเครดิต</label>
@@ -202,7 +210,7 @@
                                                        name="txtCreditLimit"
                                                        placeholder="วงเงินเครดิต"
                                                        inputmode="decimal" oninput="this.value = this.value.replace(/[^0-9.]/g, '').replace(/(\..*)\./g, '$1');">
-                                            
+
                                             </div>
                                             <div class="mb-3 col-md-4">
                                                 <label for="txtTrailCredit" class="form-label">วงเงินทดลองจ่าย</label>
@@ -212,7 +220,7 @@
                                                        name="txtTrailCredit"
                                                        placeholder="วงเงินทดลองจ่าย"
                                                        inputmode="decimal" oninput="this.value = this.value.replace(/[^0-9.]/g, '').replace(/(\..*)\./g, '$1');">
-                                             
+
                                             </div>
                                         </div>
 
@@ -305,22 +313,10 @@
                 rules: {
                     txtCustomerCode: "required",
                     txtCustomerName: "required",
-                    txtTaxId: "required",
-                    txtType: "required",
-                    txtAddress: "required",
-                    txtProvince: "required",
-                    txtPostCode: "required",
-                    // ถ้ามีการ validate txtCredit, txtCreditLimit, txtTrailCredit ด้วย ให้เพิ่ม rule ที่นี่
-                    // เช่น txtCredit: { required: true, number: true },
                 },
                 messages: {
                     txtCustomerCode: "กรุณาป้อนรหัสลูกค้า",
                     txtCustomerName: "กรุณาป้อนชื่อลูกค้า",
-                    txtTaxId: "กรุณาป้อนเลขผู้เสียภาษี",
-                    txtType: "กรุณาป้อนประเภท",
-                    txtAddress: "กรุณาป้อนที่อยู่",
-                    txtProvince: "กรุณาป้อนจังหวัด",
-                    txtPostCode: "กรุณาป้อนรหัสไปรษณีย์",
                 },
                 // 1. กำหนดให้ข้อความ Error เป็น <div> แทน <label>
                 errorElement: 'div',
@@ -566,6 +562,7 @@
 
                     $("#txtCustomerCode").val(response.customers_code);
                     $("#txtCustomerName").val(response.customers_name);
+                    $("#txtCustomerAbbr").val(response.customers_abbr);
                     $("#txtTaxId").val(response.taxId);
                     $("#txtType").val(response.customer_type);
                     $("#txtAddress").val(response.address);
@@ -765,6 +762,7 @@
 
             var CustomerCode = $("#txtCustomerCode").val();
             var CustomerName = $("#txtCustomerName").val();
+            var CustomerAbbr = $("#txtCustomerAbbr").val();
             var TaxId = $("#txtTaxId").val();
             var Type = $("#txtType").val();
             var Address = $("#txtAddress").val();
@@ -784,6 +782,7 @@
                 id: id,
                 customers_code: CustomerCode,
                 customers_name: CustomerName,
+                customers_abbr: CustomerAbbr,
                 TaxId: TaxId,
                 customer_type: Type,
                 Address: Address,
@@ -798,7 +797,7 @@
             };
 
 
-            if (CustomerCode != "" && CustomerName != "" && TaxId != "" && Type != "" && Address != "" && Province != "" && PostCode != "") {
+            if (CustomerCode != "" && CustomerName != "") {
 
                 $.ajax({
                     type: 'POST',
