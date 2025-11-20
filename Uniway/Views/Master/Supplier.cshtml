@@ -1,0 +1,782 @@
+﻿
+@{
+    ViewBag.Title = "ซัพพลายเออร์";
+    ViewBag.subTitle = "Master";
+    Layout = null;
+}
+
+@Html.Partial("~/Views/Shared/html.cshtml")
+
+<head>
+    @Html.Partial("~/Views/Shared/title-meta.cshtml")
+
+    <!-- Datatables css -->
+    <link href="~/assets/vendor/datatables.net-bs5/css/dataTables.bootstrap5.min.css" rel="stylesheet" type="text/css" />
+    <link href="~/assets/vendor/datatables.net-responsive-bs5/css/responsive.bootstrap5.min.css" rel="stylesheet" type="text/css" />
+    <link href="~/assets/vendor/datatables.net-fixedcolumns-bs5/css/fixedColumns.bootstrap5.min.css" rel="stylesheet" type="text/css" />
+    <link href="~/assets/vendor/datatables.net-fixedheader-bs5/css/fixedHeader.bootstrap5.min.css" rel="stylesheet" type="text/css" />
+    <link href="~/assets/vendor/datatables.net-buttons-bs5/css/buttons.bootstrap5.min.css" rel="stylesheet" type="text/css" />
+    <link href="~/assets/vendor/datatables.net-select-bs5/css/select.bootstrap5.min.css" rel="stylesheet" type="text/css" />
+    <!-- Select2 css -->
+    <link href="~/assets/vendor/select2/css/select2.min.css" rel="stylesheet" type="text/css" />
+    <style type="text/css">
+        .error {
+            color: red;
+        }
+
+        .js-select2-tarif {
+            width: 300px !important;
+        }
+
+
+    </style>
+
+    @Html.Partial("~/Views/Shared/head-css.cshtml")
+</head>
+
+<body>
+    <!-- Begin page -->
+    <div class="wrapper">
+
+        @Html.Partial("~/Views/Shared/uni-menu.cshtml")
+
+        <!-- ============================================================== -->
+        <!-- Start Page Content here -->
+        <!-- ============================================================== -->
+
+        <div class="content-page">
+            <div class="content">
+
+                <!-- Start Content-->
+                <div class="container-fluid">
+
+                    @Html.Partial("~/Views/Shared/page-title.cshtml")
+
+                    <div class="row">
+                        <div class="col-12">
+                            <div class="card">
+                                <div class="card-body">
+                                    <div class="row">
+                                        <div class="col-lg-6">
+                                            <form>
+                                                <div class="form-floating mb-3">
+                                                    <input class="form-control" id="txtSupplierCodeSearch" placeholder="รหัสซัพพลายเออร์" />
+                                                    <label for="txtSupplierCodeSearch">รหัสซัพพลายเออร์</label>
+                                                </div>
+                                            </form>
+                                        </div>
+                                        <div class="col-lg-6">
+                                            <form>
+                                                <div class="form-floating mb-3">
+                                                    <select class="form-select" id="ddlStatusSearch" aria-label="สถานะ">
+                                                        <option value="">ทั้งหมด</option>
+                                                        <option value="1"  selected>ใช้งาน</option>
+                                                        <option value="0">ไม่ใช้งาน</option>
+
+                                                    </select>
+                                                    <label for="floatingSelect">สถานะ</label>
+                                                </div>
+                                            </form>
+                                        </div>
+                                    </div>
+
+                                    <div class="row mb-2">
+                                        <div class="col-xl-8">
+                                            <form class="row gy-2 gx-2 align-items-center justify-content-xl-start justify-content-between">
+                                                <div class="col-auto">
+                                                    <button type="button" class="btn btn-primary mb-2 me-2" onclick="GenerateSupplier()"><i class="mdi mdi-magnify me-1"></i> ค้นหา</button>
+                                                </div>
+
+                                            </form>
+                                        </div>
+                                        <div class="col-xl-4">
+                                            <div class="text-xl-end mt-xl-0 mt-2">
+                                                <button type="button" class="btn btn-danger mb-2" data-bs-toggle="modal" data-backdrop="static" data-bs-target="#modalAddSupplier" onclick="$('#hdMode').val('add'); ClearSupplierForm();">เพิ่มข้อมูลซัพพลายเออร์</button>
+
+                                            </div>
+                                        </div><!-- end col-->
+                                    </div>
+
+
+                                    <input type="hidden" id="hdMode" />
+                                    <input type="hidden" id="hdSupplierId" />
+
+                                    <div class="table-responsive">
+                                        <table class="table dt-responsive nowrap w-100" id="tableSupplier">
+                                            <thead class="table-light">
+                                                <tr>
+                                                    <th></th>
+                                                    <th>รหัสซัพพลายเออร์</th>
+                                                    <th>ชื่อซัพพลายเออร์</th>
+                                                    <th>เครดิต</th>
+                                                    <th>วงเงิน</th>
+                                                    <th>สถานะ</th>
+                                                    <th></th>
+                                                </tr>
+                                            </thead>
+                                            <tbody>
+                                            </tbody>
+                                        </table>
+                                    </div>
+                                </div> <!-- end card-body-->
+                            </div> <!-- end card-->
+                        </div> <!-- end col -->
+                    </div>
+                    <!-- end row -->
+                    <!--  Modal content for the Large example -->
+                    <div class="modal fade" id="modalAddSupplier" tabindex="-1" role="dialog" aria-labelledby="myLargeModalLabel" aria-hidden="true">
+                        <div class="modal-dialog modal-lg">
+                            <div class="modal-content">
+                                <div class="modal-header">
+                                    <h4 class="modal-title" id="myLargeModalLabel">เพิ่มข้อมูลซัพพลายเออร์</h4>
+                                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                                </div>
+                                <div class="modal-body">
+                                    <form id="SupplierForm" class="needs-validation">
+                                        <div class="row g-2">
+                                            <div class="mb-3 col-md-6">
+                                                <label for="txtSupplierCode" class="form-label">รหัสซัพพลายเออร์</label>
+                                                <input type="text" class="form-control" id="txtSupplierCode" name="txtSupplierCode" placeholder="รหัสซัพพลายเออร์">
+                                              
+                                            </div>
+                                            <div class="mb-3 col-md-6">
+                                                <label for="txtSupplierName" class="form-label">ชื่อซัพพลายเออร์</label>
+                                                <input type="text" class="form-control" id="txtSupplierName" name="txtSupplierName" placeholder="ชื่อซัพพลายเออร์">
+                                              
+                                            </div>
+                                        </div>
+                                        <div class="row g-2">
+                                            <div class="mb-3 col-md-6">
+                                                <label for="txtTaxId" class="form-label">เลขผู้เสียภาษี</label>
+                                                <input type="text" class="form-control" id="txtTaxId" name="txtTaxId" placeholder="เลขผู้เสียภาษี">
+                                               
+                                            </div>
+                                            <div class="mb-3 col-md-6">
+                                                <label for="txtType" class="form-label">ประเภท</label>
+                                                <input type="text" class="form-control" id="txtType" name="txtType" placeholder="ประเภท">
+                                               
+                                            </div>
+                                        </div>
+
+
+                                        <div class="row g-2">
+                                            <div class="mb-3 col-md-12">
+                                                <label for="txtAddress" class="form-label">ที่อยู่</label>
+                                                <input type="text" class="form-control" id="txtAddress" name="txtAddress" placeholder="ที่อยู่">
+                                              
+                                            </div>
+
+                                        </div>
+                                        <div class="row g-2">
+                                            <div class="mb-3 col-md-6">
+                                                <label for="txtProvince" class="form-label">จังหวัด</label>
+                                                <input type="text" class="form-control" id="txtProvince" name="txtProvince" placeholder="จังหวัด">
+                                             
+                                            </div>
+                                            <div class="mb-3 col-md-6">
+                                                <label for="txtPostCode" class="form-label">รหัสไปรษณีย์</label>
+                                                <input type="tel" class="form-control"
+                                                       id="txtPostCode"
+                                                       name="txtPostCode"
+                                                       placeholder="รหัสไปรษณีย์"
+                                                       maxlength="5" inputmode="numeric" pattern="\d{5}" oninput="this.value = this.value.replace(/[^0-9]/g, '').substring(0, 5);">
+
+                                            </div>
+                                        </div>
+                                        <div class="row g-2">
+                                            <div class="mb-3 col-md-4">
+                                                <label for="txtCredit" class="form-label">ให้เครดิต</label>
+                                                <input type="text"
+                                                       class="form-control"
+                                                       id="txtCredit"
+                                                       name="txtCredit"
+                                                       placeholder="ให้เครดิต"
+                                                       inputmode="decimal" oninput="this.value = this.value.replace(/[^0-9.]/g, '').replace(/(\..*)\./g, '$1');">
+                                               
+                                            </div>
+                                            <div class="mb-3 col-md-4">
+                                                <label for="txtCreditLimit" class="form-label">วงเงินเครดิต</label>
+                                                <input type="text"
+                                                       class="form-control"
+                                                       id="txtCreditLimit"
+                                                       name="txtCreditLimit"
+                                                       placeholder="วงเงินเครดิต"
+                                                       inputmode="decimal" oninput="this.value = this.value.replace(/[^0-9.]/g, '').replace(/(\..*)\./g, '$1');">
+                                            
+                                            </div>
+                                            <div class="mb-3 col-md-4">
+                                                <label for="txtTrailCredit" class="form-label">วงเงินทดลองจ่าย</label>
+                                                <input type="text"
+                                                       class="form-control"
+                                                       id="txtTrailCredit"
+                                                       name="txtTrailCredit"
+                                                       placeholder="วงเงินทดลองจ่าย"
+                                                       inputmode="decimal" oninput="this.value = this.value.replace(/[^0-9.]/g, '').replace(/(\..*)\./g, '$1');">
+                                             
+                                            </div>
+                                        </div>
+
+                                        <div class="sticky-bottom bg-white p-3 d-flex justify-content-center align-items-center gap-2">
+                                            <button type="button" class="btn btn btn-success" onclick="SaveSupplier()">บันทึกข้อมูล</button>
+
+                                        </div>
+
+
+
+                                    </form>
+                                </div>
+                            </div><!-- /.modal-content -->
+                        </div><!-- /.modal-dialog -->
+                    </div><!-- /.modal -->
+                    <!--  Modal Tarif -->
+                    <!-- /.modal -->
+                    <!-- Success Alert Modal -->
+                    <div id="success-alert-modal" class="modal fade" tabindex="-1" role="dialog" aria-hidden="true">
+                        <div class="modal-dialog modal-sm">
+                            <div class="modal-content modal-filled bg-success">
+                                <div class="modal-body p-4">
+                                    <div class="text-center">
+                                        <i class="ri-check-line h1"></i>
+                                        <h4 class="mt-2">Save Complete!</h4>
+                                        <button type="button" class="btn btn-light my-2" data-bs-dismiss="modal">ok</button>
+                                    </div>
+                                </div>
+                            </div><!-- /.modal-content -->
+                        </div><!-- /.modal-dialog -->
+                    </div><!-- /.modal -->
+
+
+                </div> <!-- container -->
+
+            </div> <!-- content -->
+            @Html.Partial("~/Views/Shared/footer.cshtml")
+
+        </div>
+
+        <!-- ============================================================== -->
+        <!-- End Page content -->
+        <!-- ============================================================== -->
+
+    </div>
+    <!-- END wrapper -->
+    @Html.Partial("~/Views/Shared/right-sidebar.cshtml")
+
+    @Html.Partial("~/Views/Shared/footer-scripts.cshtml")
+
+    <!-- Datatable js -->
+    <script src="~/assets/vendor/datatables.net/js/jquery.dataTables.min.js"></script>
+    <script src="~/assets/vendor/datatables.net-bs5/js/dataTables.bootstrap5.min.js"></script>
+    <script src="~/assets/vendor/datatables.net-responsive/js/dataTables.responsive.min.js"></script>
+    <script src="~/assets/vendor/datatables.net-responsive-bs5/js/responsive.bootstrap5.min.js"></script>
+    <script src="~/assets/vendor/datatables.net-fixedcolumns-bs5/js/fixedColumns.bootstrap5.min.js"></script>
+    <script src="~/assets/vendor/datatables.net-fixedheader/js/dataTables.fixedHeader.min.js"></script>
+    <script src="~/assets/vendor/datatables.net-buttons/js/dataTables.buttons.min.js"></script>
+    <script src="~/assets/vendor/datatables.net-buttons-bs5/js/buttons.bootstrap5.min.js"></script>
+    <script src="~/assets/vendor/datatables.net-buttons/js/buttons.html5.min.js"></script>
+    <script src="~/assets/vendor/datatables.net-buttons/js/buttons.flash.min.js"></script>
+    <script src="~/assets/vendor/datatables.net-buttons/js/buttons.print.min.js"></script>
+    <script src="~/assets/vendor/datatables.net-keytable/js/dataTables.keyTable.min.js"></script>
+    <script src="~/assets/vendor/datatables.net-select/js/dataTables.select.min.js"></script>
+    <script src="~/assets/vendor/jquery-datatables-checkboxes/js/dataTables.checkboxes.min.js"></script>
+    <script src="~/assets/vendor/select2/js/select2.min.js"></script>
+    <script src="~/assets/js/validate/jquery.validate.min.js"></script>
+
+    <!-- App js -->
+    <script src="~/assets/js/app.min.js"></script>
+
+    @*<script src="http://ajax.googleapis.com/ajax/libs/jquery/2.0.0/jquery.min.js"></script>*@
+    <script type="text/javascript">
+
+        $('#modalAddSupplier').on('hidden.bs.modal', function () {
+            //$(this).find('form').trigger('reset');
+        })
+
+
+        var statusOptions = [];
+        $(document).ready(function () {
+            GenerateSupplier();
+      
+            $("#SupplierForm").validate({
+                rules: {
+                    txtSupplierCode: "required",
+                    txtSupplierName: "required",
+                    txtTaxId: "required",
+                    txtType: "required",
+                    txtAddress: "required",
+                    txtProvince: "required",
+                    txtPostCode: "required",
+                    // ถ้ามีการ validate txtCredit, txtCreditLimit, txtTrailCredit ด้วย ให้เพิ่ม rule ที่นี่
+                    // เช่น txtCredit: { required: true, number: true },
+                },
+                messages: {
+                    txtSupplierCode: "กรุณาป้อนรหัสซัพพลายเออร์",
+                    txtSupplierName: "กรุณาป้อนชื่อซัพพลายเออร์",
+                    txtTaxId: "กรุณาป้อนเลขผู้เสียภาษี",
+                    txtType: "กรุณาป้อนประเภท",
+                    txtAddress: "กรุณาป้อนที่อยู่",
+                    txtProvince: "กรุณาป้อนจังหวัด",
+                    txtPostCode: "กรุณาป้อนรหัสไปรษณีย์",
+                },
+                // 1. กำหนดให้ข้อความ Error เป็น <div> แทน <label>
+                errorElement: 'div',
+
+                // 2. *** แก้ไขส่วนนี้ ***
+                errorPlacement: function (error, element) {
+                    error.addClass('invalid-feedback'); // ใช้คลาสของ Bootstrap เพื่อจัดรูปแบบข้อความ Error
+
+                    // 💡 แก้ไข: วาง error message หลัง Input โดยตรง (element)
+                    // โค้ดเดิมคือ error.insertAfter(element.parent()); ซึ่งผิด
+                    error.insertAfter(element);
+
+                    // **สำหรับกรณีพิเศษ เช่น Input Group หรือ Dropdown ให้เพิ่มเงื่อนไขแยกต่างหาก**
+
+                },
+                // 3. ปรับปรุง UI เมื่อ Error หรือ Success (Bootstrap Styling)
+                highlight: function (element, errorClass, validClass) {
+                    $(element).addClass('is-invalid').removeClass('is-valid');
+                },
+                unhighlight: function (element, errorClass, validClass) {
+                    // ลบคลาส is-invalid ออก
+                    $(element).removeClass('is-invalid');
+
+                    // ถ้าต้องการให้มีเครื่องหมายถูกสีเขียวเมื่อผ่าน ให้ใช้ .addClass('is-valid')
+                    // ถ้าไม่ต้องการให้มีเครื่องหมายถูก ให้ใช้ .removeClass('is-valid') 
+                    $(element).removeClass('is-valid');
+                }
+            });
+
+        });
+
+
+        function ClearSupplierForm() {
+            var form = document.getElementById('SupplierForm');
+
+            if (form) {
+                // 1. รีเซ็ตข้อมูลในช่อง input ทั้งหมด
+                form.reset();
+
+                // 2. ลบคลาส Bootstrap 5 validation (ถ้ามี) เพื่อให้ช่องที่ไม่ถูกต้องหายไป
+                if (form.classList.contains('was-validated')) {
+                    form.classList.remove('was-validated');
+                }
+            }
+        }
+
+       
+        function GenerateSupplier() {
+
+            var d = new Date();
+            var month = d.getMonth() + 1;
+            var day = d.getDate();
+
+            var currentDate = d.getFullYear() + '-' +
+                (('' + month).length < 2 ? '0' : '') + month + '-' +
+                (('' + day).length < 2 ? '0' : '') + day;
+            var id = 0;
+
+            var SupplierCode = $("#txtSupplierCodeSearch").val();
+            var SupplierName = "";
+            var status = $("#ddlStatusSearch").val();
+
+
+            var update_date = currentDate;
+            var update_by = window.localStorage.getItem("userId");
+
+
+
+            var dataToSend = {
+                id: id,
+                SuppliersCode: SupplierCode,
+                SuppliersName: SupplierName,
+                TaxId: "",
+                SupplierType: "",
+                Address: "",
+                Province: "",
+                zip_code: "",
+                creditGranted: 0,
+                creditLimit: 0,
+                trialCreditLimit: 0,
+                UpdateDate: update_date,
+                UpdateBy: update_by,
+                status: status,
+            };
+
+            $.ajax({
+                type: "POST",
+                url: AppConfig.ServiceBaseUrl + "/Masterservice/GetSupplierList",
+                // use token
+                headers: { "Authorization": "Bearer " + window.localStorage.getItem("token") },
+                data: JSON.stringify(dataToSend),
+                contentType: "application/json; charset=utf-8",
+                dataType: "json",
+                success: function (response) {
+                    console.log("renderSupplier" + response.d);
+                    renderSupplier(response);
+                },
+                failure: function (response) {
+                    alert(response.d);
+                }
+
+            });
+
+        }
+
+      
+
+        function ShowModalEdit(id) {
+
+            var validator = $("#SupplierForm").validate();
+            validator.resetForm();
+
+            $('#hdMode').val('edit');
+            $('#hdSupplierId').val(id);
+            $('#modalAddSupplier').modal('show');
+
+            $.ajax({
+                type: "POST",
+                url: AppConfig.ServiceBaseUrl + "/Masterservice/GetSupplierById?id=" + id,
+                // use token
+                headers: { "Authorization": "Bearer " + window.localStorage.getItem("token") },
+                //data: JSON.stringify({ name: 'test' }),
+                contentType: "application/json; charset=utf-8",
+                dataType: "json",
+                success: function (response) {
+
+
+                    console.log("renderSupplier" + response.d);
+
+
+                    $("#txtSupplierCode").val(response.supplierCode);
+                    $("#txtSupplierName").val(response.supplierName);
+                    $("#txtTaxId").val(response.taxId);
+                    $("#txtType").val(response.supplierType);
+                    $("#txtAddress").val(response.address);
+                    $("#txtProvince").val(response.province);
+                    $("#txtPostCode").val(response.zipCode);
+                    //$("#txtCredit").val(response.credit_granted);
+                    var creditGranted = parseFloat(response.creditGranted);
+                    if (!isNaN(creditGranted)) {
+                        $("#txtCredit").val(creditGranted.toLocaleString('en-US', {
+                            minimumFractionDigits: 2,
+                            maximumFractionDigits: 2
+                        }));
+                    } else {
+                        $("#txtCredit").val(response.creditGranted); // ให้แสดงค่าเดิมถ้าไม่ใช่ตัวเลข
+                    }
+
+                    var creditLimit = parseFloat(response.creditLimit);
+                    if (!isNaN(creditLimit)) {
+                        $("#txtCreditLimit").val(creditLimit.toLocaleString('en-US', {
+                            minimumFractionDigits: 2,
+                            maximumFractionDigits: 2
+                        }));
+                    } else {
+                        $("#txtCreditLimit").val(response.creditLimit); // ให้แสดงค่าเดิมถ้าไม่ใช่ตัวเลข
+                    }
+
+                    var trialCreditLimit = parseFloat(response.trialCreditLimit);
+                    if (!isNaN(trialCreditLimit)) {
+                        $("#txtTrailCredit").val(trialCreditLimit.toLocaleString('en-US', {
+                            minimumFractionDigits: 2,
+                            maximumFractionDigits: 2
+                        }));
+                    } else {
+                        $("#txtTrailCredit").val(response.trialCreditLimit); // ให้แสดงค่าเดิมถ้าไม่ใช่ตัวเลข
+                    }
+
+
+                },
+                failure: function (response) {
+                    alert(response.d);
+                }
+
+            });
+
+        }
+
+   
+
+        function DeleteSupplier(id) {
+
+            bootbox.confirm({
+                title: "ยืนยันการลบข้อมูล",
+                message: "คุณต้องการลบข้อมูลซัพพลายเออร์หรือไม่ ?",
+                buttons: {
+                    cancel: {
+                        label: '<i class="fa fa-times"></i> ยกเลิก'
+                    },
+                    confirm: {
+                        label: '<i class="fa fa-check"></i> ตกลง'
+                    }
+                },
+                callback: function (result) {
+                    if (result) {
+                        $.ajax({
+                            type: 'POST',
+                            headers: { "Authorization": "Bearer " + window.localStorage.getItem("token") },
+                            url: AppConfig.ServiceBaseUrl + "/Masterservice/DeleteSupplier?id=" + id,
+                            contentType: "application/json; charset=utf-8",
+                            success: function (result) {
+                                console.log(result);
+                                GenerateSupplier();
+                            },
+                            error: function () {
+                                alert('Failed to receive the Data');
+                                console.log('Failed ');
+                            }
+                        });
+                    }
+                }
+            });
+
+
+        }
+
+        function RecoverSupplier(id) {
+
+            bootbox.confirm({
+                title: "ยืนยันการกู้คืนข้อมูล",
+                message: "คุณต้องการกู้คืนข้อมูลซัพพลายเออร์หรือไม่ ?",
+                buttons: {
+                    cancel: {
+                        label: '<i class="fa fa-times"></i> ยกเลิก'
+                    },
+                    confirm: {
+                        label: '<i class="fa fa-check"></i> ตกลง'
+                    }
+                },
+                callback: function (result) {
+                    if (result) {
+                        $.ajax({
+                            type: 'POST',
+                            headers: { "Authorization": "Bearer " + window.localStorage.getItem("token") },
+                            url: AppConfig.ServiceBaseUrl + "/Masterservice/RecoverSupplier?id=" + id,
+                            contentType: "application/json; charset=utf-8",
+                            success: function (result) {
+                                console.log(result);
+                                GenerateSupplier();
+                            },
+                            error: function () {
+                                alert('Failed to receive the Data');
+                                console.log('Failed ');
+                            }
+                        });
+                    }
+                }
+            });
+
+
+
+
+        }
+
+        function SaveSupplier() {
+
+            if (!$("#SupplierForm").valid()) {
+                return;
+            }
+
+
+            var d = new Date();
+            var month = d.getMonth() + 1;
+            var day = d.getDate();
+
+            var currentDate = d.getFullYear() + '-' +
+                (('' + month).length < 2 ? '0' : '') + month + '-' +
+                (('' + day).length < 2 ? '0' : '') + day;
+            var id = 0;
+            var mode = "";
+            if ($('#hdMode').val() == 'add') {
+                mode = "SaveSupplier";
+                id = 0
+            } else {
+                mode = "EditSupplier";
+                id = $('#hdSupplierId').val();
+            }
+
+
+
+            var SupplierCode = $("#txtSupplierCode").val();
+            var SupplierName = $("#txtSupplierName").val();
+            var TaxId = $("#txtTaxId").val();
+            var Type = $("#txtType").val();
+            var Address = $("#txtAddress").val();
+            var Province = $("#txtProvince").val();
+            var PostCode = $("#txtPostCode").val();
+            // ดึงค่าและจัดการให้เป็น 0 ถ้าค่าว่างเปล่า
+            var Credit = $("#txtCredit").val().replace(/,/g, '') || '0';
+            var CreditLimit = $("#txtCreditLimit").val().replace(/,/g, '') || '0';
+            var TrailCredit = $("#txtTrailCredit").val().replace(/,/g, '') || '0';
+            var update_date = currentDate;
+            var update_by = window.localStorage.getItem("userId");
+            var status = "1";
+
+
+
+            var dataToSend = {
+                id: id,
+                SupplierCode: SupplierCode,
+                SupplierName: SupplierName,
+                TaxId: TaxId,
+                SupplierType: Type,
+                Address: Address,
+                Province: Province,
+                ZipCode: PostCode,
+                CreditGranted: Credit,
+                CreditLimit: CreditLimit,
+                TrialCreditLimit: TrailCredit,
+                UpdateDate: update_date,
+                UpdateBy: update_by,
+                status: status,
+            };
+
+
+            if (SupplierCode != "" && SupplierName != "" && TaxId != "" && Type != "" && Address != "" && Province != "" && PostCode != "") {
+
+                $.ajax({
+                    type: 'POST',
+                    headers: { "Authorization": "Bearer " + window.localStorage.getItem("token") },
+                    url: AppConfig.ServiceBaseUrl + "/Masterservice/" + mode,
+                    contentType: "application/json; charset=utf-8",
+                    data: JSON.stringify(dataToSend),
+                    success: function (result) {
+                        $('#success-alert-modal').modal('show');
+                        if (mode == 'SaveSupplier') {
+                            $("#SupplierForm")[0].reset();
+
+                        }
+                        else {
+                            $("#SupplierForm")[0].reset();
+                            $('#modalAddSupplier').modal('toggle');
+                        }
+                        console.log(result);
+                        GenerateSupplier();
+                    },
+                    error: function () {
+                        alert('Failed to receive the Data');
+                        console.log('Failed ');
+                    }
+                });
+            }
+            else {
+
+            }
+        }
+
+   
+
+        function renderSupplier(dataSource) {
+
+            $.ajaxSetup({
+                cache: false
+            });
+
+            $('#tableSupplier').dataTable({
+                "data": dataSource,
+                "columns": [{
+                    "data": "id",
+                }, {
+                    "data": "supplierCode",
+                }, {
+                    "data": "supplierName",
+                }, {
+                    "data": "creditGranted",
+                }, {
+                    "data": "creditLimit",
+                }, {
+                    "data": "status",
+                }, {
+                    "data": "id",
+                }],
+                "columnDefs": [{
+                    "targets": 0,
+                    data: 'id',
+                    render: function (data, type, row) {
+                        return '<input style="width:20px;height:20px;"  value="' + row.id + '" type="checkbox" id="chk_' + row.id + '">';
+                    },
+                    "width": "30px",
+                    "className": "text-center",
+
+                }, {
+                    // *** credit_granted (Index 3) ***
+                    "targets": 3,
+                    data: 'creditGranted',
+                    render: function (data, type, row) {
+                        var number = parseFloat(data);
+                        if (isNaN(number)) {
+                            return data;
+                        }
+                        return number.toLocaleString('en-US', {
+                            minimumFractionDigits: 2,
+                            maximumFractionDigits: 2
+                        });
+                    },
+                    "className": "text-right"
+
+                }, {
+                    // *** NEW: credit_limit (Index 4) ***
+                    "targets": 4,
+                    data: 'creditLimit',
+                    render: function (data, type, row) {
+                        var number = parseFloat(data);
+                        if (isNaN(number)) {
+                            return data;
+                        }
+                        return number.toLocaleString('en-US', {
+                            minimumFractionDigits: 2,
+                            maximumFractionDigits: 2
+                        });
+                    },
+                    "className": "text-right"
+
+                }, {
+
+                    "targets": 5,
+                    data: 'status',
+                    render: function (data, type, row) {
+                        if (row.status == "1") {
+                            return '<td><i class="mdi mdi-circle text-success"></i>ใช้งาน</td>';
+                        }
+                        else {
+                            return '<td><i class="mdi mdi-circle text-danger"></i>ไม่ใข้งาน</td>';
+                        }
+                    },
+                    "className": "table-action",
+
+                }, {
+                    "targets": 6,
+                    data: 'id',
+                    render: function (data, type, row) {
+
+                        if (row.status == 1) {
+                            return ' <a href="javascript: void(0);" onclick="ShowModalEdit(' + row.id + ');" lass="action-icon"> <i class="mdi mdi-pencil"></i></a><a href="javascript: void(0);" onclick="DeleteSupplier(' + row.id + ')" class="action-icon"> <i class="mdi mdi-delete"></i></a>';
+                        }
+                        else {
+                            return ' <a href="javascript: void(0);" onclick="ShowModalEdit(' + row.id + ');" lass="action-icon"> <i class="mdi mdi-pencil"></i></a><a href="javascript: void(0);" onclick="RecoverSupplier(' + row.id + ')" class="action-icon"> <i class="mdi mdi-delete-sweep"></i></a>';
+                        }
+
+
+                    },
+                    "className": "table-action",
+
+                }],
+                "bDestroy": true,
+                "bSort": true,
+                "paging": true,
+                "filter": true,
+                "info": false,
+                "dom": 'Zlfrtip',
+                "colResize": {
+                    "tableWidthFixed": false
+                },
+                "dom": '<"html5buttons"B>lTfgitp',
+                "buttons": []
+            });
+        }
+
+    
+    </script>
+
+</body>
+
+</html>

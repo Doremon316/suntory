@@ -37,6 +37,11 @@ namespace Hyper.Controllers
             return View();
         }
 
+        public IActionResult Supplier()
+        {
+            return View();
+        }
+
         public IActionResult Tarif()
         {
             return View();
