@@ -241,7 +241,6 @@
                                                 </div>
                                             </div> <!-- end col -->
                                         </div> <!-- end section 1 -->
-
                                         @* section 2 *@
                                         <div class="row ">
 
@@ -301,13 +300,13 @@
                                                              <button type="button" id="btnTestClear" class="btn btn btn-success" >Test Clear</button>
                                                              <button type="button" class="btn btn btn-light">Reset</button>-->
                                                             @* <button type="button" id="btnResetForm" class="btn btn btn-light">เริ่มใหม่</button> *@
-                                                           @*  <a href="/Bill/Create" class="btn btn btn-light">เริ่มใหม่</a>
-                                                            <a href="/Bill/Bill-List" class="btn btn btn-light">กลับ</a> *@
+                                                            @*  <a href="/Bill/Create" class="btn btn btn-light">เริ่มใหม่</a>
+                                                                <a href="/Bill/Bill-List" class="btn btn btn-light">กลับ</a> *@
 
                                                             <a href="@Url.Action("Create", "Bill")" class="btn btn btn-light">เริ่มใหม่</a>
                                                             <a href="@Url.Action("Bill-List", "Bill")" class="btn btn btn-light">กลับ</a>
 
-                                                            
+
 
                                                         </div>
 
@@ -372,6 +371,7 @@
     @Html.Partial("~/Views/Shared/right-sidebar.cshtml")
 
     @Html.Partial("~/Views/Shared/footer-scripts.cshtml")
+    <script src="~/assets/js/app.js"></script>
 
     <!-- Bootstrap Datepicker Plugin js -->
     <script src="~/assets/vendor/bootstrap-datepicker/js/bootstrap-datepicker.min.js"></script>
@@ -437,8 +437,7 @@
     <!-- Validate -->
     <script src="~/assets/js/validate/jquery.validate.min.js"></script>
 
-    <!-- App js -->
-    <script src="~/assets/js/app.min.js"></script>
+  
 
     <script>
          var validator; // จะเก็บ instance ของ validator ไว้ใช้ภายนอก
@@ -586,7 +585,7 @@
                 }
 
             function fillBillForm(res) {
-                console.log("Filling bill form:", res); 
+                console.log("Filling bill form:", res);
                 if (!res) return;
 
                 isLoadingFromEdit = true;
@@ -621,7 +620,7 @@
                 // ใส่รายการ Invoice ที่เลือกไว้
                 renderBillInvoiceItems(res.invoices || []);
 
-                
+
 
                 isLoadingFromEdit = false;
 
@@ -762,7 +761,7 @@
                                 isPreventChangeCustoner = true; // ป้องกันการเปลี่ยนแปลงที่ไม่ต้องการ
                                 setSelect2Value($('#ddlCustomer'), res.customerId, res.customerName);
                                 isPreventChangeCustoner = false; // ป้องกันการเปลี่ยนแปลงที่ไม่ต้องการ
-                           
+
                          }
                           initCustomerId = -1; // reset เพื่อไม่ให้โหลดซ้ำ
                      },

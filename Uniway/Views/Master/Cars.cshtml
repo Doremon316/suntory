@@ -86,7 +86,7 @@
                                                 <div class="form-floating mb-3">
                                                     <select class="form-select" id="ddlStatusSearch" aria-label="สถานะ">
                                                         <option value="">ทั้งหมด</option>
-                                                        <option value="1"  selected>ใช้งาน</option>
+                                                        <option value="1" selected>ใช้งาน</option>
                                                         <option value="0">ไม่ใช้งาน</option>
 
                                                     </select>
@@ -291,6 +291,7 @@
     @Html.Partial("~/Views/Shared/right-sidebar.cshtml")
 
     @Html.Partial("~/Views/Shared/footer-scripts.cshtml")
+    <script src="~/assets/js/app.js"></script>
 
     <!-- Bootstrap Datepicker Plugin js -->
     <script src="~/assets/vendor/bootstrap-datepicker/js/bootstrap-datepicker.min.js"></script>
@@ -353,8 +354,7 @@
     <!-- Datatable Demo Aapp js -->
     <script src="~/assets/js/pages/demo.datatable-init.js"></script>
 
-    <!-- App js -->
-    <script src="~/assets/js/app.min.js"></script>
+
     <script src="~/assets/js/validate/jquery.validate.min.js"></script>
 
 
@@ -387,7 +387,7 @@
                     }
                 },
                 messages: {
-                    txtCarsname: "โปรดระบุเลขที่รถ",    
+                    txtCarsname: "โปรดระบุเลขที่รถ",
                     ddlDriver: "กรุณาเลือกผู้ขับ"
 
                 },
@@ -621,7 +621,7 @@
 
 
 
-            
+
 
 
         function RecoverCars(id) {

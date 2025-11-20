@@ -100,7 +100,7 @@
                                                     </div>
                                                 </form>
                                             </div>
-                                           <div class="col-lg-3">
+                                            <div class="col-lg-3">
                                                 <div class="form-floating mb-3 position-relative" id="datepicker2">
                                                     <input type="text" id="docDateFrom" class="form-control"
                                                            data-provide="datepicker" data-date-container="#datepicker2"
@@ -159,7 +159,7 @@
                                         <div class="col-xl-8">
                                             <form class="row gy-2 gx-2 align-items-center justify-content-xl-start justify-content-between">
                                                 <div class="col-auto">
-                                                    <button type="button"  id="btnSearch"  class="btn btn-primary mb-2 me-2"><i class="mdi mdi-magnify me-1"></i> ค้นหา</button>
+                                                    <button type="button" id="btnSearch" class="btn btn-primary mb-2 me-2"><i class="mdi mdi-magnify me-1"></i> ค้นหา</button>
                                                 </div>
                                                 <div class="col-auto">
                                                     <div class="form-check form-switch">
@@ -202,13 +202,13 @@
                                     <div class="row ">
                                         <div class="d-flex justify-content-between align-items-center">
                                             <div>
-                                               
+
                                                 <button type="button" id="btnPrintManyBills" class="btn btn-light mb-2 me-1">
-                                                    <i class="uil uil-print"></i> 
+                                                    <i class="uil uil-print"></i>
                                                 </button>
-                                               
+
                                                 <button type="button" id="btnMultiDelete" class="btn btn-danger mb-2 me-2">
-                                                <i class="uil uil-trash"></i>
+                                                    <i class="uil uil-trash"></i>
                                                 </button>
 
                                             </div>
@@ -221,14 +221,14 @@
 
                                         <div class="tab-pane" id="customerlist">
 
-                                            <div  id="basic-datatable-preview-customer">
+                                            <div id="basic-datatable-preview-customer">
 
                                                 <table id="tblCustomerInvoice" class="table dt-responsive nowrap w-100">
                                                     <thead class="table-light">
                                                         <tr>
                                                             <th rowspan="2">ชื่อลูกค้า</th>
                                                             <th colspan="2" style="text-align: center;">ใบกำกับภาษีทั้งหมด</th>
-                                                            <th rowspan="2"  style="width: 125px;">Action</th>
+                                                            <th rowspan="2" style="width: 125px;">Action</th>
                                                         </tr>
                                                         <tr>
                                                             <th>จำนวน (ใบ)</th>
@@ -236,7 +236,6 @@
                                                         </tr>
                                                     </thead>
                                                     <tbody>
-                                                        
                                                     </tbody>
                                                 </table>
 
@@ -245,7 +244,7 @@
 
                                         <div class="tab-pane show active" id="billlist">
 
-                                            <div  id="basic-datatable-preview-bill">
+                                            <div id="basic-datatable-preview-bill">
 
                                                 <table id="tblBillList" class="table dt-responsive nowrap w-100">
 
@@ -263,7 +262,6 @@
                                                         </tr>
                                                     </thead>
                                                     <tbody>
-                                                        
                                                     </tbody>
                                                 </table>
 
@@ -302,7 +300,7 @@
 
                                                 <!-- Footer -->
                                                 <div class="modal-footer">
-                                                  
+
                                                 </div>
                                             </div>
                                         </div>
@@ -348,9 +346,11 @@
 
     </div>
     <!-- END wrapper -->
-     @Html.Partial("~/Views/Shared/right-sidebar.cshtml")
+    @Html.Partial("~/Views/Shared/right-sidebar.cshtml")
 
     @Html.Partial("~/Views/Shared/footer-scripts.cshtml")
+
+    <script src="~/assets/js/app.js"></script>
 
     <!-- Bootstrap Datepicker Plugin js -->
     <script src="~/assets/vendor/bootstrap-datepicker/js/bootstrap-datepicker.min.js"></script>
@@ -413,75 +413,71 @@
     <!-- Datatable Demo Aapp js -->
     <script src="~/assets/js/pages/demo.datatable-init.js"></script>
 
-    <!-- App js -->
-    <script src="~/assets/js/app.min.js"></script>
-    <!-- Daterangepicker js -->
-
 
     <script>
         function toggleAdvDiv() {
-          document.getElementById("advSearchDiv").classList.toggle("d-none");
-        }  
+            document.getElementById("advSearchDiv").classList.toggle("d-none");
+        }
         // เมื่อเปลี่ยนแท็บ
         $('a[data-bs-toggle="tab"]').on('shown.bs.tab', function (e) {
-          var selectedTabText = $(e.target).text(); // ชื่อของแท็บที่ถูกเลือก
-          $('#selected-tab-title').text(selectedTabText); // แสดงชื่อในช่องสีแดง
+            var selectedTabText = $(e.target).text(); // ชื่อของแท็บที่ถูกเลือก
+            $('#selected-tab-title').text(selectedTabText); // แสดงชื่อในช่องสีแดง
         });
 
 
-        $(function(){
+        $(function () {
             // ผูกปุ่มค้นหาให้โหลดข้อมูลและวาดตาราง
-             $(document).ready(function() {
+            $(document).ready(function () {
                 $('#basic-datatable-customer').DataTable();
                 $('#basic-datatable-bill').DataTable();
-                  var activeTab = $('.nav-link.active').text();
+                var activeTab = $('.nav-link.active').text();
                 $('#selected-tab-title').text(activeTab);
                 updateMultiDeleteVisibility();
             });
 
-            function statusBadge(id){
-                switch(id){
-                    case 1: return {text:'วางบิลแล้ว', cls:'badge badge-warning-lighten'};
-                    case 2: return {text:'รับชำระแล้ว', cls:'badge badge-success-lighten'};
-                    case 3: return {text:'เกินกำหนด',   cls:'badge badge-danger-lighten'};
-                    case 4: return {text:'ยกเลิก',      cls:'badge badge-secondary-lighten'};
-                    default:return {text:'-', cls:'badge bg-light text-dark'};
+            function statusBadge(id) {
+                switch (id) {
+                    case 1: return { text: 'วางบิลแล้ว', cls: 'badge badge-warning-lighten' };
+                    case 2: return { text: 'รับชำระแล้ว', cls: 'badge badge-success-lighten' };
+                    case 3: return { text: 'เกินกำหนด', cls: 'badge badge-danger-lighten' };
+                    case 4: return { text: 'ยกเลิก', cls: 'badge badge-secondary-lighten' };
+                    default: return { text: '-', cls: 'badge bg-light text-dark' };
                 }
             }
 
             // ---------- build payload ----------
-            function buildSearchPayload(){
-            const statusVal = safeInt($('#statusId').val(), 0);
+            function buildSearchPayload() {
+                const statusVal = safeInt($('#statusId').val(), 0);
                 return {
-                    billNo:       ($('#billNo').val() || '').trim(),
-                    orderNo:      ($('#orderNo').val() || '').trim(),
-                    invoiceNo:    ($('#invoceNo').val() || '').trim(), // id ใน DOM สะกดแบบนี้
+                    billNo: ($('#billNo').val() || '').trim(),
+                    orderNo: ($('#orderNo').val() || '').trim(),
+                    invoiceNo: ($('#invoceNo').val() || '').trim(), // id ใน DOM สะกดแบบนี้
                     billStatusId: statusVal === 0 ? null : statusVal,
                     billDateFrom: parsePickerToIso($('#docDateFrom').val()),
-                    billDateTo:   parsePickerToIso($('#docDateTo').val()),
+                    billDateTo: parsePickerToIso($('#docDateTo').val()),
                     customerName: ($('#customerName').val() || '').trim(),
-                    customerId:   null, // ถ้ามี dropdown/id จริง ค่อยใส่
-                    dueDateFrom:  parsePickerToIso($('#dueDateFrom').val()),
-                    dueDateTo:    parsePickerToIso($('#dueDateTo').val())
+                    customerId: null, // ถ้ามี dropdown/id จริง ค่อยใส่
+                    dueDateFrom: parsePickerToIso($('#dueDateFrom').val()),
+                    dueDateTo: parsePickerToIso($('#dueDateTo').val())
                 };
             }
 
             // ---------- renderers ----------
-            function renderCustomerInvoiceTable(list){
-                const rows = (list||[]).map(x => {
+            function renderCustomerInvoiceTable(list) {
+                const rows = (list || []).map(x => {
                     // const urlCreate = `/Bill/Create?customerId=${x.customerId ?? ''}`;
                     const urlCreate = `Create?customerId=${x.customerId ?? ''}`;
                     return `
-                    <tr>
-                        <td>${x.customerName ?? '-'}</td>
-                        <td>${x.invoiceCount ?? 0}</td>
-                        <td>${formatNumber(x.invoiceSummary)}</td>
-                        <td>
-                        <a href="${urlCreate}" class="font-18 text-primary me-2" title="สร้างใบวางบิล">
-                            <i class="uil uil-pen"></i>
-                        </a>
-                        </td>
-                    </tr>`;
+                        <tr>
+                            <td>${x.customerName ?? '-'}</td>
+                            <td>${x.invoiceCount ?? 0}</td>
+                            <td>${formatNumber(x.invoiceSummary)}</td>
+                            <td>
+                            <a href="${urlCreate}" class="font-18 text-primary me-2" title="สร้างใบวางบิล">
+                                <i class="uil uil-pen"></i>
+                            </a>
+                            </td>
+                        </tr>`;
                 }).join('');
                 dtResetAndFill($('#tblCustomerInvoice'), rows);
             }
@@ -493,47 +489,47 @@
                     //const editUrl = `/Bill/Create?id=${x.billId ?? ''}`; // เปิดหน้าแก้ไขบิล
                     const editUrl = `Create?id=${x.billId ?? ''}`; // เปิดหน้าแก้ไขบิล
 
-                     // ✅ ถ้า isCanDelete = true ให้แสดงปุ่มลบ
+                    // ✅ ถ้า isCanDelete = true ให้แสดงปุ่มลบ
                     const deleteBtn = x.isCanDelete
                         ? `<a href="javascript:void(0);" class="font-18 text-danger btn-delete-bill" title="Delete">
-                               <i class="uil uil-trash"></i>
-                           </a>`
+                                   <i class="uil uil-trash"></i>
+                               </a>`
                         : '';
 
                     return `
-                    <tr data-bill-id="${x.billId ?? ''}">
-                        <td class="text-center">
-                            <input type="checkbox" class="chk-bill-row" data-bill-id="${x.billId ?? ''}">
-                        </td>
-                        <td><a href="${editUrl}" class="text-body fw-bold">${x.billNo ?? '-'}</a></td>
-                        <td>${formatDateDDMMYYYY(x.billDate)}</td>
-                        <td>${x.customerName ?? '-'}</td>
-                        <td>${x.invoiceCount ?? 0}</td>
-                        <td>${formatNumber(x.invoiceSummary)}</td>
-                        <td>${formatDateDDMMYYYY(x.dueDate)}</td>
-                        <td><h5 class="my-0"><span class="${st.cls}">${x.statusName || st.text}</span></h5></td>
-                       <td>
-                            <a href="javascript:void(0);" class="font-18 text-primary me-2 btn-print-bill" title="Print">
-                                <i class="uil uil-print"></i>
-                            </a>
-                            <a href="${editUrl}" class="font-18 text-primary me-2" title="Edit">
-                                <i class="uil uil-pen"></i>
-                            </a>
-                            ${deleteBtn}
-                        </td>
-                    </tr>`;
+                        <tr data-bill-id="${x.billId ?? ''}">
+                            <td class="text-center">
+                                <input type="checkbox" class="chk-bill-row" data-bill-id="${x.billId ?? ''}">
+                            </td>
+                            <td><a href="${editUrl}" class="text-body fw-bold">${x.billNo ?? '-'}</a></td>
+                            <td>${formatDateDDMMYYYY(x.billDate)}</td>
+                            <td>${x.customerName ?? '-'}</td>
+                            <td>${x.invoiceCount ?? 0}</td>
+                            <td>${formatNumber(x.invoiceSummary)}</td>
+                            <td>${formatDateDDMMYYYY(x.dueDate)}</td>
+                            <td><h5 class="my-0"><span class="${st.cls}">${x.statusName || st.text}</span></h5></td>
+                           <td>
+                                <a href="javascript:void(0);" class="font-18 text-primary me-2 btn-print-bill" title="Print">
+                                    <i class="uil uil-print"></i>
+                                </a>
+                                <a href="${editUrl}" class="font-18 text-primary me-2" title="Edit">
+                                    <i class="uil uil-pen"></i>
+                                </a>
+                                ${deleteBtn}
+                            </td>
+                        </tr>`;
                 }).join('');
 
 
 
-            dtResetAndFill($('#tblBillList'), rows);
+                dtResetAndFill($('#tblBillList'), rows);
 
-            // รีเซ็ต select-all และสถานะปุ่มลบหลายรายการ
-            $('#chkAllBills').prop('checked', false);
-            updateMultiDeleteButtonState();
-        }
+                // รีเซ็ต select-all และสถานะปุ่มลบหลายรายการ
+                $('#chkAllBills').prop('checked', false);
+                updateMultiDeleteButtonState();
+            }
 
-            function deleteBill(id){
+            function deleteBill(id) {
                 return $.ajax({
                     url: AppConfig.ServiceBaseUrl + '/api/bills/' + id, // ✅ มี slash
                     type: 'DELETE',
@@ -541,17 +537,17 @@
                 });
             }
 
-            async function deleteBills(ids){
-                for (const id of ids){
+            async function deleteBills(ids) {
+                for (const id of ids) {
                     try {
-                    await deleteBill(id);
+                        await deleteBill(id);
                     } catch (e) {
                         console.error('Delete failed for id', id, e);
                         // ไม่หยุดที่ตัวเดียว จะลบตัวถัดไปต่อไป
                     }
                 }
             }
-            $(document).on('click', '#tblBillList .btn-delete-bill', async function(){
+            $(document).on('click', '#tblBillList .btn-delete-bill', async function () {
                 const $tr = $(this).closest('tr');
                 const id = $tr.data('bill-id');
                 if (!id) return;
@@ -569,14 +565,14 @@
                 }
             });
             // select-all
-            $(document).on('change', '#chkAllBills', function(){
+            $(document).on('change', '#chkAllBills', function () {
                 const checked = $(this).is(':checked');
                 $('#tblBillList tbody .chk-bill-row').prop('checked', checked);
                 updateMultiDeleteButtonState();
             });
 
             // เช็คบ็อกซ์รายแถว → sync header & ปุ่ม
-            $(document).on('change', '#tblBillList tbody .chk-bill-row', function(){
+            $(document).on('change', '#tblBillList tbody .chk-bill-row', function () {
                 const total = $('#tblBillList tbody .chk-bill-row').length;
                 const selected = $('#tblBillList tbody .chk-bill-row:checked').length;
                 $('#chkAllBills').prop('checked', total > 0 && total === selected);
@@ -584,14 +580,14 @@
             });
 
             // ปุ่มลบหลายรายการ
-            $(document).on('click', '#btnMultiDelete', async function(){
+            $(document).on('click', '#btnMultiDelete', async function () {
 
                 const ids = $('#tblBillList tbody .chk-bill-row:checked')
                     .closest('tr')
-                    .map(function(){ return $(this).data('bill-id'); })
+                    .map(function () { return $(this).data('bill-id'); })
                     .get();
 
-                if (!ids.length){
+                if (!ids.length) {
                     alert('กรุณาเลือกรายการที่จะลบ');
                     return;
                 }
@@ -613,12 +609,12 @@
             });
 
             // เปิด/ปิดปุ่มตามจำนวนที่เลือก
-            function updateMultiDeleteButtonState(){
+            function updateMultiDeleteButtonState() {
                 const hasSelected = $('#tblBillList tbody .chk-bill-row:checked').length > 0;
                 $('#btnMultiDelete').prop('disabled', !hasSelected);
             }
 
-            function updateMultiDeleteVisibility(){
+            function updateMultiDeleteVisibility() {
                 const isBillTabActive = $('.tab-pane#billlist').hasClass('active');
                 $('#btnMultiDelete').toggle(isBillTabActive);
             }
@@ -628,10 +624,10 @@
                 updateMultiDeleteVisibility();
             });
 
-          
 
 
-            function searchBills(){
+
+            function searchBills() {
                 const payload = buildSearchPayload();
 
                 const $btn = $('#btnSearch').prop('disabled', true).addClass('disabled');
@@ -643,25 +639,25 @@
                     headers: { 'Authorization': 'Bearer ' + localStorage.getItem('token') },
                     data: JSON.stringify(payload)
                 })
-                .done(function(res){
-                    // res = BillSearchDto { customerInvoiceSummary: [], billSearchList: [] }
-                    renderCustomerInvoiceTable(res?.customerInvoiceSummary || []);
-                    renderBillListTable(res?.billSearchList || []);
-                    // อัปเดตหัว Tab ลูกค้านับรายการ (ถ้าอยาก)
-                    const cnt = (res?.customerInvoiceSummary || []).length;
-                    $('a[href="#customerlist"] span.d-none.d-md-block').text(`รายการชื่อลูกค้าที่รอวางบิล (${cnt})`);
-                })
-                .fail(function(xhr){
-                    console.error('searchBills error:', xhr.responseText);
-                    const msg = xhr.responseJSON?.message || 'ค้นหาไม่สำเร็จ';
-                    alert(msg);
-                })
-                .always(function(){
-                    $btn.prop('disabled', false).removeClass('disabled');
-                });
+                    .done(function (res) {
+                        // res = BillSearchDto { customerInvoiceSummary: [], billSearchList: [] }
+                        renderCustomerInvoiceTable(res?.customerInvoiceSummary || []);
+                        renderBillListTable(res?.billSearchList || []);
+                        // อัปเดตหัว Tab ลูกค้านับรายการ (ถ้าอยาก)
+                        const cnt = (res?.customerInvoiceSummary || []).length;
+                        $('a[href="#customerlist"] span.d-none.d-md-block').text(`รายการชื่อลูกค้าที่รอวางบิล (${cnt})`);
+                    })
+                    .fail(function (xhr) {
+                        console.error('searchBills error:', xhr.responseText);
+                        const msg = xhr.responseJSON?.message || 'ค้นหาไม่สำเร็จ';
+                        alert(msg);
+                    })
+                    .always(function () {
+                        $btn.prop('disabled', false).removeClass('disabled');
+                    });
             }
 
-            $('#btnSearch').on('click', function(){
+            $('#btnSearch').on('click', function () {
                 searchBills();
             });
 
@@ -669,7 +665,7 @@
 
             // Close  $(function(){
         });
-         //================================== Print function ==================================
+        //================================== Print function ==================================
         // =============== 🧾 1) พิมพ์ใบเดียว ===============
         function previewBillSinglePdf(billId) {
             console.log("previewBillSinglePdf", billId);
@@ -687,22 +683,22 @@
                     "Authorization": "Bearer " + (window.localStorage.getItem("token") || "")
                 }
             })
-            .then(response => {
-                if (!response.ok) {
-                    throw new Error(`ไม่สามารถสร้างเอกสารได้ (HTTP ${response.status})`);
-                }
-                return response.blob();
-            })
-            .then(blob => {
-                const pdfUrl = URL.createObjectURL(blob);
-                window.open(pdfUrl, "_blank"); // ✅ เปิด PDF preview ในแท็บใหม่
-            })
-            .catch(err => {
-                console.error("Error loading PDF preview:", err);
-                alert("เกิดข้อผิดพลาดขณะสร้างเอกสาร PDF");
-            });
+                .then(response => {
+                    if (!response.ok) {
+                        throw new Error(`ไม่สามารถสร้างเอกสารได้ (HTTP ${response.status})`);
+                    }
+                    return response.blob();
+                })
+                .then(blob => {
+                    const pdfUrl = URL.createObjectURL(blob);
+                    window.open(pdfUrl, "_blank"); // ✅ เปิด PDF preview ในแท็บใหม่
+                })
+                .catch(err => {
+                    console.error("Error loading PDF preview:", err);
+                    alert("เกิดข้อผิดพลาดขณะสร้างเอกสาร PDF");
+                });
         }
-       
+
         function previewBillManyPdf(billIds = []) {
             console.log("previewBillManyPdf", billIds);
 
@@ -722,20 +718,20 @@
                 },
                 body: JSON.stringify(billIds)
             })
-            .then(response => {
-                if (!response.ok) {
-                    throw new Error(`ไม่สามารถสร้างเอกสารได้ (HTTP ${response.status})`);
-                }
-                return response.blob();
-            })
-            .then(blob => {
-                const pdfUrl = URL.createObjectURL(blob);
-                window.open(pdfUrl, "_blank"); // ✅ เปิด PDF preview ในแท็บใหม่
-            })
-            .catch(err => {
-                console.error("Error loading Bill PDF:", err);
-                alert("เกิดข้อผิดพลาดขณะสร้างเอกสาร PDF");
-            });
+                .then(response => {
+                    if (!response.ok) {
+                        throw new Error(`ไม่สามารถสร้างเอกสารได้ (HTTP ${response.status})`);
+                    }
+                    return response.blob();
+                })
+                .then(blob => {
+                    const pdfUrl = URL.createObjectURL(blob);
+                    window.open(pdfUrl, "_blank"); // ✅ เปิด PDF preview ในแท็บใหม่
+                })
+                .catch(err => {
+                    console.error("Error loading Bill PDF:", err);
+                    alert("เกิดข้อผิดพลาดขณะสร้างเอกสาร PDF");
+                });
         }
 
         let selectedBillId = null;  // สำหรับ single print
@@ -753,12 +749,12 @@
         });
 
         $('#btnPrintManyBills').on('click', function () {
-            
+
 
             const ids = $('#tblBillList tbody .chk-bill-row:checked')
-                    .closest('tr')
-                    .map(function(){ return $(this).data('bill-id'); })
-                    .get();
+                .closest('tr')
+                .map(function () { return $(this).data('bill-id'); })
+                .get();
 
             console.log('Checked rows:', ids.length, 'IDs:', ids);
 
@@ -818,46 +814,46 @@
             return new Date(`${y}-${m}-${d}`).toISOString();
         }
         function formatDate(dateStr) {
-          if (!dateStr) return '-';
-          return new Date(dateStr).toLocaleDateString('th-TH');
+            if (!dateStr) return '-';
+            return new Date(dateStr).toLocaleDateString('th-TH');
         }
 
         function formatMoney(num) {
-          return parseFloat(num || 0)
-            .toLocaleString('en-US', { minimumFractionDigits: 2 });
+            return parseFloat(num || 0)
+                .toLocaleString('en-US', { minimumFractionDigits: 2 });
         }
-        function safeInt(v, d = 0) { const n = parseInt((v ?? '').toString().replace(/,/g,''),10); return Number.isFinite(n)?n:d; }
-        function safeFloat(v, d = 0) { const n = parseFloat((v ?? '').toString().replace(/,/g,'')); return Number.isFinite(n)?n:d; }
-        function pad(n){return (n<10?'0':'')+n;}
-        function formatDateDDMMYYYY(val){
-        if(!val) return '';
-        const d = new Date(val);
-        if (isNaN(d.getTime())) return '';
-        return `${pad(d.getDate())}/${pad(d.getMonth()+1)}/${d.getFullYear()}`;
+        function safeInt(v, d = 0) { const n = parseInt((v ?? '').toString().replace(/,/g, ''), 10); return Number.isFinite(n) ? n : d; }
+        function safeFloat(v, d = 0) { const n = parseFloat((v ?? '').toString().replace(/,/g, '')); return Number.isFinite(n) ? n : d; }
+        function pad(n) { return (n < 10 ? '0' : '') + n; }
+        function formatDateDDMMYYYY(val) {
+            if (!val) return '';
+            const d = new Date(val);
+            if (isNaN(d.getTime())) return '';
+            return `${pad(d.getDate())}/${pad(d.getMonth() + 1)}/${d.getFullYear()}`;
         }
-        function formatNumber(v){ return (safeFloat(v,0)).toLocaleString(undefined,{minimumFractionDigits:2, maximumFractionDigits:2}); }
-        function parsePickerToIso(s){ // รับ d-M-yyyy หรือ dd/MM/yyyy
-        if(!s) return null;
-        const m = s.match(/(\d{1,2})[\/\-](\d{1,2})[\/\-](\d{2,4})/);
-        if(!m){ const d=new Date(s); return isNaN(d.getTime())?null:d.toISOString(); }
-        let [,dd,mm,yy]=m; if(yy.length===2) yy=(parseInt(yy,10)+2000)+'';
-        const d = new Date(+yy, +mm-1, +dd); return isNaN(d.getTime())?null:d.toISOString();
+        function formatNumber(v) { return (safeFloat(v, 0)).toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 }); }
+        function parsePickerToIso(s) { // รับ d-M-yyyy หรือ dd/MM/yyyy
+            if (!s) return null;
+            const m = s.match(/(\d{1,2})[\/\-](\d{1,2})[\/\-](\d{2,4})/);
+            if (!m) { const d = new Date(s); return isNaN(d.getTime()) ? null : d.toISOString(); }
+            let [, dd, mm, yy] = m; if (yy.length === 2) yy = (parseInt(yy, 10) + 2000) + '';
+            const d = new Date(+yy, +mm - 1, +dd); return isNaN(d.getTime()) ? null : d.toISOString();
         }
-        function dtResetAndFill($table, rowsHtml){
-        if ($.fn.DataTable && $.fn.DataTable.isDataTable($table)) {
-            $table.DataTable().destroy();
-        }
-        const $tbody = $table.find('tbody');
-        $tbody.empty().append(rowsHtml);
-        if ($.fn.DataTable) {
-            $table.DataTable({ responsive:true });
-        }
+        function dtResetAndFill($table, rowsHtml) {
+            if ($.fn.DataTable && $.fn.DataTable.isDataTable($table)) {
+                $table.DataTable().destroy();
+            }
+            const $tbody = $table.find('tbody');
+            $tbody.empty().append(rowsHtml);
+            if ($.fn.DataTable) {
+                $table.DataTable({ responsive: true });
+            }
         }
 
 
 
 
-  
+
     </script>
 
 </body>

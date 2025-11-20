@@ -66,7 +66,7 @@
                             <div class="card">
                                 <div class="card-body">
                                     <div class="row">
-                                       <div class="col-lg-6">
+                                        <div class="col-lg-6">
                                             <form>
                                                 <div class="form-floating mb-3">
                                                     <input class="form-control" id="customerName" placeholder="ชื่อลูกค้า" />
@@ -92,12 +92,12 @@
                                             <div class="col-lg-6">
                                                 <form>
                                                     <div class="form-floating mb-3">
-                                                        <input class="form-control" id="recNo"  id="floatingInput" placeholder="ลูกค้า" />
+                                                        <input class="form-control" id="recNo" id="floatingInput" placeholder="ลูกค้า" />
                                                         <label for="floatingInput">เลขที่ใบเสร็จ</label>
                                                     </div>
                                                 </form>
                                             </div>
-                                           <div class="col-lg-3">
+                                            <div class="col-lg-3">
                                                 <div class="form-floating mb-3 position-relative" id="datepicker2">
                                                     <input type="text" id="recDateFrom" class="form-control"
                                                            data-provide="datepicker" data-date-container="#datepicker2"
@@ -119,7 +119,7 @@
                                             <div class="col-lg-6">
                                                 <form>
                                                     <div class="form-floating mb-3">
-                                                        <input class="form-control"  id="billNo"  id="floatingInput" placeholder="ลูกค้า" />
+                                                        <input class="form-control" id="billNo" id="floatingInput" placeholder="ลูกค้า" />
                                                         <label for="floatingInput">เลขที่ใบวางบิล</label>
                                                     </div>
                                                 </form>
@@ -127,7 +127,7 @@
                                             <div class="col-lg-6">
                                                 <form>
                                                     <div class="form-floating mb-3">
-                                                        <input class="form-control"   id="invoieNo"  id="floatingInput" placeholder="เลขที่ออเดอร์" />
+                                                        <input class="form-control" id="invoieNo" id="floatingInput" placeholder="เลขที่ออเดอร์" />
                                                         <label for="floatingInput">เลขที่ใบกำกับภาษี</label>
                                                     </div>
                                                 </form>
@@ -137,8 +137,8 @@
                                     <div class="row mb-2">
                                         <div class="col-xl-8">
                                             <form class="row gy-2 gx-2 align-items-center justify-content-xl-start justify-content-between">
-                                               <div class="col-auto">
-                                                    <button type="button"  id="btnSearch"  class="btn btn-primary mb-2 me-2"><i class="mdi mdi-magnify me-1"></i> ค้นหา</button>
+                                                <div class="col-auto">
+                                                    <button type="button" id="btnSearch" class="btn btn-primary mb-2 me-2"><i class="mdi mdi-magnify me-1"></i> ค้นหา</button>
                                                 </div>
                                                 <div class="col-auto">
                                                     <div class="form-check form-switch">
@@ -182,11 +182,11 @@
 
                                     <div class="row ">
                                         <div class="d-flex justify-content-between align-items-center">
-                                             <div>
+                                            <div>
                                                 <button href="javascript:void(0);" id="btn-print-invoice" class="btn btn-light mb-2 me-1" onclick="openPrintModal('many', null, getSelectedInvoiceIds())" title="Print"><i class="uil uil-print"></i> </button>
-                                               
+
                                                 <button type="button" id="btnMultiDelete" class="btn btn-danger mb-2 me-2">
-                                                <i class="uil uil-trash"></i>
+                                                    <i class="uil uil-trash"></i>
                                                 </button>
 
                                             </div>
@@ -245,14 +245,14 @@
                                                         </tr>
                                                     </thead>
                                                     <tbody>
-                                                          <tr><td colspan="8" class="text-center">ไม่พบรายการใบเสร็จ</td></tr>
+                                                        <tr><td colspan="8" class="text-center">ไม่พบรายการใบเสร็จ</td></tr>
                                                     </tbody>
                                                 </table>
 
 
 
                                             </div>
-                                      
+
                                         </div>
                                     </div>
                                 </div>
@@ -344,6 +344,8 @@
 
     @Html.Partial("~/Views/Shared/footer-scripts.cshtml")
 
+    <script src="~/assets/js/app.js"></script>
+
     <!-- Bootstrap Datepicker Plugin js -->
     <script src="~/assets/vendor/bootstrap-datepicker/js/bootstrap-datepicker.min.js"></script>
 
@@ -405,35 +407,32 @@
     <!-- Datatable Demo Aapp js -->
     <script src="~/assets/js/pages/demo.datatable-init.js"></script>
 
-    <!-- App js -->
-    <script src="~/assets/js/app.min.js"></script>
-    <!-- Daterangepicker js -->
 
     <script>
         function toggleAdvDiv() {
-          document.getElementById("advSearchDiv").classList.toggle("d-none");
+            document.getElementById("advSearchDiv").classList.toggle("d-none");
         }
 
-         $(document).ready(function() {
+        $(document).ready(function () {
             $('#basic-datatable-rec').DataTable();
             $('#basic-datatable-bill').DataTable();
         });
 
-               // เมื่อเปลี่ยนแท็บ
+        // เมื่อเปลี่ยนแท็บ
         $('a[data-bs-toggle="tab"]').on('shown.bs.tab', function (e) {
-          var selectedTabText = $(e.target).text(); // ชื่อของแท็บที่ถูกเลือก
-          $('#selected-tab-title').text(selectedTabText); // แสดงชื่อในช่องสีแดง
+            var selectedTabText = $(e.target).text(); // ชื่อของแท็บที่ถูกเลือก
+            $('#selected-tab-title').text(selectedTabText); // แสดงชื่อในช่องสีแดง
         });
 
         // แสดงชื่อแท็บแรกตอนโหลด
-        $(document).ready(function() {
-          var activeTab = $('.nav-link.active').text();
-          $('#selected-tab-title').text(activeTab);
+        $(document).ready(function () {
+            var activeTab = $('.nav-link.active').text();
+            $('#selected-tab-title').text(activeTab);
         });
 
-         $(function(){
+        $(function () {
 
-             $(document).ready(function() {
+            $(document).ready(function () {
 
 
 
@@ -441,163 +440,163 @@
         });
 
         /* ========= Builders ========= */
-        function buildReceiptFilterDto(){
-        // map DOM -> ReceiptFilterDto
-        // DOM ids จากหน้าที่ส่งมา:
-        // - customerName, floatingSelect(สถานะ), recNo, recDateFrom, recDateTo, billNo, invoieNo (สะกดตาม DOM)
-        const statusVal = safeInt($('#floatingSelect').val(), 0);
-        return {
-            customerName: $('#customerName').val()?.trim() || null,
-            receipStatusId: statusVal === 0 ? null : statusVal,
-            receiptNo: $('#recNo').val()?.trim() || null,
-            receipDateFrom: parsePickerToIso($('#recDateFrom').val()) || null,
-            receipDateTo: parsePickerToIso($('#recDateTo').val()) || null,
-            billNo: $('#billNo').val()?.trim() || null,
-            invoiceNo: $('#invoieNo').val()?.trim() || null
-        };
+        function buildReceiptFilterDto() {
+            // map DOM -> ReceiptFilterDto
+            // DOM ids จากหน้าที่ส่งมา:
+            // - customerName, floatingSelect(สถานะ), recNo, recDateFrom, recDateTo, billNo, invoieNo (สะกดตาม DOM)
+            const statusVal = safeInt($('#floatingSelect').val(), 0);
+            return {
+                customerName: $('#customerName').val()?.trim() || null,
+                receipStatusId: statusVal === 0 ? null : statusVal,
+                receiptNo: $('#recNo').val()?.trim() || null,
+                receipDateFrom: parsePickerToIso($('#recDateFrom').val()) || null,
+                receipDateTo: parsePickerToIso($('#recDateTo').val()) || null,
+                billNo: $('#billNo').val()?.trim() || null,
+                invoiceNo: $('#invoieNo').val()?.trim() || null
+            };
         }
 
         /* ========= API ========= */
-        function apiSearchReceipts(filter){
-        return $.ajax({
-            url: AppConfig.ServiceBaseUrl + '/api/receipts/search',
-            type: 'POST',
-            headers: { 'Authorization': 'Bearer ' + (localStorage.getItem('token')||'') },
-            contentType: 'application/json',
-            data: JSON.stringify(filter)
-        });
+        function apiSearchReceipts(filter) {
+            return $.ajax({
+                url: AppConfig.ServiceBaseUrl + '/api/receipts/search',
+                type: 'POST',
+                headers: { 'Authorization': 'Bearer ' + (localStorage.getItem('token') || '') },
+                contentType: 'application/json',
+                data: JSON.stringify(filter)
+            });
         }
 
         /* ========= Renderers ========= */
-        function renderCustomerListRows(list){
-        if (!list || list.length === 0){
-            return `<tr><td colspan="6" class="text-center text-muted">ไม่พบข้อมูล</td></tr>`;
-        }
-        // คอลัมน์: ชื่อลูกค้า | จำนวน(ใบ) | ยอดรวม | จำนวนครบกำหนด | ยอดรวมครบกำหนด | Action
-        return list.map(x => {
-            const cntAll = x.billCountAll ?? 0;
-            const sumAll = formatNumber(x.billSummaryAll ?? 0);
-            const cntOver= x.billCountOverDue ?? 0;
-            const sumOver= formatNumber(x.billSummaryOverDue ?? 0);
-            // const createUrl = `/Receipt/Create?customerId=${encodeURIComponent(x.customerId)}`;
-            const createUrl = `Create?customerId=${encodeURIComponent(x.customerId)}`;
-            return `
-            <tr data-customer-id="${x.customerId}">
-                <td>${x.customerName ?? '-'}</td>
-                <td class="text-center">${cntAll}</td>
-                <td class="text-center">${sumAll}</td>
-                <td class="text-center">${cntOver}</td>
-                <td class="text-center">${sumOver}</td>
-                <td>
-                <a href="${createUrl}" class="font-18 text-primary me-2" data-bs-toggle="tooltip" title="สร้างใบเสร็จ">
-                    <i class="uil uil-pen"></i>
-                </a>
-                </td>
-            </tr>`;
-        }).join('');
-        }
-
-        function renderRecListRows(list){
-        if (!list || list.length === 0){
-            return `<tr><td colspan="8" class="text-center text-muted">ไม่พบข้อมูล</td></tr>`;
-        }
-        // คอลัมน์: [chk] | เลขที่ใบเสร็จ | วันที่ | ลูกค้า | จำนวนบิล | ยอดรวม | สถานะ | Action
-        return list.map(x => {
-            const id  = x.receiptId;
-            // const url = `/Receipt/Create?id=${encodeURIComponent(id)}`;
-            const url = `Create?id=${encodeURIComponent(id)}`;
-            const dateStr = formatDateDDMMYYYY(x.receiptDate);
-            const sum = formatNumber(x.billSummary ?? 0);
-            const cnt = x.billCount ?? 0;
-            // แสดงสถานะจาก StatusName โดยโทนสีพื้นฐาน (ถ้าต้องแยกสีตามรหัสปรับตรงนี้)
-            const status = (x.statusName || '').trim();
-            let tone = 'success'; // รับชำระแล้ว
-            if (/ยกเลิก|cancel/i.test(status)) tone = 'danger';
-            // badge
-            const badge = badgeHtml(status || '-', tone);
-
-            const canDelete = x.statusId === 1;
-
-            const deleteBtn = canDelete
-                        ? `<a href="javascript:void(0);" class="font-18 text-danger btn-del-item" 
-                        data-bs-toggle="tooltip" title="ลบ"><i class="uil uil-trash"></i></a>`
-                        : '';
-
-            return `
-            <tr data-receipt-id="${id}">
-                <td>
-                <div class="form-check">
-                    <input type="checkbox" data-receipt-id="${id}" class="form-check-input row-check" value="${id}">
-                </div>
-                </td>
-                <td><a href="${url}" class="text-body fw-bold">${x.receiptNo ?? '-'}</a></td>
-                <td>${dateStr || '-'}</td>
-                <td>${x.customerName ?? '-'}</td>
-                <td class="text-center">${cnt}</td>
-                <td class="text-center">${sum}</td>
-                <td>${badge}</td>
-                <td>
-                <a href="javascript:void(0);" class="font-18 text-primary me-2" onclick="openPrintModal('single', ${id})" title="พิมพ์ใบแสร็จ"><i class="uil uil-print"></i></a>
-                <a href="${url}" class="font-18 text-primary me-2" data-bs-toggle="tooltip" title="แก้ไข"><i class="uil uil-pen"></i></a>
-                 ${deleteBtn}
-                </td>
-            </tr>`;
-        }).join('');
+        function renderCustomerListRows(list) {
+            if (!list || list.length === 0) {
+                return `<tr><td colspan="6" class="text-center text-muted">ไม่พบข้อมูล</td></tr>`;
+            }
+            // คอลัมน์: ชื่อลูกค้า | จำนวน(ใบ) | ยอดรวม | จำนวนครบกำหนด | ยอดรวมครบกำหนด | Action
+            return list.map(x => {
+                const cntAll = x.billCountAll ?? 0;
+                const sumAll = formatNumber(x.billSummaryAll ?? 0);
+                const cntOver = x.billCountOverDue ?? 0;
+                const sumOver = formatNumber(x.billSummaryOverDue ?? 0);
+                // const createUrl = `/Receipt/Create?customerId=${encodeURIComponent(x.customerId)}`;
+                const createUrl = `Create?customerId=${encodeURIComponent(x.customerId)}`;
+                return `
+                <tr data-customer-id="${x.customerId}">
+                    <td>${x.customerName ?? '-'}</td>
+                    <td class="text-center">${cntAll}</td>
+                    <td class="text-center">${sumAll}</td>
+                    <td class="text-center">${cntOver}</td>
+                    <td class="text-center">${sumOver}</td>
+                    <td>
+                    <a href="${createUrl}" class="font-18 text-primary me-2" data-bs-toggle="tooltip" title="สร้างใบเสร็จ">
+                        <i class="uil uil-pen"></i>
+                    </a>
+                    </td>
+                </tr>`;
+            }).join('');
         }
 
-        function updateTabCounters(customerList, recList){
+        function renderRecListRows(list) {
+            if (!list || list.length === 0) {
+                return `<tr><td colspan="8" class="text-center text-muted">ไม่พบข้อมูล</td></tr>`;
+            }
+            // คอลัมน์: [chk] | เลขที่ใบเสร็จ | วันที่ | ลูกค้า | จำนวนบิล | ยอดรวม | สถานะ | Action
+            return list.map(x => {
+                const id = x.receiptId;
+                // const url = `/Receipt/Create?id=${encodeURIComponent(id)}`;
+                const url = `Create?id=${encodeURIComponent(id)}`;
+                const dateStr = formatDateDDMMYYYY(x.receiptDate);
+                const sum = formatNumber(x.billSummary ?? 0);
+                const cnt = x.billCount ?? 0;
+                // แสดงสถานะจาก StatusName โดยโทนสีพื้นฐาน (ถ้าต้องแยกสีตามรหัสปรับตรงนี้)
+                const status = (x.statusName || '').trim();
+                let tone = 'success'; // รับชำระแล้ว
+                if (/ยกเลิก|cancel/i.test(status)) tone = 'danger';
+                // badge
+                const badge = badgeHtml(status || '-', tone);
+
+                const canDelete = x.statusId === 1;
+
+                const deleteBtn = canDelete
+                    ? `<a href="javascript:void(0);" class="font-18 text-danger btn-del-item"
+                            data-bs-toggle="tooltip" title="ลบ"><i class="uil uil-trash"></i></a>`
+                    : '';
+
+                return `
+                <tr data-receipt-id="${id}">
+                    <td>
+                    <div class="form-check">
+                        <input type="checkbox" data-receipt-id="${id}" class="form-check-input row-check" value="${id}">
+                    </div>
+                    </td>
+                    <td><a href="${url}" class="text-body fw-bold">${x.receiptNo ?? '-'}</a></td>
+                    <td>${dateStr || '-'}</td>
+                    <td>${x.customerName ?? '-'}</td>
+                    <td class="text-center">${cnt}</td>
+                    <td class="text-center">${sum}</td>
+                    <td>${badge}</td>
+                    <td>
+                    <a href="javascript:void(0);" class="font-18 text-primary me-2" onclick="openPrintModal('single', ${id})" title="พิมพ์ใบแสร็จ"><i class="uil uil-print"></i></a>
+                    <a href="${url}" class="font-18 text-primary me-2" data-bs-toggle="tooltip" title="แก้ไข"><i class="uil uil-pen"></i></a>
+                     ${deleteBtn}
+                    </td>
+                </tr>`;
+            }).join('');
+        }
+
+        function updateTabCounters(customerList, recList) {
             console.log('Updating tab counters...', customerList, recList);
-        // อัปเดตตัวเลขในหัวแท็บ (ถ้าต้องการ)
-        const c = (customerList||[]).length;
-        const r = (recList||[]).length;
-        $('a[href="#customerList"] span.d-none.d-md-block').text(`รายการชื่อลูกค้าที่รอ ออกใบเสร็จ (${c})`);
-        $('a[href="#reclist"] span.d-none.d-md-block').text(`รายการใบเสร็จทั้งหมด (${r})`);
+            // อัปเดตตัวเลขในหัวแท็บ (ถ้าต้องการ)
+            const c = (customerList || []).length;
+            const r = (recList || []).length;
+            $('a[href="#customerList"] span.d-none.d-md-block').text(`รายการชื่อลูกค้าที่รอ ออกใบเสร็จ (${c})`);
+            $('a[href="#reclist"] span.d-none.d-md-block').text(`รายการใบเสร็จทั้งหมด (${r})`);
         }
 
         /* ========= High-level load ========= */
-        async function loadAndRenderReceiptSearch(){
-        try{
-            console.log('Loading receipt search...');   
-            const filter = buildReceiptFilterDto();
-            const res = await apiSearchReceipts(filter);
-            // โครงตอบกลับตาม API: { customerBillSummary: [...], receiptSearchList: [...] }
-            const customers = res?.customerBillSummary || [];
-            const receipts  = res?.receiptSearchList   || [];
+        async function loadAndRenderReceiptSearch() {
+            try {
+                console.log('Loading receipt search...');
+                const filter = buildReceiptFilterDto();
+                const res = await apiSearchReceipts(filter);
+                // โครงตอบกลับตาม API: { customerBillSummary: [...], receiptSearchList: [...] }
+                const customers = res?.customerBillSummary || [];
+                const receipts = res?.receiptSearchList || [];
 
-            console.log('Search result:', customers, receipts);
+                console.log('Search result:', customers, receipts);
 
-            // render ตาราง
+                // render ตาราง
 
-           // console.log('Rendering tblCustomerList' , renderCustomerListRows(customers));
-            console.log('Rendering tblRecList' , renderRecListRows(receipts));
+                // console.log('Rendering tblCustomerList' , renderCustomerListRows(customers));
+                console.log('Rendering tblRecList', renderRecListRows(receipts));
 
-            if(customers.length > 0){
-                 dtResetAndFill($('#tblCustomerList'), renderCustomerListRows(customers));
-            }else{
-                $('#tblCustomerList tbody').html('<tr><td colspan="6" class="text-center text-muted">ไม่พบข้อมูล</td></tr>');
+                if (customers.length > 0) {
+                    dtResetAndFill($('#tblCustomerList'), renderCustomerListRows(customers));
+                } else {
+                    $('#tblCustomerList tbody').html('<tr><td colspan="6" class="text-center text-muted">ไม่พบข้อมูล</td></tr>');
+                }
+
+
+
+                if (receipts.length > 0) {
+                    dtResetAndFill($('#tblRecList'), renderRecListRows(receipts));
+                } else {
+                    $('#tblRecList tbody').html('<tr><td colspan="8" class="text-center text-muted">ไม่พบข้อมูล</td></tr>');
+                }
+
+                // dtResetAndFill($('#tblCustomerList'), renderCustomerListRows(customers));
+                // dtResetAndFill($('#tblRecList'),      renderRecListRows(receipts));
+
+                updateTabCounters(customers, receipts);
+            } catch (err) {
+                console.error(err);
+                const msg = err?.responseJSON?.message || err?.responseText || 'ดึงข้อมูลไม่สำเร็จ';
+                alert(msg);
             }
-                
-            
-
-            if(receipts.length > 0){
-                 dtResetAndFill($('#tblRecList'),      renderRecListRows(receipts));
-            }else{
-                 $('#tblRecList tbody').html('<tr><td colspan="8" class="text-center text-muted">ไม่พบข้อมูล</td></tr>');
-            }
-
-           // dtResetAndFill($('#tblCustomerList'), renderCustomerListRows(customers));
-           // dtResetAndFill($('#tblRecList'),      renderRecListRows(receipts));
-
-            updateTabCounters(customers, receipts);
-        }catch(err){
-            console.error(err);
-            const msg = err?.responseJSON?.message || err?.responseText || 'ดึงข้อมูลไม่สำเร็จ';
-            alert(msg);
-        }
         }
 
         /* ========= Events ========= */
-        $(document).on('click', '#btnSearch', function(){
+        $(document).on('click', '#btnSearch', function () {
             loadAndRenderReceiptSearch();
         });
 
@@ -607,119 +606,119 @@
 
         //================delete selected rows================
         /***************** Delete API *****************/
-        function apiDeleteReceipt(id){
-        return $.ajax({
-            url: AppConfig.ServiceBaseUrl + '/api/receipts/' + id,
-            type: 'DELETE',
-            headers: { 'Authorization': 'Bearer ' + (localStorage.getItem('token')||'') }
-        });
+        function apiDeleteReceipt(id) {
+            return $.ajax({
+                url: AppConfig.ServiceBaseUrl + '/api/receipts/' + id,
+                type: 'DELETE',
+                headers: { 'Authorization': 'Bearer ' + (localStorage.getItem('token') || '') }
+            });
         }
 
-        function handleAjaxError(err){
-        console.error(err);
-        const msg = err?.responseJSON?.message || err?.responseText || 'เกิดข้อผิดพลาด';
-        alert(msg);
+        function handleAjaxError(err) {
+            console.error(err);
+            const msg = err?.responseJSON?.message || err?.responseText || 'เกิดข้อผิดพลาด';
+            alert(msg);
         }
 
         /************ Multi-Delete visibility/state ************/
-        function toggleMultiDeleteVisibility(){
-        // โชว์ปุ่มเฉพาะตอน tab #reclist แสดง
-        const isRecTabActive = $('.tab-pane.show.active').attr('id') === 'reclist';
-        $('#btnMultiDelete').toggle(!!isRecTabActive);
+        function toggleMultiDeleteVisibility() {
+            // โชว์ปุ่มเฉพาะตอน tab #reclist แสดง
+            const isRecTabActive = $('.tab-pane.show.active').attr('id') === 'reclist';
+            $('#btnMultiDelete').toggle(!!isRecTabActive);
         }
 
-        function updateMultiDeleteState(){
-        const cnt = $('#tblRecList .row-check:checked').length;
-        $('#btnMultiDelete').prop('disabled', cnt === 0);
+        function updateMultiDeleteState() {
+            const cnt = $('#tblRecList .row-check:checked').length;
+            $('#btnMultiDelete').prop('disabled', cnt === 0);
         }
 
         /************** Re-run after render tables *************/
-        function afterRecTableRendered(){
-        // reset select-all
-        $('#customCheck1').prop('checked', false);
-        updateMultiDeleteState();
-        toggleMultiDeleteVisibility();
+        function afterRecTableRendered() {
+            // reset select-all
+            $('#customCheck1').prop('checked', false);
+            updateMultiDeleteState();
+            toggleMultiDeleteVisibility();
         }
 
         /***************** Single delete *****************/
-        $(document).on('click', '#tblRecList .btn-del-item', async function(){
-        const $tr = $(this).closest('tr');
-        const id = safeInt($tr.data('receipt-id'), 0);
-        if (!id){ alert('ไม่พบรหัสใบเสร็จที่จะลบ'); return; }
-        if (!confirm('ยืนยันลบใบเสร็จนี้หรือไม่?')) return;
+        $(document).on('click', '#tblRecList .btn-del-item', async function () {
+            const $tr = $(this).closest('tr');
+            const id = safeInt($tr.data('receipt-id'), 0);
+            if (!id) { alert('ไม่พบรหัสใบเสร็จที่จะลบ'); return; }
+            if (!confirm('ยืนยันลบใบเสร็จนี้หรือไม่?')) return;
 
-        try{
-            await apiDeleteReceipt(id);
-            alert('ลบใบเสร็จเรียบร้อย');
-            await loadAndRenderReceiptSearch();
-            afterRecTableRendered();
-        }catch(err){
-            handleAjaxError(err);
-        }
+            try {
+                await apiDeleteReceipt(id);
+                alert('ลบใบเสร็จเรียบร้อย');
+                await loadAndRenderReceiptSearch();
+                afterRecTableRendered();
+            } catch (err) {
+                handleAjaxError(err);
+            }
         });
 
         /***************** Multi delete *****************/
-        $(document).on('click', '#btnMultiDelete', async function(){
-        const ids = $('#tblRecList .row-check:checked')
-                    .map((_,el) => safeInt($(el).val(), 0))
-                    .get()
-                    .filter(x => x);
+        $(document).on('click', '#btnMultiDelete', async function () {
+            const ids = $('#tblRecList .row-check:checked')
+                .map((_, el) => safeInt($(el).val(), 0))
+                .get()
+                .filter(x => x);
 
-        if (ids.length === 0){
-            alert('กรุณาเลือกรายการที่ต้องการลบ');
-            return;
-        }
-        if (!confirm(`ยืนยันลบใบเสร็จจำนวน ${ids.length} รายการหรือไม่?`)) return;
-
-        const $btn = $(this).prop('disabled', true).addClass('disabled');
-        try{
-            // ลบทีละรายการ (ชัวร์สุด; ถ้าต้องการไวให้ทำ Promise.all)
-            for (const id of ids){
-            await apiDeleteReceipt(id);
+            if (ids.length === 0) {
+                alert('กรุณาเลือกรายการที่ต้องการลบ');
+                return;
             }
-            alert('ลบใบเสร็จเรียบร้อย');
-            await loadAndRenderReceiptSearch();
-            afterRecTableRendered();
-        }catch(err){
-            handleAjaxError(err);
-        }finally{
-            $btn.prop('disabled', false).removeClass('disabled');
-        }
+            if (!confirm(`ยืนยันลบใบเสร็จจำนวน ${ids.length} รายการหรือไม่?`)) return;
+
+            const $btn = $(this).prop('disabled', true).addClass('disabled');
+            try {
+                // ลบทีละรายการ (ชัวร์สุด; ถ้าต้องการไวให้ทำ Promise.all)
+                for (const id of ids) {
+                    await apiDeleteReceipt(id);
+                }
+                alert('ลบใบเสร็จเรียบร้อย');
+                await loadAndRenderReceiptSearch();
+                afterRecTableRendered();
+            } catch (err) {
+                handleAjaxError(err);
+            } finally {
+                $btn.prop('disabled', false).removeClass('disabled');
+            }
         });
 
         /************** Select all / per-row checkbox **************/
-        $(document).on('change', '#customCheck1', function(){
-        const checked = $(this).is(':checked');
-        $('#tblRecList .row-check').prop('checked', checked);
-        updateMultiDeleteState();
+        $(document).on('change', '#customCheck1', function () {
+            const checked = $(this).is(':checked');
+            $('#tblRecList .row-check').prop('checked', checked);
+            updateMultiDeleteState();
         });
-        $(document).on('change', '#tblRecList .row-check', function(){
-        // sync select-all ถ้าติ๊กไม่ครบ ให้ปิด select-all
-        const all = $('#tblRecList .row-check').length;
-        const checked = $('#tblRecList .row-check:checked').length;
-        $('#customCheck1').prop('checked', all > 0 && checked === all);
-        updateMultiDeleteState();
+        $(document).on('change', '#tblRecList .row-check', function () {
+            // sync select-all ถ้าติ๊กไม่ครบ ให้ปิด select-all
+            const all = $('#tblRecList .row-check').length;
+            const checked = $('#tblRecList .row-check:checked').length;
+            $('#customCheck1').prop('checked', all > 0 && checked === all);
+            updateMultiDeleteState();
         });
 
         /************** Hook tab change **************/
-        $('a[data-bs-toggle="tab"]').on('shown.bs.tab', function(){
-        toggleMultiDeleteVisibility();
+        $('a[data-bs-toggle="tab"]').on('shown.bs.tab', function () {
+            toggleMultiDeleteVisibility();
         });
 
         /************** Ensure on first load **************/
-        $(function(){
-        toggleMultiDeleteVisibility();
-        updateMultiDeleteState();
+        $(function () {
+            toggleMultiDeleteVisibility();
+            updateMultiDeleteState();
         });
 
         /* ===== ถ้าคุณใช้ฟังก์ชัน loadAndRenderReceiptSearch() ตามที่ทำไว้ก่อนหน้า
         ให้เรียก afterRecTableRendered() ทันทีหลัง render เสร็จ ===== */
         const _origLoadAndRender = (typeof loadAndRenderReceiptSearch === 'function') ? loadAndRenderReceiptSearch : null;
-        if (_origLoadAndRender){
-        window.loadAndRenderReceiptSearch = async function(){
-            await _origLoadAndRender();
-            afterRecTableRendered();
-        };
+        if (_origLoadAndRender) {
+            window.loadAndRenderReceiptSearch = async function () {
+                await _origLoadAndRender();
+                afterRecTableRendered();
+            };
         }
 
         //================================== Print function ==================================
@@ -744,18 +743,18 @@
                 },
                 body: JSON.stringify(payload)
             })
-            .then(response => {
-                if (!response.ok) throw new Error("ไม่สามารถสร้างเอกสารได้");
-                return response.blob();
-            })
-            .then(blob => {
-                const url = URL.createObjectURL(blob);
-                window.open(url, "_blank");
-            })
-            .catch(err => {
-                console.error("Error loading PDF preview:", err);
-                alert("เกิดข้อผิดพลาดขณะสร้างเอกสาร PDF");
-            });
+                .then(response => {
+                    if (!response.ok) throw new Error("ไม่สามารถสร้างเอกสารได้");
+                    return response.blob();
+                })
+                .then(blob => {
+                    const url = URL.createObjectURL(blob);
+                    window.open(url, "_blank");
+                })
+                .catch(err => {
+                    console.error("Error loading PDF preview:", err);
+                    alert("เกิดข้อผิดพลาดขณะสร้างเอกสาร PDF");
+                });
         }
         // =============== 📑 2) พิมพ์หลายใบ (Invoice-Many) ===============
         function previewManyPdf(receiptIds = [], printType = 0) {
@@ -779,18 +778,18 @@
                 },
                 body: JSON.stringify(payload)
             })
-            .then(response => {
-                if (!response.ok) throw new Error("ไม่สามารถสร้างเอกสารได้");
-                return response.blob();
-            })
-            .then(blob => {
-                const url = URL.createObjectURL(blob);
-                window.open(url, "_blank"); // ✅ เปิดไฟล์ในแท็บใหม่
-            })
-            .catch(err => {
-                console.error("Error loading receipt-many PDF:", err);
-                alert("เกิดข้อผิดพลาดขณะสร้างเอกสารหลายใบ");
-            });
+                .then(response => {
+                    if (!response.ok) throw new Error("ไม่สามารถสร้างเอกสารได้");
+                    return response.blob();
+                })
+                .then(blob => {
+                    const url = URL.createObjectURL(blob);
+                    window.open(url, "_blank"); // ✅ เปิดไฟล์ในแท็บใหม่
+                })
+                .catch(err => {
+                    console.error("Error loading receipt-many PDF:", err);
+                    alert("เกิดข้อผิดพลาดขณะสร้างเอกสารหลายใบ");
+                });
         }
         let selectedInvoiceIds = [];
         let selectedPrintMode = "single"; // ค่า default = single / many
@@ -836,7 +835,7 @@
             return ids;
         }
 
-        
+
 
 
         //==========================================Utility Functions==========================================
@@ -847,32 +846,32 @@
             return new Date(`${y}-${m}-${d}`).toISOString();
         }
         function formatDate(dateStr) {
-          if (!dateStr) return '-';
-          return new Date(dateStr).toLocaleDateString('th-TH');
+            if (!dateStr) return '-';
+            return new Date(dateStr).toLocaleDateString('th-TH');
         }
 
         function formatMoney(num) {
-          return parseFloat(num || 0)
-            .toLocaleString('en-US', { minimumFractionDigits: 2 });
+            return parseFloat(num || 0)
+                .toLocaleString('en-US', { minimumFractionDigits: 2 });
         }
-        function safeInt(v, d = 0) { const n = parseInt((v ?? '').toString().replace(/,/g,''),10); return Number.isFinite(n)?n:d; }
-        function safeFloat(v, d = 0) { const n = parseFloat((v ?? '').toString().replace(/,/g,'')); return Number.isFinite(n)?n:d; }
-        function pad(n){return (n<10?'0':'')+n;}
-        function formatDateDDMMYYYY(val){
-        if(!val) return '';
-        const d = new Date(val);
-        if (isNaN(d.getTime())) return '';
-        return `${pad(d.getDate())}/${pad(d.getMonth()+1)}/${d.getFullYear()}`;
+        function safeInt(v, d = 0) { const n = parseInt((v ?? '').toString().replace(/,/g, ''), 10); return Number.isFinite(n) ? n : d; }
+        function safeFloat(v, d = 0) { const n = parseFloat((v ?? '').toString().replace(/,/g, '')); return Number.isFinite(n) ? n : d; }
+        function pad(n) { return (n < 10 ? '0' : '') + n; }
+        function formatDateDDMMYYYY(val) {
+            if (!val) return '';
+            const d = new Date(val);
+            if (isNaN(d.getTime())) return '';
+            return `${pad(d.getDate())}/${pad(d.getMonth() + 1)}/${d.getFullYear()}`;
         }
-        function formatNumber(v){ return (safeFloat(v,0)).toLocaleString(undefined,{minimumFractionDigits:2, maximumFractionDigits:2}); }
-        function parsePickerToIso(s){ // รับ d-M-yyyy หรือ dd/MM/yyyy
-        if(!s) return null;
-        const m = s.match(/(\d{1,2})[\/\-](\d{1,2})[\/\-](\d{2,4})/);
-        if(!m){ const d=new Date(s); return isNaN(d.getTime())?null:d.toISOString(); }
-        let [,dd,mm,yy]=m; if(yy.length===2) yy=(parseInt(yy,10)+2000)+'';
-        const d = new Date(+yy, +mm-1, +dd); return isNaN(d.getTime())?null:d.toISOString();
+        function formatNumber(v) { return (safeFloat(v, 0)).toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 }); }
+        function parsePickerToIso(s) { // รับ d-M-yyyy หรือ dd/MM/yyyy
+            if (!s) return null;
+            const m = s.match(/(\d{1,2})[\/\-](\d{1,2})[\/\-](\d{2,4})/);
+            if (!m) { const d = new Date(s); return isNaN(d.getTime()) ? null : d.toISOString(); }
+            let [, dd, mm, yy] = m; if (yy.length === 2) yy = (parseInt(yy, 10) + 2000) + '';
+            const d = new Date(+yy, +mm - 1, +dd); return isNaN(d.getTime()) ? null : d.toISOString();
         }
-        function dtResetAndFill($table, rowsHtml){
+        function dtResetAndFill($table, rowsHtml) {
 
             // if ($.fn.DataTable && $.fn.DataTable.isDataTable($table)) {
             //     $table.DataTable().destroy();
@@ -890,16 +889,16 @@
             $tbody.empty().append(rowsHtml);
 
             if ($.fn.DataTable) {
-                $table.DataTable({ responsive:true });
+                $table.DataTable({ responsive: true });
             }
         }
 
 
-        function badgeHtml(name, tone){
-        const cls = tone === 'danger' ? 'badge-danger-lighten'
-                    : tone === 'warning' ? 'badge-warning-lighten'
+        function badgeHtml(name, tone) {
+            const cls = tone === 'danger' ? 'badge-danger-lighten'
+                : tone === 'warning' ? 'badge-warning-lighten'
                     : 'badge-success-lighten';
-        return `<h5 class="my-0"><span class="badge ${cls}">${name||'-'}</span></h5>`;
+            return `<h5 class="my-0"><span class="badge ${cls}">${name || '-'}</span></h5>`;
         }
 
 

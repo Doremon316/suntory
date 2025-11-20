@@ -70,7 +70,7 @@
                                                 <div class="form-floating mb-3">
                                                     <select class="form-select" id="ddlStatusSearch" aria-label="สถานะ">
                                                         <option value="">ทั้งหมด</option>
-                                                        <option value="1"  selected>ใช้งาน</option>
+                                                        <option value="1" selected>ใช้งาน</option>
                                                         <option value="0">ไม่ใช้งาน</option>
 
                                                     </select>
@@ -151,7 +151,7 @@
                                                 <input type="text" class="form-control" id="txtCustomerAbbr" name="txtCustomerAbbr" placeholder="ชื่อย่อลูกค้า">
 
                                             </div>
-                                        
+
                                         </div>
                                         <div class="row g-2">
                                             <div class="mb-3 col-md-6">
@@ -271,6 +271,8 @@
 
     @Html.Partial("~/Views/Shared/footer-scripts.cshtml")
 
+    <script src="~/assets/js/app.js"></script>
+
     <!-- Datatable js -->
     <script src="~/assets/vendor/datatables.net/js/jquery.dataTables.min.js"></script>
     <script src="~/assets/vendor/datatables.net-bs5/js/dataTables.bootstrap5.min.js"></script>
@@ -289,8 +291,6 @@
     <script src="~/assets/vendor/select2/js/select2.min.js"></script>
     <script src="~/assets/js/validate/jquery.validate.min.js"></script>
 
-    <!-- App js -->
-    <script src="~/assets/js/app.min.js"></script>
 
     @*<script src="http://ajax.googleapis.com/ajax/libs/jquery/2.0.0/jquery.min.js"></script>*@
     <script type="text/javascript">
@@ -341,7 +341,7 @@
                     $(element).removeClass('is-invalid');
 
                     // ถ้าต้องการให้มีเครื่องหมายถูกสีเขียวเมื่อผ่าน ให้ใช้ .addClass('is-valid')
-                    // ถ้าไม่ต้องการให้มีเครื่องหมายถูก ให้ใช้ .removeClass('is-valid') 
+                    // ถ้าไม่ต้องการให้มีเครื่องหมายถูก ให้ใช้ .removeClass('is-valid')
                     $(element).removeClass('is-valid');
                 }
             });

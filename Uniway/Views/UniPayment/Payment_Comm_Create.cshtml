@@ -106,312 +106,311 @@
                         <div class="col-12">
                             <div class="card">
                                 <div class="card-body">
-                                    <form id="frmCommPayment">  
+                                    <form id="frmCommPayment">
 
-                                    @* section 1 *@
-                                    <div class="row">
+                                        @* section 1 *@
+                                        <div class="row">
 
-                                        <div class="col-xxl-6">
-                                            <div class="card">
-                                                <div class="card-header d-flex justify-content-between align-items-center">
-                                                    <h4 class="header-title">ข้อมูลเอกสาร</h4>
-                                                </div>
-
-                                                <div class="card-body pt-0" data-simplebar style=" max-height: 850px;">
-
-                                                    <div class="border border-light p-3 rounded mb-3">
-                                                        <div class="row d-flex align-items-center">
-                                                            <div class="col-md-12  mt-2">
-                                                                <div class="form-floating">
-                                                                    <select class="form-select" id="ddlCustomer" name="ddlCustomer">
-                                                                        <option value="-1">-- กรุณาเลือก ลูกค้า -- </option>
-                                                                    </select>
-                                                                    <label for="ddlCustomer">ลูกค้า</label>
-                                                                </div>
-                                                            </div>
-                                                        </div>
-                                                        <div class="row d-flex align-items-center mt-2">
-                                                            <!-- badge สถานะ -->
-                                                            <div class="col-md-4">
-                                                                <div class="d-flex align-items-center">
-                                                                    <label class="form-label fw-semibold me-2 mb-0">สถานะ:</label>
-                                                                    <span id="statusName" class="badge badge-info-lighten"></span>
-                                                                </div>
-                                                            </div>
-                                                        </div>
-
-                                                        @* Bill header *@
-
-                                                        <div class="row">
-                                                            <!-- วันที่ใบกำกับ -->
-                                                            <div class="col-md-6 ">
-                                                                <div class="form-floating position-relative" id="datepicker2">
-                                                                        <input type="text" value="@today" id="docDate" name="docDate" class="form-control form-control-sm" data-provide="datepicker" placeholder="dd/MM/yyyy" data-date-container="#datepicker2" data-date-format="d-M-yyyy" data-date-autoclose="true">
-                                                                    <label for="docDate">วันที่</label>
-                                                                </div>
-                                                            </div>
-                                                            <!-- Duedate -->
-                                                            <div class="col-md-6">
-                                                                <div class="form-floating">
-                                                                        <input class="form-control form-control-sm" id="docNo" name="docNo" disabled value="ระบบจะสร้างอัตโนมัติ" placeholder="" />
-                                                                    <label for="floatingInput1">เลขที่</label>
-                                                                </div>
-                                                            </div>
-                                                        </div>
-
-                                                        
-                                                        <div class="row d-flex align-items-center mt-2">
-                                                            <!-- input + label -->
-                                                            <div class="col-md-6">
-                                                                <div class="form-floating ">
-                                                                    <input class="form-control form-control-sm" id="customerTaxId" placeholder="เลขประจำตัวผู้เสียภาษี" />
-                                                                    <label for="customerTaxId">เลขประจำตัวผู้เสียภาษี</label>
-                                                                </div>
-                                                            </div>
-                                                            <div class="col-md-6 ">
-                                                                <div class="form-floating">
-                                                                    <input class="form-control form-control-sm" id="customerBranch" placeholder="สำนักงานใหญ่" />
-                                                                    <label for="customerBranch">สาขา</label>
-                                                                </div>
-                                                            </div>
-
-
-                                                        </div>
-                                                        <div class="form-floating mt-2">
-                                                            <textarea class="form-control form-control-sm" placeholder="ที่อยู่" id="customerAddress" style="height: 75px"></textarea>
-                                                            <label for="customerAddress">ที่อยู่</label>
-                                                        </div>
-
-                                                        <div class="d-flex  align-items-center  mt-2">
-                                                            <div class="form-check form-check-inline">
-                                                                <input type="radio" id="radioPayTypeCash" name="radioPayType" class="form-check-input" value="0" checked>
-                                                                <label class="form-check-label" for="radioPayTypeCash">เงินสด</label>
-                                                            </div>
-                                                            <div class="form-check form-check-inline">
-                                                                <input type="radio" id="radioPayTypeTransfer" name="radioPayType" class="form-check-input" value="1">
-                                                                <label class="form-check-label" for="radioPayTypeTransfer">โอนผ่านบัญชี</label>
-                                                            </div>
-                                                            <div class="form-check form-check-inline">
-                                                                <input type="radio" id="radioPayTypeChq" name="radioPayType" class="form-check-input" value="2">
-                                                                <label class="form-check-label" for="radioPayTypeChq">เช็ค</label>
-                                                            </div>
-                                                        </div>
-
-                                                        <div class="row d-flex align-items-center mt-2">
-                                                            <!-- input + label -->
-                                                            <div class="col-md-12  mt-2">
-                                                                <div class="form-floating">
-                                                                    <select class="form-select" id="ddlBank" name="ddlBank">
-                                                                        <option value="-1">-- กรุณาเลือกธนาคาร --</option>
-                                                                    </select>
-                                                                    <label for="ddlBank">ธนาคาร</label>
-                                                                </div>
-                                                            </div>
-                                                        </div>
-                                                        <div class="row d-flex align-items-center mt-2">
-                                                            <!-- input + label -->
-                                                            <div class="col-md-6 mt-2">
-                                                                <div class="form-floating">
-                                                                    <input class="form-control  form-control-sm" id="bankAccountNo" name="bankAccountNo" value="" placeholder="" />
-                                                                    <label for="bankAccountNo">เลขที่บัญชี</label>
-                                                                </div>
-                                                            </div>
-                                                            <div class="col-md-6 mt-2">
-                                                                <div class="form-floating">
-                                                                    <input class="form-control  form-control-sm" id="bankBranch" name="bankBranch" value="" placeholder="" />
-                                                                    <label for="bankBranch">สาขา</label>
-                                                                </div>
-                                                            </div>
-                                                        </div>
-                                                        <div class="row">
-                                                            <!-- Duedate -->
-                                                            <div class="col-md-6 mt-2">
-                                                                <div class="form-floating">
-                                                                    <input class="form-control form-control-sm" id="chqNo" name="chqNo" placeholder="เลขที่เช็ค" />
-                                                                    <label for="chqNo">เลขที่เช็ค</label>
-                                                                </div>
-                                                            </div>
-                                                            <!-- วันที่ใบกำกับ -->
-                                                            <div class="col-md-6 mt-2">
-                                                                <div class="form-floating position-relative" id="datepicker2">
-                                                                    <input type="text" value="@today" id="payDate" name="payDate" class="form-control form-control-sm" placeholder="dd/MM/yyyy" data-provide="datepicker" data-date-container="#datepicker2" data-date-format="d-M-yyyy" data-date-autoclose="true">
-                                                                    <label for="payDate">วันที่จ่ายเงิน</label>
-                                                                </div>
-                                                            </div>
-                                                        </div>
-
-                                                        <div class="form-floating mt-2">
-                                                            <div class="form-floating">
-                                                                <textarea id="description" class="form-control form-control-sm" placeholder="อธิบายรายการ" style="height: 75px"></textarea>
-                                                                <label for="description">อธิบายรายการ</label>
-                                                            </div>
-                                                        </div>
-
-
+                                            <div class="col-xxl-6">
+                                                <div class="card">
+                                                    <div class="card-header d-flex justify-content-between align-items-center">
+                                                        <h4 class="header-title">ข้อมูลเอกสาร</h4>
                                                     </div>
 
+                                                    <div class="card-body pt-0" data-simplebar style=" max-height: 850px;">
 
-                                                </div>
-                                            </div>
-                                        </div>
-
-                                        <div class="col-xxl-6">
-                                            <div class="card">
-                                                <div class="card-header d-flex justify-content-between align-items-center">
-                                                    <h4 class="header-title mb-0">เลือกรายการใบเสร็จ</h4>
-                                                   @*  <div class="text-xl-end mt-xl-0 mt-2 d-flex">
-                                                        <button type="button"  class="btn btn-sm btn-primary me-2 "><i class=""></i> เลือก</button>
-                                                    </div> *@
-                                                </div>
-
-                                                <div class="card-body pt-0" data-simplebar style="max-height: 450px;">
-
-
-                                                    <div class="table-responsive">
-                                                        <table id="tableReceiptList" class="table table-sm table-centered mb-0 font-14">
-                                                            <thead class="table-light">
-                                                                <tr>
-                                                                    <th style="width: 20px;">
-                                                                        <div class="form-check">
-                                                                            <input type="checkbox" class="form-check-input" id="customCheck1">
-                                                                            <label class="form-check-label" for="customCheck1">&nbsp;</label>
-                                                                        </div>
-                                                                    </th>
-                                                                    <th scope="col">วันที่</th>
-                                                                    <th scope="col">เลขที่ใบเสร็จ</th>
-                                                                    <th scope="col">จำนวนรอบ</th>
-                                                                    <th scope="col">ยอดเงินสุทธิ</th>
-                                                                    <th scope="col" class="text-end">Action</th>
-                                                                </tr>
-                                                            </thead>
-                                                            <tbody>
-                                                                    <tr class="no-receipt-row"><td colspan="6" class="text-center ">ไม่พบรายการใบเสร็จ</td></tr>
-                                                            </tbody>
-                                                        </table>
-                                                    </div>
-                                                </div>
-                                            </div>
-                                        </div> <!-- end col -->
-                                    </div> <!-- end section 1 -->
-
-                                    @* section 2 *@
-                                    <div class="row ">
-
-                                        <div class="col-xxl-12">
-                                            <div class="card">
-
-                                                <div class="" id="invoiceManageDiv">
-
-                                                    <div class="border border-light rounded p-3 mx-1">
-                                                        <div class=" d-flex justify-content-between align-items-center mb-2">
-                                                            <h4 class="header-title mb-0">รายการใบเสร็จที่นำมาคำนวน Commision</h4>
-                                                            <div class="text-xl-end mt-xl-0 mt-2 d-flex">
-                                                               @*  <button type="button" data-bs-toggle="modal" data-bs-target="#pdfModal" class="btn btn-sm btn-primary me-2">Print Preview 01</button> *@
+                                                        <div class="border border-light p-3 rounded mb-3">
+                                                            <div class="row d-flex align-items-center">
+                                                                <div class="col-md-12  mt-2">
+                                                                    <div class="form-floating">
+                                                                        <select class="form-select" id="ddlCustomer" name="ddlCustomer">
+                                                                            <option value="-1">-- กรุณาเลือก ลูกค้า -- </option>
+                                                                        </select>
+                                                                        <label for="ddlCustomer">ลูกค้า</label>
                                                                     </div>
-                                                        </div>
-                                                        <div class="card-body pt-0" data-simplebar style="max-height: 450px;">
-                                                            <!-- ตาราง -->
-                                                            <div class="table-responsive">
-                                                                <table id="tableCommissionList"  class="table table-sm table-centered font-14">
-                                                                    <thead class="table-light">
-                                                                        <tr>
-                                                                            <th>เลขที่ใบเสร็จ</th>
-                                                                            <th>วันที่ใบเสร็จ</th>
-                                                                            <th scope="col">ยอดใบเสร็จ</th>
-                                                                            <th scope="col">จำนวนรอบ</th>
-                                                                            <th scope="col">ราคา/รอบ</th>
-                                                                            <th>ยอดจ่าย</th>
-                                                                            <th>Action</th>
-                                                                        </tr>
-                                                                    </thead>
-                                                                    <tbody>
-                                                                        <tr class="table-light summary">
-                                                                            <td>   </td>
-                                                                            <td>   </td>
-                                                                            <td>   </td>
-                                                                            <td>   </td>
-                                                                            <td><b>ยอดสุทธิ</b></td>
-                                                                            <td><input type="text" id="commissionTotal"class="form-control form-control-sm" disabled="" placeholder="0" value="0.00"></td>
-
-                                                                            <td class="text-end">
-                                                                            </td>
-                                                                        </tr>
-                                                                    </tbody>
-                                                                </table>
+                                                                </div>
                                                             </div>
+                                                            <div class="row d-flex align-items-center mt-2">
+                                                                <!-- badge สถานะ -->
+                                                                <div class="col-md-4">
+                                                                    <div class="d-flex align-items-center">
+                                                                        <label class="form-label fw-semibold me-2 mb-0">สถานะ:</label>
+                                                                        <span id="statusName" class="badge badge-info-lighten"></span>
+                                                                    </div>
+                                                                </div>
+                                                            </div>
+
+                                                            @* Bill header *@
+
+                                                            <div class="row">
+                                                                <!-- วันที่ใบกำกับ -->
+                                                                <div class="col-md-6 ">
+                                                                    <div class="form-floating position-relative" id="datepicker2">
+                                                                        <input type="text" value="@today" id="docDate" name="docDate" class="form-control form-control-sm" data-provide="datepicker" placeholder="dd/MM/yyyy" data-date-container="#datepicker2" data-date-format="d-M-yyyy" data-date-autoclose="true">
+                                                                        <label for="docDate">วันที่</label>
+                                                                    </div>
+                                                                </div>
+                                                                <!-- Duedate -->
+                                                                <div class="col-md-6">
+                                                                    <div class="form-floating">
+                                                                        <input class="form-control form-control-sm" id="docNo" name="docNo" disabled value="ระบบจะสร้างอัตโนมัติ" placeholder="" />
+                                                                        <label for="floatingInput1">เลขที่</label>
+                                                                    </div>
+                                                                </div>
+                                                            </div>
+
+
+                                                            <div class="row d-flex align-items-center mt-2">
+                                                                <!-- input + label -->
+                                                                <div class="col-md-6">
+                                                                    <div class="form-floating ">
+                                                                        <input class="form-control form-control-sm" id="customerTaxId" placeholder="เลขประจำตัวผู้เสียภาษี" />
+                                                                        <label for="customerTaxId">เลขประจำตัวผู้เสียภาษี</label>
+                                                                    </div>
+                                                                </div>
+                                                                <div class="col-md-6 ">
+                                                                    <div class="form-floating">
+                                                                        <input class="form-control form-control-sm" id="customerBranch" placeholder="สำนักงานใหญ่" />
+                                                                        <label for="customerBranch">สาขา</label>
+                                                                    </div>
+                                                                </div>
+
+
+                                                            </div>
+                                                            <div class="form-floating mt-2">
+                                                                <textarea class="form-control form-control-sm" placeholder="ที่อยู่" id="customerAddress" style="height: 75px"></textarea>
+                                                                <label for="customerAddress">ที่อยู่</label>
+                                                            </div>
+
+                                                            <div class="d-flex  align-items-center  mt-2">
+                                                                <div class="form-check form-check-inline">
+                                                                    <input type="radio" id="radioPayTypeCash" name="radioPayType" class="form-check-input" value="0" checked>
+                                                                    <label class="form-check-label" for="radioPayTypeCash">เงินสด</label>
+                                                                </div>
+                                                                <div class="form-check form-check-inline">
+                                                                    <input type="radio" id="radioPayTypeTransfer" name="radioPayType" class="form-check-input" value="1">
+                                                                    <label class="form-check-label" for="radioPayTypeTransfer">โอนผ่านบัญชี</label>
+                                                                </div>
+                                                                <div class="form-check form-check-inline">
+                                                                    <input type="radio" id="radioPayTypeChq" name="radioPayType" class="form-check-input" value="2">
+                                                                    <label class="form-check-label" for="radioPayTypeChq">เช็ค</label>
+                                                                </div>
+                                                            </div>
+
+                                                            <div class="row d-flex align-items-center mt-2">
+                                                                <!-- input + label -->
+                                                                <div class="col-md-12  mt-2">
+                                                                    <div class="form-floating">
+                                                                        <select class="form-select" id="ddlBank" name="ddlBank">
+                                                                            <option value="-1">-- กรุณาเลือกธนาคาร --</option>
+                                                                        </select>
+                                                                        <label for="ddlBank">ธนาคาร</label>
+                                                                    </div>
+                                                                </div>
+                                                            </div>
+                                                            <div class="row d-flex align-items-center mt-2">
+                                                                <!-- input + label -->
+                                                                <div class="col-md-6 mt-2">
+                                                                    <div class="form-floating">
+                                                                        <input class="form-control  form-control-sm" id="bankAccountNo" name="bankAccountNo" value="" placeholder="" />
+                                                                        <label for="bankAccountNo">เลขที่บัญชี</label>
+                                                                    </div>
+                                                                </div>
+                                                                <div class="col-md-6 mt-2">
+                                                                    <div class="form-floating">
+                                                                        <input class="form-control  form-control-sm" id="bankBranch" name="bankBranch" value="" placeholder="" />
+                                                                        <label for="bankBranch">สาขา</label>
+                                                                    </div>
+                                                                </div>
+                                                            </div>
+                                                            <div class="row">
+                                                                <!-- Duedate -->
+                                                                <div class="col-md-6 mt-2">
+                                                                    <div class="form-floating">
+                                                                        <input class="form-control form-control-sm" id="chqNo" name="chqNo" placeholder="เลขที่เช็ค" />
+                                                                        <label for="chqNo">เลขที่เช็ค</label>
+                                                                    </div>
+                                                                </div>
+                                                                <!-- วันที่ใบกำกับ -->
+                                                                <div class="col-md-6 mt-2">
+                                                                    <div class="form-floating position-relative" id="datepicker2">
+                                                                        <input type="text" value="@today" id="payDate" name="payDate" class="form-control form-control-sm" placeholder="dd/MM/yyyy" data-provide="datepicker" data-date-container="#datepicker2" data-date-format="d-M-yyyy" data-date-autoclose="true">
+                                                                        <label for="payDate">วันที่จ่ายเงิน</label>
+                                                                    </div>
+                                                                </div>
+                                                            </div>
+
+                                                            <div class="form-floating mt-2">
+                                                                <div class="form-floating">
+                                                                    <textarea id="description" class="form-control form-control-sm" placeholder="อธิบายรายการ" style="height: 75px"></textarea>
+                                                                    <label for="description">อธิบายรายการ</label>
+                                                                </div>
+                                                            </div>
+
+
                                                         </div>
+
+
+                                                    </div>
+                                                </div>
+                                            </div>
+
+                                            <div class="col-xxl-6">
+                                                <div class="card">
+                                                    <div class="card-header d-flex justify-content-between align-items-center">
+                                                        <h4 class="header-title mb-0">เลือกรายการใบเสร็จ</h4>
+                                                        @*  <div class="text-xl-end mt-xl-0 mt-2 d-flex">
+                                                                <button type="button"  class="btn btn-sm btn-primary me-2 "><i class=""></i> เลือก</button>
+                                                            </div> *@
                                                     </div>
 
+                                                    <div class="card-body pt-0" data-simplebar style="max-height: 450px;">
+
+
+                                                        <div class="table-responsive">
+                                                            <table id="tableReceiptList" class="table table-sm table-centered mb-0 font-14">
+                                                                <thead class="table-light">
+                                                                    <tr>
+                                                                        <th style="width: 20px;">
+                                                                            <div class="form-check">
+                                                                                <input type="checkbox" class="form-check-input" id="customCheck1">
+                                                                                <label class="form-check-label" for="customCheck1">&nbsp;</label>
+                                                                            </div>
+                                                                        </th>
+                                                                        <th scope="col">วันที่</th>
+                                                                        <th scope="col">เลขที่ใบเสร็จ</th>
+                                                                        <th scope="col">จำนวนรอบ</th>
+                                                                        <th scope="col">ยอดเงินสุทธิ</th>
+                                                                        <th scope="col" class="text-end">Action</th>
+                                                                    </tr>
+                                                                </thead>
+                                                                <tbody>
+                                                                    <tr class="no-receipt-row"><td colspan="6" class="text-center ">ไม่พบรายการใบเสร็จ</td></tr>
+                                                                </tbody>
+                                                            </table>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div> <!-- end col -->
+                                        </div> <!-- end section 1 -->
+                                        @* section 2 *@
+                                        <div class="row ">
+
+                                            <div class="col-xxl-12">
+                                                <div class="card">
+
+                                                    <div class="" id="invoiceManageDiv">
+
+                                                        <div class="border border-light rounded p-3 mx-1">
+                                                            <div class=" d-flex justify-content-between align-items-center mb-2">
+                                                                <h4 class="header-title mb-0">รายการใบเสร็จที่นำมาคำนวน Commision</h4>
+                                                                <div class="text-xl-end mt-xl-0 mt-2 d-flex">
+                                                                    @*  <button type="button" data-bs-toggle="modal" data-bs-target="#pdfModal" class="btn btn-sm btn-primary me-2">Print Preview 01</button> *@
+                                                                </div>
+                                                            </div>
+                                                            <div class="card-body pt-0" data-simplebar style="max-height: 450px;">
+                                                                <!-- ตาราง -->
+                                                                <div class="table-responsive">
+                                                                    <table id="tableCommissionList" class="table table-sm table-centered font-14">
+                                                                        <thead class="table-light">
+                                                                            <tr>
+                                                                                <th>เลขที่ใบเสร็จ</th>
+                                                                                <th>วันที่ใบเสร็จ</th>
+                                                                                <th scope="col">ยอดใบเสร็จ</th>
+                                                                                <th scope="col">จำนวนรอบ</th>
+                                                                                <th scope="col">ราคา/รอบ</th>
+                                                                                <th>ยอดจ่าย</th>
+                                                                                <th>Action</th>
+                                                                            </tr>
+                                                                        </thead>
+                                                                        <tbody>
+                                                                            <tr class="table-light summary">
+                                                                                <td>   </td>
+                                                                                <td>   </td>
+                                                                                <td>   </td>
+                                                                                <td>   </td>
+                                                                                <td><b>ยอดสุทธิ</b></td>
+                                                                                <td><input type="text" id="commissionTotal" class="form-control form-control-sm" disabled="" placeholder="0" value="0.00"></td>
+
+                                                                                <td class="text-end">
+                                                                                </td>
+                                                                            </tr>
+                                                                        </tbody>
+                                                                    </table>
+                                                                </div>
+                                                            </div>
+                                                        </div>
 
 
 
 
 
-                                                    <div class="sticky-bottom bg-white border border-light p-3 d-flex justify-content-center align-items-center gap-2">
 
-                                                        <button type="button" class="btn btn btn-success" data-bs-toggle="modal" data-bs-target="#save-confirm-modal">บันทึกข้อมูล</button>
-                                                       @*  <button type="button" id="btnTestValidate" class="btn btn btn-success" data-bs-toggle="modal" >Validate Check</button>
-                                                        <button type="button" id="btnTestClear" class="btn btn btn-success" data-bs-toggle="modal" >Test Clear</button> *@
+                                                        <div class="sticky-bottom bg-white border border-light p-3 d-flex justify-content-center align-items-center gap-2">
 
-                                                        @* <button type="button" id="btnReload" class="btn btn btn-light">เริ่มใหม่</button> *@
-                                                        @*     <a href="/Payment/Comm-Create" class="btn btn btn-light">เริ่มใหม่</a>
-                                                            <a href="/Payment/comm-list" class="btn btn btn-light">กลับ</a> *@
+                                                            <button type="button" class="btn btn btn-success" data-bs-toggle="modal" data-bs-target="#save-confirm-modal">บันทึกข้อมูล</button>
+                                                            @*  <button type="button" id="btnTestValidate" class="btn btn btn-success" data-bs-toggle="modal" >Validate Check</button>
+                                                                <button type="button" id="btnTestClear" class="btn btn btn-success" data-bs-toggle="modal" >Test Clear</button> *@
+
+                                                            @* <button type="button" id="btnReload" class="btn btn btn-light">เริ่มใหม่</button> *@
+                                                            @*     <a href="/Payment/Comm-Create" class="btn btn btn-light">เริ่มใหม่</a>
+                                                                <a href="/Payment/comm-list" class="btn btn btn-light">กลับ</a> *@
 
                                                             <a href="@Url.Action("Comm-Create", "Payment")" class="btn btn btn-light">เริ่มใหม่</a>
                                                             <a href="@Url.Action("comm-list", "Payment")" class="btn btn btn-light">กลับ</a>
-                                                    </div>
+                                                        </div>
 
-                                                </div>
-                                            </div>
-
-                                        </div> <!-- end col -->
-                                    </div> <!-- end section 2 -->
-                                    <!-- end row -->
-                                    <!-- Modal Cf Save -->
-                                    <div id="save-confirm-modal" class="modal fade" tabindex="-1" role="dialog" aria-labelledby="standard-modalLabel" aria-hidden="true">
-                                        <div class="modal-dialog">
-                                            <div class="modal-content">
-                                                <div class="modal-header">
-                                                    <h4 class="modal-title" id="standard-modalLabel">ยืนยันบันทึกข้อมูล</h4>
-                                                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
-                                                </div>
-                                                <div class="modal-footer">
-                                                    <button type="button" class="btn btn-light" data-bs-dismiss="modal">ปิด</button>
-                                                    <button type="button" id="btnSavePage" class="btn btn-primary" data-bs-toggle="modal">ยืนยัน</button>
-                                                </div>
-                                            </div><!-- /.modal-content -->
-                                        </div><!-- /.modal-dialog -->
-                                    </div><!-- /.modal -->
-                                    <!-- Success Alert Modal -->
-                                    <div id="success-alert-modal" class="modal fade" tabindex="-1" role="dialog" aria-hidden="true">
-                                        <div class="modal-dialog modal-sm">
-                                            <div class="modal-content modal-filled bg-success">
-                                                <div class="modal-body p-4">
-                                                    <div class="text-center">
-                                                        <i class="ri-check-line h1"></i>
-                                                        <h4 class="mt-2">สำเร็จ!</h4>
-                                                        <button type="button" class="btn btn-light my-2" data-bs-dismiss="modal">ปิด</button>
                                                     </div>
                                                 </div>
-                                            </div><!-- /.modal-content -->
-                                        </div><!-- /.modal-dialog -->
-                                    </div><!-- /.modal -->
 
-                                    <div class="modal fade" id="pdfModal" tabindex="-1" aria-labelledby="pdfModalLabel" aria-hidden="true">
-                                        <div class="modal-dialog modal-xl">
-                                            <!-- modal-xl = ใหญ่ -->
-                                            <div class="modal-content">
-                                                <div class="modal-header">
-                                                    <h5 class="modal-title" id="pdfModalLabel">Preview PDF</h5>
-                                                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="ปิด"></button>
-                                                </div>
-                                                <div class="modal-body" style="height:80vh;">
-                                                    <iframe src="/pdf/uniway-pv-ใบสำคัญจ่าย.pdf" width="100%" height="100%" frameborder="0"></iframe>
+                                            </div> <!-- end col -->
+                                        </div> <!-- end section 2 -->
+                                        <!-- end row -->
+                                        <!-- Modal Cf Save -->
+                                        <div id="save-confirm-modal" class="modal fade" tabindex="-1" role="dialog" aria-labelledby="standard-modalLabel" aria-hidden="true">
+                                            <div class="modal-dialog">
+                                                <div class="modal-content">
+                                                    <div class="modal-header">
+                                                        <h4 class="modal-title" id="standard-modalLabel">ยืนยันบันทึกข้อมูล</h4>
+                                                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                                                    </div>
+                                                    <div class="modal-footer">
+                                                        <button type="button" class="btn btn-light" data-bs-dismiss="modal">ปิด</button>
+                                                        <button type="button" id="btnSavePage" class="btn btn-primary" data-bs-toggle="modal">ยืนยัน</button>
+                                                    </div>
+                                                </div><!-- /.modal-content -->
+                                            </div><!-- /.modal-dialog -->
+                                        </div><!-- /.modal -->
+                                        <!-- Success Alert Modal -->
+                                        <div id="success-alert-modal" class="modal fade" tabindex="-1" role="dialog" aria-hidden="true">
+                                            <div class="modal-dialog modal-sm">
+                                                <div class="modal-content modal-filled bg-success">
+                                                    <div class="modal-body p-4">
+                                                        <div class="text-center">
+                                                            <i class="ri-check-line h1"></i>
+                                                            <h4 class="mt-2">สำเร็จ!</h4>
+                                                            <button type="button" class="btn btn-light my-2" data-bs-dismiss="modal">ปิด</button>
+                                                        </div>
+                                                    </div>
+                                                </div><!-- /.modal-content -->
+                                            </div><!-- /.modal-dialog -->
+                                        </div><!-- /.modal -->
+
+                                        <div class="modal fade" id="pdfModal" tabindex="-1" aria-labelledby="pdfModalLabel" aria-hidden="true">
+                                            <div class="modal-dialog modal-xl">
+                                                <!-- modal-xl = ใหญ่ -->
+                                                <div class="modal-content">
+                                                    <div class="modal-header">
+                                                        <h5 class="modal-title" id="pdfModalLabel">Preview PDF</h5>
+                                                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="ปิด"></button>
+                                                    </div>
+                                                    <div class="modal-body" style="height:80vh;">
+                                                        <iframe src="/pdf/uniway-pv-ใบสำคัญจ่าย.pdf" width="100%" height="100%" frameborder="0"></iframe>
+                                                    </div>
                                                 </div>
                                             </div>
                                         </div>
-                                    </div>
-                                    </form >  
+                                    </form>
                                 </div> <!-- end card-body -->
                             </div> <!-- end card-->
                         </div> <!-- end col-->
@@ -434,6 +433,8 @@
     @Html.Partial("~/Views/Shared/right-sidebar.cshtml")
 
     @Html.Partial("~/Views/Shared/footer-scripts.cshtml")
+
+    <script src="~/assets/js/app.js"></script>
 
     <!-- Bootstrap Datepicker Plugin js -->
     <script src="~/assets/vendor/bootstrap-datepicker/js/bootstrap-datepicker.min.js"></script>
@@ -499,8 +500,6 @@
     <!-- Validate -->
     <script src="~/assets/js/validate/jquery.validate.min.js"></script>
 
-    <!-- App js -->
-    <script src="~/assets/js/app.min.js"></script>
 
     <script>
 
@@ -521,7 +520,7 @@
                 console.log("mode:", mode,pageId);
 
                 GenerateDdl().then(() => {
-                if (pageId && pageId > 0) 
+                if (pageId && pageId > 0)
                 {
                     loadCommissionPaymentData(pageId);
                      $('#ddlCustomer').prop('disabled', true);   // ทำให้เลือกไม่ได้
@@ -612,8 +611,8 @@
                 });
             }
         });
-        
-        
+
+
 
         //================================== โหลดข้อมูล ใบเสร็จจาก Customer DDL   ==================================
         // โหลดข้อมูลใบเสร็จจากเซิร์ฟเวอร์
@@ -653,7 +652,7 @@
                 }
             });
         }
-        
+
         // เพิ่ม 1 แถวในตารางใบเสร็จ
         function addReceiptRow(item, rowIdx) {
             // item คือ CommissionPaymentRecieptDto:
@@ -661,9 +660,9 @@
             const grandTotal  = Number(item.grandTotal) || 0;
             const receiptDate = formatDateDDMMYYYY(item.receiptDate);      // หรือ item.receiptDate
             const receiptNo   = item.receiptNo;
-            const totalJobs   = item.totelRound;   
-            const receiptId   = item.receiptId;      
-            const commItemId  = item.commItemId || 'new'; // ถ้าไม่มี commItemId ให้ใช้ 'new'  
+            const totalJobs   = item.totelRound;
+            const receiptId   = item.receiptId;
+            const commItemId  = item.commItemId || 'new'; // ถ้าไม่มี commItemId ให้ใช้ 'new'
             const isSelected = item.IsSelected || false;
 
             if (!isSelected) {
@@ -694,7 +693,7 @@
                 $('#tableReceiptList tbody').append(row);
             }
 
-            
+
         }
         // เรียก loadReceiptData เมื่อเลือก customer เสร็จ
         let prevCustomerId = $('#ddlCustomer').val(); // เก็บค่าที่เลือกก่อนหน้า
@@ -708,7 +707,7 @@
                 const ok = confirm('ยังมีรายการค้างไว้ ไม่ได้บันทึก\nต้องการเปลี่ยนลูกค้าใหม่หรือไม่?');
                 if (!ok) {
                     // user ยกเลิก → กลับไปค่าเดิม
-                    $sel.val(prevCustomerId).trigger('change.select2'); 
+                    $sel.val(prevCustomerId).trigger('change.select2');
                     return;
                 }
             }
@@ -718,14 +717,14 @@
                 $('#tableCommissionList tbody tr').not('.summary').remove();
                 // ถ้ามี input ยอดรวม ก็รีเซ็ตไว้ด้วย
                 $('#commissionTotal').val('0.00');
-                
+
                 loadReceiptData(custId);
             }
 
         });
 
         function setDocStatus(name,id){
-            
+
             $('#statusName').text(name)        // ถ้าไม่มี statusName ก็ใช้ 'ร่าง' เป็น default
             .removeClass()                         // ลบคลาส default ออกก่อน (ถ้าต้องการเปลี่ยนสไตล์)
             .addClass('badge ' + badgeClass(id)); // เพิ่มคลาส badge ตามสถานะ (ดูด้านล่าง)
@@ -742,7 +741,7 @@
             const receiptAmt  = parseFloat($tr.find('td').eq(4).text().replace(/,/g,'')) || 0;
             const pricePerTrip  = 0; // ราคา/รอบ เริ่มต้นเป็น 0
             const totalAmount  = 0;
-            
+
 
             // เติมแถวไปตาราง Commission
             addCommissionRow({ receiptId, receiptNo, receiptDate, totelRound, receiptAmt,commItemId,pricePerTrip,totalAmount });
@@ -771,7 +770,7 @@
             });
             // เติมแถวไปตาราง Commission
             addCommissionRow({ receiptId, receiptNo, receiptDate, totelRound, receiptAmt,commItemId,pricePerTrip, totalAmount });
-          
+
         }
          // เติมแถวใบเสร็จไปยัง ตาราง Commission
         function addCommissionRow({ receiptId, receiptNo, receiptDate, totelRound, receiptAmt ,commItemId,pricePerTrip,totalAmount }) {
@@ -797,7 +796,7 @@
             var $tbody = $('#tableCommissionList tbody');
             $tbody.find('tr.table-light').first().before(row);
         }
-       
+
         // คำนวณยอดจ่ายเมื่อกรอก “ราคา/รอบ”
         $('#tableCommissionList').on('input', '.price-per-round', function(){
            recalcCommissionTable();
@@ -839,7 +838,7 @@
             const receiptDate = $tr.find('td').eq(1).text().trim();
             const grandTotal  = parseFloat($tr.find('td').eq(2).text().replace(/,/g,'')) || 0;
             const totelRound  = parseInt($tr.find('td').eq(3).text().trim(),10) || 0;
-           
+
            console.log("Returning row to receipt list:", {
                 receiptId, receiptNo, receiptDate, totelRound, grandTotal,commItemId
             });
@@ -896,15 +895,15 @@
 
             } else {
                 alert('กรุณาตรวจสอบข้อมูลให้ครบถ้วนอีกครั้งอีกครั้ง');
-            }   
+            }
         });
-        
+
         function saveData() {
             let customerId = parseInt($('#ddlCustomer').val()) || 0;
             let customerName = $('#ddlCustomer').select2('data')[0]?.text || '';
             let bankName = $('#ddlBank').select2('data')[0]?.text || '';
             let bankId = parseInt($('#ddlBank').val()) || 0;
-            
+
 
             // 1. สร้าง payload จากฟอร์ม
             const payload = {
@@ -971,7 +970,7 @@
 
             console.log("updateData called with pageId:", pageId);
 
-         
+
             // 1. รวบรวมค่าจากฟอร์ม
             const id               = pageId; // สมมติเก็บไว้ที่ตัวแปร pageId
             const customerId       = parseInt($('#ddlCustomer').val(), 10) || 0;
@@ -989,8 +988,8 @@
             const bankAccountNo    = $('#bankAccountNo').val() || '';
             const bankBranch       = $('#bankBranch').val() || '';
             const chequeNo         = $('#chqNo').val() || '';
-            const paymentDueDate   = $('#payDate').val() 
-                                        ? new Date($('#payDate').val()).toISOString() 
+            const paymentDueDate   = $('#payDate').val()
+                                        ? new Date($('#payDate').val()).toISOString()
                                         : null;
             const paymentMethodId  = parseInt($('input[name=radioPayType]:checked').val(), 10) || 0;
             const totalAmount      = parseFloat($('#commissionTotal').val().replace(/,/g, '')) || 0;
@@ -1069,7 +1068,7 @@
 
         //================================== Load data from Commission Payment ID EditMode ==================================
         //Mode Edit Function
-        async function loadCommissionPaymentData(id) 
+        async function loadCommissionPaymentData(id)
         {
             console.log("loadCommissionPaymentData called with id:", id);
             try {
@@ -1079,20 +1078,20 @@
 
                 console.log("Commission Payment Data:", data);
                 populatePaymentForm(data);
-             
+
             } catch (err) {
                 console.error(err);
                 alert(err.message);
             }
         }
-        function populatePaymentForm(data) 
+        function populatePaymentForm(data)
         {
 
             const bankId = data.bankId || -1;
             if (bankId === -1) {
                 setSelect2Value($('#ddlBank'), bankId, data.bankName);
             } else {
-                
+
            }
 
             // 1. เลือก Supplier และเลขที่เอกสาร
@@ -1239,7 +1238,7 @@
             },
             unhighlight: function(element) {
                 var $el = $(element);
-                
+
                 if ($el.hasClass("select2-hidden-accessible")) {
                 $el.next(".select2-container")
                     .find(".select2-selection")
@@ -1279,7 +1278,7 @@
                 payDate: {  required: true,date: true }
                 //'rowItemList[]' : {  required: true},
                 //'rowAmountInput[]': {  required: true,number: true }
-                
+
             },
             messages: { // ข้อความที่จะแสดง
                 ddlCustomer: { valueNotEquals: "กรุณาเลือก Supplier" },
@@ -1292,7 +1291,7 @@
                 payDate: {  required: "กรุณาระบุวันที่",  dateITA: "วันที่ไม่ถูกต้อง"   }
                 //'rowItemList[]' : {  required: "กรุณาระบุรายการ"   },
                 //'rowAmountInput[]': {  required: "กรุณาระบุยอดเงิน",  number: "ต้องเป็นตัวเลข" }
-            }, 
+            },
             submitHandler: function(form) {
                 // ถ้าผ่านทุกอย่าง จะมาที่นี่
                 form.submit();
@@ -1356,14 +1355,14 @@
         function clearPage(){
 
                 const docNo = $('#docNo').val().trim();
-               
+
                 console.log("Clearing page...");
                 // 0) รีเซ็ต tables
                    // **ล้างตาราง Commission** ให้ว่างก่อน
                 $('#tableCommissionList tbody tr').not('.summary').remove();
                 $('#commissionTotal').val('0.00');
                 $('#tableReceiptList tbody tr').remove(); // ลบแถวเดิมทั้งหมด
-    
+
                 // 1) รีเซ็ตฟอร์มปกติ (input[type=text], textarea, select ธรรมดา)
                 $('#frmCommPayment')[0].reset();
 

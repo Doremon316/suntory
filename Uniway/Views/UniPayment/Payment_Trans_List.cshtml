@@ -117,7 +117,7 @@
                                         <div class="col-md-3">
                                             <div class="form-floating">
                                                 <select class="form-select" id="ddlMonth" name="ddlMonth">
-                                                    <option value="1" >มกราคม</option>
+                                                    <option value="1">มกราคม</option>
                                                     <option value="2">กุมภาพันธ์</option>
                                                     <option value="3">มีนาคม</option>>
                                                     <option value="4">เมษายน</option>
@@ -137,10 +137,10 @@
                                     <div class="row d-none" id="advSearchDiv">
                                         <div class="row">
                                             <div class="col-lg-6">
-                                                    <div class="form-floating mb-3">
-                                                        <input class="form-control" id="docNo" placeholder="ลูกค้า" />
-                                                        <label for="floatingInput">เลขที่</label>
-                                                    </div>
+                                                <div class="form-floating mb-3">
+                                                    <input class="form-control" id="docNo" placeholder="ลูกค้า" />
+                                                    <label for="floatingInput">เลขที่</label>
+                                                </div>
                                             </div>
                                             <div class="col-lg-6">
                                                 <div class="form-floating mb-3">
@@ -217,12 +217,11 @@
                                                 </tr>
                                             </thead>
                                             <tbody>
-                                                
                                             </tbody>
                                         </table>
 
 
-                                        
+
                                     </div>
 
                                     <!-- Danger Header Modal -->
@@ -385,6 +384,8 @@
 
     @Html.Partial("~/Views/Shared/footer-scripts.cshtml")
 
+    <script src="~/assets/js/app.js"></script>
+
     <!-- Bootstrap Datepicker Plugin js -->
     <script src="~/assets/vendor/bootstrap-datepicker/js/bootstrap-datepicker.min.js"></script>
 
@@ -446,62 +447,60 @@
     <!-- Datatable Demo Aapp js -->
     <script src="~/assets/js/pages/demo.datatable-init.js"></script>
 
-    <!-- App js -->
-    <script src="~/assets/js/app.min.js"></script>
-    <!-- Daterangepicker js -->
+  
 
     <script>
         function toggleAdvDiv() {
-          document.getElementById("advSearchDiv").classList.toggle("d-none");
+            document.getElementById("advSearchDiv").classList.toggle("d-none");
         }
 
-        $(function(){
+        $(function () {
             //set up ddl year month
-                 // ปีและเดือนปัจจุบัน
-                const now = new Date();
-                const currentYear = now.getFullYear();
-                const currentMonth = now.getMonth() + 1; // เดือนเริ่มที่ 0 → +1
+            // ปีและเดือนปัจจุบัน
+            const now = new Date();
+            const currentYear = now.getFullYear();
+            const currentMonth = now.getMonth() + 1; // เดือนเริ่มที่ 0 → +1
 
-                // เคลียร์ option เดิมก่อน
-                $('#ddlYear').empty();
+            // เคลียร์ option เดิมก่อน
+            $('#ddlYear').empty();
 
-                // 🔁 เพิ่มปีจาก (ปัจจุบัน - 5) ถึง (ปัจจุบัน)
-                for (let y = currentYear ; y >= currentYear-5; y--) {
-                    $('#ddlYear').append(
-                        $('<option>', {
-                            value: y,
-                            text: y,
-                            selected: y === currentYear // ✅ default เป็นปีปัจจุบัน
-                        })
-                    );
-                }
+            // 🔁 เพิ่มปีจาก (ปัจจุบัน - 5) ถึง (ปัจจุบัน)
+            for (let y = currentYear; y >= currentYear - 5; y--) {
+                $('#ddlYear').append(
+                    $('<option>', {
+                        value: y,
+                        text: y,
+                        selected: y === currentYear // ✅ default เป็นปีปัจจุบัน
+                    })
+                );
+            }
 
-                // ✅ ตั้งค่าเดือนปัจจุบันใน dropdown
-                $('#ddlMonth').val(currentMonth);
+            // ✅ ตั้งค่าเดือนปัจจุบันใน dropdown
+            $('#ddlMonth').val(currentMonth);
 
-                // ดึงเดือนและปีปัจจุบัน
-                const today = new Date();
-                const year = today.getFullYear();
-                const month = String(today.getMonth() + 1).padStart(2, '0'); // +1 เพราะเดือนเริ่มที่ 0
+            // ดึงเดือนและปีปัจจุบัน
+            const today = new Date();
+            const year = today.getFullYear();
+            const month = String(today.getMonth() + 1).padStart(2, '0'); // +1 เพราะเดือนเริ่มที่ 0
 
-                // เซ็ตค่า default
-                $('#floatingInputMM').val(`${year}-${month}`);
+            // เซ็ตค่า default
+            $('#floatingInputMM').val(`${year}-${month}`);
 
         });
 
         const API_SEARCH = AppConfig.ServiceBaseUrl + '/api/allowance/search';
         const AUTH_HEADER = () => ({
-        'Authorization': 'Bearer ' + (window.localStorage.getItem('token') || '')
+            'Authorization': 'Bearer ' + (window.localStorage.getItem('token') || '')
         });
 
-        const toInt = (v, d=0) => {
-        const n = parseInt(v, 10);
-        return Number.isFinite(n) ? n : d;
+        const toInt = (v, d = 0) => {
+            const n = parseInt(v, 10);
+            return Number.isFinite(n) ? n : d;
         };
         const fmtMoney = (n) =>
-        (Number(n) || 0).toLocaleString(undefined, {minimumFractionDigits:2, maximumFractionDigits:2});
+            (Number(n) || 0).toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 });
         const fmtYearMonth = (y, m) =>
-        `${y}/${String(m).padStart(2,'0')}`;
+            `${y}/${String(m).padStart(2, '0')}`;
 
         function statusBadge(name) {
             // ปรับสีตามชื่อสถานะคร่าว ๆ
@@ -516,10 +515,10 @@
         * Read Filters from DOM
         ***********************/
         function buildSearchFilter() {
-            const empName  = ($('#employee').val() || '').trim();
-            const payYear  = toInt($('#ddlYear').val(), 0);
+            const empName = ($('#employee').val() || '').trim();
+            const payYear = toInt($('#ddlYear').val(), 0);
             const payMonth = toInt($('#ddlMonth').val(), 0);
-            const docNo    = ($('#docNo').val() || '').trim();
+            const docNo = ($('#docNo').val() || '').trim();
             const statusId = toInt($('#statusId').val(), 0);
 
             return {
@@ -532,7 +531,7 @@
             };
         }
 
-                
+
         /***********************
         * Render table
         ***********************/
@@ -551,34 +550,34 @@
                 // สมมุติ: ค่าใช้จ่ายรวม = ยอดเบิก - เบี้ยเลี้ยง
                 const totalExpense = (Number(row.totalAmountPaid) || 0) - (Number(row.totalAllowanceNet) || 0);
                 const url = `Trans-Create?id=${encodeURIComponent(row.docId)}`;
-                 // const url = `/Payment/Trans-Create?id=${encodeURIComponent(row.docId)}`;
+                // const url = `/Payment/Trans-Create?id=${encodeURIComponent(row.docId)}`;
                 const tr = `
-                <tr data-doc-id="${row.docId}">
-                    <td>
-                    <div class="form-check">
-                        <input data-doc-id="${row.docId}" type="checkbox" class="form-check-input doc-check">
-                        <label class="form-check-label">&nbsp;</label>
-                    </div>
-                    </td>
-                    <td><a href="javascript:void(0);" class="text-body fw-bold link-doc">${row.docNo || '-'}</a></td>
-                    <td>${row.empName || '-'}</td>
-                    <td>${monthText}</td>
-                    <td>${row.totalRound ?? 0}</td>
-                    <td>${fmtMoney(row.totalAllowanceNet)}</td>
-                    <td>${fmtMoney(row.totalAmountPaid)}</td>
-                    <td>${fmtMoney(totalExpense)}</td>
-                    <td>${fmtMoney(row.totalAmountDeducted)}</td>
-                    <td><b>${fmtMoney(row.totalAmountRemaining)}</b></td>
-                    <td>${statusBadge(row.statusName)}</td>
-                    <td>
-                    <a href="javascript:void(0);" class="font-18 text-primary me-2" onclick="openPrintModal('single', ${row.docId})" title="Print"><i class="uil uil-print"></i></a>
-                    <a href="${url}" class="font-18 text-primary me-2" data-bs-toggle="tooltip" data-bs-placement="top"  title="Edit">
-                    <i class="uil uil-pen"></i>
-                    </a>
-                    <a href="javascript:void(0);" onclick="deleteDoc(${row.docId});"  data-id="${row.docId}" class="font-18 text-danger btn-delete" title="Delete"><i class="uil uil-trash"></i></a>
-                    </td>
-                </tr>
-                `;
+                    <tr data-doc-id="${row.docId}">
+                        <td>
+                        <div class="form-check">
+                            <input data-doc-id="${row.docId}" type="checkbox" class="form-check-input doc-check">
+                            <label class="form-check-label">&nbsp;</label>
+                        </div>
+                        </td>
+                        <td><a href="javascript:void(0);" class="text-body fw-bold link-doc">${row.docNo || '-'}</a></td>
+                        <td>${row.empName || '-'}</td>
+                        <td>${monthText}</td>
+                        <td>${row.totalRound ?? 0}</td>
+                        <td>${fmtMoney(row.totalAllowanceNet)}</td>
+                        <td>${fmtMoney(row.totalAmountPaid)}</td>
+                        <td>${fmtMoney(totalExpense)}</td>
+                        <td>${fmtMoney(row.totalAmountDeducted)}</td>
+                        <td><b>${fmtMoney(row.totalAmountRemaining)}</b></td>
+                        <td>${statusBadge(row.statusName)}</td>
+                        <td>
+                        <a href="javascript:void(0);" class="font-18 text-primary me-2" onclick="openPrintModal('single', ${row.docId})" title="Print"><i class="uil uil-print"></i></a>
+                        <a href="${url}" class="font-18 text-primary me-2" data-bs-toggle="tooltip" data-bs-placement="top"  title="Edit">
+                        <i class="uil uil-pen"></i>
+                        </a>
+                        <a href="javascript:void(0);" onclick="deleteDoc(${row.docId});"  data-id="${row.docId}" class="font-18 text-danger btn-delete" title="Delete"><i class="uil uil-trash"></i></a>
+                        </td>
+                    </tr>
+                    `;
                 $tbody.append(tr);
             });
         }
@@ -616,33 +615,33 @@
 
         // กด Enter ในช่องฟิลเตอร์ให้ค้นหา
         $('#employee, #docNo').on('keypress', function (e) {
-        if (e.which === 13) {
-            const filter = buildSearchFilter();
-            searchAllowance(filter);
-        }
+            if (e.which === 13) {
+                const filter = buildSearchFilter();
+                searchAllowance(filter);
+            }
         });
 
         // ตัวอย่าง action ปุ่มในตาราง (ต่อยอดเองได้)
         $('#tblDocList')
-        .on('click', '.btn-edit', function () {
-            const docId = $(this).closest('tr').data('doc-id');
-            // ไปหน้าแก้ไข
-            // window.location.href = `/payment/trans-create?id=${encodeURIComponent(docId)}`;
-            console.log('edit', docId);
-        })
-        .on('click', '.btn-delete', function () {
-            const docId = $(this).closest('tr').data('doc-id');
-            // เรียก API ลบเอกสารได้ตามที่พี่มี
-            console.log('delete', docId);
-        })
-        .on('click', '.btn-print, .link-doc', function () {
-            const docId = $(this).closest('tr').data('doc-id');
-            // เปิด modal / พิมพ์
-            console.log('print', docId);
-        });
+            .on('click', '.btn-edit', function () {
+                const docId = $(this).closest('tr').data('doc-id');
+                // ไปหน้าแก้ไข
+                // window.location.href = `/payment/trans-create?id=${encodeURIComponent(docId)}`;
+                console.log('edit', docId);
+            })
+            .on('click', '.btn-delete', function () {
+                const docId = $(this).closest('tr').data('doc-id');
+                // เรียก API ลบเอกสารได้ตามที่พี่มี
+                console.log('delete', docId);
+            })
+            .on('click', '.btn-print, .link-doc', function () {
+                const docId = $(this).closest('tr').data('doc-id');
+                // เปิด modal / พิมพ์
+                console.log('print', docId);
+            });
 
-         //================================== Print function ==================================
-         // =============== 🧾 1) พิมพ์ใบเดียว ===============
+        //================================== Print function ==================================
+        // =============== 🧾 1) พิมพ์ใบเดียว ===============
         function previewSinglePdf(docId, printType = 3) {
 
             console.log("previewSinglePdf", docId, printType);
@@ -665,18 +664,18 @@
                 },
                 body: JSON.stringify(payload)
             })
-            .then(response => {
-                if (!response.ok) throw new Error("ไม่สามารถสร้างเอกสารได้");
-                return response.blob();
-            })
-            .then(blob => {
-                const url = URL.createObjectURL(blob);
-                window.open(url, "_blank");
-            })
-            .catch(err => {
-                console.error("Error loading allowance-single preview:", err);
-                alert("เกิดข้อผิดพลาดขณะสร้างเอกสาร PDF");
-            });
+                .then(response => {
+                    if (!response.ok) throw new Error("ไม่สามารถสร้างเอกสารได้");
+                    return response.blob();
+                })
+                .then(blob => {
+                    const url = URL.createObjectURL(blob);
+                    window.open(url, "_blank");
+                })
+                .catch(err => {
+                    console.error("Error loading allowance-single preview:", err);
+                    alert("เกิดข้อผิดพลาดขณะสร้างเอกสาร PDF");
+                });
         }
 
         // =============== 📑 2) พิมพ์หลายใบ (Invoice-Many) ===============
@@ -702,22 +701,22 @@
                 },
                 body: JSON.stringify(payload)
             })
-            .then(response => {
-                if (!response.ok) throw new Error("ไม่สามารถสร้างเอกสารได้");
-                return response.blob();
-            })
-            .then(blob => {
-                const url = URL.createObjectURL(blob);
-                window.open(url, "_blank"); // ✅ เปิดไฟล์ในแท็บใหม่
-            })
-            .catch(err => {
-                console.error("Error loading allowance-multi PDF:", err);
-                alert("เกิดข้อผิดพลาดขณะสร้างเอกสารหลายใบ");
-            });
+                .then(response => {
+                    if (!response.ok) throw new Error("ไม่สามารถสร้างเอกสารได้");
+                    return response.blob();
+                })
+                .then(blob => {
+                    const url = URL.createObjectURL(blob);
+                    window.open(url, "_blank"); // ✅ เปิดไฟล์ในแท็บใหม่
+                })
+                .catch(err => {
+                    console.error("Error loading allowance-multi PDF:", err);
+                    alert("เกิดข้อผิดพลาดขณะสร้างเอกสารหลายใบ");
+                });
         }
 
         // =============== 📑 3) พิมพ์หลายประจำเดือน ===============
-        function previewMonthSummaryPdf( year = 0, month = 0) {
+        function previewMonthSummaryPdf(year = 0, month = 0) {
             console.log("previewMonthSummaryPdf", year, month);
 
             if (!year || year === 0) {
@@ -742,18 +741,18 @@
                 },
                 body: JSON.stringify(payload)
             })
-            .then(response => {
-                if (!response.ok) throw new Error("ไม่สามารถสร้างเอกสารได้");
-                return response.blob();
-            })
-            .then(blob => {
-                const url = URL.createObjectURL(blob);
-                window.open(url, "_blank"); // ✅ เปิดไฟล์ในแท็บใหม่
-            })
-            .catch(err => {
-                console.error("Error loading driver-monthly-allowance PDF:", err);
-                alert("เกิดข้อผิดพลาดขณะสร้างเอกสารหลายใบ");
-            });
+                .then(response => {
+                    if (!response.ok) throw new Error("ไม่สามารถสร้างเอกสารได้");
+                    return response.blob();
+                })
+                .then(blob => {
+                    const url = URL.createObjectURL(blob);
+                    window.open(url, "_blank"); // ✅ เปิดไฟล์ในแท็บใหม่
+                })
+                .catch(err => {
+                    console.error("Error loading driver-monthly-allowance PDF:", err);
+                    alert("เกิดข้อผิดพลาดขณะสร้างเอกสารหลายใบ");
+                });
         }
 
 
@@ -864,25 +863,25 @@
                 },
                 body: JSON.stringify(payload)
             })
-            .then(response => {
-                if (!response.ok) throw new Error("ไม่สามารถสร้างเอกสาร PDF ได้");
-                return response.blob();
-            })
-            .then(blob => {
-                const url = URL.createObjectURL(blob);
-                window.open(url, "_blank");
-            })
-            .catch(err => {
-                console.error("❌ Error creating monthly allowance PDF:", err);
-                alert("เกิดข้อผิดพลาดขณะสร้างเอกสาร PDF");
-            })
-            .finally(() => {
-                // เปิดปุ่มกลับมาใช้งานใหม่
-                $btn.prop('disabled', false).text('พิมพ์');
-            });
+                .then(response => {
+                    if (!response.ok) throw new Error("ไม่สามารถสร้างเอกสาร PDF ได้");
+                    return response.blob();
+                })
+                .then(blob => {
+                    const url = URL.createObjectURL(blob);
+                    window.open(url, "_blank");
+                })
+                .catch(err => {
+                    console.error("❌ Error creating monthly allowance PDF:", err);
+                    alert("เกิดข้อผิดพลาดขณะสร้างเอกสาร PDF");
+                })
+                .finally(() => {
+                    // เปิดปุ่มกลับมาใช้งานใหม่
+                    $btn.prop('disabled', false).text('พิมพ์');
+                });
         });
 
-        
+
 
         // === 1. เมื่อกด checkbox หัวตาราง ===
         $('#customCheck1').on('change', function () {
@@ -904,13 +903,13 @@
             $.ajax({
                 url: AppConfig.ServiceBaseUrl + `/api/allowance/delete/${id}`,
                 type: 'DELETE',
-                success: function() {
-                const filter = buildSearchFilter();
-                searchAllowance(filter); // เรียก refresh list
+                success: function () {
+                    const filter = buildSearchFilter();
+                    searchAllowance(filter); // เรียก refresh list
                 }
             });
         }
-        $('#deleteSelectedBtn').on('click', function(e) {
+        $('#deleteSelectedBtn').on('click', function (e) {
             e.preventDefault();
             deleteMultiDoc();
         });
@@ -919,8 +918,8 @@
             const ids = [];
             $('#tblDocList tbody')
                 .find('input.row-select:checked')
-                .each(function() {
-                ids.push($(this).data('id'));
+                .each(function () {
+                    ids.push($(this).data('id'));
                 });
 
             if (ids.length === 0) {
@@ -936,12 +935,12 @@
             //    หรือจะ batch delete ก็ทำได้ ถ้า API รองรับ
             const promises = ids.map(id =>
                 $.ajax({
-                url: AppConfig.ServiceBaseUrl + `/api/allowance/delete/${id}`,
-                type: 'DELETE'
+                    url: AppConfig.ServiceBaseUrl + `/api/allowance/delete/${id}`,
+                    type: 'DELETE'
                 })
             );
 
-            Promise.all(promises) .then(() => {
+            Promise.all(promises).then(() => {
                 const filter = buildSearchFilter();
                 searchAllowance(filter); // เรียก refresh list
             });

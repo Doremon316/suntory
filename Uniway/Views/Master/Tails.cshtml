@@ -61,7 +61,7 @@
                                                 <div class="form-floating mb-3">
                                                     <select class="form-select" id="ddlStatusSearch" aria-label="สถานะ">
                                                         <option value="">ทั้งหมด</option>
-                                                        <option value="1"  selected>ใช้งาน</option>
+                                                        <option value="1" selected>ใช้งาน</option>
                                                         <option value="0">ไม่ใช้งาน</option>
 
                                                     </select>
@@ -132,12 +132,12 @@
                                                 </div>
 
                                             </div>
-                                           
+
 
                                         </div>
 
 
-                                       
+
 
 
 
@@ -181,6 +181,7 @@
     @Html.Partial("~/Views/Shared/right-sidebar.cshtml")
 
     @Html.Partial("~/Views/Shared/footer-scripts.cshtml")
+    <script src="~/assets/js/app.js"></script>
 
     <!-- Datatable js -->
     <script src="~/assets/vendor/datatables.net/js/jquery.dataTables.min.js"></script>
@@ -199,8 +200,6 @@
     <script src="~/assets/vendor/jquery-datatables-checkboxes/js/dataTables.checkboxes.min.js"></script>
     <script src="~/assets/js/validate/jquery.validate.min.js"></script>
 
-    <!-- App js -->
-    <script src="~/assets/js/app.min.js"></script>
     <script type="text/javascript">
 
         $('#modalAddTails').on('hidden.bs.modal', function () {
@@ -340,7 +339,7 @@
                 }
             });
 
-     
+
 
         }
 
@@ -378,7 +377,7 @@
                 }
             });
 
-          
+
 
         }
 
@@ -418,7 +417,7 @@
                 UpdateDate: update_date,
                 UpdateBy: update_by,
                 IsDelete: isDelete,
-                Status : status
+                Status: status
             };
 
 

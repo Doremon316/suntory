@@ -89,7 +89,7 @@
                                                 <div class="form-floating mb-3">
                                                     <select class="form-select" id="ddlStatusSearch" aria-label="สถานะ">
                                                         <option value="">ทั้งหมด</option>
-                                                        <option value="1"  selected>ใช้งาน</option>
+                                                        <option value="1" selected>ใช้งาน</option>
                                                         <option value="0">ไม่ใช้งาน</option>
 
                                                     </select>
@@ -202,7 +202,7 @@
 
                                         </div>
 
-                                
+
                                     </form>
                                 </div>
                             </div><!-- /.modal-content -->
@@ -241,7 +241,7 @@
     @Html.Partial("~/Views/Shared/right-sidebar.cshtml")
 
     @Html.Partial("~/Views/Shared/footer-scripts.cshtml")
-
+    <script src="~/assets/js/app.js"></script>
     <!-- Bootstrap Datepicker Plugin js -->
     <script src="~/assets/vendor/bootstrap-datepicker/js/bootstrap-datepicker.min.js"></script>
 
@@ -303,8 +303,7 @@
     <!-- Datatable Demo Aapp js -->                    }, {
     <script src="~/assets/js/pages/demo.datatable-init.js"></script>
 
-    <!-- App js -->
-    <script src="~/assets/js/app.min.js"></script>
+
     <script src="~/assets/js/validate/jquery.validate.min.js"></script>
 
 
@@ -602,7 +601,7 @@
                         $ddlPickup.append(newOptionPickup).trigger('change');
 
                         // 3. ตั้งค่าและเรียก trigger 'change' (จริงๆ แล้วขั้นตอนที่ 1 และ 2 ก็เพียงพอ)
-                        // $ddlPickup.val(response.pickupLocation.id).trigger('change'); 
+                        // $ddlPickup.val(response.pickupLocation.id).trigger('change');
                     }
 
                     // --- 2. Return Location ---
@@ -763,38 +762,38 @@
             };
 
 
-           
-                $.ajax({
-                    type: 'POST',
-                    headers: { "Authorization": "Bearer " + window.localStorage.getItem("token") },
-                    url: AppConfig.ServiceBaseUrl + "/Masterservice/" + mode,
-                    contentType: "application/json; charset=utf-8",
-                    data: JSON.stringify(dataToSend),
-                    success: function (result) {
-                        $('#success-alert-modal').modal('show');
-                        if (mode == 'SaveTarif') {
-                      
-                        }
-                        else {
-                           
-                            $('#modalAddTarif').modal('toggle');
-                        }
 
-                        // เราต้องใช้ .val(null).trigger('change') เพื่อล้างค่าและ Placeholder
-                        $('#ddlCustomer').val(null).trigger('change');
-                        $('#ddlPickupLocation').val(null).trigger('change');
-                        $('#ddlReturnLocation').val(null).trigger('change');
-                        $("#TarifForm")[0].reset();
+            $.ajax({
+                type: 'POST',
+                headers: { "Authorization": "Bearer " + window.localStorage.getItem("token") },
+                url: AppConfig.ServiceBaseUrl + "/Masterservice/" + mode,
+                contentType: "application/json; charset=utf-8",
+                data: JSON.stringify(dataToSend),
+                success: function (result) {
+                    $('#success-alert-modal').modal('show');
+                    if (mode == 'SaveTarif') {
 
-                        console.log(result);
-                        GenerateTarif();
-                    },
-                    error: function () {
-                        alert('Failed to receive the Data');
-                        console.log('Failed ');
                     }
-                });
-        
+                    else {
+
+                        $('#modalAddTarif').modal('toggle');
+                    }
+
+                    // เราต้องใช้ .val(null).trigger('change') เพื่อล้างค่าและ Placeholder
+                    $('#ddlCustomer').val(null).trigger('change');
+                    $('#ddlPickupLocation').val(null).trigger('change');
+                    $('#ddlReturnLocation').val(null).trigger('change');
+                    $("#TarifForm")[0].reset();
+
+                    console.log(result);
+                    GenerateTarif();
+                },
+                error: function () {
+                    alert('Failed to receive the Data');
+                    console.log('Failed ');
+                }
+            });
+
         }
 
         function renderTarif(dataSource) {

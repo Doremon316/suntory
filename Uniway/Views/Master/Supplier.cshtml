@@ -70,7 +70,7 @@
                                                 <div class="form-floating mb-3">
                                                     <select class="form-select" id="ddlStatusSearch" aria-label="สถานะ">
                                                         <option value="">ทั้งหมด</option>
-                                                        <option value="1"  selected>ใช้งาน</option>
+                                                        <option value="1" selected>ใช้งาน</option>
                                                         <option value="0">ไม่ใช้งาน</option>
 
                                                     </select>
@@ -137,24 +137,24 @@
                                             <div class="mb-3 col-md-6">
                                                 <label for="txtSupplierCode" class="form-label">รหัสซัพพลายเออร์</label>
                                                 <input type="text" class="form-control" id="txtSupplierCode" name="txtSupplierCode" placeholder="รหัสซัพพลายเออร์">
-                                              
+
                                             </div>
                                             <div class="mb-3 col-md-6">
                                                 <label for="txtSupplierName" class="form-label">ชื่อซัพพลายเออร์</label>
                                                 <input type="text" class="form-control" id="txtSupplierName" name="txtSupplierName" placeholder="ชื่อซัพพลายเออร์">
-                                              
+
                                             </div>
                                         </div>
                                         <div class="row g-2">
                                             <div class="mb-3 col-md-6">
                                                 <label for="txtTaxId" class="form-label">เลขผู้เสียภาษี</label>
                                                 <input type="text" class="form-control" id="txtTaxId" name="txtTaxId" placeholder="เลขผู้เสียภาษี">
-                                               
+
                                             </div>
                                             <div class="mb-3 col-md-6">
                                                 <label for="txtType" class="form-label">ประเภท</label>
                                                 <input type="text" class="form-control" id="txtType" name="txtType" placeholder="ประเภท">
-                                               
+
                                             </div>
                                         </div>
 
@@ -163,7 +163,7 @@
                                             <div class="mb-3 col-md-12">
                                                 <label for="txtAddress" class="form-label">ที่อยู่</label>
                                                 <input type="text" class="form-control" id="txtAddress" name="txtAddress" placeholder="ที่อยู่">
-                                              
+
                                             </div>
 
                                         </div>
@@ -171,7 +171,7 @@
                                             <div class="mb-3 col-md-6">
                                                 <label for="txtProvince" class="form-label">จังหวัด</label>
                                                 <input type="text" class="form-control" id="txtProvince" name="txtProvince" placeholder="จังหวัด">
-                                             
+
                                             </div>
                                             <div class="mb-3 col-md-6">
                                                 <label for="txtPostCode" class="form-label">รหัสไปรษณีย์</label>
@@ -192,7 +192,7 @@
                                                        name="txtCredit"
                                                        placeholder="ให้เครดิต"
                                                        inputmode="decimal" oninput="this.value = this.value.replace(/[^0-9.]/g, '').replace(/(\..*)\./g, '$1');">
-                                               
+
                                             </div>
                                             <div class="mb-3 col-md-4">
                                                 <label for="txtCreditLimit" class="form-label">วงเงินเครดิต</label>
@@ -202,7 +202,7 @@
                                                        name="txtCreditLimit"
                                                        placeholder="วงเงินเครดิต"
                                                        inputmode="decimal" oninput="this.value = this.value.replace(/[^0-9.]/g, '').replace(/(\..*)\./g, '$1');">
-                                            
+
                                             </div>
                                             <div class="mb-3 col-md-4">
                                                 <label for="txtTrailCredit" class="form-label">วงเงินทดลองจ่าย</label>
@@ -212,7 +212,7 @@
                                                        name="txtTrailCredit"
                                                        placeholder="วงเงินทดลองจ่าย"
                                                        inputmode="decimal" oninput="this.value = this.value.replace(/[^0-9.]/g, '').replace(/(\..*)\./g, '$1');">
-                                             
+
                                             </div>
                                         </div>
 
@@ -262,6 +262,7 @@
     @Html.Partial("~/Views/Shared/right-sidebar.cshtml")
 
     @Html.Partial("~/Views/Shared/footer-scripts.cshtml")
+    <script src="~/assets/js/app.js"></script>
 
     <!-- Datatable js -->
     <script src="~/assets/vendor/datatables.net/js/jquery.dataTables.min.js"></script>
@@ -281,8 +282,6 @@
     <script src="~/assets/vendor/select2/js/select2.min.js"></script>
     <script src="~/assets/js/validate/jquery.validate.min.js"></script>
 
-    <!-- App js -->
-    <script src="~/assets/js/app.min.js"></script>
 
     @*<script src="http://ajax.googleapis.com/ajax/libs/jquery/2.0.0/jquery.min.js"></script>*@
     <script type="text/javascript">
@@ -295,7 +294,7 @@
         var statusOptions = [];
         $(document).ready(function () {
             GenerateSupplier();
-      
+
             $("#SupplierForm").validate({
                 rules: {
                     txtSupplierCode: "required",
@@ -340,7 +339,7 @@
                     $(element).removeClass('is-invalid');
 
                     // ถ้าต้องการให้มีเครื่องหมายถูกสีเขียวเมื่อผ่าน ให้ใช้ .addClass('is-valid')
-                    // ถ้าไม่ต้องการให้มีเครื่องหมายถูก ให้ใช้ .removeClass('is-valid') 
+                    // ถ้าไม่ต้องการให้มีเครื่องหมายถูก ให้ใช้ .removeClass('is-valid')
                     $(element).removeClass('is-valid');
                 }
             });
@@ -362,7 +361,7 @@
             }
         }
 
-       
+
         function GenerateSupplier() {
 
             var d = new Date();
@@ -421,7 +420,7 @@
 
         }
 
-      
+
 
         function ShowModalEdit(id) {
 
@@ -494,7 +493,7 @@
 
         }
 
-   
+
 
         function DeleteSupplier(id) {
 
@@ -663,7 +662,7 @@
             }
         }
 
-   
+
 
         function renderSupplier(dataSource) {
 
@@ -774,7 +773,7 @@
             });
         }
 
-    
+
     </script>
 
 </body>
