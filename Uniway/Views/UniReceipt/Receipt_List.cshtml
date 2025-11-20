@@ -573,9 +573,16 @@
 
             if(customers.length > 0){
                  dtResetAndFill($('#tblCustomerList'), renderCustomerListRows(customers));
+            }else{
+                $('#tblCustomerList tbody').html('<tr><td colspan="6" class="text-center text-muted">ไม่พบข้อมูล</td></tr>');
             }
-             if(receipts.length > 0){
+                
+            
+
+            if(receipts.length > 0){
                  dtResetAndFill($('#tblRecList'),      renderRecListRows(receipts));
+            }else{
+                 $('#tblRecList tbody').html('<tr><td colspan="8" class="text-center text-muted">ไม่พบข้อมูล</td></tr>');
             }
 
            // dtResetAndFill($('#tblCustomerList'), renderCustomerListRows(customers));
