@@ -85,9 +85,9 @@
                                                         <option value="2">อยู่ระหว่างขนส่ง</option>
                                                         <option value="3">ขนส่งเสร็จสิ้น</option>
                                                         @*<option value="3">ออกใบกำกับแล้ว</option>
-                                                        <option value="3">วางบิลแล้ว</option>
-                                                        <option value="3">รับชำระแล้ว</option>
-                                                        <option value="3">ยกเลิก</option>*@
+                                                            <option value="3">วางบิลแล้ว</option>
+                                                            <option value="3">รับชำระแล้ว</option>
+                                                            <option value="3">ยกเลิก</option>*@
                                                     </select>
                                                     <label for="ddlOrderStatusSearch">สถานะออเดอร์</label>
                                                 </div>
@@ -305,6 +305,10 @@
 
     @Html.Partial("~/Views/Shared/footer-scripts.cshtml")
 
+    <!-- App js -->
+
+    <script src="~/assets/js/app.js"></script>
+
     <!-- Bootstrap Datepicker Plugin js -->
     <script src="~/assets/vendor/bootstrap-datepicker/js/bootstrap-datepicker.min.js"></script>
 
@@ -366,8 +370,7 @@
     <!-- Datatable Demo Aapp js -->
     <script src="~/assets/js/pages/demo.datatable-init.js"></script>
 
-    <!-- App js -->
-    <script src="~/assets/js/app.min.js"></script>
+
 
     <script>
         function toggleAdvDiv() {
@@ -408,7 +411,7 @@
             };
 
             const job = null;
-            
+
             const pickupLocation = {
                 LocationsName: $('#txtPickupLocationSerach').val()
             };
@@ -548,7 +551,7 @@
                         // 4. Perform deletion for each selected ID
                         selectedIds.forEach(function (id) {
                             // Call the existing single-delete function for each ID
-                            // NOTE: This will result in N AJAX calls. For better performance, 
+                            // NOTE: This will result in N AJAX calls. For better performance,
                             // consider creating a single 'BulkDeleteOrders' endpoint on the server.
 
                             $.ajax({

@@ -24,19 +24,23 @@
         }
     });
 
-    // 2. ตั้งค่าเพื่อดักจับ Error 401 Unauthorized (เซสชันหมดอายุ)
     $(document).ajaxError(function (event, xhr, settings, thrownError) {
-        if (xhr.status === 401) {
-            // ป้องกันการทำงานซ้ำ (ไม่ทำถ้าผู้ใช้อยู่หน้า Login อยู่แล้ว)
-            if (window.location.pathname.toLowerCase().indexOf('login') === -1) {
 
-                // แจ้งผู้ใช้และดำเนินการ Log Out
-                alert("เซสชันหมดอายุ กรุณาเข้าสู่ระบบอีกครั้ง");
+        // *** 1. ตรวจสอบสถานะและ Global Flag ***
+        if ((xhr.status === 401 || xhr.status === 403 || xhr.status === 0) && !isRedirecting) {
 
-                // ล้าง Token ที่หมดอายุ
+            // ... (โค้ดป้องกันการวนซ้ำเดิม: ตรวจสอบ 'login'/'auth' path)
+            if (window.location.pathname.toLowerCase().indexOf('login') === -1 &&
+                window.location.pathname.toLowerCase().indexOf('auth') === -1) {
+
+                isRedirecting = true; // <--- 2. ตั้ง Flag เป็น true ทันที
+
+                // แจ้งผู้ใช้ (ควรแจ้งเฉพาะเมื่อ Status ไม่ใช่ 0)
+                if (xhr.status !== 0) {
+                    alert("เซสชันหมดอายุ กรุณาเข้าสู่ระบบอีกครั้ง");
+                }
+
                 window.localStorage.removeItem("token");
-
-                // นำผู้ใช้กลับไปหน้า Login
                 window.location.href = "/Authentication/Login";
             }
         }
@@ -232,7 +236,7 @@
         }
     }
 
- 
+
 
     // Topbar Menu (Horizontal Menu)
     function initTopbarMenu() {
