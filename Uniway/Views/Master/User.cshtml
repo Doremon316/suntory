@@ -325,14 +325,12 @@
                 rules: {
                     txtUsername: "required",
                     txtPassword: "required",
-                    txtFirstname: "required",
-                    txtLastname: "required"
+       
                 },
                 messages: {
                     txtUsername: "กรุณาระบุชื่อผู้ใช้งาน",
                     txtPassword: "กรุณาระบุรหัสผู้ใช้งาน",
-                    txtFirstname: "กรุณาระบุชื่อ",
-                    txtLastname: "กรุณาระบุนามสกุล",
+  
 
                 },
                 // 1. กำหนดให้ข้อความ Error เป็น <div> แทน <label> (ซึ่งจะแสดงเป็นบล็อกใหม่)
@@ -570,7 +568,7 @@
             };
 
 
-            if (username != "" && password != "" && firstname != "" && lastname != "") {
+            if (username != "" && password != "") {
 
                 $.ajax({
                     type: 'POST',
