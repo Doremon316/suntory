@@ -130,6 +130,11 @@
                                                    class="btn btn-success mb-2 me-2">
                                                     <i class=""></i> สร้าง
                                                 </a>
+                                                <button type="button"
+                                                        class="btn btn-secondary mb-2 me-1"
+                                                        id="btnOpenSignatureConfig">
+                                                    ลายเซ็น
+                                                </button>
                                             </div>
                                         </div><!-- end col-->
                                     </div>
@@ -273,6 +278,107 @@
 
                                                 </div>
 
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <div class="modal fade" id="mdlSignatureConfig" tabindex="-1" aria-hidden="true">
+                                        <div class="modal-dialog modal-lg">
+                                            <div class="modal-content">
+                                                <div class="modal-header">
+                                                    <h5 class="modal-title">ตั้งค่ารายชื่อผู้ลงนามเอกสาร</h5>
+                                                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                                                </div>
+
+                                                <div class="modal-body">
+                                                    <!-- ถ้าต้องการ debug docCode หน้านี้ -->
+                                                    <!-- <div class="mb-2 text-muted">DocCode: <span id="lblDocCode"></span></div> -->
+
+                                                    <table class="table table-sm table-bordered mb-0">
+                                                        <thead>
+                                                            <tr>
+                                                                <th style="width: 35%;">ตำแหน่ง / Label</th>
+                                                                <th>ชื่อที่แสดงในเอกสาร</th>
+                                                            </tr>
+                                                        </thead>
+                                                        <tbody>
+                                                            <tr>
+                                                                <td>ลายเซ็นที่ 1</td>
+                                                                <td>
+                                                                    <input type="text" class="form-control form-control-sm" id="txtName01">
+                                                                </td>
+                                                            </tr>
+                                                            <tr>
+                                                                <td>ลายเซ็นที่ 2</td>
+                                                                <td>
+                                                                    <input type="text" class="form-control form-control-sm" id="txtName02">
+                                                                </td>
+                                                            </tr>
+                                                            <tr>
+                                                                <td>ลายเซ็นที่ 3</td>
+                                                                <td>
+                                                                    <input type="text" class="form-control form-control-sm" id="txtName03">
+                                                                </td>
+                                                            </tr>
+                                                            <tr>
+                                                                <td>ลายเซ็นที่ 4</td>
+                                                                <td>
+                                                                    <input type="text" class="form-control form-control-sm" id="txtName04">
+                                                                </td>
+                                                            </tr>
+                                                            <tr>
+                                                                <td>ลายเซ็นที่ 5</td>
+                                                                <td>
+                                                                    <input type="text" class="form-control form-control-sm" id="txtName05">
+                                                                </td>
+                                                            </tr>
+                                                            <tr>
+                                                                <td>ลายเซ็นที่ 6</td>
+                                                                <td>
+                                                                    <input type="text" class="form-control form-control-sm" id="txtName06">
+                                                                </td>
+                                                            </tr>
+                                                            <tr>
+                                                                <td>ลายเซ็นที่ 7</td>
+                                                                <td>
+                                                                    <input type="text" class="form-control form-control-sm" id="txtName07">
+                                                                </td>
+                                                            </tr>
+                                                            <tr>
+                                                                <td>ลายเซ็นที่ 8</td>
+                                                                <td>
+                                                                    <input type="text" class="form-control form-control-sm" id="txtName08">
+                                                                </td>
+                                                            </tr>
+                                                            <tr>
+                                                                <td>ลายเซ็นที่ 9</td>
+                                                                <td>
+                                                                    <input type="text" class="form-control form-control-sm" id="txtName09">
+                                                                </td>
+                                                            </tr>
+                                                            <tr>
+                                                                <td>ลายเซ็นที่ 10</td>
+                                                                <td>
+                                                                    <input type="text" class="form-control form-control-sm" id="txtName10">
+                                                                </td>
+                                                            </tr>
+                                                        </tbody>
+                                                    </table>
+                                                </div>
+
+                                                <div class="modal-footer">
+                                                    <button type="button"
+                                                            class="btn btn-secondary btn-sm"
+                                                            data-bs-dismiss="modal">
+                                                        ปิด
+                                                    </button>
+
+                                                    <button type="button"
+                                                            class="btn btn-primary btn-sm"
+                                                            id="btnSaveSignatureConfig">
+                                                        บันทึก
+                                                    </button>
+                                                </div>
                                             </div>
                                         </div>
                                     </div>
@@ -575,6 +681,101 @@
                 searchCommissionPayments(); // เรียก refresh list
             });
         }
+
+        //================================== Signature Config ==================================
+             // ======== FIX DocCode ต่อ Page ========
+        // ปรับค่าให้ตรงกับเอกสารหน้านี้ (เช่น INVOICE, BILL, RECEIPT ฯลฯ)
+        const SIGNATURE_DOC_CODE = "COMM";
+            // ======== Helper: สร้าง Model สำหรับส่งเข้า API ========
+        function buildSignatureConfigModel() {
+            return {
+                docCode: SIGNATURE_DOC_CODE,
+                name01: $('#txtName01').val() || null,
+                name02: $('#txtName02').val() || null,
+                name03: $('#txtName03').val() || null,
+                name04: $('#txtName04').val() || null,
+                name05: $('#txtName05').val() || null,
+                name06: $('#txtName06').val() || null,
+                name07: $('#txtName07').val() || null,
+                name08: $('#txtName08').val() || null,
+                name09: $('#txtName09').val() || null,
+                name10: $('#txtName10').val() || null
+            };
+        }
+            // (ถ้าต้องการ preload ข้อมูลตอนเปิด Modal ใช้ GET /api/signatureConfig/{docCode})
+        function loadSignatureConfig() {
+            $.ajax({
+                url:  AppConfig.ServiceBaseUrl +'/api/signatureConfig/' + encodeURIComponent(SIGNATURE_DOC_CODE),
+                type: 'GET',
+                success: function (res) {
+                    // res = SignatureConfigDto
+                    $('#txtName01').val(res.name01 || '');
+                    $('#txtName02').val(res.name02 || '');
+                    $('#txtName03').val(res.name03 || '');
+                    $('#txtName04').val(res.name04 || '');
+                    $('#txtName05').val(res.name05 || '');
+                    $('#txtName06').val(res.name06 || '');
+                    $('#txtName07').val(res.name07 || '');
+                    $('#txtName08').val(res.name08 || '');
+                    $('#txtName09').val(res.name09 || '');
+                    $('#txtName10').val(res.name10 || '');
+                },
+                error: function (xhr) {
+                    if (xhr.status === 404) {
+                        // ถ้ายังไม่มี record ให้เคลียร์ช่องไว้เฉย ๆ
+                        $('#txtName01, #txtName02, #txtName03, #txtName04, #txtName05,' +
+                          '#txtName06, #txtName07, #txtName08, #txtName09, #txtName10').val('');
+                    } else {
+                        alert('เกิดข้อผิดพลาดในการโหลด SignatureConfig');
+                    }
+                }
+            });
+        }
+        // ======== ปุ่มเปิด Modal ========
+        $('#btnOpenSignatureConfig').on('click', function () {
+            // ถ้าต้องการแสดง docCode ใน modal
+            // $('#lblDocCode').text(SIGNATURE_DOC_CODE);
+
+            // โหลดค่าปัจจุบัน (ถ้ามี)
+            loadSignatureConfig();
+
+            // เปิด Modal (Bootstrap 5)
+            var modal = new bootstrap.Modal(document.getElementById('mdlSignatureConfig'));
+            modal.show();
+
+            // ถ้าใช้ Bootstrap 4:
+            // $('#mdlSignatureConfig').modal('show');
+        });
+        // ======== ปุ่มบันทึก เรียก PUT /api/signatureConfig ========
+        $('#btnSaveSignatureConfig').on('click', function () {
+            var model = buildSignatureConfigModel();
+
+            console.log('Saving SignatureConfig:', model);
+
+            $.ajax({
+                url: AppConfig.ServiceBaseUrl +'/api/signatureConfig/'+SIGNATURE_DOC_CODE,
+                type: 'PUT',
+                contentType: 'application/json; charset=utf-8',
+                data: JSON.stringify(model),
+                success: function (res) {
+                    alert('บันทึกข้อมูลลายเซ็นสำเร็จ');
+                    // ปิด Modal
+                    var modalEl = document.getElementById('mdlSignatureConfig');
+                    var modal = bootstrap.Modal.getInstance(modalEl);
+                    modal.hide();
+
+                    // ถ้าใช้ Bootstrap 4:
+                    // $('#mdlSignatureConfig').modal('hide');
+                },
+                error: function (xhr) {
+                    let msg = 'ไม่สามารถบันทึกข้อมูลลายเซ็นได้';
+                    if (xhr.responseJSON && xhr.responseJSON.message) {
+                        msg = xhr.responseJSON.message;
+                    }
+                    alert(msg);
+                }
+            });
+            });
         //================================== Print function ==================================
         // =============== 🧾 1) พิมพ์ใบเดียว ===============
         function previewSinglePdf(docId, printType = 3) {
