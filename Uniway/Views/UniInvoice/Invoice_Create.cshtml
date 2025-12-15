@@ -266,7 +266,16 @@
                                                                                 <!-- วันที่ใบกำกับ -->
                                                                                 <div class="col-md-6 ">
                                                                                     <div class="form-floating position-relative" id="datepicker2">
-                                                                                        <input type="text" value="@today" id="docDate" name="docDate" class="form-control form-control-sm" data-provide="datepicker" placeholder="dd/MM/yyyy" data-date-container="#datepicker2" data-date-format="d-M-yyyy" data-date-autoclose="true">
+                                                                                        <input type="text" 
+                                                                                            value="@today" 
+                                                                                            id="docDate" 
+                                                                                            name="docDate" 
+                                                                                            class="form-control form-control-sm" 
+                                                                                            data-provide="datepicker" 
+                                                                                            placeholder="dd/MM/yyyy" 
+                                                                                            data-date-container="#datepicker2" 
+                                                                                            data-date-format="d-M-yyyy" 
+                                                                                            data-date-autoclose="true">
                                                                                         <label for="docDate">วันที่</label>
                                                                                     </div>
                                                                                 </div>
@@ -405,7 +414,7 @@
                                                             <!--  <button type="button" id="btnTestValidate" class="btn btn btn-success" >Validate Check</button>
                                                             <button type="button" id="btnTestClear" class="btn btn btn-success" >Test Clear</button>-->
                                                             <button type="button" id="btnResetForm" class="btn btn btn-light">เริ่มใหม่</button>
-                                                            <@* a href="/Invoice/Invoice-List" class="btn btn btn-light">กลับ</a> *@
+                                                            @* a href="/Invoice/Invoice-List" class="btn btn btn-light">กลับ</a> *@
                                                             <a href="@Url.Action("Invoice-List", "Invoice")" class="btn btn btn-light">กลับ</a>
 
 
@@ -475,7 +484,7 @@
                                                         </div>
                                                     </div>
 
-                                                    <div class="inputs-group" data-type="1">
+                                                    <div class="inputs-group" data-type="1,2">
                                                         <div class="row">
                                                             <div class="col-lg-12">
                                                                 <div class="form-floating mb-3">
@@ -512,7 +521,7 @@
                                                             </div>
                                                         </div>
                                                     </div>
-                                                    <div class="inputs-group" data-type="2,3">
+                                                    <div class="inputs-group" data-type="3">
                                                         <div class="row">
                                                             <div class="col-lg-12">
                                                                 <div class="form-floating mb-3">
@@ -927,6 +936,7 @@
 
         function showInvoiceManageDiv() {
           document.getElementById("invoiceManageDiv").classList.remove("d-none");
+
         }
         function hideInvoiceManageDiv() {
           document.getElementById("invoiceManageDiv").classList.add("d-none");
@@ -1024,6 +1034,11 @@
                 clearManageInvoiceForm();
                 //Enable Panal
                 setInvoiceViewMode(1); // ล็อกฟอร์มหรือไม่ ขึ้นกับสถานะ
+
+
+                // เรียก trigger เพื่อ โฟหลด Container ใหม่
+                $('#ddlInvoiceType').trigger('change');
+
                 showInvoiceManageDiv();
                 //Set Mode
 
@@ -1041,32 +1056,47 @@
 
             //============================= เชื่อม Invoice Type หลักกับ Modalss ============================
             // เก็บชุด option เดิมของ ddlInvoiceItemType
-            const $itemType = $('#ddlInvoiceItemType');
-            const allOptions = $itemType.find('option').clone();
+            // const $itemType = $('#ddlInvoiceItemType');
+            // const allOptions = $itemType.find('option').clone();
 
             // ผูกเหตุการณ์เมื่อ ddlInvoiceType เปลี่ยน
-            $('#ddlInvoiceType').on('change', function(){
-            const typeVal = $(this).val();
-            // ล้างก่อน
-            $itemType.empty();
 
-            if (typeVal === '0') {
-                // ถ้าเลือก "รวม" ให้แสดงทุก option
-                $itemType.append(allOptions);
-            } else {
-                // กรองเอาเฉพาะ option ที่ value ตรงกับ ddlInvoiceType
-                const filtered = allOptions.filter(function(){
-                return $(this).val() === typeVal;
-                });
-                $itemType.append(filtered);
-            }
 
-            // ถ้าอยากให้ auto-select แรกเสมอ
-            $itemType.prop('selectedIndex', 0);
-            });
+            // $('#ddlInvoiceType').on('change', function(){
+
+                
+            //     const typeVal = $(this).val();
+
+            //     console.log("ddlInvoiceType changed 11111111111 :" + typeVal);
+            //     // ล้างก่อน
+            //     $itemType.empty();
+
+            //     // all ไม่มีแล้วหละเก็บไว้เผื่อ
+            //     if (typeVal === '0') {
+            //         // ถ้าเลือก "รวม" ให้แสดงทุก option
+            //         $itemType.append(allOptions);
+            //     } else {
+            //         // กรองเอาเฉพาะ option ที่ value ตรงกับ ddlInvoiceType
+            //         const filtered = allOptions.filter(function(){
+
+                
+            //         return $(this).val() === typeVal;
+            //         });
+
+            //         console.log("allOptions :" ,allOptions);
+            //         console.log("Filtered options :" ,filtered);
+            //         $itemType.append(filtered);
+            //     }
+
+            //     // ถ้าอยากให้ auto-select แรกเสมอ
+            //     $itemType.prop('selectedIndex', 0);
+
+            // });
 
             // เรียก trigger หนึ่งครั้งตอน page load เผื่อมีการตั้ง default ไว้
             $('#ddlInvoiceType').trigger('change');
+
+
             //============================= Modal Choose Container Control ============================
             const max = parseInt($('#max-containers').text(), 10);
 
@@ -1245,7 +1275,25 @@
             // ถ้าอยู่ใน modal ของ Bootstrap อยากให้เช็กตอนเปิด modal ด้วย
             const modal = document.getElementById('add-invoice-list-modal');
             if (modal) {
-                modal.addEventListener('shown.bs.modal', toggleInputs);
+                // modal.addEventListener('shown.bs.modal', toggleInputs);
+                      modal.addEventListener('shown.bs.modal', function () {
+
+                        // ให้ประเภทของรายการใน modal เดินตามหัว Invoice เสมอ
+                        const headerType = $('#ddlInvoiceType').val();
+                        $('#ddlInvoiceItemType').val(headerType);
+
+                        if (typeof toggleInputs === 'function') {
+                            toggleInputs();
+                        }
+
+                        if (typeof populateContTypeOptions === 'function') {
+                            populateContTypeOptions();
+                        }
+
+                        if (typeof updateContCountMax === 'function') {
+                            updateContCountMax(window.currentEditingItemId || null);
+                        }
+                    });
             }
             // เรียกครั้งแรกเพื่อซ่อน/แสดงให้ถูกต้องตั้งแต่โหลดหน้า
             toggleInputs();
@@ -1263,7 +1311,7 @@
                  let desc = '';
                 const rowKey = makeRandomKey();
 
-                if (typeVal === '1') {
+                if (typeVal === '1' || typeVal === '2') {
                 // กรณีประเภทตู้
                 contTypeText = $('#ddlInvoiceItemContType option:selected').text();
                 contTypeId = $('#ddlInvoiceItemContType').val();
@@ -1338,7 +1386,7 @@
 
 
 
-                if (typeVal === '1') {
+                if (typeVal === '1' || typeVal === '2') {
                     // แทรกก่อนแถว VAT (แถว .table-light แรก)
                     $('#tblInvoiceItemList tbody')
                     .find('tr.table-light')
@@ -1360,8 +1408,10 @@
                     let loadUseCont = extractAllUsedContainers(dto);
                     let avatarsss = assignedContainers;
                     currentRowKey = rowKey; //set row key ไว้ใช้งาน
+
                     console.log("use con / assign",loadUseCont,avatarsss);
                     console.log("currentRowKey",currentRowKey);
+
                     loadAvailableContainers(dto.containers, loadUseCont,contTypeText,currentRowKey);
                     //loadAvailableContainers(dto.containers, extractAllUsedContainers(dto),contTypeText);
                     $('#search-cont-modal').modal('show');
@@ -1451,13 +1501,16 @@
                 console.log("typeVal : ",typeVal);
 
 
-                if (String(typeVal)  === '1') {
-                    console.log("typeVal === '1'");
+                if (String(typeVal) === '1' || String(typeVal) === '2') {
+
+                     console.log("typeVal is container type (1 or 2)");
+
                     // แทรกก่อนแถว VAT (แถว .table-light แรก)
                     $('#tblInvoiceItemList tbody')
                     .find('tr.table-light')
                     .first()
                     .before(row);
+
 
                     // ปิด Modal
                     $('#add-invoice-list-modal').modal('hide');
@@ -1476,8 +1529,11 @@
                     currentRowKey = rowKey; //set row key ไว้ใช้งาน
                     console.log("use con / assign",loadUseCont,avatarsss);
                     console.log("currentRowKey",currentRowKey);
+
+
                     if(mode === 'Edit'){
-                         assignedContainers[currentRowKey] = containers; // ถ้าเป็นโหมดแก้ไข ให้เก็บตู้ที่เลือกไว้
+                         // assignedContainers[currentRowKey] = containers; // ถ้าเป็นโหมดแก้ไข ให้เก็บตู้ที่เลือกไว้
+                         assignedContainers[currentRowKey] = containers.map(c => c.orderContainerId);
                     }else{
                         // addMode เปิด Modal เลือกตู้ใหม่
                         loadAvailableContainers(dto.containers, loadUseCont,contTypeText,currentRowKey);
@@ -1487,17 +1543,14 @@
 
 
                 }else{
-                    console.log("typeVal !== '1'");
+                    console.log("type 3 etc.");
                     // แทรกก่อนแถว VAT (แถว .table-light แรก)
                     $('#tblInvoiceItemList tbody')
                     .find('tr.table-light')
                     .first()
                     .before(row2);
 
-                    if(mode === 'Edit'){
-
-                    }else{
-                        // ปิด Modal
+                    if (mode !== 'Edit') {
                         $('#add-invoice-list-modal').modal('hide');
                     }
 
@@ -1513,7 +1566,7 @@
                 console.log("ddlInvoiceItemType : ",ddlInvoiceItemType);
                 console.log("invoiceItemContCount : ",invoiceItemContCount);
 
-                if (ddlInvoiceItemType && ddlInvoiceItemType.value === "1") {
+                if (ddlInvoiceItemType && (ddlInvoiceItemType.value === "1" || ddlInvoiceItemType.value === "2")) {
                     const count = parseInt(invoiceItemContCount.value, 10) || 0;
 
                     if (count <= 0) {
@@ -1546,6 +1599,15 @@
 
                 // 3) คำนวนยอดใหม่
                 recalcInvoiceTotals();
+
+                // 4) 🔁 หลังจากลบแล้ว → ต้อง refresh ตัวเลือกประเภทตู้ + Max count ใหม่
+                if (typeof populateContTypeOptions === 'function') {
+                    populateContTypeOptions();
+                }
+                if (typeof updateContCountMax === 'function') {
+                    // ตอนนี้ถือว่าไม่ได้แก้ไข item เดิม → ใช้ null ไปได้
+                    updateContCountMax(null);
+                }
 
             });
             // บน document ready หรือหลังโหลดตารางแล้ว
@@ -1735,12 +1797,30 @@
                 });
                 return used;
             }
-
+            function getRowTypeIdByRowKey(rowKey) {
+                const $row = $('#tblInvoiceItemList tbody tr[data-row-key="' + rowKey + '"]');
+                return ($row.attr('type-id') || '').toString().trim();
+            }
             function loadAvailableContainers(allContainers, usedContainerIds,containerTypeName,rowKey) {
 
+                const thisRowType = getRowTypeIdByRowKey(rowKey);
+
+               
+                // const usedByOthers = Object.entries(assignedContainers)
+                // .filter(([rk, ids]) => {
+                //     if (rk === rowKey) return false;
+                //     const rowType = getRowTypeIdByRowKey(rk);
+                //     // 🟢 นับเฉพาะแถวที่ type-id เหมือนกัน (1 กับ 1 หรือ 2 กับ 2)
+                //     return rowType === thisRowType;
+                // })
+                // .flatMap(([_, ids]) => ids);
+
                 const usedByOthers = Object.entries(assignedContainers)
-                // เอาเฉพาะของ row อื่น
-                .filter(([rk, ids]) => rk !== rowKey)
+                .filter(([rk, ids]) => {
+                    if (rk === rowKey) return false;
+                    const rowType = getRowTypeIdByRowKey(rk);
+                    return rowType === thisRowType;   // กันซ้ำเฉพาะ type เดียวกัน
+                })
                 .flatMap(([_, ids]) => ids);
 
                 // ตู้ที่ Item ปัจจุบันเคยเลือก (ถ้ามี)
@@ -1753,34 +1833,46 @@
 
 
                 const $tb = $('#tblContainers tbody').empty();
-
                 // ถ้ามีการส่ง containerTypeName มา ให้กรองก่อน + กับ ให้ isUsedByOtherInvoice = false
-               let filtered = [];
+                let filtered = [];
 
-            if (mode === 'Edit') {
+                if (mode === 'Edit') {
                 const currentInvoice = window.currentOrderData?.invoiceDto?.find(inv => inv.id === window.currentInvoiceId);
 
-                console.log("Edit currentInvoice : ",currentInvoice);
+                    console.log("Edit currentInvoice : ",currentInvoice);
 
-                // รวบรวม orderContainerId ทั้งหมดที่ถูกเลือกไว้ใน invoice ปัจจุบัน
-                const keepIds = currentInvoice?.items
-                    .flatMap(item => item.containers || [])
-                    .map(c => c.orderContainerId);
+                    // รวบรวม orderContainerId ทั้งหมดที่ถูกเลือกไว้ใน invoice ปัจจุบัน
+                    const keepIds = currentInvoice?.items
+                        .flatMap(item => item.containers || [])
+                        .map(c => c.orderContainerId);
 
-                // ✅ กรอง: isUsedByOtherInvoice = false หรือ อยู่ใน keepIds (ของ invoice ปัจจุบัน)
-                filtered = containerTypeName
-                    ? allContainers.filter(c =>
-                        c.containerTypeName === containerTypeName &&
-                        (!c.isUsedByOtherInvoice || keepIds?.includes(c.id))
-                    )
-                    : allContainers.filter(c =>
-                        !c.isUsedByOtherInvoice || keepIds?.includes(c.id)
-                    );
+                    // ✅ กรอง: isUsedByOtherInvoice = false หรือ อยู่ใน keepIds (ของ invoice ปัจจุบัน)
+                    filtered = containerTypeName
+                        ? allContainers.filter(c =>
+                            c.containerTypeName === containerTypeName &&
+                            (
+                                //!c.isUsedByOtherInvoice || keepIds?.includes(c.id)
+                                 !isContainerUsedByOtherInvoiceForType(c, thisRowType) // ยังไม่เคยถูกใช้ใน type นี้
+                                 || keepIds?.includes(c.id)                            // หรือเป็นของ invoice ปัจจุบัน
+                            )
+                        )
+                        : allContainers.filter(c =>
+                            // !c.isUsedByOtherInvoice || keepIds?.includes(c.id)
+                              !isContainerUsedByOtherInvoiceForType(c, thisRowType)
+                              || keepIds?.includes(c.id)
+                        );
                 } else {
                     // mode Create ปกติ
                     filtered = containerTypeName
-                        ? allContainers.filter(c => c.containerTypeName === containerTypeName && !c.isUsedByOtherInvoice)
-                        : allContainers.filter(c => !c.isUsedByOtherInvoice);
+                        ? allContainers.filter(
+                            // c => c.containerTypeName === containerTypeName && !c.isUsedByOtherInvoice
+                            (c) => c.containerTypeName === containerTypeName &&
+                            !isContainerUsedByOtherInvoiceForType(c, thisRowType)
+                        )
+                        : allContainers.filter(
+                            // c => !c.isUsedByOtherInvoice
+                           (c) => !isContainerUsedByOtherInvoiceForType(c, thisRowType)
+                        );
                 }
 
 
@@ -1813,8 +1905,14 @@
                 updateContainerCount();
             }
             function updateContainerCount(){
+
+                console.log("updateContainerCount");
+
                 const max = parseInt($('#max-containers').text(),10);
                 const cnt = $('.cont-checkbox:checked').length;
+
+                console.log("max : ",max);
+                console.log("cnt : ",cnt);  
 
                 $('#selectedCount').text(cnt);
 
@@ -1932,6 +2030,19 @@
                         alert('ไม่พบ Order ID ที่เกี่ยวข้อง');
                     }
             }
+            function buildDocDateForApi(rawDate) {
+              const raw = $('#docDate').val();  // "1-Jan-2026"
+              if (!raw) return null;
+
+              const d = new Date(raw); // local time
+              const y = d.getFullYear();
+              const m = String(d.getMonth() + 1).padStart(2, '0');
+              const day = String(d.getDate()).padStart(2, '0');
+
+              // ส่งแบบไม่มี timezone ให้ ASP.NET แปลงเป็น DateTime ปกติ (local/unspecified)
+              return `${y}-${m}-${day}T00:00:00`;
+              // หรือถ้าชอบให้เป็นแค่วันที่:  `${y}-${m}-${day}`;
+            }
             function buildInvoiceDto() {
 
                 console.log("buildInvoiceDto");
@@ -1940,8 +2051,11 @@
                 id:  safeInt(window.currentInvoiceId),
                 orderId: safeInt(window.currentOrderData?.id || 0),
                 docNo: $('#docNo').val(),
-                docDate: $('#docDate').val()
-                    ? new Date($('#docDate').val()).toISOString()
+                // docDate: $('#docDate').val()
+                //     ? new Date($('#docDate').val()).toISOString()
+                //     : null,
+                 docDate: $('#docDate').val()
+                    ? new Date($('#docDate').val())
                     : null,
                 // assuming you want this tied to the Invoice-type dropdown
                 revenueTypeId: safeInt($('#ddlInvoiceType').val()),
@@ -1977,9 +2091,6 @@
                     const price = safeFloat($tr.find('.item-price').val());
                     const amt   = safeFloat( $tr.find('.item-total-amt').val());
                     const desc  = $tr.find('.item-desc').val().trim();
-
-
-
 
 
                     const containers = (assignedContainers[rowKey] || [])
@@ -2085,6 +2196,126 @@
                     </tr>`);
                 }
             }
+
+            //============================== ส่วนจัดการ DocDate สำหรับออกเอกสาร ============================
+            // ====== FIX DocCode ของหน้าเอกสารนี้ ======
+            const DOC_CODE = "INV";
+            // ป้องกัน loop จากการเรียก datepicker('update') แล้ว trigger changeDate ซ้ำ
+            let isAdjustingDocDate = false;
+
+            // ====== Helper: แปลง JS Date → string d-M-yyyy เพื่อโชว์ใน alert (ถ้าจำเป็น) ======
+            function formatDisplayDate(d) {
+                const day = d.getDate();
+                const monthShort = d.toLocaleString('en-GB', { month: 'short' }); // Jan, Feb, ...
+                const year = d.getFullYear();
+                return `${day}-${monthShort}-${year}`;
+            }
+
+            // ====== Helper: แปลงค่า Date จาก datepicker เป็นโครงสร้างเปรียบเทียบง่าย ======
+            function getYearMonth(date) {
+                return {
+                    year: date.getFullYear(),
+                    month: date.getMonth()  // 0-11
+                };
+            }
+            // ====== ตรวจกับ API ว่าวันที่เลือกน้อยกว่า DocDate ล่าสุดไหม ======
+            function checkLatestDocDate(selectedDate) {
+                $.ajax({
+                    url: AppConfig.ServiceBaseUrl + '/api/utility/checkLastestCurrentMonthDocDate',
+                    type: 'GET',
+                    data: { docCode: DOC_CODE },   // ส่ง docCode ไปให้ API
+                    success: function (res) {
+                        if (!res) return;
+
+
+                        console.log('ผลลัพธ์จาก API /api/checkLastestDocDate:', res);
+                        // สมมติ API return เป็น object { latestDocDate: "2025-12-02" }
+                        // ถ้า API พี่ return เป็น string ตรง ๆ ให้ปรับตรงนี้นิดหน่อย
+                        var latestStr = res.latestDocDate || res;
+
+                        var latest = new Date(latestStr);
+                        if (isNaN(latest.getTime())) {
+                            console.warn('latestDocDate จาก API แปลงเป็น Date ไม่ได้:', latestStr);
+                            return;
+                        }
+
+                        // ถ้าวันที่ที่เลือก < วันที่ล่าสุดใน DB → แจ้งเตือน + บังคับกลับเป็นวันที่ล่าสุด
+                        if (selectedDate < latest) {
+                            alert(
+                                'วันที่เอกสารที่เลือก น้อยกว่าวันที่เอกสารล่าสุดในระบบ (' +
+                                formatDisplayDate(latest) + ') \nระบบจะปรับวันที่ให้เป็นวันที่ล่าสุดแทน'
+                            );
+
+                            // alert(
+                            //     'วันที่เอกสารที่เลือก น้อยกว่าวันที่เอกสารล่าสุดในระบบ (' + formatDisplayDate(latest) + ') '
+                            // );
+
+                            isAdjustingDocDate = true;
+                            $('#docDate').datepicker('update', latest);
+                            isAdjustingDocDate = false;
+                        }
+                    },
+                    error: function () {
+                        console.warn('เรียก API /api/checkLastestDocDate ไม่สำเร็จ');
+                    }
+                });
+            }
+            $('#docDate').on('changeDate', function (e) {
+                if (isAdjustingDocDate) return; // กัน loop
+
+                const selected = e.date;      // Date ที่เลือกจาก datepicker
+                if (!selected) return;
+
+                const today = new Date();
+                // reset เวลาเป็นเที่ยงคืนเพื่อลดปัญหา timezone
+                today.setHours(0, 0, 0, 0);
+
+                const selYM = getYearMonth(selected);
+                const curYM = getYearMonth(today);
+
+                // ====== 1) กรณีเดือนในอดีต (ก่อนเดือนปัจจุบัน) ======
+                if (selYM.year < curYM.year ||
+                   (selYM.year === curYM.year && selYM.month < curYM.month)) {
+
+                    // คำนวณ "วันสุดท้าย" ของเดือนที่เลือก
+                    const lastDay = new Date(selYM.year, selYM.month + 1, 0);
+
+                    alert(
+                        'อนุญาตให้ใช้เฉพาะวันสุดท้ายของเดือนสำหรับเดือนย้อนหลัง\n' +
+                        'ระบบจะปรับวันที่ให้เป็น ' + formatDisplayDate(lastDay)
+                    );
+
+                    isAdjustingDocDate = true;
+                    $('#docDate').datepicker('update', lastDay);
+                    isAdjustingDocDate = false;
+                    return;
+                }
+
+                // ====== 2) กรณีเดือนในอนาคต (หลังเดือนปัจจุบัน) ======
+                if (selYM.year > curYM.year ||
+                   (selYM.year === curYM.year && selYM.month > curYM.month)) {
+
+                    // คำนวณ "วันแรก" ของเดือนที่เลือก
+                    const firstDay = new Date(selYM.year, selYM.month, 1);
+
+                    alert(
+                        'อนุญาตให้ใช้เฉพาะวันแรกของเดือนสำหรับเดือนล่วงหน้า\n' +
+                        'ระบบจะปรับวันที่ให้เป็น ' + formatDisplayDate(firstDay)
+                    );
+
+                    isAdjustingDocDate = true;
+                    $('#docDate').datepicker('update', firstDay);
+                    isAdjustingDocDate = false;
+                    return;
+                }
+
+                // ====== 3) กรณีเดือนปัจจุบัน → ตรวจกับ API ======
+                // เดือน/ปีตรงกับปัจจุบัน
+                checkLatestDocDate(selected);
+            });
+
+
+
 
             //============================== ส่วนจัดการ Search Order Modal ============================
             $('#btnSearchOrder').on('click', function(){
@@ -2283,45 +2514,205 @@
             /**
             * คำนวณ max ที่เหลือสำหรับ container type ตัวนั้น
             */
-            function getRemainingCountForType(typeId,typeNo, currentItemId = null) {
+            function getRemainingCountForType(typeId, typeNo, currentItemId = null) {
 
-                console.log("getRemainingCountForType : ",typeId,typeNo,currentItemId);
-                //console.log("typeId, currentItemId :",typeId, currentItemId );
-                //console.log(window.currentOrderData);
+                console.log("getRemainingCountForType : ", typeId, typeNo, currentItemId);
 
-                // ถ้าไม่มี currentOrderData หรือ containers ไม่ใช่ array ให้ใช้ [] แทน
-                const containers = Array.isArray(window.currentOrderData?.containers)
+                const containersAll = Array.isArray(window.currentOrderData?.containers)
                     ? window.currentOrderData.containers
                     : [];
 
-                // ทั้งหมดใน Order
-                const totalOfType = containers.filter(c => c.containerTypeId == typeId).length;
-                const usedByOthers = sumContainersByType(typeNo);
+                console.log("containers in order : ", containersAll);
+
+                // ใช้ประเภทของรายการใน Modal (1 = ค่าขนส่ง, 2 = ค่าผ่านท่า, ...)
+                const currentRevType = $('#ddlInvoiceItemType').val() || $('#ddlInvoiceType').val();
+
+                // container ของประเภทตู้นี้ทั้งหมดใน Order
+                let containersOfType = containersAll.filter(c =>
+                    String(c.containerTypeId) === String(typeId)
+                );
+
+                if (mode === 'Edit') {
+                    const currentInvoice = window.currentOrderData?.invoiceDto
+                        ?.find(inv => inv.id === window.currentInvoiceId);
+
+                    const keepIds = currentInvoice?.items
+                        .flatMap(item => item.containers || [])
+                        .map(c => c.orderContainerId) || [];
+
+                    // ⛏ โหมด Edit:
+                    //  - ตู้ที่ถูกใช้ใน invoice อื่นของ type นี้ → ตัดทิ้ง
+                    //  - ตู้ที่อยู่ใน invoice ปัจจุบัน (keepIds) → ให้ถือว่าว่างสำหรับการคำนวณ quota
+                    containersOfType = containersOfType.filter(c =>
+                        !isContainerUsedByOtherInvoiceForType(c, currentRevType) ||
+                        keepIds.includes(c.id)
+                    );
+                } else {
+                    // โหมด Create
+                    containersOfType = containersOfType.filter(c =>
+                        !isContainerUsedByOtherInvoiceForType(c, currentRevType)
+                    );
+                }
+
+                const totalOfType = containersOfType.length;
+
+                // ใช้จำนวนที่ผูกอยู่ในตารางตอนนี้ (ไม่รวม row ที่กำลังแก้ ถ้ามี currentItemId)
+                const usedByOthers = sumContainersByType(typeNo, currentRevType, currentItemId);
+
                 const max = Math.max(0, totalOfType - usedByOthers);
 
-                console.log("totalOfType : " , totalOfType);
-                console.log("usedByOthers : " , usedByOthers);
-                console.log("max : " , max);
+                console.log("currentRevType : ", currentRevType);
+                console.log("totalOfType (available for this invoice/type) : ", totalOfType);
+                console.log("usedByOthers (rows in table) : ", usedByOthers);
+                console.log("max : ", max);
 
                 return max;
             }
-            function sumContainersByType(typeNo) {
+
+            // function getRemainingCountForType(typeId, typeNo, currentItemId = null) {
+
+            //     console.log("getRemainingCountForType : ", typeId, typeNo, currentItemId);
+
+            //     const containersAll = Array.isArray(window.currentOrderData?.containers)
+            //         ? window.currentOrderData.containers
+            //         : [];
+
+            //     console.log("containers in order : ", containersAll);
+
+            //     // ประเภทของ Invoice ปัจจุบันจาก header (1 = ค่าขนส่ง, 2 = ค่าผ่านท่า, ...)
+            //     const currentRevType = $('#ddlInvoiceType').val();
+
+            //     // 1) container ที่ "ยังว่าง" สำหรับประเภทนี้ (ไม่ถูกใช้ใน Invoice อื่นของ type เดียวกัน)
+            //     const availableContainers = containersAll.filter(c =>
+            //         String(c.containerTypeId) == String(typeId) &&
+            //         !isContainerUsedByOtherInvoiceForType(c, currentRevType)
+            //     );
+
+            //     const totalOfType = availableContainers.length;
+
+            //     // 2) จำนวนที่ถูกใช้ไปแล้วใน "ใบนี้เอง" (ตาราง #tblInvoiceItemList)
+            //     const usedByOthers = sumContainersByType(typeNo, currentRevType, currentItemId);
+
+            //     const max = Math.max(0, totalOfType - usedByOthers);
+
+            //     console.log("currentRevType : ", currentRevType);
+            //     console.log("totalOfType (available in DB for this type) : ", totalOfType);
+            //     console.log("usedByOthers (rows in table) : ", usedByOthers);
+            //     console.log("max : ", max);
+
+            //     return max;
+            // }
+
+            // function getRemainingCountForType(typeId,typeNo, currentItemId = null) {
+
+            //     console.log("getRemainingCountForType : ",typeId,typeNo,currentItemId);
+            //     //console.log("typeId, currentItemId :",typeId, currentItemId );
+            //     //console.log(window.currentOrderData);
+
+            //     // ถ้าไม่มี currentOrderData หรือ containers ไม่ใช่ array ให้ใช้ [] แทน
+            //     const containers = Array.isArray(window.currentOrderData?.containers)
+            //         ? window.currentOrderData.containers
+            //         : [];
+
+            //     console.log("window.currentOrderData?.containers");
+            //     console.log("containers in order : ",containers);
+
+            //     // ใช้ประเภทของ Invoice ปัจจุบันจาก header
+            //     const currentRevType = $('#ddlInvoiceType').val();
+
+            //     // ทั้งหมดใน Order
+            //     const totalOfType = containers.filter(c => c.containerTypeId == typeId).length;
+            //     const usedByOthers = sumContainersByType(typeNo, currentRevType);
+            //     const max = Math.max(0, totalOfType - usedByOthers);
+
+            //     console.log("currentRevType : " , currentRevType);
+            //     console.log("totalOfType : " , totalOfType);
+            //     console.log("usedByOthers จำนวนที่ใช้แล้วจากประเภทเดียวกันจาก ตาราง tblInvoiceItemList  : " , usedByOthers);
+            //     console.log("max : " , max);
+
+            //     return max;
+            // }
+            function sumContainersByType(typeNo, revType, currentItemId = null) {
                 let total = 0;
+                const currentRevType = String(revType);
+
                 $('#tblInvoiceItemList tbody tr')
-                    .not('.table-light')      // ข้าม VAT/Total row
-                    .filter(function() {
-                    // หาเฉพาะแถวที่ประเภทตู้อยู่ในคอลัมน์ index 1
-                    return $(this).find('td').eq(1).text().trim() === typeNo;
+                    .not('.table-light')
+                    .filter(function () {
+                        const $tr = $(this);
+                        const rowType = ($tr.attr('type-id') || '').toString().trim();
+                        const contTypeText = $tr.find('td').eq(1).text().trim();
+
+                        // ถ้าเป็นแถวที่กำลังแก้ไขอยู่ (currentItemId) → ไม่ต้องเอามานับใน usedByOthers
+                        if (currentItemId != null) {
+                            const rowItemId = ($tr.data('item-id') || '').toString().trim();
+                            if (rowItemId === currentItemId.toString()) {
+                                return false;
+                            }
+                        }
+
+                        // นับเฉพาะ container type เดียวกัน + revenue type เดียวกัน
+                        return contTypeText === typeNo && rowType === currentRevType;
                     })
-                    .each(function() {
-                    // ดึงค่าจำนวนตู้จาก input
-                    const qty = parseInt(
-                        $(this).find('input.item-cont-count').val(), 10
-                    ) || 0;
-                    total += qty;
+                    .each(function () {
+                        const qty = parseInt($(this).find('input.item-cont-count').val(), 10) || 0;
+                        total += qty;
                     });
+
                 return total;
             }
+
+
+            // function sumContainersByType(typeNo, revType) {
+            //     let total = 0;
+            //     const currentRevType = String(revType);
+
+            //     $('#tblInvoiceItemList tbody tr')
+            //         .not('.table-light')
+            //         .filter(function() {
+            //             const rowType = ($(this).attr('type-id') || '').toString().trim();
+            //             const contTypeText = $(this).find('td').eq(1).text().trim();
+            //             return contTypeText === typeNo && rowType === currentRevType;
+            //         })
+            //         .each(function() {
+            //             const qty = parseInt($(this).find('input.item-cont-count').val(), 10) || 0;
+            //             total += qty;
+            //         });
+
+            //     return total;
+            // }
+
+            // function sumContainersByType(typeNo) {
+
+            //     let total = 0;
+            //     const currentRevType = $('#ddlInvoiceItemType').val(); // "1" หรือ "2" ฯลฯ
+
+            //     $('#tblInvoiceItemList tbody tr')
+            //         // .not('.table-light')      // ข้าม VAT/Total row
+            //         // .filter(function() {
+            //         // // หาเฉพาะแถวที่ประเภทตู้อยู่ในคอลัมน์ index 1
+            //         // return $(this).find('td').eq(1).text().trim() === typeNo;
+            //         // })
+            //         // .each(function() {
+            //         // // ดึงค่าจำนวนตู้จาก input
+            //         // const qty = parseInt(
+            //         //     $(this).find('input.item-cont-count').val(), 10
+            //         // ) || 0;
+            //         // total += qty;
+            //         // });
+            //         .not('.table-light')
+            //         .filter(function() {
+            //             const rowType = ($(this).attr('type-id') || '').toString().trim();
+            //             const contTypeText = $(this).find('td').eq(1).text().trim();
+            //             // 🟢 นับเฉพาะ container type เดียวกัน + revenue type เดียวกัน
+            //             return contTypeText === typeNo && rowType === currentRevType;
+            //         })
+            //         .each(function() {
+            //             const qty = parseInt($(this).find('input.item-cont-count').val(), 10) || 0;
+            //             total += qty;
+            //         });
+            //     return total;
+            // }
 
             // อัพเดต attribute max & default value of invoiceItemContCount
             function updateContCountMax(currentItemId = null) {
@@ -2359,34 +2750,190 @@
                     $this.val(max);
                 }
             });
+
             function populateContTypeOptions() {
 
-                //กรอกก่อนว่าไม่ได้โดนโนใช้ที่อื่นมา
-                const containers = window.currentOrderData?.containers.filter(c => !c.isUsedByOtherInvoice) || [];
-                // สร้าง map เก็บให้ unique
+                const currentRevType = $('#ddlInvoiceItemType').val(); // "1" / "2" / "3"
+                const containersAll = window.currentOrderData?.containers || [];
+
+                let containers = [];
+
+                if (mode === 'Edit') {
+                    // หา invoice ปัจจุบันจาก DTO
+                    const currentInvoice = window.currentOrderData?.invoiceDto
+                        ?.find(inv => inv.id === window.currentInvoiceId);
+
+                    console.log("populateContTypeOptions - Edit mode, currentInvoice :", currentInvoice);
+
+                    // orderContainerId ทั้งหมดที่อยู่ใน invoice ปัจจุบัน
+                    const keepIds = currentInvoice?.items
+                        .flatMap(item => item.containers || [])
+                        .map(c => c.orderContainerId) || [];
+
+                    // ⛏ โหมด Edit:
+                    //  - ตู้ที่ยังไม่ถูกใช้ใน Invoice อื่นของ type นี้ → ใช้ได้
+                    //  - ตู้ที่อยู่ใน invoice ปัจจุบัน (keepIds) → ใช้ได้เสมอ (แม้ flag จะเป็น true)
+                    containers = containersAll.filter(c =>
+                        !isContainerUsedByOtherInvoiceForType(c, currentRevType) ||
+                        keepIds.includes(c.id)
+                    );
+
+                } else {
+                    // โหมด Create: ห้ามใช้ตู้ที่ถูกใช้ใน invoice อื่นของ type นี้แล้ว
+                    containers = containersAll.filter(c =>
+                        !isContainerUsedByOtherInvoiceForType(c, currentRevType)
+                    );
+                }
+
+                // map ประเภทตู้แบบ unique
                 const typeMap = containers.reduce((acc, c) => {
                     acc[c.containerTypeId] = c.containerTypeName;
                     return acc;
                 }, {});
 
                 const $ddl = $('#ddlInvoiceItemContType').empty();
-                // เพิ่ม option ใหม่
+
                 Object.entries(typeMap).forEach(([typeId, typeName]) => {
                     $ddl.append(
-                    $('<option>').val(typeId).text(typeName)
+                        $('<option>').val(typeId).text(typeName)
                     );
                 });
 
-                // อัปเดต max & default เลข count หลังจากมี option
+                // คิด Max หลังจากรู้ประเภทตู้แล้ว
                 updateContCountMax(window.currentEditingItemId || null);
             }
 
+
+            // function populateContTypeOptions() {
+            //     const currentRevType = $('#ddlInvoiceItemType').val(); // "1" / "2" / "3"
+            //     const containersAll = window.currentOrderData?.containers || [];
+
+            //     let containers = [];
+
+            //     if (mode === 'Edit') {
+            //         const currentInvoice = window.currentOrderData?.invoiceDto
+            //             ?.find(inv => inv.id === window.currentInvoiceId);
+
+            //         console.log("populateContTypeOptions - Edit mode, currentInvoice :", currentInvoice);
+
+            //         const keepIds = currentInvoice?.items
+            //             .flatMap(item => item.containers || [])
+            //             .map(c => c.orderContainerId) || [];
+
+            //         // ในโหมด Edit:
+            //         //  - ตู้ที่ยังไม่ถูกใช้ใน invoice อื่นของ type นี้ → ใช้ได้
+            //         //  - ตู้ที่อยู่ใน invoice ปัจจุบัน (keepIds) → ต้องถือว่าใช้ได้เสมอ (แม้ flag จะเป็น true)
+            //         containers = containersAll.filter(c =>
+            //             !isContainerUsedByOtherInvoiceForType(c, currentRevType) ||
+            //             keepIds.includes(c.id)
+            //         );
+            //     } else {
+            //         // โหมด Create
+            //         containers = containersAll.filter(c =>
+            //             !isContainerUsedByOtherInvoiceForType(c, currentRevType)
+            //         );
+            //     }
+
+            //     const typeMap = containers.reduce((acc, c) => {
+            //         acc[c.containerTypeId] = c.containerTypeName;
+            //         return acc;
+            //     }, {});
+
+            //     const $ddl = $('#ddlInvoiceItemContType').empty();
+
+            //     Object.entries(typeMap).forEach(([typeId, typeName]) => {
+            //         $ddl.append(
+            //             $('<option>').val(typeId).text(typeName)
+            //         );
+            //     });
+
+            //     updateContCountMax(window.currentEditingItemId || null);
+            // }
+
+
+
+            // function populateContTypeOptions() {
+
+                
+
+            //     const currentRevType = $('#ddlInvoiceItemType').val(); // "1" หรือ "2" ฯลฯ
+            //     const containersAll = window.currentOrderData?.containers || [];
+
+
+            //     console.log("populateContTypeOptions for RevenueType :", currentRevType);
+            //     //กรอกก่อนว่าไม่ได้โดนโนใช้ที่อื่นมา
+            //     // const containers = window.currentOrderData?.containers.filter(c => !c.isUsedByOtherInvoice) || [];
+            //     const containers = containersAll.filter(c =>
+            //         !isContainerUsedByOtherInvoiceForType(c, currentRevType)
+            //     );
+            //     console.log("available containers for this type : ",containers);
+            //     // สร้าง map เก็บให้ unique
+            //     const typeMap = containers.reduce((acc, c) => {
+            //         acc[c.containerTypeId] = c.containerTypeName;
+            //         return acc;
+            //     }, {});
+
+            //     const $ddl = $('#ddlInvoiceItemContType').empty();
+
+            //     // เพิ่ม option ใหม่
+            //     Object.entries(typeMap).forEach(([typeId, typeName]) => {
+            //         $ddl.append(
+            //         $('<option>').val(typeId).text(typeName)
+            //         );
+            //     });
+
+            //     // อัปเดต max & default เลข count หลังจากมี option
+            //     updateContCountMax(window.currentEditingItemId || null);
+            // }
+            // คืนค่า true ถ้า container นี้ถูกใช้แล้ว "ใน Invoice อื่น" สำหรับ RevenueType ที่กำลังทำงานอยู่
+            function isContainerUsedByOtherInvoiceForType(container, revenueTypeId) {
+
+                
+                const t = String(revenueTypeId);
+
+                if (t === '1') {
+                    return !!container.isUsedByOtherInvoiceType1;
+                }
+                if (t === '2') {
+                    return !!container.isUsedByOtherInvoiceType2;
+                }
+                if (t === '3') {
+                    return !!container.isUsedByOtherInvoiceType3;
+                }
+
+                // type อื่น ๆ ถ้าอยากให้ไม่ล็อกเลยก็ return false ไป
+                // หรือจะใช้ flag รวมเก่า (ถ้า API ยังส่งมา)
+                return !!container.isUsedByOtherInvoice; // หรือ false ถ้าไม่มี property นี้
+            }
+
             // 3) ตอนเปิด Modal ครั้งแรก ให้อิงตาม dropdown ตัวแรก
-            $('#add-invoice-list-modal').on('shown.bs.modal', function(){
-                // ถ้าเป็นแก้ไข กำหนด window.currentEditingItemId = id ของ item นั้น
-                // ถ้าเป็น create ใหม่ ให้เป็น null
-                updateContCountMax( window.currentEditingItemId || null );
+            // $('#add-invoice-list-modal').on('shown.bs.modal', function(){
+            //     // ถ้าเป็นแก้ไข กำหนด window.currentEditingItemId = id ของ item นั้น
+            //     // ถ้าเป็น create ใหม่ ให้เป็น null
+            //     updateContCountMax( window.currentEditingItemId || null );
+            // });
+            $('#add-invoice-list-modal').on('shown.bs.modal', function () {
+
+                // ถ้าอยากให้ประเภทของรายการใน modal เดินตามหัว invoice
+                const headerType = $('#ddlInvoiceType').val();
+                $('#ddlInvoiceItemType').val(headerType);
+
+                // สลับกลุ่ม input ให้ตรงกับ type (1,2 = มีตู้ / 3 = ยอดรวม)
+                if (typeof toggleInputs === 'function') {
+                    toggleInputs();
+                }
+
+                // โหลดประเภทตู้ตามสถานะล่าสุด (Create/Edit + ตู้ที่ว่างอยู่จริง)
+                if (typeof populateContTypeOptions === 'function') {
+                    populateContTypeOptions();
+                }
+
+                // คำนวณ Max count จากจำนวนตู้ว่าง - จำนวนที่ใช้ในใบนี้แล้ว
+                if (typeof updateContCountMax === 'function') {
+                    updateContCountMax(window.currentEditingItemId || null);
+                }
             });
+
 
 
             //================================== Form Validate ==================================
@@ -2491,59 +3038,187 @@
             // เก็บค่าเดิมของ ddlInvoiceType
             let prevInvoiceType = $('#ddlInvoiceType').val();
             let isRestoringValue = false;
+            const $itemType = $('#ddlInvoiceItemType');
+            const allOptions = $itemType.find('option').clone();
 
-            $('#ddlInvoiceType').on('change', function() {
 
-                console.log("ddlInvoiceType change ");
+            $('#ddlInvoiceType').on('change', function () {
 
-                if (isRestoringValue) {
-                    // กำลัง set ค่ากลับ ไม่ต้องทำงานใน change ซ้ำ
-                    isRestoringValue = false;
+                const $ddl = $(this);
+                const newType = $ddl.val();
+
+                console.log("ddlInvoiceType change :", newType);
+
+                // ป้องกันกรณี set ค่าเดิมซ้ำ
+                if (newType === prevInvoiceType) {
                     return;
                 }
 
-                const newType = $(this).val();
-                // ถ้าเลือก “รวม” (0) ไม่ต้องตรวจ
+                // ถ้าเลือก "รวม" (0)
                 if (newType === '0') {
+                    // อนุญาตให้เปลี่ยนเป็นรวมได้ แต่ไม่ลบ row อะไร
                     prevInvoiceType = newType;
+                    syncInvoiceItemTypeDropdown(newType);
                     return;
                 }
 
-                 // หาแถวที่ไม่ตรงกับประเภทใหม่
+                // ---------- 1) หาแถวที่ type-id ไม่ตรงกับประเภทใหม่ ----------
                 const $mismatchRows = $('#tblInvoiceItemList tbody tr')
                     .not('.table-light')
-                    .filter(function() {
-                    // data attribute ชื่อ type-id
-                    return $(this).attr('type-id') !== newType;
+                    .filter(function () {
+                        return ($(this).attr('type-id') || '') !== newType;
                     });
 
                 if ($mismatchRows.length) {
                     const msg = 'มีรายการไม่ตรงกับประเภทที่เลือก ('
-                    + $('#ddlInvoiceType option:selected').text()
-                    + ') ต้องการลบออกจากรายการหรือไม่?';
+                        + $('#ddlInvoiceType option:selected').text()
+                        + ') ต้องการลบออกจากรายการหรือไม่?';
 
                     if (!confirm(msg)) {
-                        // ยกเลิก → กลับไปค่าเดิม
-                          // ถ้า Cancel: กลับค่าเดิม แต่ต้องกัน loop
-                         isRestoringValue = true;
-                        $(this).val(prevInvoiceType).trigger('change');
+                        // ❌ ผู้ใช้ยกเลิก → ย้อนค่ากลับ โดย "ไม่" trigger change ซ้ำ
+                        // ถ้าคุณจะใช้ isRestoringValue ที่อื่น ค่อย set/เช็คตรงนั้น
+                        $ddl.val(prevInvoiceType);
+                        // dropdown ใน modal ก็ย้อนกลับตามเดิม
+                        syncInvoiceItemTypeDropdown(prevInvoiceType);
                         return;
                     }
-                    // ถ้ายืนยัน ให้ลบแถวและ assignedContainers ด้วย
-                    $mismatchRows.each(function() {
-                    const rowKey = $(this).data('row-key');
-                    // ลบ entry ใน assignedContainers
-                    delete assignedContainers[rowKey];
-                    // ลบแถวจากตาราง
-                    $(this).remove();
+
+                    // ✅ ผู้ใช้ยืนยัน → ลบ row ที่ type ไม่ตรง + เคลียร์ assignedContainers
+                    $mismatchRows.each(function () {
+                        const rowKey = $(this).data('row-key');
+                        delete assignedContainers[rowKey];
+                        $(this).remove();
                     });
-                    // รีคอลค่ายอดใหม่
+
                     recalcInvoiceTotals();
                 }
 
-                // อัปเดตค่าเดิม
+                // ---------- 2) จากนี้ถือว่าเปลี่ยนประเภท Invoice สำเร็จแล้ว ----------
                 prevInvoiceType = newType;
+
+                // sync dropdown ประเภท item ใน modal ให้ตรงกับหัว invoice
+                syncInvoiceItemTypeDropdown(newType);
+
+                // ถ้าคุณมี toggleInputs() สำหรับสลับ .inputs-group data-type="1,2" / "3"
+                if (typeof toggleInputs === 'function') {
+                    toggleInputs();
+                }
+
+                // refresh dropdown ประเภท "ตู้" ให้แสดงตาม InvoiceType ใหม่
+                if (typeof populateContTypeOptions === 'function') {
+                    populateContTypeOptions();
+                }
+
+                // ปรับ max จำนวนตู้ (บน label: "จำนวนตู้ (สูงสุด X ตู้)")
+                if (typeof updateContCountMax === 'function') {
+                    updateContCountMax(window.currentEditingItemId || null);
+                }
             });
+
+            function syncInvoiceItemTypeDropdown(typeVal) {
+                console.log("syncInvoiceItemTypeDropdown :", typeVal);
+
+                // ล้าง option เดิม
+                $itemType.empty();
+
+                if (typeVal === '0') {
+                    // กรณี "รวม" ถ้าจะให้เลือกได้ทุกประเภท
+                    $itemType.append(allOptions);
+                } else {
+                    // ให้ dropdown modal มีเฉพาะ option ที่ตรงกับ InvoiceType
+                    const filtered = allOptions.filter(function () {
+                        return $(this).val() === typeVal;
+                    });
+
+                    console.log("allOptions :", allOptions);
+                    console.log("Filtered options :", filtered);
+
+                    $itemType.append(filtered);
+                }
+
+                // auto select อันแรกเสมอ
+                $itemType.prop('selectedIndex', 0);
+            }
+
+
+            // $('#ddlInvoiceType').on('change', function() {
+
+               
+
+            //     if (isRestoringValue) {
+            //         // กำลัง set ค่ากลับ ไม่ต้องทำงานใน change ซ้ำ
+            //         isRestoringValue = false;
+            //         return;
+            //     }
+
+            //     const newType = $(this).val();
+            //     // ถ้าเลือก “รวม” (0) ไม่ต้องตรวจ
+            //     if (newType === '0') {
+            //         prevInvoiceType = newType;
+            //         return;
+            //     }
+                
+            //     console.log("ddlInvoiceType changed 11111111111 :" + typeVal);
+            //     // ล้างก่อน
+            //     $itemType.empty();
+
+            //     // all ไม่มีแล้วหละเก็บไว้เผื่อ
+            //     if (newType === '0') {
+            //         // ถ้าเลือก "รวม" ให้แสดงทุก option
+            //         $itemType.append(allOptions);
+            //     } else {
+            //         // กรองเอาเฉพาะ option ที่ value ตรงกับ ddlInvoiceType
+            //         const filtered = allOptions.filter(function(){
+            //             return $(this).val() === newType;
+            //         });
+
+            //         console.log("allOptions :" ,allOptions);
+            //         console.log("Filtered options :" ,filtered);
+            //         $itemType.append(filtered);
+            //     }
+
+            //     // ถ้าอยากให้ auto-select แรกเสมอ
+            //     $itemType.prop('selectedIndex', 0);
+
+
+
+            //     console.log("ddlInvoiceType change 2222222222 ");
+
+            //     // หาแถวที่ไม่ตรงกับประเภทใหม่
+            //     const $mismatchRows = $('#tblInvoiceItemList tbody tr')
+            //         .not('.table-light')
+            //         .filter(function() {
+            //         // data attribute ชื่อ type-id
+            //         return $(this).attr('type-id') !== newType;
+            //         });
+
+            //     if ($mismatchRows.length) {
+            //         const msg = 'มีรายการไม่ตรงกับประเภทที่เลือก ('
+            //         + $('#ddlInvoiceType option:selected').text()
+            //         + ') ต้องการลบออกจากรายการหรือไม่?';
+
+            //         if (!confirm(msg)) {
+            //             // ยกเลิก → กลับไปค่าเดิม
+            //               // ถ้า Cancel: กลับค่าเดิม แต่ต้องกัน loop
+            //              isRestoringValue = true;
+            //             $(this).val(prevInvoiceType).trigger('change');
+            //             return;
+            //         }
+            //         // ถ้ายืนยัน ให้ลบแถวและ assignedContainers ด้วย
+            //         $mismatchRows.each(function() {
+            //         const rowKey = $(this).data('row-key');
+            //         // ลบ entry ใน assignedContainers
+            //         delete assignedContainers[rowKey];
+            //         // ลบแถวจากตาราง
+            //         $(this).remove();
+            //         });
+            //         // รีคอลค่ายอดใหม่
+            //         recalcInvoiceTotals();
+            //     }
+
+            //     // อัปเดตค่าเดิม
+            //     prevInvoiceType = newType;
+            // });
 
             function loadDefaultDdlItemType(){
                 console.log("loadDefaultDdlItemType  ");
