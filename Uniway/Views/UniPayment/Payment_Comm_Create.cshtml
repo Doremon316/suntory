@@ -774,54 +774,72 @@
         }
          // เติมแถวใบเสร็จไปยัง ตาราง Commission
         function addCommissionRow({ receiptId, receiptNo, receiptDate, totelRound, receiptAmt ,commItemId,pricePerTrip,totalAmount }) {
-            const row = `
-            <tr data-receipt-id="${receiptId}" comm-item-id="${commItemId}">
-                <td>${receiptNo}</td>
-                <td>${formatDateDDMMYYYY(receiptDate)}</td>
-                <td class="">${receiptAmt.toLocaleString('en-US',{ minimumFractionDigits:2 })}</td>
-                <td class="rounds">${totelRound}</td>
-                <td>
-                <input type="text" class="form-control price-per-round text-end" value="${pricePerTrip.toLocaleString('en-US',{ minimumFractionDigits:2 })}" min="0">
-                </td>
-                <td>
-                <input type="text" class="form-control amount-paid  text-end" value="${totalAmount.toLocaleString('en-US',{ minimumFractionDigits:2 })}"  readonly>
-                </td>
-                <td class="text-center">
-                <a href="javascript:void(0);" class="btn btn-sm btn-danger delete-commission-row  text-end">
-                    <i class="uil uil-trash"></i>
-                </a>
-                </td>
-            </tr>`;
+            // const row = `
+            // <tr data-receipt-id="${receiptId}" comm-item-id="${commItemId}">
+            //     <td>${receiptNo}</td>
+            //     <td>${formatDateDDMMYYYY(receiptDate)}</td>
+            //     <td class="">${receiptAmt.toLocaleString('en-US',{ minimumFractionDigits:2 })}</td>
+            //     <td class="rounds">${totelRound}</td>
+            //     <td>
+            //     <input type="text" class="form-control price-per-round text-end" value="${pricePerTrip.toLocaleString('en-US',{ minimumFractionDigits:2 })}" min="0">
+            //     </td>
+            //     <td>
+            //     <input type="text" class="form-control amount-paid  text-end" value="${totalAmount.toLocaleString('en-US',{ minimumFractionDigits:2 })}"  readonly>
+            //     </td>
+            //     <td class="text-center">
+            //     <a href="javascript:void(0);" class="btn btn-sm btn-danger delete-commission-row  text-end">
+            //         <i class="uil uil-trash"></i>
+            //     </a>
+            //     </td>
+            // </tr>`;
+
+             const row = `
+             <tr data-receipt-id="${receiptId}" comm-item-id="${commItemId}">
+                 <td>${receiptNo}</td>
+                 <td>${formatDateDDMMYYYY(receiptDate)}</td>
+                 <td class="">${receiptAmt.toLocaleString('en-US',{ minimumFractionDigits:2 })}</td>
+                 <td>
+                 <input type="text" class="form-control rounds text-end" value="${totelRound}" min="0">
+                 </td>
+                 <td>
+                 <input type="text" class="form-control price-per-round text-end" value="${pricePerTrip.toLocaleString('en-US',{ minimumFractionDigits:2 })}" min="0">
+                 </td>
+                 <td>
+                 <input type="text" class="form-control amount-paid  text-end" value="${totalAmount.toLocaleString('en-US',{ minimumFractionDigits:2 })}"  readonly>
+                 </td>
+                 <td class="text-center">
+                 <a href="javascript:void(0);" class="btn btn-sm btn-danger delete-commission-row  text-end">
+                     <i class="uil uil-trash"></i>
+                 </a>
+                 </td>
+             </tr>`;
 
             var $tbody = $('#tableCommissionList tbody');
             $tbody.find('tr.table-light').first().before(row);
         }
 
         // คำนวณยอดจ่ายเมื่อกรอก “ราคา/รอบ”
-        $('#tableCommissionList').on('input', '.price-per-round', function(){
+         $('#tableCommissionList').on('input', '.price-per-round, .rounds', function(){
            recalcCommissionTable();
         });
-        function recalcCommissionTable() {
-            console.log("Recalculating Commission Table...");
+                function recalcCommissionTable() {
             let total = 0;
-            // วนแต่ละแถว ยกเว้นแถว summary
-            $('#tableCommissionList tbody tr').not('.summary').each(function() {
+
+            $('#tableCommissionList tbody tr').not('.summary').each(function () {
                 const $tr = $(this);
-                // อ่านจำนวนรอบ (จาก text ใน td.rounds)
-                const rounds = parseFloat( $tr.find('.rounds').text().replace(/,/g,'')  ) || 0;
 
-                // อ่านราคา/รอบ (จาก input.price-per-round)
-                const price = parseFloat( $tr.find('.price-per-round').val().replace(/,/g,'') ) || 0;
+                // rounds เป็น input แล้ว ต้องใช้ .val()
+                const rounds = parseFloat(($tr.find('.rounds').val() || '').replace(/,/g, '')) || 0;
 
-                // คำนวนยอดจ่าย
+                const price = parseFloat(($tr.find('.price-per-round').val() || '').replace(/,/g, '')) || 0;
+
                 const paid = rounds * price;
                 total += paid;
-                // แสดงผลใน input.amount-paid
-                $tr.find('.amount-paid').val(paid.toLocaleString('en-US',{minimumFractionDigits:2}));
+
+                $tr.find('.amount-paid').val(paid.toLocaleString('en-US', { minimumFractionDigits: 2 }));
             });
 
-            // แสดงยอดสุทธิรวม
-            $('#commissionTotal').val(total.toLocaleString('en-US',{minimumFractionDigits:2}));
+            $('#commissionTotal').val(total.toLocaleString('en-US', { minimumFractionDigits: 2 }));
         }
         function removeNoReceiptRow() {
              $('#tableReceiptList tbody tr.no-receipt-row').remove();
@@ -940,7 +958,7 @@
                         id:                     parseInt($tr.attr('comm-item-id')) || 0,
                         commissionPaymentsId:   0,
                         receiptId:              parseInt($tr.data('receipt-id')) || 0,
-                        tripCount:              parseInt($tr.find('.rounds').text().trim(), 10) || 0,
+                        tripCount:              parseFloat($tr.find('.rounds').val()) || 0,
                         pricePerTrip:           parseFloat($tr.find('.price-per-round').val()) || 0,
                         totalAmount:            parseFloat($tr.find('.amount-paid').val().replace(/,/g, '')) || 0,
                         description:            $tr.find('.description').text().trim() || ''
@@ -1029,7 +1047,7 @@
                 const $tr           = $(this);
                 const commItemId    = parseInt($tr.attr('comm-item-id'), 10)        || 0;
                 const receiptId     = parseInt($tr.data('receipt-id'), 10)          || 0;
-                const tripCount     = parseInt($tr.find('.rounds').text().trim(), 10) || 0;
+                 const tripCount     = parseFloat($tr.find('.rounds').val())  || 0;
                 const pricePerTrip  = parseFloat($tr.find('.price-per-round').val())  || 0;
                 const amountPaid    = parseFloat($tr.find('.amount-paid').val())      || 0;
 
@@ -1340,10 +1358,50 @@
             }
         }
         // ฟังก์ชันช่วยแปลงรูปแบบวันจาก ISO มาเป็น dd/MM/yyyy
-        function formatDateDDMMYYYY(iso) {
-            const d = new Date(iso);
-            return [d.getDate(), d.getMonth()+1, d.getFullYear()]
-            .map(v=>String(v).padStart(2,'0')).join('/');
+        // function formatDateDDMMYYYY(iso) {
+        //     const d = new Date(iso);
+        //     return [d.getDate(), d.getMonth()+1, d.getFullYear()]
+        //     .map(v=>String(v).padStart(2,'0')).join('/');
+        // }
+        function formatDateDDMMYYYY(input) {
+            if (!input) return '';
+
+            // ถ้าเป็น Date object
+            if (input instanceof Date) {
+                if (isNaN(input.getTime())) return '';
+                const dd = String(input.getDate()).padStart(2, '0');
+                const mm = String(input.getMonth() + 1).padStart(2, '0');
+                const yyyy = input.getFullYear();
+                return `${dd}/${mm}/${yyyy}`;
+            }
+
+            const s = String(input).trim();
+
+            // รองรับ dd/MM/yyyy
+            const dmy = /^(\d{1,2})\/(\d{1,2})\/(\d{4})$/.exec(s);
+            if (dmy) {
+                const dd = dmy[1].padStart(2, '0');
+                const mm = dmy[2].padStart(2, '0');
+                const yyyy = dmy[3];
+                return `${dd}/${mm}/${yyyy}`;
+            }
+
+            // รองรับ ISO: yyyy-MM-dd หรือ yyyy-MM-ddTHH:mm:ss
+            const iso = /^(\d{4})-(\d{1,2})-(\d{1,2})/.exec(s);
+            if (iso) {
+                const yyyy = iso[1];
+                const mm = iso[2].padStart(2, '0');
+                const dd = iso[3].padStart(2, '0');
+                return `${dd}/${mm}/${yyyy}`;
+            }
+
+            // fallback: ลองให้ Date parse กรณีอื่น ๆ
+            const dt = new Date(s);
+            if (isNaN(dt.getTime())) return s; // อย่างน้อยไม่ให้เป็น NaN/NaN/NaN
+            const dd = String(dt.getDate()).padStart(2, '0');
+            const mm = String(dt.getMonth() + 1).padStart(2, '0');
+            const yyyy = dt.getFullYear();
+            return `${dd}/${mm}/${yyyy}`;
         }
         // ฟังก์ชันเช็คว่าตารางมีรายการค้างไว้หรือไม่
         function hasPendingCommissionRows() {
