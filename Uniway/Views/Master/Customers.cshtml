@@ -27,8 +27,6 @@
         .js-select2-tarif {
             width: 300px !important;
         }
-
-
     </style>
 
     @Html.Partial("~/Views/Shared/head-css.cshtml")
@@ -108,6 +106,7 @@
                                                     <th></th>
                                                     <th>รหัสลูกค้า</th>
                                                     <th>ชื่อลูกค้า</th>
+                                                    <th>ชื่อย่อ</th>
                                                     <th>เครดิต</th>
                                                     <th>วงเงิน</th>
                                                     <th>สถานะ</th>
@@ -891,6 +890,8 @@
                     "data": "customers_code",
                 }, {
                     "data": "customers_name",
+                }, {
+                    "data": "customers_abbr",
                 }, {
                     "data": "credit_granted",
                 }, {
