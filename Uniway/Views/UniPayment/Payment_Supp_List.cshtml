@@ -151,6 +151,11 @@
                                                         id="btnOpenSignatureConfig">
                                                     ลายเซ็น
                                                 </button>
+                                                <button type="button"
+                                                        class="btn btn-secondary mb-2 me-1"
+                                                        id="btnOpenPrintListNameConfig">
+                                                    ตั้งค่าชื่อรายการ
+                                                </button>
                                             </div>
                                         </div><!-- end col-->
                                     </div>
@@ -286,7 +291,7 @@
                                     </div>
                                 </div>
                                 <!-- 🧾 Modal: Print Options -->
-                                <div class="modal fade" id="printModal" tabindex="-1" aria-labelledby="printModalLabel" aria-hidden="true">
+                               @*  <div class="modal fade" id="printModal" tabindex="-1" aria-labelledby="printModalLabel" aria-hidden="true">
                                     <div class="modal-dialog modal-sm">
                                         <div class="modal-content">
 
@@ -303,6 +308,29 @@
                                             <div class="modal-footer py-2">
                                             </div>
 
+                                        </div>
+                                    </div>
+                                </div> *@
+                                <div class="modal fade" id="printModal" tabindex="-1" aria-labelledby="printModalLabel" aria-hidden="true">
+                                    <div class="modal-dialog modal-sm">
+                                        <div class="modal-content">
+
+                                            <div class="modal-header py-2">
+                                                <h5 class="modal-title" id="printModalLabel">พิมพ์เอกสาร</h5>
+                                                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                                            </div>
+
+                                            <div class="modal-body">
+                                                <div class="form-check mb-2">
+                                                    <input class="form-check-input" type="checkbox" id="chkHideSupplierName">
+                                                    <label class="form-check-label" for="chkHideSupplierName">ไม่แสดงชื่อ Supplier</label>
+                                                </div>
+
+                                                <button type="button" class="btn btn-primary btn-sm" id="btnConfirmPrint">พิมพ์</button>
+                                                <button type="button" class="btn btn-light btn-sm" data-bs-dismiss="modal">ปิด</button>
+                                            </div>
+
+                                            <div class="modal-footer py-2"></div>
                                         </div>
                                     </div>
                                 </div>
@@ -328,60 +356,60 @@
                                                     </thead>
                                                     <tbody>
                                                         <tr>
-                                                            <td>ลายเซ็นที่ 1</td>
+                                                            <td>ลายเซ็น ผู้ทำบัญชี</td>
                                                             <td>
                                                                 <input type="text" class="form-control form-control-sm" id="txtName01">
                                                             </td>
                                                         </tr>
                                                         <tr>
-                                                            <td>ลายเซ็นที่ 2</td>
+                                                            <td>ลายเซ็น ผู้ตรวจสอบ</td>
                                                             <td>
                                                                 <input type="text" class="form-control form-control-sm" id="txtName02">
                                                             </td>
                                                         </tr>
                                                         <tr>
-                                                            <td>ลายเซ็นที่ 3</td>
+                                                            <td>ลายเซ็น ผู้อนุมัติ</td>
                                                             <td>
                                                                 <input type="text" class="form-control form-control-sm" id="txtName03">
                                                             </td>
                                                         </tr>
                                                         <tr>
-                                                            <td>ลายเซ็นที่ 4</td>
+                                                            <td>ลายเซ็น ผู้บันทึกบัญชี</td>
                                                             <td>
                                                                 <input type="text" class="form-control form-control-sm" id="txtName04">
                                                             </td>
                                                         </tr>
                                                         <tr>
-                                                            <td>ลายเซ็นที่ 5</td>
+                                                            <td>ลายเซ็น ผู้รับเงิน</td>
                                                             <td>
                                                                 <input type="text" class="form-control form-control-sm" id="txtName05">
                                                             </td>
                                                         </tr>
-                                                        <tr>
+                                                        <tr class="d-none">
                                                             <td>ลายเซ็นที่ 6</td>
                                                             <td>
                                                                 <input type="text" class="form-control form-control-sm" id="txtName06">
                                                             </td>
                                                         </tr>
-                                                        <tr>
+                                                        <tr class="d-none">
                                                             <td>ลายเซ็นที่ 7</td>
                                                             <td>
                                                                 <input type="text" class="form-control form-control-sm" id="txtName07">
                                                             </td>
                                                         </tr>
-                                                        <tr>
+                                                        <tr class="d-none">
                                                             <td>ลายเซ็นที่ 8</td>
                                                             <td>
                                                                 <input type="text" class="form-control form-control-sm" id="txtName08">
                                                             </td>
                                                         </tr>
-                                                        <tr>
+                                                        <tr class="d-none">
                                                             <td>ลายเซ็นที่ 9</td>
                                                             <td>
                                                                 <input type="text" class="form-control form-control-sm" id="txtName09">
                                                             </td>
                                                         </tr>
-                                                        <tr>
+                                                        <tr class="d-none">
                                                             <td>ลายเซ็นที่ 10</td>
                                                             <td>
                                                                 <input type="text" class="form-control form-control-sm" id="txtName10">
@@ -407,7 +435,33 @@
                                         </div>
                                     </div>
                                 </div>
+                                <!-- 🧾 Modal: Print List Name Config -->
+                                <div class="modal fade" id="printListNameModal" tabindex="-1" aria-labelledby="printListNameModalLabel" aria-hidden="true">
+                                    <div class="modal-dialog modal-sm">
+                                        <div class="modal-content">
+                                            <div class="modal-header py-2">
+                                                <h5 class="modal-title" id="printListNameModalLabel">ตั้งค่าชื่อรายการ</h5>
+                                                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                                            </div>
 
+                                            <div class="modal-body">
+                                                <div class="mb-2">
+                                                    <label class="form-label" for="txtPrintListName">ชื่อรายการ</label>
+                                                    <input type="text" class="form-control" id="txtPrintListName" maxlength="150" />
+                                                </div>
+                                            </div>
+
+                                            <div class="modal-footer py-2">
+                                                <button type="button" class="btn btn-primary btn-sm" id="btnSavePrintListName">บันทึก</button>
+                                                <button type="button" class="btn btn-light btn-sm" data-bs-dismiss="modal">ปิด</button>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+
+
+                                <!-- end Modal Session-->
 
                             </div> <!-- end card-body-->
                         </div> <!-- end card-->
@@ -783,11 +837,65 @@
                 }
             });
             });
+
+        //================================== ตั่งค่ารายการ ==================================
+        const PRINT_LIST_DOC_CODE = "SUPP";
+
+        function getAuthHeaders() {
+            return {
+                "Content-Type": "application/json",
+                "Authorization": "Bearer " + (window.localStorage.getItem("token") || "")
+            };
+        }
+
+        async function apiGetPrintListConfig(docCode) {
+            const url = `${AppConfig.ServiceBaseUrl}/api/printListConfig/?docCode=${encodeURIComponent(docCode)}`;
+            const res = await fetch(url, { method: "GET", headers: getAuthHeaders() });
+            if (!res.ok) throw new Error("โหลดชื่อรายการไม่สำเร็จ");
+            return await res.json(); // { docCode, list01 }
+        }
+
+        async function apiPutPrintListConfig(payload) {
+            const url = `${AppConfig.ServiceBaseUrl}/api/printListConfig/`;
+            const res = await fetch(url, { method: "PUT", headers: getAuthHeaders(), body: JSON.stringify(payload) });
+            if (!res.ok) throw new Error("บันทึกชื่อรายการไม่สำเร็จ");
+            return await res.json();
+        }
+
+        $("#btnOpenPrintListNameConfig").on("click", async function () {
+            try {
+                $("#txtPrintListName").val("");
+                const data = await apiGetPrintListConfig(PRINT_LIST_DOC_CODE);
+                $("#txtPrintListName").val(data?.list01 || "");
+                $("#printListNameModal").modal("show");
+            } catch (e) {
+                console.error(e);
+                alert(e.message || "เกิดข้อผิดพลาด");
+            }
+        });
+
+        $("#btnSavePrintListName").on("click", async function () {
+            try {
+                const payload = {
+                    docCode: PRINT_LIST_DOC_CODE,
+                    list01: ($("#txtPrintListName").val() || "").trim()
+                };
+
+                await apiPutPrintListConfig(payload);
+                $("#printListNameModal").modal("hide");
+                alert("บันทึกเรียบร้อย");
+            } catch (e) {
+                console.error(e);
+                alert(e.message || "เกิดข้อผิดพลาด");
+            }
+        });
+
         //================================== Print function ==================================
         // =============== 🧾 1) พิมพ์ใบเดียว ===============
-        function previewSinglePdf(docId, printType = 3) {
+        function previewSinglePdf(docId, printType = 3, hideSupplierName = false) {
 
             console.log("previewSinglePdf", docId);
+            const printOptions = getPrintOptions();
 
             if (!docId || docId <= 0) {
                 alert("ไม่พบเลขที่เอกสาร สำหรับพิมพ์");
@@ -795,7 +903,8 @@
             }
 
             const payload = {
-                supplierPaymentId: docId
+                supplierPaymentId: docId,
+                hideSupplierName: hideSupplierName
             };
 
             fetch(AppConfig.ServiceBaseUrl + "/api/pdf/supplier-pv-single", {
@@ -820,9 +929,10 @@
                 });
         }
         // =============== 📑 2) พิมพ์หลายใบ (Invoice-Many) ===============
-        function previewManyPdf(docIds = []) {
+        function previewManyPdf(docIds = [], hideSupplierName = false) {
 
             console.log("previewManyPdf", docIds);
+            const printOptions = getPrintOptions();
 
             if (!docIds || docIds.length === 0) {
                 alert("กรุณาเลือกเอกสาร อย่างน้อย 1 รายการ");
@@ -830,7 +940,8 @@
             }
 
             const payload = {
-                supplierPaymentIds: docIds
+                supplierPaymentIds: docIds,
+                hideSupplierName: hideSupplierName
             };
 
             fetch(AppConfig.ServiceBaseUrl + "/api/pdf/supplier-pv-smany", {
@@ -870,21 +981,50 @@
         $('#btnConfirmPrint').on('click', function () {
             // const printType = +$('input[name="printType"]:checked').val() || 3;
             $('#printModal').modal('hide');
+
+            const hideSupplierName = $('#chkHideSupplierName').is(':checked');
+
             selectedInvoiceIds = getSelectedInvoiceIds();
             console.log("Selected Invoice IDs for many print:", selectedInvoiceIds);
 
             if (selectedPrintMode === "single" && selectedInvoiceId) {
-                previewSinglePdf(selectedInvoiceId);
+                 previewSinglePdf(selectedInvoiceId, 3, hideSupplierName);
             }
 
 
             else if (selectedPrintMode === "many" && selectedInvoiceIds.length > 0) {
-                previewManyPdf(selectedInvoiceIds);
+                previewManyPdf(selectedInvoiceIds, hideSupplierName);
             }
             else {
                 alert("กรุณาเลือกรายการสำหรับพิมพ์");
             }
         });
+
+        // // ==== เมื่อกดปุ่มพิมพ์ใน Modal ====
+        // $('#btnConfirmPrint').on('click', function () {
+        //     // const printType = +$('input[name="printType"]:checked').val() || 3;
+        //     $('#printModal').modal('hide');
+        //     selectedInvoiceIds = getSelectedInvoiceIds();
+        //     console.log("Selected Invoice IDs for many print:", selectedInvoiceIds);
+
+        //     if (selectedPrintMode === "single" && selectedInvoiceId) {
+        //         previewSinglePdf(selectedInvoiceId);
+        //     }
+
+
+        //     else if (selectedPrintMode === "many" && selectedInvoiceIds.length > 0) {
+        //         previewManyPdf(selectedInvoiceIds);
+        //     }
+        //     else {
+        //         alert("กรุณาเลือกรายการสำหรับพิมพ์");
+        //     }
+        // });
+
+        function getPrintOptions() {
+            return {
+                hideSupplierName: $('#chkHideSupplierName').is(':checked')
+            };
+        }
 
         // ตัวอย่างฟังก์ชันเลือกใบแจ้งหนี้หลายใบจาก checkbox
         function getSelectedInvoiceIds() {

@@ -411,6 +411,7 @@
 
                                                 @* foot *@
                                                 <div class="modal-footer">
+                                                    <a href="javascript:void(0);" class="btn btn-primary me-2" data-bs-toggle="modal" id="btnConfirmPreviewMany">Preview</a>
                                                     <a href="javascript:void(0);" class="btn btn-primary me-2" data-bs-toggle="modal" id="btnConfirmPrintMany">พิมพ์</a>
                                                     <a href="javascript:void(0);" class="btn btn-light" data-bs-dismiss="modal">Close</a>
                                                 </div>
@@ -459,6 +460,7 @@
 
 
                                                 <div class="modal-footer py-2">
+                                                    <button type="button" class="btn btn-primary btn-sm" id="btnPreviewPrint">Preview</button>
                                                     <button type="button" class="btn btn-primary btn-sm" id="btnConfirmPrint">พิมพ์</button>
                                                     <button type="button" class="btn btn-light btn-sm" data-bs-dismiss="modal">ปิด</button>
                                                 </div>
@@ -1258,6 +1260,36 @@
                     alert("เกิดข้อผิดพลาดขณะสร้างเอกสาร PDF");
                 });
         }
+        function previewJobSinglePdfPreview(JobId) {
+            console.log("previewJobSinglePdf", JobId);
+            if (!JobId || JobId <= 0) {
+                alert("ไม่พบเลขที่ Job สำหรับพิมพ์");
+                return;
+            }
+
+
+            const url = AppConfig.ServiceBaseUrl + "/api/pdf/jobs-single-preview?jobId=" + JobId;
+
+
+            fetch(url, {
+                method: "GET",
+                headers: {
+                    "Authorization": "Bearer " + (window.localStorage.getItem("token") || "")
+                }
+            })
+                .then(response => {
+                    if (!response.ok) throw new Error("ไม่สามารถสร้างเอกสารได้");
+                    return response.blob();
+                })
+                .then(blob => {
+                    const url = URL.createObjectURL(blob);
+                    window.open(url, "_blank");
+                })
+                .catch(err => {
+                    console.error("Error loading PDF preview:", err);
+                    alert("เกิดข้อผิดพลาดขณะสร้างเอกสาร PDF");
+                });
+        }
 
         // =============== 📑 2) พิมพ์หลายใบ (Invoice-Many) ===============
         function previewJobManyPdf() {
@@ -1317,6 +1349,63 @@
                     alert("เกิดข้อผิดพลาดขณะสร้างเอกสารหลายใบ");
                 });
         }
+        function previewJobManyPdfPreview() {
+            console.log("previewJobManyPdf");
+
+
+            var docDateFrom = $("#printStartDate").val()
+            var docDateTo = $("#printEndDate").val()
+
+            // ✅ เพิ่มการตรวจสอบ: ถ้า docDateFrom หรือ docDateTo เป็นค่าว่าง ให้แสดงการแจ้งเตือนและหยุดการทำงาน
+            if (!docDateFrom || !docDateTo) {
+                alert("กรุณาเลือกวันเริ่มต้นและวันสิ้นสุด");
+                return; // หยุดการทำงานของ function
+            }
+
+            var selectedOrderValue = $('input[name="printOrder"]:checked').val();
+
+            // ตัวอย่างผลลัพธ์:
+            // ถ้าเลือก 'พขร.' (customRadio6) จะได้ค่าเป็น "driver"
+            // ถ้าเลือก 'วันที่' (customRadio4) จะได้ค่าเป็น "date"
+
+            if (selectedOrderValue) {
+                var sortBy = selectedOrderValue;
+                // คุณสามารถนำ selectedOrderValue ไปใช้ต่อ เช่น ส่งไปที่ Server
+            } else {
+                console.log("ไม่มีตัวเลือกถูกเลือก");
+            }
+
+            $('#printModal').modal('hide');
+
+
+            const payload = {
+                docDateFrom: new Date(docDateFrom).toISOString(),
+                docDateTo: new Date(docDateTo).toISOString(),
+                sortBy: sortBy,
+                sortDirection: "asc"
+            };
+
+            fetch(AppConfig.ServiceBaseUrl + "/api/pdf/job-sort-preview", {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json",
+                    "Authorization": "Bearer " + (window.localStorage.getItem("token") || "")
+                },
+                body: JSON.stringify(payload)
+            })
+                .then(response => {
+                    if (!response.ok) throw new Error("ไม่สามารถสร้างเอกสารได้");
+                    return response.blob();
+                })
+                .then(blob => {
+                    const url = URL.createObjectURL(blob);
+                    window.open(url, "_blank"); // ✅ เปิดไฟล์ในแท็บใหม่
+                })
+                .catch(err => {
+                    console.error("Error loading invoice-many PDF:", err);
+                    alert("เกิดข้อผิดพลาดขณะสร้างเอกสารหลายใบ");
+                });
+        }
 
 
         let selectedJobIds = [];
@@ -1343,6 +1432,25 @@
 
             $('#printModal').modal('hide');
         });
+        $('#btnPreviewPrint').on('click', function () {
+            const printType = +$('input[name="printType"]:checked').val() || 3;
+
+            selectedJobIds = getSelectedJobIds();
+            console.log("Selected Job IDs for many print:", selectedJobIds);
+
+            if (selectedPrintMode === "single" && selectedJobId) {
+                previewJobSinglePdfPreview(selectedJobId, printType);
+            }
+
+            else if (selectedPrintMode === "many" && selectedInvoiceIds.length > 0) {
+                previewJobManyPdfPreview(selectedInvoiceIds, printType);
+            }
+            else {
+                alert("กรุณาเลือกรายการสำหรับพิมพ์");
+            }
+
+            $('#printModal').modal('hide');
+        });
 
         $('#btnConfirmPrintMany').on('click', function () {
 
@@ -1350,6 +1458,10 @@
             previewJobManyPdf();
 
 
+        });
+         $('#btnConfirmPreviewMany').on('click', function () {
+
+            previewJobManyPdfPreview();
         });
 
         // ตัวอย่างฟังก์ชันเลือกใบแจ้งหนี้หลายใบจาก checkbox

@@ -357,15 +357,15 @@
                                                     <!-- radio ประเภทการพิมพ์ -->
                                                     <form id="frmPrintOptionSort">
                                                         <div class="form-check mb-2">
-                                                            <input class="form-check-input" type="radio" name="printType" id="printTypeAllSort" value="3" checked>
+                                                            <input class="form-check-input" type="radio" name="printTypeSort" id="printTypeAllSort" value="3" checked>
                                                             <label class="form-check-label" for="printTypeAllSort">พิมพ์ทั้งหมด</label>
                                                         </div>
                                                         <div class="form-check mb-2">
-                                                            <input class="form-check-input" type="radio" name="printType" id="printTypeInvoiceSort" value="1">
+                                                            <input class="form-check-input" type="radio" name="printTypeSort" id="printTypeInvoiceSort" value="1">
                                                             <label class="form-check-label" for="printTypeInvoiceSort">ใบกำกับภาษีเท่านั้น</label>
                                                         </div>
                                                         <div class="form-check mb-2">
-                                                            <input class="form-check-input" type="radio" name="printType" id="printTypeAttachSort" value="2">
+                                                            <input class="form-check-input" type="radio" name="printTypeSort" id="printTypeAttachSort" value="2">
                                                             <label class="form-check-label" for="printTypeAttachSort">เอกสารแนบเท่านั้น</label>
                                                         </div>
                                                     </form>
@@ -374,6 +374,7 @@
 
                                                 <!-- foot -->
                                                 <div class="modal-footer py-2">
+                                                    <button type="button" id="btnPreviewInvoiceSort" class="btn btn-primary btn-sm">Preview</button>
                                                     <button type="button" id="btnPrintInvoiceSort" class="btn btn-primary btn-sm">พิมพ์</button>
                                                     <button type="button" class="btn btn-light btn-sm" data-bs-dismiss="modal">ปิด</button>
                                                 </div>
@@ -480,6 +481,7 @@
                                                 </div>
 
                                                 <div class="modal-footer py-2">
+                                                    <button type="button" class="btn btn-primary btn-sm" id="btnPreviewPrint">Preview</button>
                                                     <button type="button" class="btn btn-primary btn-sm" id="btnConfirmPrint">พิมพ์</button>
                                                     <button type="button" class="btn btn-light btn-sm" data-bs-dismiss="modal">ปิด</button>
                                                 </div>
@@ -509,60 +511,60 @@
                                                         </thead>
                                                         <tbody>
                                                             <tr>
-                                                                <td>ลายเซ็นที่ 1</td>
+                                                                <td>ลายเซ็น ผู้ออกใบวางบิล</td>
                                                                 <td>
                                                                     <input type="text" class="form-control form-control-sm" id="txtName01">
                                                                 </td>
                                                             </tr>
                                                             <tr>
-                                                                <td>ลายเซ็นที่ 2</td>
+                                                                <td>ลายเซ็น ผู้มีอำนาจวางบิล</td>
                                                                 <td>
                                                                     <input type="text" class="form-control form-control-sm" id="txtName02">
                                                                 </td>
                                                             </tr>
                                                             <tr>
-                                                                <td>ลายเซ็นที่ 3</td>
+                                                                <td>ลายเซ็น ผู้รับวางบิล</td>
                                                                 <td>
                                                                     <input type="text" class="form-control form-control-sm" id="txtName03">
                                                                 </td>
                                                             </tr>
                                                             <tr>
-                                                                <td>ลายเซ็นที่ 4</td>
+                                                                <td>ลายเซ็น ผู้รับเงิน</td>
                                                                 <td>
                                                                     <input type="text" class="form-control form-control-sm" id="txtName04">
                                                                 </td>
                                                             </tr>
-                                                            <tr>
+                                                            <tr class="d-none">
                                                                 <td>ลายเซ็นที่ 5</td>
                                                                 <td>
                                                                     <input type="text" class="form-control form-control-sm" id="txtName05">
                                                                 </td>
                                                             </tr>
-                                                            <tr>
+                                                            <tr class="d-none">
                                                                 <td>ลายเซ็นที่ 6</td>
                                                                 <td>
                                                                     <input type="text" class="form-control form-control-sm" id="txtName06">
                                                                 </td>
                                                             </tr>
-                                                            <tr>
+                                                            <tr class="d-none">
                                                                 <td>ลายเซ็นที่ 7</td>
                                                                 <td>
                                                                     <input type="text" class="form-control form-control-sm" id="txtName07">
                                                                 </td>
-                                                            </tr>
-                                                            <tr>
+                                                            </t>
+                                                            <tr class="d-none">
                                                                 <td>ลายเซ็นที่ 8</td>
                                                                 <td>
                                                                     <input type="text" class="form-control form-control-sm" id="txtName08">
                                                                 </td>
                                                             </tr>
-                                                            <tr>
+                                                            <tr class="d-none">
                                                                 <td>ลายเซ็นที่ 9</td>
                                                                 <td>
                                                                     <input type="text" class="form-control form-control-sm" id="txtName09">
                                                                 </td>
                                                             </tr>
-                                                            <tr>
+                                                            <tr class="d-none">
                                                                 <td>ลายเซ็นที่ 10</td>
                                                                 <td>
                                                                     <input type="text" class="form-control form-control-sm" id="txtName10">
@@ -1186,6 +1188,39 @@
                     alert("เกิดข้อผิดพลาดขณะสร้างเอกสาร PDF");
                 });
         }
+        function previewInvoiceSinglePdfPreview(invoiceId, printType = 3) {
+            console.log("previewInvoiceSinglePdf", invoiceId, printType);
+            if (!invoiceId || invoiceId <= 0) {
+                alert("ไม่พบเลขที่ Invoice สำหรับพิมพ์");
+                return;
+            }
+
+            const payload = {
+                invoiceId: invoiceId,
+                ptintType: printType // 1 = invoice, 2 = attachment, 3 = set
+            };
+
+            fetch(AppConfig.ServiceBaseUrl + "/api/pdf/invoice-single-preview", {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json",
+                    "Authorization": "Bearer " + (window.localStorage.getItem("token") || "")
+                },
+                body: JSON.stringify(payload)
+            })
+                .then(response => {
+                    if (!response.ok) throw new Error("ไม่สามารถสร้างเอกสารได้");
+                    return response.blob();
+                })
+                .then(blob => {
+                    const url = URL.createObjectURL(blob);
+                    window.open(url, "_blank");
+                })
+                .catch(err => {
+                    console.error("Error loading PDF preview:", err);
+                    alert("เกิดข้อผิดพลาดขณะสร้างเอกสาร PDF");
+                });
+        }
 
 
 
@@ -1204,6 +1239,40 @@
             };
 
             fetch(AppConfig.ServiceBaseUrl + "/api/pdf/invoice-many", {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json",
+                    "Authorization": "Bearer " + (window.localStorage.getItem("token") || "")
+                },
+                body: JSON.stringify(payload)
+            })
+                .then(response => {
+                    if (!response.ok) throw new Error("ไม่สามารถสร้างเอกสารได้");
+                    return response.blob();
+                })
+                .then(blob => {
+                    const url = URL.createObjectURL(blob);
+                    window.open(url, "_blank"); // ✅ เปิดไฟล์ในแท็บใหม่
+                })
+                .catch(err => {
+                    console.error("Error loading invoice-many PDF:", err);
+                    alert("เกิดข้อผิดพลาดขณะสร้างเอกสารหลายใบ");
+                });
+        }
+        function previewInvoiceManyPdfPreview(invoiceIds = [], printType = 0) {
+            console.log("previewInvoiceManyPdf", invoiceIds, printType);
+
+            if (!invoiceIds || invoiceIds.length === 0) {
+                alert("กรุณาเลือก Invoice อย่างน้อย 1 รายการ");
+                return;
+            }
+
+            const payload = {
+                ptintType: printType, // 0 = ตามที่ระบบกำหนด
+                invoiceIds: invoiceIds
+            };
+
+            fetch(AppConfig.ServiceBaseUrl + "/api/pdf/invoice-many-preview", {
                 method: "POST",
                 headers: {
                     "Content-Type": "application/json",
@@ -1262,6 +1331,40 @@
                     alert("เกิดข้อผิดพลาดขณะสร้างเอกสาร PDF ตามช่วงวันที่");
                 });
         }
+        function previewInvoiceSortPdfPreview(options = {}) {
+            console.log("previewInvoiceSortPdf", options);
+
+            // ค่าพื้นฐาน
+            const payload = {
+                docDateFrom: options.docDateFrom || null,
+                docDateTo: options.docDateTo || null,
+                sortBy: options.sortBy || "docDate",
+                sortDirection: options.sortDirection || "asc",
+                ptintType: options.ptintType || 0,
+                revenueType: options.revenueType || 0
+            };
+
+            fetch(AppConfig.ServiceBaseUrl + "/api/pdf/invoice-sort-preview", {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json",
+                    "Authorization": "Bearer " + (window.localStorage.getItem("token") || "")
+                },
+                body: JSON.stringify(payload)
+            })
+                .then(response => {
+                    if (!response.ok) throw new Error("ไม่สามารถสร้างเอกสารได้");
+                    return response.blob();
+                })
+                .then(blob => {
+                    const url = URL.createObjectURL(blob);
+                    window.open(url, "_blank"); // ✅ เปิด PDF ที่สร้างในแท็บใหม่
+                })
+                .catch(err => {
+                    console.error("Error loading invoice-sort PDF:", err);
+                    alert("เกิดข้อผิดพลาดขณะสร้างเอกสาร PDF ตามช่วงวันที่");
+                });
+        }
 
 
         let selectedInvoiceIds = [];
@@ -1296,6 +1399,26 @@
                 alert("กรุณาเลือกรายการสำหรับพิมพ์");
             }
         });
+        $('#btnPreviewPrint').on('click', function () {
+            const printType = +$('input[name="printType"]:checked').val() || 3;
+            //const printType = +$('input[name="printType"]:checked').val() || 1;
+            $('#printModal').modal('hide');
+            selectedInvoiceIds = getSelectedInvoiceIds();
+            console.log("Selected Invoice IDs for many print:", selectedInvoiceIds);
+             console.log("printType :", printType);
+
+            if (selectedPrintMode === "single" && selectedInvoiceId) {
+                previewInvoiceSinglePdfPreview(selectedInvoiceId, printType);
+            }
+
+
+            else if (selectedPrintMode === "many" && selectedInvoiceIds.length > 0) {
+                previewInvoiceManyPdfPreview(selectedInvoiceIds, printType);
+            }
+            else {
+                alert("กรุณาเลือกรายการสำหรับพิมพ์");
+            }
+        });
 
         // ตัวอย่างฟังก์ชันเลือกใบแจ้งหนี้หลายใบจาก checkbox
         function getSelectedInvoiceIds() {
@@ -1315,7 +1438,7 @@
             const revenueType = parseInt($('#revnueTypeSort').val()) || 0;
             const sortBy = $('#sortBySelect').val() || "date";
             const sortDirection = "asc"; // ถ้าพี่อยากเพิ่ม dropdown สำหรับ sort direction ก็ทำเพิ่มได้
-            const printType = parseInt($('input[name="printType"]:checked').val()) || 3;
+            const printType = parseInt($('input[name="printTypeSort"]:checked').val()) || 3;
 
             if (!docDateFrom || !docDateTo) {
                 alert("กรุณาเลือกวันที่เริ่มต้นและวันที่สิ้นสุด");
@@ -1336,6 +1459,37 @@
 
             console.log("📄 ส่งพิมพ์ตามช่วงวันที่:", payload);
             previewInvoiceSortPdf(payload);
+        });
+        
+        $('#btnPreviewInvoiceSort').on('click', function () {
+
+
+            const docDateFrom = $('#printDocDateFrom').val();
+            const docDateTo = $('#printDocDateTo').val();
+            const revenueType = parseInt($('#revnueTypeSort').val()) || 0;
+            const sortBy = $('#sortBySelect').val() || "date";
+            const sortDirection = "asc"; // ถ้าพี่อยากเพิ่ม dropdown สำหรับ sort direction ก็ทำเพิ่มได้
+            const printType = parseInt($('input[name="printTypeSort"]:checked').val()) || 3;
+
+            if (!docDateFrom || !docDateTo) {
+                alert("กรุณาเลือกวันที่เริ่มต้นและวันที่สิ้นสุด");
+                return;
+            }
+
+            // ปิด modal ก่อนเปิด pdf
+            $('#printInvoiceSortModal').modal('hide');
+
+            const payload = {
+                docDateFrom: new Date(docDateFrom).toISOString(),
+                docDateTo: new Date(docDateTo).toISOString(),
+                sortBy: sortBy,
+                sortDirection: sortDirection,
+                ptintType: printType,
+                revenueType: revenueType
+            };
+
+            console.log("📄 ส่งพิมพ์ตามช่วงวันที่:", payload);
+            previewInvoiceSortPdfPreview(payload);
         });
 
 
