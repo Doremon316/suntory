@@ -186,6 +186,8 @@
                                                 <a href=" @Url.Action("Create", "Job")" target="_blank" class="btn btn-success mb-2 me-1">
                                                     <i class=""></i> สร้าง
                                                 </a>
+
+                                                <button href="javascript:void(0);" id="btn-print-job" class="btn btn-light mb-2 me-1" onclick="openPrintModal('multi', null, getSelectedJobIds())" title="Print"><i class="uil uil-print"></i> </button>
                                                 <a href="javascript:void(0);" class="btn btn-light mb-2" data-bs-toggle="modal" data-bs-target="#printJobModal" title="Print"><i class="uil uil-print me-1"></i> ตามลำตับ </a>
 
                                             </div>
@@ -1291,7 +1293,7 @@
                 });
         }
 
-        // =============== 📑 2) พิมพ์หลายใบ (Invoice-Many) ===============
+        // =============== 📑 2) พิมพ์หลายใบ ===============
         function previewJobManyPdf() {
             console.log("previewJobManyPdf");
 
@@ -1349,6 +1351,45 @@
                     alert("เกิดข้อผิดพลาดขณะสร้างเอกสารหลายใบ");
                 });
         }
+
+        // =============== 📑 3) พิมพ์หลายกดจาก checkbok  ===============
+        function previewJobMultiPdf(jobIds = []) {
+            console.log("previewJobMultiPdf", jobIds);
+
+            if (!jobIds || jobIds.length === 0) {
+                alert("กรุณาเลือกรายการอย่างน้อย 1 รายการ");
+                return;
+            }
+
+            $('#printModal').modal('hide');
+
+            // ส่ง jobIds ไปโดยตรง ไม่ต้องห่อด้วย Object
+            fetch(AppConfig.ServiceBaseUrl + "/api/pdf/jobs-many", { // เช็คสะกด jobs-many ให้ตรงกับ C#
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json",
+                    "Authorization": "Bearer " + (window.localStorage.getItem("token") || "")
+                },
+                body: JSON.stringify(jobIds) // แก้ไขจุดนี้
+            })
+                .then(response => {
+                    if (!response.ok) {
+                        // ถ้าพัง ให้ลองอ่าน error message จาก server
+                        return response.text().then(text => { throw new Error(text || "ไม่สามารถสร้างเอกสารได้") });
+                    }
+                    return response.blob();
+                })
+                .then(blob => {
+                    const url = URL.createObjectURL(blob);
+                    window.open(url, "_blank");
+                })
+                .catch(err => {
+                    console.error("Error loading PDF:", err);
+                    alert("เกิดข้อผิดพลาด: " + err.message);
+                });
+        }
+
+
         function previewJobManyPdfPreview() {
             console.log("previewJobManyPdf");
 
@@ -1416,15 +1457,24 @@
         $('#btnConfirmPrint').on('click', function () {
             const printType = +$('input[name="printType"]:checked').val() || 3;
 
+            console.log("printType " + printType);
+
             selectedJobIds = getSelectedJobIds();
             console.log("Selected Job IDs for many print:", selectedJobIds);
+            console.log("Mode : " + selectedPrintMode);
+            console.log("selectedJobId " + selectedJobId);
+            console.log("selectedJobIds ");
+            console.log(selectedJobIds);
 
             if (selectedPrintMode === "single" && selectedJobId) {
                 previewJobSinglePdf(selectedJobId, printType);
             }
 
-            else if (selectedPrintMode === "many" && selectedInvoiceIds.length > 0) {
-                previewJobManyPdf(selectedInvoiceIds, printType);
+            else if (selectedPrintMode === "many" && selectedJobIds.length > 0) {
+                previewJobManyPdf(selectedJobIds, printType);
+            }
+            else if (selectedPrintMode === "multi" && selectedJobIds.length > 0) {
+                previewJobMultiPdf(selectedJobIds);
             }
             else {
                 alert("กรุณาเลือกรายการสำหรับพิมพ์");
@@ -1442,8 +1492,8 @@
                 previewJobSinglePdfPreview(selectedJobId, printType);
             }
 
-            else if (selectedPrintMode === "many" && selectedInvoiceIds.length > 0) {
-                previewJobManyPdfPreview(selectedInvoiceIds, printType);
+            else if (selectedPrintMode === "many" && selectedJobIdIds.length > 0) {
+                previewJobManyPdfPreview(selectedJobIdIds, printType);
             }
             else {
                 alert("กรุณาเลือกรายการสำหรับพิมพ์");
@@ -1459,7 +1509,7 @@
 
 
         });
-         $('#btnConfirmPreviewMany').on('click', function () {
+        $('#btnConfirmPreviewMany').on('click', function () {
 
             previewJobManyPdfPreview();
         });
@@ -1467,8 +1517,9 @@
         // ตัวอย่างฟังก์ชันเลือกใบแจ้งหนี้หลายใบจาก checkbox
         function getSelectedJobIds() {
             const ids = [];
-            $('#tableJob input[type="checkbox"]:checked').each(function () {
-                const id = $(this).data('id');
+            // ใช้ Selector ที่เจาะจง และดึงค่าจาก .val()
+            $('#tableJob tbody input[type="checkbox"]:checked').each(function () {
+                const id = $(this).val();
                 if (id) ids.push(id);
             });
             return ids;
@@ -1521,6 +1572,16 @@
             const [d, m, y] = str.split('/');
             return new Date(`${y}-${m}-${d}T00:00:00Z`).toISOString();
         }
+
+        // ตัวอย่างฟังก์ชันเลือกใบแจ้งหนี้หลายใบจาก checkbox
+        //function getSelectedJobIds() {
+        //    const ids = [];
+        //    $('#tableJob input[type="checkbox"]:checked').each(function () {
+        //        const id = $(this).data('id');
+        //        if (id) ids.push(id);
+        //    });
+        //    return ids;
+        //}
 
     </script>
 
