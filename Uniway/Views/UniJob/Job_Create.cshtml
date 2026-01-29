@@ -349,8 +349,8 @@
                                                                                             <div class="d-flex align-items-center mt-2">
                                                                                                 <div class="input-group">
                                                                                                     <h6 class="font-14 me-2 mb-0">แคร่หาง</h6>
-                                                                                                    <select class="form-select" id="ddlCarTails" name="ddlCarTails" aria-label="Example select with button addon">
-                                                                                                    </select>
+                                                                                                   <input type="text" class="form-control" id="txtCarTails" name="txtCarTails" />
+                                                                                                    
 
                                                                                                 </div>
                                                                                             </div>
@@ -931,7 +931,8 @@
             //document.getElementById('ddlEmployee').selectedIndex = 0
             $("#ddlEmployee").val('').trigger('change')
             $("#ddlCars").val('').trigger('change')
-            $("#ddlCarTails").val('').trigger('change')
+            //$("#ddlCarTails").val('').trigger('change')
+            document.getElementById('txtCarTails').value = '';
             document.getElementById('txtContainer1_1').value = ''; // Clear "ตู้ที่ 1" display
             document.getElementById('hdContainerId1_1').value = ''; // Clear hidden ID for "ตู้ที่ 1"
             document.getElementById('txtContainerCode1_1').innerText = ''; // Clear "ตู้ที่ 1" code display
@@ -1068,10 +1069,6 @@
                         required: true,
                         min: 1 // สำหรับ dropdown ควรตรวจสอบค่า min: 1 ถ้า option แรกเป็น value="0" หรือ value=""
                     },
-                    ddlCarTails: {
-                        required: true,
-                        min: 1
-                    },
                     txtContainer1_1: {
                         required: true
                     },
@@ -1091,7 +1088,6 @@
                     // ข้อความแจ้งเตือนเมื่อไม่ผ่าน
                     txtJobDate: "กรุณาระบุวันที่ปฏิบัติงาน",
                     ddlCars: "กรุณาเลือกรถหัวลาก",
-                    ddlCarTails: "กรุณาเลือกแคร่หาง",
                     txtContainer1_1: "กรุณาเลือกตู้ที่ 1 หรือตู้ที่ 2",
                     txtContainer1_2: "กรุณาเลือกตู้ที่ 1 หรือตู้ที่ 2"
                 },
@@ -1220,10 +1216,6 @@
 
 
 
-            // กำหนดให้ validation ทำงานเมื่อมีการเปลี่ยนแปลงค่าใน select
-            $('#ddlEmployee, #ddlCars, #ddlCarTails').change(function () {
-                $(this).valid();
-            });
 
             //// เนื่องจาก input เป็นแบบ disabled ให้กำหนด listener สำหรับปุ่มค้นหาตู้แทน
             //$('button[onclick="modalContainer(1)"]').click(function () {
@@ -1451,29 +1443,29 @@
             // ----------------------
             // #ddlCarTails initialization
             // ----------------------
-            $('#ddlCarTails').select2({
-                tags: true,
-                theme: "bootstrap-5",
-                placeholder: 'แคร่หาง',
-                ajax: {
-                    url: AppConfig.ServiceBaseUrl + "/Masterservice/GetTailForSelect",
-                    headers: { "Authorization": "Bearer " + window.localStorage.getItem("token") },
-                    dataType: 'json',
-                    delay: 250,
-                    data: function (params) {
-                        return { searchTerm: params.term };
-                    },
-                    processResults: function (data) {
-                        const mappedResults = data.results.map(item => ({
-                            id: item.id,
-                            text: item.text
-                        }));
-                        return { results: mappedResults };
-                    },
-                    cache: true
-                },
-                minimumInputLength: 0
-            });
+            //$('#ddlCarTails').select2({
+            //    tags: true,
+            //    theme: "bootstrap-5",
+            //    placeholder: 'แคร่หาง',
+            //    ajax: {
+            //        url: AppConfig.ServiceBaseUrl + "/Masterservice/GetTailForSelect",
+            //        headers: { "Authorization": "Bearer " + window.localStorage.getItem("token") },
+            //        dataType: 'json',
+            //        delay: 250,
+            //        data: function (params) {
+            //            return { searchTerm: params.term };
+            //        },
+            //        processResults: function (data) {
+            //            const mappedResults = data.results.map(item => ({
+            //                id: item.id,
+            //                text: item.text
+            //            }));
+            //            return { results: mappedResults };
+            //        },
+            //        cache: true
+            //    },
+            //    minimumInputLength: 0
+            //});
         }
 
         function GenerateJobByJobId(jobId) {
@@ -1701,6 +1693,7 @@
                     $('#txtJobId').val(result.docNo);
                     $('#txtJobIdClose').val(result.docNo);
                     $('#txtJobDate').val(moment(result.docDate).format('D-MMM-YYYY')); // Assuming result.jobDate is a valid date string/object
+                    $('#txtCarTails').val(result.tailNo);
                     // Employee (Driver)
 
                     if (result.empId) {
@@ -1727,11 +1720,12 @@
 
                     }
 
-                    if (result.tailId) {
-                        var newOption = new Option(result.cars.carCode + ' - ' + result.cars.carRegis, result.cars.id, true, true);
-                        $('#ddlCarTails').append(newOption).trigger('change');
-                        //$('#ddlCarTails').append(newOption).trigger('change');
-                    }
+                    //if (result.tailId) {
+                    //    var newOption = new Option(result.cars.carCode + ' - ' + result.cars.carRegis, result.cars.id, true, true);
+                    //    $('#ddlCarTails').append(newOption).trigger('change');
+                    //}
+
+                    
 
                     // Container 1
                     if (result.orderContainer && result.orderContainer.length > 0) {
@@ -2366,7 +2360,7 @@
             // 2. ตั้งค่า Dropdown ให้กลับไปเป็นค่าว่าง (หาก .trigger('reset') ไม่ทำงานกับ dropdowns)
             $('#ddlCars').val('');
             $('#ddlEmployee').val('');
-            $('#ddlCarTails').val('');
+            $('#txtCarTails').val('');
 
             // 3. ล้างค่า Input, Hidden และ Label ที่เกี่ยวข้องกับตู้คอนเทนเนอร์ (ตู้ที่ 1, ตู้ที่ 2)
             $('#txtContainer1_1').val('');
@@ -2633,7 +2627,8 @@
 
             const empId = document.getElementById('ddlEmployee').value;
             const carId = document.getElementById('ddlCars').value;
-            const tailId = document.getElementById('ddlCarTails').value;
+            // const tailId = document.getElementById('ddlCarTails').value;
+            const tailNo = document.getElementById('txtCarTails').value;
             const orderId = document.getElementById('hddOrderId').value;
             const container1Id = document.getElementById('hdContainerId1_1').value;
             const container2Id = document.getElementById('hdContainerId1_2').value;
@@ -2707,7 +2702,7 @@
                     StatusId: parseInt(status),
                     EmpId: empId ? parseInt(empId) : null,
                     CarId: carId ? parseInt(carId) : null,
-                    TailId: tailId ? parseInt(tailId) : null,
+                    TailNo: tailNo,
                     UpdateDate: new Date().toISOString(),
                     UpdateBy: update_by,
                     IsDeleted: false,
