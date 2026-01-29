@@ -157,6 +157,17 @@
                                                                     </div>
                                                                 </div>
                                                             </div>
+                                                            <div class="row  mt-2">
+                                                                <!-- วันที่รับวางบิล -->
+                                                                <div class="col-md-6 ">
+                                                                    <div class="form-floating position-relative" id="datepicker2">
+                                                                        <input type="text" value="@today" id="docPlaceDate" name="docPlaceDate" class="form-control form-control-sm" data-provide="datepicker" placeholder="dd/MM/yyyy" data-date-container="#datepicker2" data-date-format="d-M-yyyy" data-date-autoclose="true">
+                                                                        <label for="docDate">วันที่รับวางบิล</label>
+                                                                    </div>
+                                                                </div>
+
+                                                               
+                                                            </div>
 
                                                             <div class="row d-flex align-items-center mt-2">
                                                                 <!-- input + label -->
@@ -462,6 +473,13 @@
 
                  });
 
+                //due date +30 from today
+                const today = new Date();
+                today.setDate(today.getDate() + 30); // +30 วัน
+                $('#dueDate').datepicker('setDate', today);
+
+
+
                  console.log("Initial load for customerId:", initCustomerId);
                  if (initCustomerId > 0) {
                      console.log("IN :", initCustomerId);
@@ -469,9 +487,9 @@
                      initCustomerId = -1; // reset เพื่อไม่ให้โหลดซ้ำ
                  }
 
-                if (mode === 'Edit' && pageId > 0) {
+                 if (mode === 'Edit' && pageId > 0) {
                     loadBillForEdit(pageId); // ← โหลดเอกสาร
-                }
+                 }
              });
              function statusBadge(id){
                 switch(id){
@@ -610,6 +628,7 @@
                 // $('#dueDate').val(formatDateYYYYMMDD(res.dueDate));
                 setDocDateFromResponse(res.docDate,"docDate");
                 setDocDateFromResponse(res.dueDate,"dueDate");
+                setDocDateFromResponse(res.docPlaceDate,"docPlaceDate");
                 $('#description').val(res.description || '');
                 $('#chkIsVatable').prop('checked', res.isVatable ?? false);
                 $('#totalAmount').val(toCurrency(res.totalAmount));
@@ -1058,6 +1077,7 @@
 
                  const docDate = toIsoFromPicker($('#docDate').val());
                  const dueDate = toIsoFromPicker($('#dueDate').val());
+                 const docPlaceDate = toIsoFromPicker($('#docPlaceDate').val());
 
                  // ใน UI ไม่มีตัวเลือก Status/IsVatable ให้ default ไปก่อน (ปรับได้)
                  const statusId   = 1;
@@ -1103,7 +1123,7 @@
                      throw new Error('กรุณาระบุวันที่ใบวางบิล');
                  }
                  if (!dueDate) {
-                     throw new Error('กรุณาระบุ Due Date');
+                    // throw new Error('กรุณาระบุ Due Date');
                  }
 
                  return {
@@ -1114,6 +1134,7 @@
                      customerBranch,
                      docDate,
                      dueDate,
+                     docPlaceDate,
                      statusId,
                      description,
                      isVatable,
