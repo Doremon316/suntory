@@ -591,7 +591,21 @@
 
             function renderBillListTable(list) {
 
-                const rows = (list || []).map(x => {
+                const sorted = (list || []).slice().sort((a, b) => {
+                    // billId DESC (null ให้ไปท้าย)
+                    const aId = a.billId ?? -Infinity;
+                    const bId = b.billId ?? -Infinity;
+                    if (aId !== bId) return bId - aId;
+
+                    // billNo DESC (null ให้ไปท้าย)
+                    const aNo = (a.billNo ?? '');
+                    const bNo = (b.billNo ?? '');
+                    return bNo.localeCompare(aNo, 'th', { numeric: true, sensitivity: 'base' });
+                });
+
+
+                // const rows = (list || []).map(x => {
+                 const rows = sorted.map(x => {
                     const st = statusBadge(x.statusId);
                     //const editUrl = `/Bill/Create?id=${x.billId ?? ''}`; // เปิดหน้าแก้ไขบิล
                     const editUrl = `Create?id=${x.billId ?? ''}`; // เปิดหน้าแก้ไขบิล

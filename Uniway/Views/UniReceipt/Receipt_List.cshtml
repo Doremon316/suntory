@@ -607,8 +607,21 @@
             if (!list || list.length === 0) {
                 return `<tr><td colspan="8" class="text-center text-muted">ไม่พบข้อมูล</td></tr>`;
             }
+
+            // ✅ Sort: receiptId DESC, then receiptNo DESC
+            const sorted = list.slice().sort((a, b) => {
+                const aId = a.receiptId ?? -Infinity;
+                const bId = b.receiptId ?? -Infinity;
+                if (aId !== bId) return bId - aId;
+
+                const aNo = (a.receiptNo ?? '');
+                const bNo = (b.receiptNo ?? '');
+                return bNo.localeCompare(aNo, 'th', { numeric: true, sensitivity: 'base' });
+            });
+
             // คอลัมน์: [chk] | เลขที่ใบเสร็จ | วันที่ | ลูกค้า | จำนวนบิล | ยอดรวม | สถานะ | Action
-            return list.map(x => {
+            // return list.map(x => {
+             return sorted.map(x => {
                 const id = x.receiptId;
                 // const url = `/Receipt/Create?id=${encodeURIComponent(id)}`;
                 const url = `Create?id=${encodeURIComponent(id)}`;

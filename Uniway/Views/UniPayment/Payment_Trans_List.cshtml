@@ -693,7 +693,19 @@
                 return;
             }
 
-            list.forEach(row => {
+            // ✅ Sort ก่อน render: docId DESC, then docNo DESC
+            const sorted = list.slice().sort((a, b) => {
+                const aId = a.docId ?? -Infinity;
+                const bId = b.docId ?? -Infinity;
+                if (aId !== bId) return bId - aId;
+
+                const aNo = (a.docNo ?? '');
+                const bNo = (b.docNo ?? '');
+                return bNo.localeCompare(aNo, 'th', { numeric: true, sensitivity: 'base' });
+            });
+
+            // list.forEach(row => {
+            sorted.forEach(row => {
                 const monthText = fmtYearMonth(row.payYear, row.payMonth);
 
                 // สมมุติ: ค่าใช้จ่ายรวม = ยอดเบิก - เบี้ยเลี้ยง

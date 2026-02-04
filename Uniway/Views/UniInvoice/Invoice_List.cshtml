@@ -761,6 +761,7 @@
                     orderTabSubject.textContent = "รายการออเดอร์ที่ยังไม่ออกใบกำกับภาษี (" + orderCount + ")";
                     invoiceTabSubject.textContent = "รายการใบกำกับภาษีทั้งหมด";
 
+                    console.log('renderInvoiceTable', res.data.invoices);
                     renderInvoiceTable(res.data.invoices);
                     renderOrderTable(res.data.orders);
                 },
@@ -787,6 +788,7 @@
             orderTable = $('#tblOrderList').DataTable({
                 destroy: true,
                 data: data,
+                order: [[0, 'desc'], [1, 'desc']],
                 columns: [
                     // col 0: เลขที่ออเดอร์
                     { data: 'orderNo' },
@@ -867,6 +869,7 @@
             invoiceTable = $('#tblInvoiceList').DataTable({
                 destroy: true,
                 data: data,
+                order: [[1, 'desc'], [2, 'desc'], [3, 'desc']],
                 columns: [
                     // col 0: checkbox
                     {
@@ -884,6 +887,7 @@
                             </div>`;
                         }
                     },
+                    
                     // col 1: เลขที่ใบกำกับภาษี
                     { data: 'invoiceNo' },
                     // col 2: วันที่ใบกำกับภาษี

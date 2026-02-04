@@ -165,8 +165,8 @@
                                                         </div>
                                                     </th>
                                                     <th>เลขที่เอกสาร</th>
-                                                    <th>ชื่อลูกค้า</th>
                                                     <th>วันที่เอกสาร</th>
+                                                    <th>ชื่อลูกค้า</th>
                                                     <th>จำนวนใบเสร็จ</th>
                                                     <th>จำนวนรอบรวม</th>
                                                     <th>ยอด(Commission)</th>
@@ -591,6 +591,7 @@
             customerTable = $('#basic-datatable').DataTable({
                 destroy: true,
                 data: data,
+                order: [[1, 'desc'], [2, 'desc'], [3, 'desc']],
                 columns: [
                     // col 0: checkbox
                     {
@@ -607,9 +608,9 @@
                         }
                     },
                     // col 1: เลขที่ใบจ่าย
-                    { data: 'docNo' },
+                  
                     // col 2: ชื่อลูกค้า
-                    { data: 'customerName' },
+                    { data: 'docNo' },
                     // col 3: วันที่จ่าย
                     {
                         data: 'docDate',
@@ -619,6 +620,7 @@
                                 : '-';
                         }
                     },
+                    { data: 'customerName' },
                     // col 4: จำนวนใบเสร็จ
                     {
                         data: 'receiptCount',

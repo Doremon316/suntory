@@ -182,8 +182,9 @@
                                                         </div>
                                                     </th>
                                                     <th>เลขที่เอกสาร</th>
-                                                    <th>ชื่อผู้รับเงิน</th>
                                                     <th>วันที่เอกสาร</th>
+                                                    <th>ชื่อผู้รับเงิน</th>
+                                                   
                                                     <th>ยอดเงินรวม</th>
                                                     <th>สถานะ</th>
                                                     <th style="width: 125px;">Action</th>
@@ -609,11 +610,11 @@
             supplierTable = $('#basic-datatable').DataTable({
                 destroy: true,
                 data: data,
+                order: [[1, 'desc'], [2, 'desc'], [3, 'desc']],
                 columns: [
                     // col 0: checkbox
                     {
                         data: null,
-                        orderable: false,
                         defaultContent: '',
                         render: function (_data, _type, row) {
                             return `
@@ -626,9 +627,6 @@
                     },
                     // col 1: เลขที่ใบจ่าย
                     { data: 'docNo' },
-                    // col 2: ชื่อผู้รับเงิน
-                    { data: 'supplierName' },
-                    // col 3: วันที่จ่าย
                     {
                         data: 'docDate',
                         render: function (d) {
@@ -637,6 +635,10 @@
                                 : '-';
                         }
                     },
+                    // col 2: ชื่อผู้รับเงิน
+                    { data: 'supplierName' },
+                    // col 3: วันที่จ่าย
+                    
                     // col 4: ยอดเงินรวม
                     {
                         data: 'grandTotal',

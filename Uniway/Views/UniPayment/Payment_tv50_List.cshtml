@@ -174,6 +174,7 @@
                                                             <label class="form-check-label" for="customCheck1">&nbsp;</label>
                                                         </div>
                                                     </th>
+                                                    <th style="display:none;">Id</th> <!-- ✅ เพิ่มอันนี้ -->
                                                     <th>เล่มที่/เลขที่</th>
                                                     <th>วันที่ออกเอกสาร</th>
                                                     <th>ชื่อ-นามสกุล</th>
@@ -185,51 +186,6 @@
                                                 </tr>
                                             </thead>
                                             <tbody>
-                                                @* <tr>
-                                                        <td>
-                                                            <div class="form-check">
-                                                                <input type="checkbox" class="form-check-input" id="customCheck2">
-                                                                <label class="form-check-label" for="customCheck2">&nbsp;</label>
-                                                            </div>
-                                                        </td>
-                                                         <td>68/0020</td>
-                                                        <td>29/05/2025</td>
-                                                        <td>นาย ABC DEF</td>
-                                                        <td>ภงด 3</td>
-                                                        <td>26,315.78</td>
-                                                        <td>1,315.78</td>
-                                                        <td>
-                                                            <h5 class="my-0"><span class="badge badge-success-lighten">เสร็จสิ้น</span></h5>
-                                                        </td>
-                                                        <td>
-                                                            <a href="javascript:void(0);" class="font-18 text-primary me-2" data-bs-toggle="modal" data-bs-target="#pdfModal" title="Print"><i class="uil uil-print"></i></a>
-                                                            <a href="@Url.Action("Supp-Create", "Payment")" class="font-18 text-primary me-2" data-bs-toggle="tooltip" data-bs-placement="top" title="Edit"><i class="uil uil-pen"></i></a>
-                                                            <a href="javascript:void(0);" class="font-18 text-danger" data-bs-toggle="tooltip" data-bs-placement="top" title="Delete"><i class="uil uil-trash"></i></a>
-                                                        </td>
-                                                    </tr>
-                                                    <tr>
-                                                        <td>
-                                                            <div class="form-check">
-                                                                <input type="checkbox" class="form-check-input" id="customCheck2">
-                                                                <label class="form-check-label" for="customCheck2">&nbsp;</label>
-                                                            </div>
-                                                        </td>
-                                                         <td>68/0021</td>
-                                                        <td>29/05/2025</td>
-                                                        <td>นาย SSS HHH</td>
-                                                        <td>ภงด 3</td>
-                                                        <td>26,315.78</td>
-                                                        <td>1,315.78</td>
-                                                        <td>
-                                                            <h5 class="my-0"><span class="badge badge-success-lighten">เสร็จสิ้น</span></h5>
-                                                        </td>
-                                                        <td>
-                                                            <a href="javascript:void(0);" class="font-18 text-primary me-2" data-bs-toggle="modal" data-bs-target="#pdfModal" title="Print"><i class="uil uil-print"></i></a>
-                                                            <a href="@Url.Action("Supp-Create", "Payment")" class="font-18 text-primary me-2" data-bs-toggle="tooltip" data-bs-placement="top" title="Edit"><i class="uil uil-pen"></i></a>
-                                                            <a href="javascript:void(0);" class="font-18 text-danger" data-bs-toggle="tooltip" data-bs-placement="top" title="Delete"><i class="uil uil-trash"></i></a>
-                                                        </td>
-                                                    </tr> *@
-
                                             </tbody>
                                         </table>
 
@@ -584,6 +540,7 @@
             supplierTable = $('#basic-datatable').DataTable({
                 destroy: true,
                 data: data,
+                order: [ [1, 'desc'], [2, 'desc'],[3, 'desc']],
                 columns: [
                     {
                         data: null, className: 'text-center', width: '20px',
@@ -594,6 +551,7 @@
                           </div>`;
                         }
                     },
+                    { data: 'id', visible: false },
                     {
                         data: null, render: function (_d, _t, row) {
                             // “เล่มที่/เลขที่” → docNo/bookNo
