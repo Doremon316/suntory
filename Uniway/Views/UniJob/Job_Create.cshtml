@@ -316,19 +316,6 @@
                                                                                                     </div>
                                                                                                 </div>
 
-                                                                                                @*<div class="col-md-6">
-                                                                                                        <h6 class="font-15 mt-2">สถานะตู้</h6>
-                                                                                                        <div class="d-flex">
-                                                                                                            <div class="form-check me-3">
-                                                                                                                <input type="radio" id="customRadio1" name="customRadio" class="form-check-input">
-                                                                                                                <label class="form-check-label" for="customRadio1">ตู้เปล่า</label>
-                                                                                                            </div>
-                                                                                                            <div class="form-check me-3">
-                                                                                                                <input type="radio" id="customRadio2" name="customRadio" class="form-check-input">
-                                                                                                                <label class="form-check-label" for="customRadio2">ตู้หนัก</label>
-                                                                                                            </div>
-                                                                                                        </div>
-                                                                                                    </div>*@
                                                                                             </div>
                                                                                             <div class="d-flex align-items-center">
                                                                                                 <div class="input-group">
@@ -480,6 +467,15 @@
 
                                                                                             </div>
 
+                                                                                            <div class="row">
+                                                                                                <div class="col-md-6 mt-2">
+                                                                                                    <div class="form-floating mb-3 position-relative" id="datepicker_close">
+                                                                                                        <input type="text" class="form-control" data-provide="datepicker" id="txtCloseDate" name="txtCloseDate" data-date-container="#datepicker_close" data-date-format="d-M-yyyy" data-date-autoclose="true">
+                                                                                                        <label for="floatingInput">วันที่ปิดงาน</label>
+                                                                                                    </div>
+                                                                                                </div>
+
+                                                                                            </div>
 
                                                                                             <div class="row">
                                                                                                 <div class="col-md-6 mt-2">
@@ -497,7 +493,7 @@
                                                                                                     </div>
                                                                                                     <div id="error-txtContainer2_2" class="error-placeholder" style="margin-left: 58px;"></div>
                                                                                                 </div>
-                                                                                              
+
                                                                                                 <div class="d-flex align-items-center mt-2">
                                                                                                     <div class="input-group">
                                                                                                         <h6 class="font-14 mb-0" style="margin-right: 45px;"></h6>
@@ -928,6 +924,7 @@
 
             document.getElementById('txtJobId').value = ''; // Clear "เลขที่ใบสั่งงาน"
             $('#txtJobDate').datepicker('setDate', new Date());
+            //$('#txtCloseDate').datepicker('setDate', new Date());
             //document.getElementById('ddlEmployee').selectedIndex = 0
             $("#ddlEmployee").val('').trigger('change')
             $("#ddlCars").val('').trigger('change')
@@ -1694,6 +1691,7 @@
                     $('#txtJobIdClose').val(result.docNo);
                     $('#txtJobDate').val(moment(result.docDate).format('D-MMM-YYYY')); // Assuming result.jobDate is a valid date string/object
                     $('#txtCarTails').val(result.tailNo);
+                    $('#txtCloseDate').val(moment(result.closeDate).format('D-MMM-YYYY')); // Assuming result.jobDate is a valid date string/object
                     // Employee (Driver)
 
                     if (result.empId) {
@@ -2635,6 +2633,7 @@
             const containerCode1 = document.getElementById('txtContainer2_2').value; // Note: You're sending container1Id for ContainerCode1 in dataToSend
             const containerCode2 = document.getElementById('txtContainer2_4').value; // Note: You're sending container2Id for ContainerCode2 in dataToSend
             const docDateString = document.getElementById('txtJobDate').value;
+            const closeDateString = document.getElementById('txtCloseDate').value;
             const closeDescription = document.getElementById('txtCloseDescription').value;
             let formattedDocDate = null;
             if (docDateString) {
@@ -2643,6 +2642,16 @@
                     formattedDocDate = dateObject.toISOString();
                 } else {
                     console.warn("Invalid date format from txtJobDate:", docDateString);
+                }
+            }
+
+            let formattedCloseDate = null;
+            if (closeDateString) {
+                const dateObject = new Date(closeDateString);
+                if (!isNaN(dateObject.getTime())) {
+                    formattedCloseDate = dateObject.toISOString();
+                } else {
+                    console.warn("Invalid date format from txtJobDate:", closeDateString);
                 }
             }
 
@@ -2699,6 +2708,7 @@
                     Id: id,
                     OrderId: orderId,
                     DocDate: formattedDocDate,
+                    CloseDate: formattedCloseDate,
                     StatusId: parseInt(status),
                     EmpId: empId ? parseInt(empId) : null,
                     CarId: carId ? parseInt(carId) : null,
@@ -2844,7 +2854,7 @@
 
             // Check if the date is valid
             if (isNaN(date.getTime())) {
-                return "Invalid Date";
+                return "";
             }
 
             // 2. Extract date components
