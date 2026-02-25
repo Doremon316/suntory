@@ -17,6 +17,92 @@
         // เพราะมันคือ Root-relative path ซึ่งจะทำงานได้ทั้งบน Localhost และ IIS
         // แต่การใช้ window.location.origin จะทำให้โค้ดมีความทนทานมากขึ้น
     }
+    function getUserIdFromToken() {
+        const token = window.localStorage.getItem("token");
+        if (!token) return null;
+
+        try {
+            const base64Url = token.split('.')[1];
+            const base64 = base64Url.replace(/-/g, '+').replace(/_/g, '/');
+            const jsonPayload = decodeURIComponent(window.atob(base64).split('').map(function (c) {
+                return '%' + ('00' + c.charCodeAt(0).toString(16)).slice(-2);
+            }).join(''));
+
+            const decoded = JSON.parse(jsonPayload);
+            console.log("Decoded Token:", decoded); // <--- เช็คดูใน Console ว่ามีเลข ID ไหม
+
+            // ตรวจสอบ Claim หลายๆ รูปแบบที่ .NET มักใช้
+            return decoded.id ||
+                decoded.nameid ||
+                decoded.sub ||
+                decoded["http://schemas.xmlsoap.org/ws/2005/05/identity/claims/nameidentifier"];
+        } catch (e) {
+            console.error("Error decoding token", e);
+            return null;
+        }
+    }
+
+    async function submitChangePassword() {
+        const newPassword = document.getElementById('newPassword').value;
+        const confirmPassword = document.getElementById('confirmPassword').value;
+        const userId = getUserIdFromToken();
+
+        // เช็คก่อนเลยว่า userId มีค่าไหม
+        if (!userId) {
+            console.error("User ID is missing!");
+            alert("ไม่พบข้อมูลผู้ใช้ (UserId) ใน Token กรุณา Login ใหม่");
+            return;
+        }
+
+        if (!newPassword || newPassword !== confirmPassword) {
+            alert("กรุณาตรวจสอบรหัสผ่านใหม่และยืนยันรหัสผ่านให้ตรงกัน");
+            return;
+        }
+
+        const finalUrl = apiUrl(`/api/user-management/users/${userId}/password`);
+        console.log("Calling API:", finalUrl); // <--- ดูว่า URL ถูกไหม (ต้องไม่มีคำว่า undefined)
+
+        try {
+            const response = await fetch(finalUrl, {
+                method: 'PUT',
+                headers: {
+                    'Content-Type': 'application/json',
+                    'Authorization': 'Bearer ' + window.localStorage.getItem("token")
+                },
+                body: JSON.stringify({
+                    NewPassword: newPassword
+                })
+            });
+
+            // ตรวจสอบสถานะ response ก่อนพยายาม parse JSON
+            const contentType = response.headers.get("content-type");
+
+            if (response.ok) {
+                alert("เปลี่ยนรหัสผ่านสำเร็จ");
+                bootstrap.Modal.getInstance(document.getElementById('changePasswordModal')).hide();
+                document.getElementById('changePasswordForm').reset();
+            } else {
+                // ถ้าไม่ใช่ JSON ให้ดึงเป็น text มาโชว์แทน
+                if (contentType && contentType.indexOf("application/json") !== -1) {
+                    const errorData = await response.json();
+                    alert("ข้อผิดพลาด: " + (errorData.message || "ไม่สามารถเปลี่ยนรหัสผ่านได้"));
+                } else {
+                    const errorText = await response.text();
+                    console.error("Server returned non-JSON error:", errorText);
+                    alert("เกิดข้อผิดพลาดที่เซิร์ฟเวอร์ (เช็ค Console สำหรับรายละเอียด)");
+                }
+            }
+        } catch (error) {
+            console.error('Fetch Error:', error);
+            alert("ไม่สามารถเชื่อมต่อกับเซิร์ฟเวอร์ได้");
+        }
+    }
+
+    function apiUrl(path) {
+        return AppConfig.ServiceBaseUrl + path;
+    }
+
+
 </script>
 
 <div class="navbar-custom">
@@ -375,7 +461,7 @@
 
                     <span class="d-lg-flex flex-column gap-1 d-none">
                         <h5 class="my-0"></h5>
-                        <h6 class="my-0 fw-normal">Admin</h6>
+                        <h6 class="my-0 fw-normal">Menu</h6>
                     </span>
                 </a>
                 <div class="dropdown-menu dropdown-menu-end dropdown-menu-animated profile-dropdown">
@@ -385,15 +471,9 @@
                     </div>
 
                     <!-- item-->
-                    <a href="javascript:void(0);" class="dropdown-item">
+                    <a href="javascript:void(0);" class="dropdown-item" data-bs-toggle="modal" data-bs-target="#changePasswordModal">
                         <i class="mdi mdi-account-circle me-1"></i>
                         <span>My Account</span>
-                    </a>
-
-                    <!-- item-->
-                    <a href="javascript:void(0);" class="dropdown-item">
-                        <i class="mdi mdi-account-edit me-1"></i>
-                        <span>Settings</span>
                     </a>
 
                     <a href="javascript:void(0);" onclick="doLogout()" class="dropdown-item">
@@ -403,6 +483,33 @@
                 </div>
             </li>
         </ul>
+    </div>
+</div>
+
+<div class="modal fade" id="changePasswordModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">เปลี่ยนรหัสผ่าน</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <form id="changePasswordForm">
+                    <div class="mb-3">
+                        <label class="form-label">รหัสผ่านใหม่</label>
+                        <input type="password" class="form-control" id="newPassword" placeholder="ระบุรหัสผ่านใหม่" required>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">ยืนยันรหัสผ่านใหม่</label>
+                        <input type="password" class="form-control" id="confirmPassword" placeholder="กรอกรหัสผ่านใหม่อีกครั้ง" required>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-light" data-bs-dismiss="modal">ยกเลิก</button>
+                <button type="button" class="btn btn-primary" onclick="submitChangePassword()">บันทึกข้อมูล</button>
+            </div>
+        </div>
     </div>
 </div>
 <!-- ========== Topbar End ========== -->
