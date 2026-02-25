@@ -1,0 +1,481 @@
+﻿@{
+    ViewBag.Title = "ตำแหน่งงาน";
+    ViewBag.subTitle = "Usermanagement";
+    Layout = null;
+}
+
+@Html.Partial("~/Views/Shared/html.cshtml")
+
+<head>
+    @Html.Partial("~/Views/Shared/title-meta.cshtml")
+
+    <link href="~/assets/vendor/bootstrap-datepicker/css/bootstrap-datepicker.min.css" rel="stylesheet" type="text/css" />
+    <link href="~/assets/vendor/select2/css/select2.min.css" rel="stylesheet" type="text/css" />
+
+    <link href="~/assets/vendor/datatables.net-bs5/css/dataTables.bootstrap5.min.css" rel="stylesheet" type="text/css" />
+    <link href="~/assets/vendor/datatables.net-responsive-bs5/css/responsive.bootstrap5.min.css" rel="stylesheet" type="text/css" />
+    <link href="~/assets/vendor/datatables.net-fixedcolumns-bs5/css/fixedColumns.bootstrap5.min.css" rel="stylesheet" type="text/css" />
+    <link href="~/assets/vendor/datatables.net-fixedheader-bs5/css/fixedHeader.bootstrap5.min.css" rel="stylesheet" type="text/css" />
+    <link href="~/assets/vendor/datatables.net-buttons-bs5/css/buttons.bootstrap5.min.css" rel="stylesheet" type="text/css" />
+    <link href="~/assets/vendor/datatables.net-select-bs5/css/select.bootstrap5.min.css" rel="stylesheet" type="text/css" />
+
+    <link href="~/assets/vendor/daterangepicker/daterangepicker.css" rel="stylesheet" type="text/css" />
+    <link href="~/assets/vendor/bootstrap-touchspin/jquery.bootstrap-touchspin.min.css" rel="stylesheet" type="text/css" />
+    <link href="~/assets/vendor/bootstrap-timepicker/css/bootstrap-timepicker.min.css" rel="stylesheet" type="text/css" />
+    <link href="~/assets/vendor/flatpickr/flatpickr.min.css" rel="stylesheet" type="text/css" />
+
+    <style type="text/css">
+        .error {
+            color: red;
+        }
+
+        .invalid-feedback {
+            display: block;
+        }
+
+        .select2-selection__clear {
+            display: none;
+        }
+
+        .form-floating .select2-container--bootstrap-5 .select2-selection {
+            height: calc(2.5rem + 20px); /* หรือค่าที่เหมาะสมกับ form-floating-height ของคุณ */
+            padding: 1rem 0.75rem; /* หรือค่าที่เหมาะสม */
+        }
+
+        .form-floating .select2-container--bootstrap-5 .select2-selection__rendered {
+            margin-top: 0.6rem; /* ปรับเพื่อเลื่อนข้อความที่เลือกให้ต่ำลง */
+            margin-left: 0.25rem; /* ปรับระยะห่างด้านซ้าย */
+        }
+
+        /* สำหรับ multiple select อาจต้องปรับ min-height แทน height */
+        .form-floating .select2-container--bootstrap-5 .select2-selection--multiple {
+            min-height: calc(3.5rem + 2px); /* ปรับ min-height */
+            padding-top: 1.25rem; /* อาจต้องปรับให้สูงขึ้นเพื่อรองรับ label */
+        }
+
+        .select2-container--bootstrap .select2-selection.is-invalid {
+            border-color: #dc3545;
+            box-shadow: 0 0 0 0.2rem rgba(220,53,69,.25);
+        }
+    </style>
+
+    @Html.Partial("~/Views/Shared/head-css.cshtml")
+</head>
+
+<body>
+    <div class="wrapper">
+
+        @Html.Partial("~/Views/Shared/uni-menu.cshtml")
+
+        <div class="content-page">
+            <div class="content">
+                <div class="container-fluid">
+
+                    @Html.Partial("~/Views/Shared/page-title.cshtml")
+
+                    <div class="row">
+                        <div class="col-12">
+                            <div class="card">
+                                <div class="card-body">
+
+                                    <div class="row">
+                                        <div class="col-lg-6">
+                                            <div class="form-floating mb-3">
+                                                <input class="form-control" id="txtCodeSearch" placeholder="รหัส" />
+                                                <label for="txtCodeSearch">รหัส</label>
+                                            </div>
+                                        </div>
+                                        <div class="col-lg-6">
+                                            <div class="form-floating mb-3">
+                                                <input class="form-control" id="txtNameThSearch" placeholder="ชื่อตำแหน่ง" />
+                                                <label for="txtNameThSearch">ชื่อตำแหน่ง</label>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <div class="row">
+                                        <div class="col-lg-6">
+                                            <div class="form-floating mb-3">
+                                                <select class="form-select" id="ddlStatusSearch" aria-label="สถานะ">
+                                                    <option value="">ทั้งหมด</option>
+                                                    <option value="1" selected>ใช้งาน</option>
+                                                    <option value="0">ไม่ใช้งาน</option>
+                                                </select>
+                                                <label for="ddlStatusSearch">สถานะ</label>
+                                            </div>
+                                        </div>
+                                        <div class="col-lg-6"></div>
+                                    </div>
+
+                                    <div class="row mb-2">
+                                        <div class="col-xl-8">
+                                            <div class="row gy-2 gx-2 align-items-center justify-content-xl-start justify-content-between">
+                                                <div class="col-auto">
+                                                    <button type="button" class="btn btn-primary mb-2 me-2" onclick="searchPositions()"><i class="mdi mdi-magnify me-1"></i> ค้นหา</button>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="col-xl-4">
+                                            <div class="text-xl-end mt-xl-0 mt-2">
+                                                <button type="button" class="btn btn-danger mb-2" data-bs-toggle="modal" data-backdrop="static" data-bs-target="#modalPosition" onclick="openAddModal();">เพิ่มตำแหน่งงาน</button>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <input type="hidden" id="hdMode" />
+                                    <input type="hidden" id="hdPositionId" />
+
+                                    <div class="table-responsive">
+                                        <table class="table dt-responsive nowrap w-100" id="tablePosition">
+                                            <thead class="table-light">
+                                                <tr>
+                                                    <th>รหัส</th>
+                                                    <th>ชื่อตำแหน่ง</th>
+                                                    <th>สถานะ</th>
+                                                    <th style="width:140px;"></th>
+                                                </tr>
+                                            </thead>
+                                            <tbody></tbody>
+                                        </table>
+                                    </div>
+
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Modal -->
+                    <div class="modal fade" id="modalPosition" tabindex="-1" role="dialog" aria-hidden="true">
+                        <div class="modal-dialog modal-lg">
+                            <div class="modal-content">
+                                <div class="modal-header">
+                                    <h4 class="modal-title" id="modalTitle">ตำแหน่งงาน</h4>
+                                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                                </div>
+                                <div class="modal-body">
+                                    <form id="positionForm" class="needs-validation">
+                                        <div class="row g-2">
+                                            <div class="mb-3 col-md-6">
+                                                <div class="form-floating">
+                                                    <input class="form-control form-control-sm" id="txtCode" name="txtCode" placeholder="Code" />
+                                                    <label for="txtCode">รหัส</label>
+                                                </div>
+                                            </div>
+                                            <div class="mb-3 col-md-6">
+                                                <div class="form-floating">
+                                                    <input class="form-control form-control-sm" id="txtNameTh" name="txtNameTh" placeholder="ชื่อตำแหน่ง" />
+                                                    <label for="txtNameTh">ชื่อตำแหน่ง</label>
+                                                </div>
+                                            </div>
+                                        </div>
+
+                                        <div class="row g-2">
+                                            <div class="mb-3 col-md-6">
+                                                <div class="form-floating mb-3">
+                                                    <select class="form-select" id="ddlStatusModal" name="ddlStatusModal" aria-label="สถานะ">
+                                                        <option value="1" selected>ใช้งาน</option>
+                                                        <option value="0">ไม่ใช้งาน</option>
+                                                    </select>
+                                                    <label for="ddlStatusModal">สถานะ</label>
+                                                </div>
+                                            </div>
+                                            <div class="mb-3 col-md-6"></div>
+                                        </div>
+
+                                        <button type="button" id="btnSave" onclick="savePosition()" class="btn btn-sm btn-success">บันทึกข้อมูล</button>
+                                    </form>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Success Alert Modal -->
+                    <div id="success-alert-modal" class="modal fade" tabindex="-1" role="dialog" aria-hidden="true">
+                        <div class="modal-dialog modal-sm">
+                            <div class="modal-content modal-filled bg-success">
+                                <div class="modal-body p-4">
+                                    <div class="text-center">
+                                        <i class="ri-check-line h1"></i>
+                                        <h4 class="mt-2">Save Complete!</h4>
+                                        <button type="button" class="btn btn-light my-2" data-bs-dismiss="modal">ok</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+
+            </div>
+            @Html.Partial("~/Views/Shared/footer.cshtml")
+        </div>
+
+    </div>
+
+    @Html.Partial("~/Views/Shared/right-sidebar.cshtml")
+    @Html.Partial("~/Views/Shared/footer-scripts.cshtml")
+
+    <script src="~/assets/js/app.js"></script>
+
+    <script src="~/assets/vendor/datatables.net/js/jquery.dataTables.min.js"></script>
+    <script src="~/assets/vendor/datatables.net-bs5/js/dataTables.bootstrap5.min.js"></script>
+    <script src="~/assets/vendor/datatables.net-responsive/js/dataTables.responsive.min.js"></script>
+    <script src="~/assets/vendor/datatables.net-responsive-bs5/js/responsive.bootstrap5.min.js"></script>
+
+    <script src="~/assets/js/validate/jquery.validate.min.js"></script>
+
+    <script type="text/javascript">
+        // -------------------- API Helpers --------------------
+        function apiHeaders() {
+            return {
+                "Authorization": "Bearer " + window.localStorage.getItem("token")
+            };
+        }
+
+        function apiUrl(path) {
+            return AppConfig.ServiceBaseUrl + path;
+        }
+
+        function parseIsActive(val) {
+            if (val === "") return null;
+            return val === "1";
+        }
+
+        function statusBadge(isActive) {
+            if (isActive) return '<span class="badge bg-success">ใช้งาน</span>';
+            return '<span class="badge bg-secondary">ไม่ใช้งาน</span>';
+        }
+
+        // -------------------- Modal Reset --------------------
+        $('#modalPosition').on('hidden.bs.modal', function () {
+            $(this).find('form').trigger('reset');
+            $('#txtCode').prop('readonly', false);
+            $('#ddlStatusModal').val('1');
+            $('#hdMode').val('');
+            $('#hdPositionId').val('');
+
+            var validator = $("#positionForm").validate();
+            validator.resetForm();
+        });
+
+        // -------------------- Validation --------------------
+        $(document).ready(function () {
+            $("#positionForm").validate({
+                rules: {
+                    txtCode: "required",
+                    txtNameTh: "required"
+                },
+                messages: {
+                    txtCode: "กรุณาระบุรหัส",
+                    txtNameTh: "กรุณาระบุชื่อตำแหน่ง"
+                },
+                errorElement: 'div',
+                errorPlacement: function (error, element) {
+                    error.addClass('invalid-feedback');
+                    error.insertAfter(element.parent());
+                },
+                highlight: function (element) {
+                    $(element).addClass('is-invalid').removeClass('is-valid');
+                },
+                unhighlight: function (element) {
+                    $(element).removeClass('is-invalid').removeClass('is-valid');
+                }
+            });
+
+            searchPositions();
+        });
+
+        // -------------------- Actions --------------------
+        function openAddModal() {
+            var validator = $("#positionForm").validate();
+            validator.resetForm();
+
+            $('#hdMode').val('add');
+            $('#hdPositionId').val('');
+            $('#modalTitle').text('เพิ่มตำแหน่งงาน');
+            $('#txtCode').prop('readonly', false).val('');
+            $('#txtNameTh').val('');
+            $('#ddlStatusModal').val('1');
+
+            $('#modalPosition').modal('show');
+        }
+
+        function openEditModal(id) {
+            var validator = $("#positionForm").validate();
+            validator.resetForm();
+
+            $('#hdMode').val('edit');
+            $('#hdPositionId').val(id);
+            $('#modalTitle').text('แก้ไขตำแหน่งงาน');
+            $('#txtCode').prop('readonly', true);
+
+            $('#modalPosition').modal('show');
+
+            $.ajax({
+                type: "GET",
+                url: apiUrl("/api/user-management/positions/" + id),
+                headers: apiHeaders(),
+                dataType: "json",
+                success: function (p) {
+                    $('#txtCode').val(p.code ?? p.Code ?? '');
+                    $('#txtNameTh').val(p.nameTh ?? p.NameTh ?? '');
+                    var isActive = (p.isActive ?? p.IsActive);
+                    $('#ddlStatusModal').val(isActive ? '1' : '0');
+                },
+                error: function (xhr) {
+                    console.log(xhr);
+                    alert('โหลดข้อมูลตำแหน่งไม่สำเร็จ');
+                }
+            });
+        }
+
+        function savePosition() {
+            if (!$("#positionForm").valid()) return;
+
+            var mode = $('#hdMode').val();
+            var id = $('#hdPositionId').val();
+
+            var dto = {
+                code: ($('#txtCode').val() || '').trim(),
+                nameTh: ($('#txtNameTh').val() || '').trim(),
+                isActive: $('#ddlStatusModal').val() === '1'
+            };
+
+            if (mode === 'add') {
+                $.ajax({
+                    type: "POST",
+                    url: apiUrl("/api/user-management/positions"),
+                    headers: apiHeaders(),
+                    data: JSON.stringify(dto),
+                    contentType: "application/json; charset=utf-8",
+                    dataType: "json",
+                    success: function () {
+                        $('#modalPosition').modal('hide');
+                        $('#success-alert-modal').modal('show');
+                        searchPositions();
+                    },
+                    error: function (xhr) {
+                        console.log(xhr);
+                        alert('บันทึกตำแหน่งไม่สำเร็จ');
+                    }
+                });
+                return;
+            }
+
+            if (mode === 'edit') {
+                $.ajax({
+                    type: "PUT",
+                    url: apiUrl("/api/user-management/positions/" + id),
+                    headers: apiHeaders(),
+                    data: JSON.stringify(dto),
+                    contentType: "application/json; charset=utf-8",
+                    dataType: "json",
+                    success: function () {
+                        $('#modalPosition').modal('hide');
+                        $('#success-alert-modal').modal('show');
+                        searchPositions();
+                    },
+                    error: function (xhr) {
+                        console.log(xhr);
+                        alert('แก้ไขตำแหน่งไม่สำเร็จ');
+                    }
+                });
+                return;
+            }
+        }
+
+        function setPositionActive(id, isActive) {
+            $.ajax({
+                type: "PATCH",
+                url: apiUrl("/api/user-management/positions/" + id + "/active"),
+                headers: apiHeaders(),
+                data: JSON.stringify(isActive),
+                contentType: "application/json; charset=utf-8",
+                dataType: "json",
+                success: function () {
+                    searchPositions();
+                },
+                error: function (xhr) {
+                    console.log(xhr);
+                    alert('เปลี่ยนสถานะไม่สำเร็จ');
+                }
+            });
+        }
+
+        function searchPositions() {
+            var keyword = (($('#txtCodeSearch').val() || '') + ' ' + ($('#txtNameThSearch').val() || '')).trim();
+            var isActive = parseIsActive($('#ddlStatusSearch').val());
+
+            var req = {
+                keyword: keyword,
+                isActive: isActive,
+                page: 1,
+                pageSize: 200
+            };
+
+            $.ajax({
+                type: "POST",
+                url: apiUrl("/api/user-management/positions/search"),
+                headers: apiHeaders(),
+                data: JSON.stringify(req),
+                contentType: "application/json; charset=utf-8",
+                dataType: "json",
+                success: function (res) {
+                    var items = res.items || res.Items || [];
+                    renderPositions(items);
+                },
+                error: function (xhr) {
+                    console.log(xhr);
+                    alert('ค้นหาตำแหน่งไม่สำเร็จ');
+                }
+            });
+        }
+
+        function renderPositions(items) {
+            if ($.fn.DataTable.isDataTable('#tablePosition')) {
+                $('#tablePosition').DataTable().clear().destroy();
+            }
+
+            $('#tablePosition').DataTable({
+                data: items,
+                pageLength: 25,
+                ordering: true,
+                searching: false,
+                columns: [
+                    {
+                        data: null,
+                        render: function (d, t, row) { return (row.code ?? row.Code ?? ''); }
+                    },
+                    {
+                        data: null,
+                        render: function (d, t, row) { return (row.nameTh ?? row.NameTh ?? ''); }
+                    },
+                    {
+                        data: null,
+                        render: function (d, t, row) {
+                            var ia = (row.isActive ?? row.IsActive);
+                            return statusBadge(!!ia);
+                        }
+                    },
+                    {
+                        data: null,
+                        orderable: false,
+                        className: 'text-end',
+                        render: function (d, t, row) {
+                            var id = row.id ?? row.Id;
+                            var ia = !!(row.isActive ?? row.IsActive);
+                            var btnActive = ia
+                                ? '<button class="btn btn-sm btn-outline-secondary me-1" onclick="setPositionActive(' + id + ', false)">ปิดใช้งาน</button>'
+                                : '<button class="btn btn-sm btn-outline-success me-1" onclick="setPositionActive(' + id + ', true)">เปิดใช้งาน</button>';
+
+                            return (
+                                '<button class="btn btn-sm btn-outline-primary me-1" onclick="openEditModal(' + id + ')">แก้ไข</button>' +
+                                btnActive
+                            );
+                        }
+                    }
+                ]
+            });
+        }
+    </script>
+</body>

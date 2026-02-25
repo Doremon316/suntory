@@ -1,0 +1,299 @@
+﻿<!-- ========== Left Sidebar Start ========== -->
+<div class="leftside-menu">
+
+    <!-- Brand Logo Light -->
+    <a href="@Url.Action("Index", "Uniboards")" class="logo logo-light">
+        <span class="logo-lg">
+            <img src="~/assets/images/logo-sm.png" alt="logo">
+        </span>
+        <span class="logo-sm">
+            <img src="~/assets/images/logo-sm.png" alt="small logo">
+        </span>
+    </a>
+
+    <!-- Brand Logo Dark -->
+    <a href="@Url.Action("Index", "Uniboards")" class="logo logo-dark">
+        <span class="logo-lg">
+            <img src="~/assets/images/logo-dark-sm.png" alt="dark logo">
+        </span>
+        <span class="logo-sm">
+            <img src="~/assets/images/logo-dark-sm.png" alt="small logo">
+        </span>
+    </a>
+
+    <!-- Sidebar Hover Menu Toggle Button -->
+    <div class="button-sm-hover" data-bs-toggle="tooltip" data-bs-placement="right" title="Show Full Sidebar">
+        <i class="ri-checkbox-blank-circle-line align-middle"></i>
+    </div>
+
+    <!-- Full Sidebar Menu Close Button -->
+    <div class="button-close-fullsidebar">
+        <i class="ri-close-fill align-middle"></i>
+    </div>
+
+    <!-- Sidebar -->
+    <div class="h-100" id="leftside-menu-container" data-simplebar>
+        <!-- Leftbar User -->
+        <div class="leftbar-user">
+            <a href="@Url.Action("Index", "Profile")">
+                <img src="~/assets/images/users/avatar-1.jpg" alt="user-image" height="42" class="rounded-circle shadow-sm">
+                <span class="leftbar-user-name mt-2">Dominic Keller</span>
+            </a>
+        </div>
+
+        <!--- Sidemenu -->
+        <ul class="side-nav">
+
+            
+
+            <li class="side-nav-title">Transport Operations</li>
+
+            <li class="side-nav-item">
+                <a data-bs-toggle="collapse" href="#sidebarOrder" aria-expanded="false" aria-controls="sidebarOrder" class="side-nav-link">
+                    <i class="uil-plus"></i>
+                    <span> ออเดอร์ </span>
+                    <span class="menu-arrow"></span>
+                </a>
+                <div class="collapse" id="sidebarOrder">
+                    <ul class="side-nav-second-level">
+                       
+                        <li>
+                            <a href="@Url.Action("Create-Order", "Order")">สร้างออเดอร์</a>
+                        </li>
+                        <li>
+                            <a href="@Url.Action("Orders-List", "Order")">รายการออเดอร์</a>
+                        </li>
+                    </ul>
+                </div>
+            </li>
+            <li class="side-nav-item">
+                <a data-bs-toggle="collapse" href="#sidebarJob" aria-expanded="false" aria-controls="sidebarJob" class="side-nav-link">
+                    <i class="uil-truck"></i>
+                    <span> ใบสั่งงาน </span>
+                    <span class="menu-arrow"></span>
+                </a>
+                <div class="collapse" id="sidebarJob">
+                    <ul class="side-nav-second-level">
+                     
+                        <li>
+                            <a href="@Url.Action("Create", "Job")">สร้างใบสั่งงาน</a>
+                        </li>
+                        <li>
+                            <a href="@Url.Action("Job-List", "Job")">รายการใบสั่งงาน</a>
+                        </li>
+                    </ul>
+                </div>
+            </li>
+
+            <li class="side-nav-title">
+                Sales & Billing
+            </li>
+
+            <li class="side-nav-item">
+                <a data-bs-toggle="collapse" href="#sidebarInv" aria-expanded="false" aria-controls="sidebarInv" class="side-nav-link">
+                    <i class="uil-invoice"></i>
+                    <span> ใบกำกับภาษี </span>
+                    <span class="menu-arrow"></span>
+                </a>
+                <div class="collapse" id="sidebarInv">
+                    <ul class="side-nav-second-level">
+                        <li>
+                            <a href="@Url.Action("Create", "Invoice")">ออกใบกำกับภาษ๊</a>
+                        </li>
+                        <li>
+                            <a href="@Url.Action("Invoice-list", "Invoice")">รายการใบกำกับภาษี</a>
+                        </li>
+                    </ul>
+                </div>
+            </li>
+            <li class="side-nav-item">
+                <a data-bs-toggle="collapse" href="#sidebarBill" aria-expanded="false" aria-controls="sidebarBill" class="side-nav-link">
+                    <i class="uil-invoice"></i>
+                    <span> ใบวางบิล </span>
+                    <span class="menu-arrow"></span>
+                </a>
+                <div class="collapse" id="sidebarBill">
+                    <ul class="side-nav-second-level">
+                        <li>
+                            <a href="@Url.Action("Create", "Bill")">ออกใบวางบิล</a>
+                        </li>
+                        <li>
+                            <a href="@Url.Action("Bill-list", "Bill")">รายการใบวางบิล</a>
+                        </li>
+                    </ul>
+                </div>
+            </li>
+            <li class="side-nav-item">
+                <a data-bs-toggle="collapse" href="#sidebarRece" aria-expanded="false" aria-controls="sidebarRece" class="side-nav-link">
+                    <i class="uil-invoice"></i>
+                    <span> ใบเสร็จ </span>
+                    <span class="menu-arrow"></span>
+                </a>
+                <div class="collapse" id="sidebarRece">
+                    <ul class="side-nav-second-level">
+                        <li>
+                            <a href="@Url.Action("Create", "Receipt")">ออกใบเสร็จ</a>
+                        </li>
+                        <li>
+                            <a href="@Url.Action("Receipt-list", "Receipt")">รายการใบเสร็จ</a>
+                        </li>
+                    </ul>
+                </div>
+            </li>
+            @* <li class="side-nav-item">
+                <a href="@Url.Action("", "")" class="side-nav-link">
+                    <i class="uil-rss"></i>
+                    <span> ติดตามการวางบิล / เก็บเงิน </span>
+                </a>
+            </li> *@
+
+            <li class="side-nav-title">Payments</li>
+
+            <li class="side-nav-item">
+                <a data-bs-toggle="collapse" href="#sidebarPaymTrans" aria-expanded="false" aria-controls="sidebarPaym" class="side-nav-link">
+                    <i class="uil-money-withdrawal"></i>
+                    <span> ค่าเบี้ยเลี้ยง </span>
+                    <span class="menu-arrow"></span>
+                </a>
+                <div class="collapse" id="sidebarPaymTrans">
+                    <ul class="side-nav-second-level">
+                       
+                        <li>
+                            <a href="@Url.Action("Trans-Create", "Payment")">สร้าง</a>
+                        </li>
+                        <li>
+                            <a href="@Url.Action("trans-list", "Payment")">รายการ</a>
+                        </li>
+                    </ul>
+                </div>
+            </li>
+            <li class="side-nav-item">
+                <a data-bs-toggle="collapse" href="#sidebarPaymComm" aria-expanded="false" aria-controls="sidebarPaym" class="side-nav-link">
+                    <i class="uil-money-withdrawal"></i>
+                    <span> ค่า Commission </span>
+                    <span class="menu-arrow"></span>
+                </a>
+                <div class="collapse" id="sidebarPaymComm">
+                    <ul class="side-nav-second-level">
+                       
+                        <li>
+                            <a href="@Url.Action("Comm-Create", "Payment")">ออกใบจ่าย</a>
+                        </li>
+                        <li>
+                            <a href="@Url.Action("comm-list", "Payment")">รายการใบจ่าย</a>
+                        </li>
+                    </ul>
+                </div>
+            </li>
+            <li class="side-nav-item">
+                <a data-bs-toggle="collapse" href="#sidebarPaymSupp" aria-expanded="false" aria-controls="sidebarPaym" class="side-nav-link">
+                    <i class="uil-money-withdrawal"></i>
+                    <span> จ่าย Supplier </span>
+                    <span class="menu-arrow"></span>
+                </a>
+                <div class="collapse" id="sidebarPaymSupp">
+                    <ul class="side-nav-second-level">
+
+                        <li>
+                            <a href="@Url.Action("Supp-Create", "Payment")">ออกใบจ่าย</a>
+                        </li>
+                        <li>
+                            <a href="@Url.Action("supp-list", "Payment")">รายการใบจ่าย</a>
+                        </li>
+                    </ul>
+                </div>
+            </li>
+            <li class="side-nav-item">
+                <a data-bs-toggle="collapse" href="#sidebarPayTv50" aria-expanded="false" aria-controls="sidebarPaym" class="side-nav-link">
+                    <i class="uil-money-withdrawal"></i>
+                    <span> ทวิ 50 </span>
+                    <span class="menu-arrow"></span>
+                </a>
+                <div class="collapse" id="sidebarPayTv50">
+                    <ul class="side-nav-second-level">
+
+                        <li>
+                            <a href="@Url.Action("tv50-Create", "Payment")">สร้าง</a>
+                        </li>
+                        <li>
+                            <a href="@Url.Action("tv50-list", "Payment")">รายการ</a>
+                        </li>
+                    </ul>
+                </div>
+            </li>
+
+            <li class="side-nav-title">Report</li>
+
+            <li class="side-nav-item">
+                <a data-bs-toggle="collapse" href="#sidebarReport" aria-expanded="false" aria-controls="sidebarReport" class="side-nav-link">
+                    <i class="uil-graph-bar"></i>
+                    <span> รายงาน </span>
+                    <span class="menu-arrow"></span>
+                </a>
+                <div class="collapse" id="sidebarReport">
+                    <ul class="side-nav-second-level">
+                        <li>
+                            <a href="@Url.Action("Report-001", "Report")">Report 001</a>
+                        </li>
+                        <li>
+                            <a href="@Url.Action("Report-002", "Report")">Report 001</a>
+                        </li>
+                    </ul>
+                </div>
+            </li>
+
+            <li class="side-nav-title">Data</li>
+
+            <li class="side-nav-item">
+                <a data-bs-toggle="collapse" href="#sidebarMaster" aria-expanded="false" aria-controls="sidebarMaster" class="side-nav-link">
+                    <i class="uil-database"></i>
+                    <span> ตั้งค่าระบบ </span>
+                    <span class="menu-arrow"></span>
+                </a>
+                <div class="collapse" id="sidebarMaster">
+                    <ul class="side-nav-second-level">
+                        <li>
+                            <a href="@Url.Action("User", "Master")">บัญชีผู้ใช้งาน</a>
+                        </li>
+                        <li>
+                            <a href="@Url.Action("Employee", "Master")">พขร.</a>
+                        </li>
+                        <li>
+                            <a href="@Url.Action("Cars", "Master")">รถหัวลาก</a>
+                        </li>
+                        @*<li>
+                            <a href="@Url.Action("Tails", "Master")">แคร่หาง</a>
+                        </li>*@
+                        <li>
+                            <a href="@Url.Action("Customers", "Master")">ลูกค้า</a>
+                        </li>
+                        <li>
+                            <a href="@Url.Action("Supplier", "Master")">ซัพพลายเออร์</a>
+                        </li>
+                        <li>
+                            <a href="@Url.Action("Tarif", "Master")">ค่าลากตู้</a>
+                        </li>
+                        <li>
+                            <a href="@Url.Action("Locations", "Master")">สถานที่รับส่งตู้</a>
+                        </li>
+                        <li>
+                            <a href="@Url.Action("ContainerType", "Master")">ประเภทตู้</a>
+                        </li>
+
+                    </ul>
+                </div>
+            </li>
+
+          @*   <li class="side-nav-title">Admin</li>
+ *@
+
+
+
+
+        </ul>
+        <!--- End Sidemenu -->
+
+        <div class="clearfix"></div>
+    </div>
+</div>
+<!-- ========== Left Sidebar End ========== -->

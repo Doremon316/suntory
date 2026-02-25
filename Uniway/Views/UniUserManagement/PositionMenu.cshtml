@@ -1,0 +1,628 @@
+﻿@{
+    ViewBag.Title = "กำหนดเมนูตามตำแหน่ง";
+    ViewBag.subTitle = "Usermanagement";
+    Layout = null;
+}
+
+@Html.Partial("~/Views/Shared/html.cshtml")
+
+<head>
+    @Html.Partial("~/Views/Shared/title-meta.cshtml")
+
+    <!-- Select2 Plugins css -->
+    <link href="~/assets/vendor/select2/css/select2.min.css" rel="stylesheet" type="text/css" />
+
+    @Html.Partial("~/Views/Shared/head-css.cshtml")
+
+    <style>
+        .tree-wrap {
+            border: 1px solid #e5e7eb;
+            border-radius: 10px;
+            padding: 14px;
+            background: #fff;
+        }
+
+        .tree-toolbar {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            align-items: center;
+            margin-bottom: 10px;
+        }
+
+            .tree-toolbar .btn {
+                border-radius: 8px;
+            }
+
+        .menu-tree {
+            list-style: none;
+            padding-left: 0;
+            margin: 0;
+        }
+
+            .menu-tree li {
+                margin: 2px 0;
+            }
+
+        .node {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 6px 8px;
+            border-radius: 8px;
+        }
+
+            .node:hover {
+                background: #f8fafc;
+            }
+
+        .toggle {
+            width: 18px;
+            height: 18px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            user-select: none;
+            border-radius: 4px;
+        }
+
+            .toggle:hover {
+                background: #eef2ff;
+            }
+
+            .toggle.placeholder {
+                visibility: hidden;
+            }
+
+        .children {
+            margin-left: 22px;
+            border-left: 1px dashed #e5e7eb;
+            padding-left: 10px;
+        }
+
+        .muted {
+            color: #6b7280;
+        }
+
+        .code {
+            font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+            font-size: 12px;
+            color: #64748b;
+        }
+
+        .badge-soft {
+            display: inline-block;
+            padding: 2px 8px;
+            border-radius: 999px;
+            font-size: 12px;
+            background: #eef2ff;
+            color: #3730a3;
+        }
+
+        .toolbar-right {
+            margin-left: auto;
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            align-items: center;
+        }
+
+        .search-box {
+            min-width: 260px;
+        }
+
+        /* Fix Select2 alignment with Bootstrap form (no theme required) */
+        .select2-container .select2-selection--single {
+            height: 58px !important; /* เท่ากับ form-floating */
+            display: flex !important;
+            align-items: center !important;
+        }
+
+        .select2-container--default .select2-selection--single .select2-selection__rendered {
+            line-height: 58px !important;
+            padding-left: 30px !important;
+            padding-right: 36px !important;
+        }
+
+        .select2-container--default .select2-selection--single .select2-selection__arrow {
+            height: 58px !important;
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Begin page -->
+    <div class="wrapper">
+
+        @Html.Partial("~/Views/Shared/uni-menu.cshtml")
+
+        <!-- ============================================================== -->
+        <!-- Start Page Content here -->
+        <!-- ============================================================== -->
+
+        <div class="content-page">
+            <div class="content">
+
+                <!-- Start Content-->
+                <div class="container-fluid">
+
+                    @Html.Partial("~/Views/Shared/page-title.cshtml")
+
+                    <div class="row">
+                        <div class="col-12">
+                            <div class="card">
+                                <div class="card-body">
+
+                                    <div class="row g-3 align-items-end">
+                                        <div class="col-md-4">
+                                            <div class="badge-soft">ตำแหน่งงาน</div>
+                                            <div class="form-floating">
+                                                <select class="form-select" id="ddlPosition" aria-label="ตำแหน่งงาน">
+                                                    <option value="">-- เลือกตำแหน่ง --</option>
+                                                </select>
+                                                <label for="ddlPosition"></label>
+                                            </div>
+                                        </div>
+
+                                        @* <div class="col-md-4">
+                                            <label class="form-label">คัดลอกจากตำแหน่ง</label>
+                                            <div class="input-group">
+                                                <select class="form-select" id="ddlCopyFrom">
+                                                    <option value="">-- เลือกตำแหน่งต้นทาง --</option>
+                                                </select>
+                                                <button class="btn btn-outline-secondary" type="button" id="btnCopyFrom" disabled>คัดลอก</button>
+                                            </div>
+                                            <div class="form-text">คัดลอกจะ “แทนที่” การเลือกเมนูของตำแหน่งปลายทาง (ยังไม่บันทึกจนกดบันทึก)</div>
+                                        </div> *@
+
+                                        <div class="col-md-4 d-flex justify-content-end gap-2">
+                                            <button type="button" class="btn btn-outline-secondary" id="btnReload" disabled>รีโหลด</button>
+                                            <button type="button" class="btn btn-primary" id="btnSave" disabled>บันทึก</button>
+                                        </div>
+                                    </div>
+
+                                    <hr />
+
+                                    <div class="tree-wrap">
+                                        <div class="tree-toolbar">
+                                            <div class="badge-soft">เมนูในระบบ</div>
+
+                                            <button type="button" class="btn btn-sm btn-outline-secondary" id="btnExpandAll" disabled>ขยายทั้งหมด</button>
+                                            <button type="button" class="btn btn-sm btn-outline-secondary" id="btnCollapseAll" disabled>ย่อทั้งหมด</button>
+                                            <button type="button" class="btn btn-sm btn-outline-secondary" id="btnSelectAll" disabled>เลือกทั้งหมด</button>
+                                            <button type="button" class="btn btn-sm btn-outline-secondary" id="btnClearAll" disabled>ยกเลิกทั้งหมด</button>
+
+                                            <div class="toolbar-right">
+                                                <input type="text" class="form-control form-control-sm search-box" id="txtSearchMenu" placeholder="ค้นหาเมนู (ชื่อ/โค้ด)..." disabled />
+                                                <span class="muted" id="lblSummary">ยังไม่ได้เลือกตำแหน่ง</span>
+                                            </div>
+                                        </div>
+
+                                        <div id="menuTreeContainer" class="mt-2">
+                                            <div class="muted">โปรดเลือก “ตำแหน่งงาน” เพื่อโหลดรายการเมนู</div>
+                                        </div>
+                                    </div>
+
+                                </div> <!-- end card-body-->
+                            </div> <!-- end card-->
+                        </div> <!-- end col -->
+                    </div>
+                    <!-- end row -->
+
+                </div> <!-- container -->
+
+            </div> <!-- content -->
+            @Html.Partial("~/Views/Shared/footer.cshtml")
+
+        </div>
+
+        <!-- ============================================================== -->
+        <!-- End Page content -->
+        <!-- ============================================================== -->
+
+    </div>
+    <!-- END wrapper -->
+    @Html.Partial("~/Views/Shared/right-sidebar.cshtml")
+    @Html.Partial("~/Views/Shared/footer-scripts.cshtml")
+    <script src="~/assets/js/app.js"></script>
+
+    <!-- Select2 js  -->
+    <script src="~/assets/vendor/select2/js/select2.min.js"></script>
+
+    <script type="text/javascript">
+        // -------------------- API Helpers (same style as UserAccount) --------------------
+        function apiHeaders() {
+            return {
+                "Authorization": "Bearer " + window.localStorage.getItem("token")
+            };
+        }
+
+        function apiUrl(path) {
+            return AppConfig.ServiceBaseUrl + path;
+        }
+
+        function toast(type, text) {
+            if (window.toastr && toastr[type]) toastr[type](text);
+            else alert(text);
+        }
+
+        // -------------------- API endpoints --------------------
+        const API = {
+            positionsSearch: "/api/user-management/positions/search",
+            positionMenus: function (positionId) { return "/api/user-management/positions/" + positionId + "/menus"; }
+        };
+
+        // -------------------- State --------------------
+        var currentTree = [];
+        var currentPositionId = null;
+
+        // -------------------- UI helpers --------------------
+        function setEnabled(enabled) {
+            $("#btnReload, #btnSave, #btnExpandAll, #btnCollapseAll, #btnSelectAll, #btnClearAll, #txtSearchMenu, #btnCopyFrom")
+                .prop("disabled", !enabled);
+        }
+
+        function escapeHtml(str) {
+            if (str === null || str === undefined) return "";
+            return String(str)
+                .replaceAll("&", "&amp;")
+                .replaceAll("<", "&lt;")
+                .replaceAll(">", "&gt;")
+                .replaceAll('"', "&quot;")
+                .replaceAll("'", "&#39;");
+        }
+
+        function getChildren(node) { return node.children || node.Children || []; }
+        function getNodeId(node) { return node.id ?? node.Id; }
+        function isAssigned(node) { return !!(node.isAssigned ?? node.IsAssigned); }
+        function setAssigned(node, value) { if ("isAssigned" in node) node.isAssigned = value; else node.IsAssigned = value; }
+
+        function getNodeLabel(node) {
+            var name = node.nameTh ?? node.NameTh ?? node.nameEn ?? node.NameEn ?? "";
+            var code = (node.code ?? node.Code) || "";
+            return { name: name, code: code };
+        }
+
+        // -------------------- Load positions --------------------
+        function loadPositions(callback) {
+            var req = { keyword: "", isActive: true, page: 1, pageSize: 9999 };
+
+            $.ajax({
+                type: "POST",
+                url: apiUrl(API.positionsSearch),
+                headers: apiHeaders(),
+                data: JSON.stringify(req),
+                contentType: "application/json; charset=utf-8",
+                dataType: "json",
+                success: function (res) {
+                    var items = res.items || res.Items || [];
+                    var options = "";
+                    items.forEach(function (p) {
+                        var id = p.id ?? p.Id;
+                        var code = (p.code ?? p.Code) || "";
+                        var name = (p.nameTh ?? p.NameTh) || "";
+                        options += '<option value="' + id + '">' + escapeHtml(code) + " - " + escapeHtml(name) + "</option>";
+                    });
+
+                    $("#ddlPosition").html('<option value="">-- เลือกตำแหน่ง --</option>' + options);
+                    $("#ddlCopyFrom").html('<option value="">-- เลือกตำแหน่งต้นทาง --</option>' + options);
+
+                    // optional: use select2 (same vendor as other pages)
+                    if ($.fn.select2) {
+                        $("#ddlPosition").select2({ width: "100%" });
+                        $("#ddlCopyFrom").select2({ width: "100%" });
+                    }
+
+                    if (typeof callback === "function") callback();
+                },
+                error: function (xhr) {
+                    console.log(xhr);
+                    toast("error", "โหลดรายการตำแหน่งไม่สำเร็จ");
+                    if (typeof callback === "function") callback();
+                }
+            });
+        }
+
+        // -------------------- Load position menus --------------------
+        function loadPositionMenus(positionId, callback) {
+            $.ajax({
+                type: "GET",
+                url: apiUrl(API.positionMenus(positionId)),
+                headers: apiHeaders(),
+                contentType: "application/json; charset=utf-8",
+                dataType: "json",
+                success: function (res) {
+                    currentTree = res.menus || res.Menus || [];
+                    if (typeof callback === "function") callback(true);
+                },
+                error: function (xhr) {
+                    console.log(xhr);
+                    toast("error", "โหลดเมนูตามตำแหน่งไม่สำเร็จ");
+                    if (typeof callback === "function") callback(false);
+                }
+            });
+        }
+
+        // -------------------- Render tree --------------------
+        function buildTreeHtml(nodes) {
+            var html = '<ul class="menu-tree">';
+            for (var i = 0; i < nodes.length; i++) {
+                var n = nodes[i];
+                var id = getNodeId(n);
+                var children = getChildren(n);
+                var has = children && children.length > 0;
+                var checked = isAssigned(n) ? "checked" : "";
+                var toggle = has
+                    ? '<span class="toggle" data-action="toggle" data-id="' + id + '">▾</span>'
+                    : '<span class="toggle placeholder">▾</span>';
+
+                var lbl = getNodeLabel(n);
+                var name = escapeHtml(lbl.name || lbl.code || "(ไม่ระบุชื่อ)");
+                var code = escapeHtml(lbl.code || "");
+                var isGroup = (n.isGroup ?? n.IsGroup) ? '<span class="badge-soft">Group</span>' : "";
+                var url = (n.url ?? n.Url) || "";
+
+                html += '<li data-id="' + id + '">';
+                html += '  <div class="node">';
+                html += toggle;
+                html += '    <input class="form-check-input node-check" type="checkbox" data-id="' + id + '" ' + checked + ">";
+                html += '    <div>';
+                html += '      <div><span>' + name + '</span> ' + isGroup + " " + (code ? '<span class="code">(' + code + ")</span>" : "") + "</div>";
+                html += url ? '      <div class="code"><span class="muted">— ' + escapeHtml(url) + "</span></div>" : "";
+                html += "    </div>";
+                html += "  </div>";
+                html += has ? '<div class="children">' + buildTreeHtml(children) + "</div>" : "";
+                html += "</li>";
+            }
+            html += "</ul>";
+            return html;
+        }
+
+        function renderTree() {
+            if (!currentPositionId) {
+                $("#menuTreeContainer").html('<div class="muted">โปรดเลือก “ตำแหน่งงาน” เพื่อโหลดรายการเมนู</div>');
+                $("#lblSummary").text("ยังไม่ได้เลือกตำแหน่ง");
+                return;
+            }
+
+            $("#menuTreeContainer").html(buildTreeHtml(currentTree));
+            refreshIndeterminateAll();
+            updateSummary();
+        }
+
+        // -------------------- Selection logic --------------------
+        function findNodeById(nodes, id) {
+            for (var i = 0; i < nodes.length; i++) {
+                var n = nodes[i];
+                if (getNodeId(n) == id) return n;
+                var found = findNodeById(getChildren(n), id);
+                if (found) return found;
+            }
+            return null;
+        }
+
+        function setNodeAndChildrenChecked(node, value) {
+            setAssigned(node, value);
+            var children = getChildren(node);
+            for (var i = 0; i < children.length; i++) setNodeAndChildrenChecked(children[i], value);
+        }
+
+        function computeState(node) {
+            var children = getChildren(node);
+            if (!children.length) return { checked: isAssigned(node), indeterminate: false };
+
+            var any = false, all = true;
+            for (var i = 0; i < children.length; i++) {
+                var st = computeState(children[i]);
+                any = any || st.checked || st.indeterminate;
+                all = all && st.checked && !st.indeterminate;
+            }
+            return { checked: all, indeterminate: any && !all };
+        }
+
+        function applyStateToDomRecursive(node) {
+            var id = getNodeId(node);
+            var st = computeState(node);
+
+            var $cb = $('#menuTreeContainer .node-check[data-id="' + id + '"]');
+            if ($cb.length) {
+                $cb.prop("checked", st.checked);
+                $cb.prop("indeterminate", st.indeterminate);
+                setAssigned(node, st.checked);
+            }
+
+            var children = getChildren(node);
+            for (var i = 0; i < children.length; i++) applyStateToDomRecursive(children[i]);
+        }
+
+        function refreshIndeterminateAll() {
+            $("#menuTreeContainer .node-check").each(function () {
+                var id = $(this).data("id");
+                var n = findNodeById(currentTree, id);
+                if (!n) return;
+                $(this).prop("checked", isAssigned(n));
+                $(this).prop("indeterminate", false);
+            });
+
+            for (var i = 0; i < currentTree.length; i++) applyStateToDomRecursive(currentTree[i]);
+        }
+
+        function collectCheckedMenuIds() {
+            var ids = [];
+            $("#menuTreeContainer .node-check").each(function () {
+                var id = $(this).data("id");
+                var checked = $(this).prop("checked");
+                var indeterminate = $(this).prop("indeterminate");
+                if (checked && !indeterminate) ids.push(Number(id));
+            });
+            return ids;
+        }
+
+        function updateSummary() {
+            if (!currentPositionId) { $("#lblSummary").text("ยังไม่ได้เลือกตำแหน่ง"); return; }
+            var checked = collectCheckedMenuIds();
+            $("#lblSummary").text("เลือกแล้ว " + checked.length + " เมนู");
+        }
+
+        function filterTreeDom(keyword) {
+            keyword = (keyword || "").trim().toLowerCase();
+            if (!keyword) { $("#menuTreeContainer li").show(); return; }
+
+            $("#menuTreeContainer li").hide();
+            $("#menuTreeContainer li").each(function () {
+                var text = $(this).find(".node").first().text().toLowerCase();
+                if (text.includes(keyword)) {
+                    $(this).show();
+                    $(this).parents("li").show();
+                }
+            });
+        }
+
+        // -------------------- Save / Copy --------------------
+        function saveMenus() {
+            if (!currentPositionId) return;
+
+            var menuIds = collectCheckedMenuIds();
+
+            $.ajax({
+                type: "PUT",
+                url: apiUrl(API.positionMenus(currentPositionId)),
+                headers: apiHeaders(),
+                data: JSON.stringify({ menuIds: menuIds }),
+                contentType: "application/json; charset=utf-8",
+                dataType: "json",
+                success: function () {
+                    toast("success", "บันทึกสำเร็จ");
+                    loadPositionMenus(currentPositionId, function () { renderTree(); });
+                },
+                error: function (xhr) {
+                    console.log(xhr);
+                    toast("error", "บันทึกไม่สำเร็จ");
+                }
+            });
+        }
+
+        function copyFromPosition() {
+            if (!currentPositionId) { toast("warning", "โปรดเลือกตำแหน่งปลายทางก่อน"); return; }
+
+            var fromId = Number($("#ddlCopyFrom").val() || 0);
+            if (!fromId) { toast("warning", "โปรดเลือกตำแหน่งต้นทาง"); return; }
+            if (fromId === currentPositionId) { toast("warning", "ตำแหน่งต้นทางและปลายทางเป็นตำแหน่งเดียวกัน"); return; }
+
+            $.ajax({
+                type: "GET",
+                url: apiUrl(API.positionMenus(fromId)),
+                headers: apiHeaders(),
+                contentType: "application/json; charset=utf-8",
+                dataType: "json",
+                success: function (res) {
+                    var fromTree = res.menus || res.Menus || [];
+                    var fromAssigned = new Set();
+
+                    (function collect(nodes) {
+                        for (var i = 0; i < nodes.length; i++) {
+                            var n = nodes[i];
+                            if (isAssigned(n)) fromAssigned.add(Number(getNodeId(n)));
+                            collect(getChildren(n));
+                        }
+                    })(fromTree);
+
+                    (function apply(nodes) {
+                        for (var i = 0; i < nodes.length; i++) {
+                            var n = nodes[i];
+                            setAssigned(n, fromAssigned.has(Number(getNodeId(n))));
+                            apply(getChildren(n));
+                        }
+                    })(currentTree);
+
+                    renderTree();
+                    toast("success", "คัดลอกสำเร็จ (ยังไม่บันทึก)");
+                },
+                error: function (xhr) {
+                    console.log(xhr);
+                    toast("error", "คัดลอกไม่สำเร็จ");
+                }
+            });
+        }
+
+        // -------------------- Events --------------------
+        $(document).on("click", '[data-action="toggle"]', function () {
+            var $li = $(this).closest("li");
+            var $children = $li.children(".children");
+            if ($children.is(":visible")) { $children.hide(); $(this).text("▸"); }
+            else { $children.show(); $(this).text("▾"); }
+        });
+
+        $(document).on("change", ".node-check", function () {
+            var id = $(this).data("id");
+            var checked = $(this).prop("checked");
+            var node = findNodeById(currentTree, id);
+            if (!node) return;
+            setNodeAndChildrenChecked(node, checked);
+            refreshIndeterminateAll();
+            updateSummary();
+        });
+
+        $("#btnExpandAll").on("click", function () {
+            $("#menuTreeContainer .children").show();
+            $("#menuTreeContainer [data-action=\"toggle\"]").text("▾");
+        });
+
+        $("#btnCollapseAll").on("click", function () {
+            $("#menuTreeContainer .children").hide();
+            $("#menuTreeContainer [data-action=\"toggle\"]").text("▸");
+        });
+
+        $("#btnSelectAll").on("click", function () {
+            for (var i = 0; i < currentTree.length; i++) setNodeAndChildrenChecked(currentTree[i], true);
+            refreshIndeterminateAll();
+            updateSummary();
+        });
+
+        $("#btnClearAll").on("click", function () {
+            for (var i = 0; i < currentTree.length; i++) setNodeAndChildrenChecked(currentTree[i], false);
+            refreshIndeterminateAll();
+            updateSummary();
+        });
+
+        $("#txtSearchMenu").on("input", function () {
+            filterTreeDom($(this).val());
+        });
+
+        $("#ddlPosition").on("change", function () {
+            var pid = $(this).val();
+            currentPositionId = pid ? Number(pid) : null;
+
+            if (!currentPositionId) {
+                currentTree = [];
+                setEnabled(false);
+                renderTree();
+                return;
+            }
+
+            setEnabled(true);
+            $("#menuTreeContainer").html('<div class="muted">กำลังโหลดเมนู...</div>');
+
+            loadPositionMenus(currentPositionId, function (ok) {
+                if (!ok) { setEnabled(false); return; }
+                renderTree();
+            });
+        });
+
+        $("#btnReload").on("click", function () {
+            if (!currentPositionId) return;
+            $("#menuTreeContainer").html('<div class="muted">กำลังโหลดเมนู...</div>');
+            loadPositionMenus(currentPositionId, function () { renderTree(); });
+        });
+
+        $("#btnSave").on("click", saveMenus);
+        $("#btnCopyFrom").on("click", copyFromPosition);
+
+        // -------------------- Init --------------------
+        $(document).ready(function () {
+            setEnabled(false);
+            loadPositions();
+        });
+    </script>
+</body>

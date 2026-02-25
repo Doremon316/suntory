@@ -1,0 +1,888 @@
+﻿@{
+    ViewBag.Title = "บัญชีผู้ใช้งาน";
+    ViewBag.subTitle = "Usermanagement";
+    Layout = null;
+}
+
+@Html.Partial("~/Views/Shared/html.cshtml")
+
+<head>
+    @Html.Partial("~/Views/Shared/title-meta.cshtml")
+
+    <!-- Bootstrap Datepicker css -->
+    <link href="~/assets/vendor/bootstrap-datepicker/css/bootstrap-datepicker.min.css" rel="stylesheet" type="text/css" />
+
+    <!-- Select2 Plugins css -->
+    <link href="~/assets/vendor/select2/css/select2.min.css" rel="stylesheet" type="text/css" />
+
+    <link href="~/assets/vendor/datatables.net-bs5/css/dataTables.bootstrap5.min.css" rel="stylesheet" type="text/css" />
+    <link href="~/assets/vendor/datatables.net-responsive-bs5/css/responsive.bootstrap5.min.css" rel="stylesheet" type="text/css" />
+    <link href="~/assets/vendor/datatables.net-fixedcolumns-bs5/css/fixedColumns.bootstrap5.min.css" rel="stylesheet" type="text/css" />
+    <link href="~/assets/vendor/datatables.net-fixedheader-bs5/css/fixedHeader.bootstrap5.min.css" rel="stylesheet" type="text/css" />
+    <link href="~/assets/vendor/datatables.net-buttons-bs5/css/buttons.bootstrap5.min.css" rel="stylesheet" type="text/css" />
+    <link href="~/assets/vendor/datatables.net-select-bs5/css/select.bootstrap5.min.css" rel="stylesheet" type="text/css" />
+
+    <!-- Daterangepicker css -->
+    <link href="~/assets/vendor/daterangepicker/daterangepicker.css" rel="stylesheet" type="text/css" />
+
+    <!-- Bootstrap Touchspin css -->
+    <link href="~/assets/vendor/bootstrap-touchspin/jquery.bootstrap-touchspin.min.css" rel="stylesheet" type="text/css" />
+
+    <!-- Bootstrap Datepicker css -->
+    <link href="~/assets/vendor/bootstrap-datepicker/css/bootstrap-datepicker.min.css" rel="stylesheet" type="text/css" />
+
+    <!-- Bootstrap Timepicker css -->
+    <link href="~/assets/vendor/bootstrap-timepicker/css/bootstrap-timepicker.min.css" rel="stylesheet" type="text/css" />
+
+    <!-- Flatpickr Timepicker css -->
+    <link href="~/assets/vendor/flatpickr/flatpickr.min.css" rel="stylesheet" type="text/css" />
+    <style type="text/css">
+        .error {
+            color: red;
+        }
+
+        .select2-selection__clear {
+            display: none;
+        }
+
+        .form-floating .select2-container--bootstrap-5 .select2-selection {
+            height: calc(2.5rem + 20px); /* หรือค่าที่เหมาะสมกับ form-floating-height ของคุณ */
+            padding: 1rem 0.75rem; /* หรือค่าที่เหมาะสม */
+        }
+
+        .form-floating .select2-container--bootstrap-5 .select2-selection__rendered {
+            margin-top: 0.6rem; /* ปรับเพื่อเลื่อนข้อความที่เลือกให้ต่ำลง */
+            margin-left: 0.25rem; /* ปรับระยะห่างด้านซ้าย */
+        }
+
+        /* สำหรับ multiple select อาจต้องปรับ min-height แทน height */
+        .form-floating .select2-container--bootstrap-5 .select2-selection--multiple {
+            min-height: calc(3.5rem + 2px); /* ปรับ min-height */
+            padding-top: 1.25rem; /* อาจต้องปรับให้สูงขึ้นเพื่อรองรับ label */
+        }
+
+        .select2-container--bootstrap .select2-selection.is-invalid {
+            border-color: #dc3545;
+            box-shadow: 0 0 0 0.2rem rgba(220,53,69,.25);
+        }
+    </style>
+
+    @Html.Partial("~/Views/Shared/head-css.cshtml")
+</head>
+
+<body>
+    <!-- Begin page -->
+    <div class="wrapper">
+
+        @Html.Partial("~/Views/Shared/uni-menu.cshtml")
+
+        <!-- ============================================================== -->
+        <!-- Start Page Content here -->
+        <!-- ============================================================== -->
+
+        <div class="content-page">
+            <div class="content">
+
+                <!-- Start Content-->
+                <div class="container-fluid">
+
+                    @Html.Partial("~/Views/Shared/page-title.cshtml")
+
+                    <div class="row">
+                        <div class="col-12">
+                            <div class="card">
+                                <div class="card-body">
+                                    <div class="row">
+                                        <div class="col-lg-6">
+                                            <form>
+                                                <div class="form-floating mb-3">
+                                                    <input class="form-control" id="txtUserNameSearch" placeholder="ชื่อผู้ใช้งาน" />
+                                                    <label for="floatingInput">ชื่อผู้ใช้งาน</label>
+                                                </div>
+                                            </form>
+                                        </div>
+                                        <div class="col-lg-6">
+                                            <form>
+                                                <div class="form-floating mb-3">
+                                                    <select class="form-select" id="ddlPositionSearch" aria-label="ตำแหน่ง">
+                                                        <option value="">ทั้งหมด</option>
+                                                    </select>
+                                                    <label for="ddlPositionSearch">ตำแหน่ง</label>
+                                                </div>
+                                            </form>
+                                        </div>
+                                    </div>
+                                    <div class="row">
+                                        <div class="col-lg-6">
+                                            <form>
+                                                <div class="form-floating mb-3">
+                                                    <select class="form-select" id="ddlStatusSearch" aria-label="สถานะ">
+                                                        <option value="">ทั้งหมด</option>
+                                                        <option value="1" selected>ใช้งาน</option>
+                                                        <option value="0">ไม่ใช้งาน</option>
+                                                    </select>
+                                                    <label for="ddlStatusSearch">สถานะ</label>
+                                                </div>
+                                            </form>
+                                        </div>
+                                        <div class="col-lg-6"></div>
+                                    </div>
+                                    <div class="row d-none" id="advSearchDiv">
+                                        <div class="row">
+                                            <div class="col-lg-6">
+                                                <form>
+                                                    <div class="form-floating mb-3">
+                                                        <input class="form-control" id="txtFirstNameSearch" placeholder="ชื่อ" />
+                                                        <label for="txtFirstNameSearch">ชื่อ</label>
+                                                    </div>
+                                                </form>
+                                            </div>
+                                            <div class="col-lg-6">
+                                                <form>
+                                                    <div class="form-floating mb-3">
+                                                        <input class="form-control" id="txtLastNameSearch" placeholder="นามสกุล" />
+                                                        <label for="txtLastNameSearch">นามสกุล</label>
+                                                    </div>
+                                                </form>
+                                            </div>
+                                        </div>
+                                        <div class="row">
+                                            <div class="col-lg-6"></div>
+                                            <div class="col-lg-6"></div>
+                                        </div>
+
+
+                                    </div>
+                                    <div class="row mb-2">
+                                        <div class="col-xl-8">
+                                            <form class="row gy-2 gx-2 align-items-center justify-content-xl-start justify-content-between">
+                                                <div class="col-auto">
+                                                    <button type="button" class="btn btn-primary mb-2 me-2" onclick="GenerateUser()"><i class="mdi mdi-magnify me-1"></i> ค้นหา</button>
+                                                </div>
+                                                <div class="col-auto">
+                                                    <div class="form-check form-switch">
+                                                        <input type="checkbox" class="form-check-input" id="advSearchSwitch" onchange="toggleAdvDiv()">
+                                                        <label class="form-check-label" for="advSearchSwitch">ค้นหาขั้นสูง</label>
+                                                    </div>
+                                                </div>
+                                            </form>
+                                        </div>
+                                        <div class="col-xl-4">
+                                            <div class="text-xl-end mt-xl-0 mt-2">
+                                                <button type="button" class="btn btn-danger mb-2" data-bs-toggle="modal" data-backdrop="static" data-bs-target="#modalAddUser" onclick="openAddModal();">เพิ่มข้อมูลผู้ใช้งาน</button>
+
+                                            </div>
+                                        </div><!-- end col-->
+                                    </div>
+
+
+                                    <input type="hidden" id="hdMode" />
+                                    <input type="hidden" id="hdUserId" />
+
+                                    <div class="table-responsive">
+                                        <table class="table dt-responsive nowrap w-100" id="tableUser">
+                                            <thead class="table-light">
+                                                <tr>
+                                                    <th></th>
+                                                    <th>ชื่อผู้ใช้งาน</th>
+                                                    <th>ชื่อ - นามสกุล</th>
+                                                    <th>ตำแหน่ง</th>
+                                                    <th>สถานะ</th>
+                                                    <th></th>
+                                                </tr>
+                                            </thead>
+                                            <tbody>
+                                            </tbody>
+                                        </table>
+                                    </div>
+                                </div> <!-- end card-body-->
+                            </div> <!-- end card-->
+                        </div> <!-- end col -->
+                    </div>
+                    <!-- end row -->
+                    <!--  Modal content for the Large example -->
+                    <div class="modal fade" id="modalAddUser" tabindex="-1" role="dialog" aria-labelledby="myLargeModalLabel" aria-hidden="true">
+                        <div class="modal-dialog modal-lg">
+                            <div class="modal-content">
+                                <div class="modal-header">
+                                    <h4 class="modal-title" id="myLargeModalLabel">เพิ่มผู้ใช้งาน</h4>
+                                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                                </div>
+                                <div class="modal-body">
+                                    <form id="userForm" class="needs-validation">
+                                        <div class="row g-2">
+                                            <div class="mb-3 col-md-6">
+                                                <div class="form-floating">
+                                                    <input class="form-control form-control-sm" id="txtUsername" name="txtUsername" placeholder="User Name" />
+                                                    <label for="txtUsername">ชื่อผู้ใช้งาน</label>
+                                                </div>
+                                            </div>
+                                            <div class="mb-3 col-md-6">
+                                                <div class="form-floating">
+                                                    <input class="form-control form-control-sm" id="txtPassword" name="txtPassword" placeholder="รหัสผู้ใช้งาน" type="password" autocomplete="new-password" />
+                                                    <label for="txtPassword">รหัสผู้ใช้งาน</label>
+                                                </div>
+                                                <div class="form-text" id="passwordHelp">(กรอกเมื่อสร้างผู้ใช้ หรือกรอกเพื่อเปลี่ยนรหัสผ่าน)</div>
+                                            </div>
+                                        </div>
+
+                                        <div class="row g-2">
+                                            <div class="mb-3 col-md-6">
+                                                <div class="form-floating">
+                                                    <input class="form-control form-control-sm" id="txtFirstname" name="txtFirstname" placeholder="ชื่อ" />
+                                                    <label for="txtFirstname">ชื่อ</label>
+                                                </div>
+                                            </div>
+                                            <div class="mb-3 col-md-6">
+                                                <div class="form-floating">
+                                                    <input class="form-control form-control-sm" id="txtLastname" name="txtLastname" placeholder="นามสกุล" />
+                                                    <label for="txtLastname">นามสกุล</label>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="row g-2">
+                                            <div class="mb-3 col-md-6">
+                                                <div class="form-floating mb-3">
+                                                    <select class="form-select" id="ddlPositionModal" name="ddlPositionModal" aria-label="ตำแหน่ง">
+                                                        <option value="">-- เลือกตำแหน่ง --</option>
+                                                    </select>
+                                                    <label for="ddlPositionModal">ตำแหน่ง</label>
+                                                </div>
+                                            </div>
+                                            <div class="mb-3 col-md-6">
+                                                <div class="form-floating mb-3">
+                                                    <select class="form-select" id="ddlStatusModal" name="ddlStatusModal" aria-label="สถานะ">
+                                                        <option value="1" selected>ใช้งาน</option>
+                                                        <option value="0">ไม่ใช้งาน</option>
+                                                    </select>
+                                                    <label for="ddlStatusModal">สถานะ</label>
+                                                </div>
+                                            </div>
+                                        </div>
+
+                                        <button type="button" id="btnSave" onclick="SaveUser()" class="btn btn-sm btn-success">บันทึกข้อมูล</button>
+                                    </form>
+                                </div>
+                            </div><!-- /.modal-content -->
+                        </div><!-- /.modal-dialog -->
+                    </div><!-- /.modal -->
+                    <!-- Success Alert Modal -->
+                    <div id="success-alert-modal" class="modal fade" tabindex="-1" role="dialog" aria-hidden="true">
+                        <div class="modal-dialog modal-sm">
+                            <div class="modal-content modal-filled bg-success">
+                                <div class="modal-body p-4">
+                                    <div class="text-center">
+                                        <i class="ri-check-line h1"></i>
+                                        <h4 class="mt-2">Save Complete!</h4>
+                                        <button type="button" class="btn btn-light my-2" data-bs-dismiss="modal">ok</button>
+                                    </div>
+                                </div>
+                            </div><!-- /.modal-content -->
+                        </div><!-- /.modal-dialog -->
+                    </div><!-- /.modal -->
+
+
+                </div> <!-- container -->
+
+            </div> <!-- content -->
+            @Html.Partial("~/Views/Shared/footer.cshtml")
+
+        </div>
+
+        <!-- ============================================================== -->
+        <!-- End Page content -->
+        <!-- ============================================================== -->
+
+    </div>
+    <!-- END wrapper -->
+    @Html.Partial("~/Views/Shared/right-sidebar.cshtml")
+
+    @Html.Partial("~/Views/Shared/footer-scripts.cshtml")
+    <script src="~/assets/js/app.js"></script>
+
+    <!-- Bootstrap Datepicker Plugin js -->
+    <script src="~/assets/vendor/bootstrap-datepicker/js/bootstrap-datepicker.min.js"></script>
+
+    <!-- Select2 js  -->
+    <script src="~/assets/vendor/select2/js/select2.min.js"></script>
+
+    <!-- Dropzone File Upload js -->
+    <script src="~/assets/vendor/dropzone/dropzone-min.js"></script>
+
+    <!-- init js -->
+    <script src="~/assets/js/ui/component.fileupload.js"></script>
+
+    <!-- Datatables js -->
+    <script src="~/assets/vendor/datatables.net/js/jquery.dataTables.min.js"></script>
+    <script src="~/assets/vendor/datatables.net-bs5/js/dataTables.bootstrap5.min.js"></script>
+    <script src="~/assets/vendor/datatables.net-responsive/js/dataTables.responsive.min.js"></script>
+    <script src="~/assets/vendor/datatables.net-responsive-bs5/js/responsive.bootstrap5.min.js"></script>
+    <script src="~/assets/vendor/datatables.net-fixedcolumns-bs5/js/fixedColumns.bootstrap5.min.js"></script>
+    <script src="~/assets/vendor/datatables.net-fixedheader/js/dataTables.fixedHeader.min.js"></script>
+    <script src="~/assets/vendor/datatables.net-buttons/js/dataTables.buttons.min.js"></script>
+    <script src="~/assets/vendor/datatables.net-buttons-bs5/js/buttons.bootstrap5.min.js"></script>
+    <script src="~/assets/vendor/datatables.net-buttons/js/buttons.html5.min.js"></script>
+    <script src="~/assets/vendor/datatables.net-buttons/js/buttons.flash.min.js"></script>
+    <script src="~/assets/vendor/datatables.net-buttons/js/buttons.print.min.js"></script>
+    <script src="~/assets/vendor/datatables.net-keytable/js/dataTables.keyTable.min.js"></script>
+    <script src="~/assets/vendor/datatables.net-select/js/dataTables.select.min.js"></script>
+
+
+
+    <!-- Daterangepicker Plugin js -->
+    <script src="~/assets/vendor/daterangepicker/moment.min.js"></script>
+    <script src="~/assets/vendor/daterangepicker/daterangepicker.js"></script>
+
+    <!-- Bootstrap Timepicker Plugin js -->
+    <script src="~/assets/vendor/bootstrap-timepicker/js/bootstrap-timepicker.min.js"></script>
+
+    <!-- Input Mask Plugin js -->
+    <script src="~/assets/vendor/jquery-mask-plugin/jquery.mask.min.js"></script>
+
+    <!-- Bootstrap Touchspin Plugin js -->
+    <script src="~/assets/vendor/bootstrap-touchspin/jquery.bootstrap-touchspin.min.js"></script>
+
+    <!-- Bootstrap Maxlength Plugin js -->
+    <script src="~/assets/vendor/bootstrap-maxlength/bootstrap-maxlength.min.js"></script>
+
+    <!-- Typehead Plugin js -->
+    <script src="~/assets/vendor/handlebars/handlebars.min.js"></script>
+    <script src="~/assets/vendor/typeahead.js/typeahead.bundle.min.js"></script>
+
+    <!-- Flatpickr Timepicker Plugin js -->
+    <script src="~/assets/vendor/flatpickr/flatpickr.min.js"></script>
+
+    <!-- Typehead Demo js -->
+    <script src="~/assets/js/pages/demo.typehead.js"></script>
+
+    <!-- Timepicker Demo js -->
+    <script src="~/assets/js/pages/demo.timepicker.js"></script>
+
+    <!-- Datatable Demo Aapp js -->
+    <script src="~/assets/js/pages/demo.datatable-init.js"></script>
+
+
+    <script src="~/assets/js/validate/jquery.validate.min.js"></script>
+
+    @*<script src="http://ajax.googleapis.com/ajax/libs/jquery/2.0.0/jquery.min.js"></script>*@
+    <script type="text/javascript">
+
+
+        $('#modalAddUser').on('hidden.bs.modal', function () {
+            $(this).find('form').trigger('reset');
+            $('#txtUsername').prop('readonly', false);
+            $('#txtPassword').val('');
+            $('#ddlStatusModal').val('1');
+            $('#ddlPositionModal').val('');
+            $('#hdMode').val('');
+            $('#hdUserId').val('');
+            var validator = $("#userForm").validate();
+            validator.resetForm();
+        })
+
+        function toggleAdvDiv() {
+            document.getElementById("advSearchDiv").classList.toggle("d-none");
+        }
+
+        $(document).ready(function () {
+            $("#userForm").validate({
+                rules: {
+                    txtUsername: "required",
+                    txtPassword: {
+                        required: function () {
+                            // Require password only when adding user
+                            return $('#hdMode').val() === 'add';
+                        }
+                    },
+                    ddlPositionModal: "required"
+                },
+                messages: {
+                    txtUsername: "กรุณาระบุชื่อผู้ใช้งาน",
+                    txtPassword: "กรุณาระบุรหัสผู้ใช้งาน",
+                    ddlPositionModal: "กรุณาเลือกตำแหน่ง"
+                },
+                // 1. กำหนดให้ข้อความ Error เป็น <div> แทน <label> (ซึ่งจะแสดงเป็นบล็อกใหม่)
+                errorElement: 'div',
+                // 2. กำหนดตำแหน่งที่จะวางข้อความ Error
+                errorPlacement: function (error, element) {
+                    // ค้นหา div ที่เป็น 'form-floating' ที่ครอบ input อยู่
+                    error.addClass('invalid-feedback'); // ใช้คลาสของ Bootstrap เพื่อจัดรูปแบบข้อความ Error
+                    // ใส่ข้อความ Error ไว้หลังจาก div ที่ครอบ input และ label
+                    error.insertAfter(element.parent());
+                },
+                // 3. ปรับปรุง UI เมื่อ Error หรือ Success (Bootstrap Styling)
+                highlight: function (element, errorClass, validClass) {
+                    $(element).addClass('is-invalid').removeClass('is-valid');
+                },
+                unhighlight: function (element, errorClass, validClass) {
+                    // *** แก้ไขตรงนี้ ***
+                    // ลบคลาส is-invalid และ is-valid ออกทั้งคู่
+                    // เพื่อไม่ให้มีกรอบ/เครื่องหมายถูกสีเขียว (is-valid) หรือสีแดง (is-invalid) แสดงขึ้นมา
+                    $(element).removeClass('is-invalid').removeClass('is-valid');
+                }
+            });
+
+            initUserAccountPage();
+        });
+
+
+        // -------------------- API Helpers --------------------
+        function apiHeaders() {
+            return {
+                "Authorization": "Bearer " + window.localStorage.getItem("token")
+            };
+        }
+
+        function apiUrl(path) {
+            return AppConfig.ServiceBaseUrl + path;
+        }
+
+        function normalizeStatusToApi(statusVal) {
+            if (statusVal === "" || statusVal == null) return "";
+            if (statusVal === "1" || statusVal === 1) return "1";
+            if (statusVal === "0" || statusVal === 0) return "0";
+            return String(statusVal);
+        }
+
+        function isActiveStatus(statusVal) {
+            var s = (statusVal ?? "").toString().toLowerCase();
+            return s === "1" || s === "active" || s === "a" || s === "y" || s === "true";
+        }
+
+        function formatDateShort(data) {
+            if (!data) return '';
+            var date = new Date(data);
+            if (isNaN(date.getTime())) return '';
+            var day = String(date.getDate()).padStart(2, '0');
+            var month = String(date.getMonth() + 1).padStart(2, '0');
+            var year = date.getFullYear();
+            return day + '/' + month + '/' + year;
+        }
+
+        // -------------------- Page Init --------------------
+        function initUserAccountPage() {
+            loadPositions(function () {
+                GenerateUser();
+            });
+        }
+
+        function loadPositions(callback) {
+            var req = {
+                keyword: "",
+                isActive: true,
+                page: 1,
+                pageSize: 9999
+            };
+
+            $.ajax({
+                type: "POST",
+                url: apiUrl("/api/user-management/positions/search"),
+                headers: apiHeaders(),
+                data: JSON.stringify(req),
+                contentType: "application/json; charset=utf-8",
+                dataType: "json",
+                success: function (res) {
+                    var items = res.items || res.Items || [];
+
+                    var $s = $('#ddlPositionSearch');
+                    $s.empty();
+                    $s.append('<option value="">ทั้งหมด</option>');
+                    items.forEach(function (p) {
+                        var text = (p.code ? p.code + ' - ' : '') + (p.nameTh || p.nameTH || p.name_th || p.name || '');
+                        $s.append('<option value="' + p.id + '">' + text + '</option>');
+                    });
+
+                    var $m = $('#ddlPositionModal');
+                    $m.empty();
+                    $m.append('<option value="">-- เลือกตำแหน่ง --</option>');
+                    items.forEach(function (p) {
+                        var text = (p.code ? p.code + ' - ' : '') + (p.nameTh || p.nameTH || p.name_th || p.name || '');
+                        $m.append('<option value="' + p.id + '">' + text + '</option>');
+                    });
+
+                    if (typeof callback === 'function') callback();
+                },
+                error: function (xhr) {
+                    console.log(xhr);
+                    alert('โหลดรายการตำแหน่งไม่สำเร็จ');
+                    if (typeof callback === 'function') callback();
+                }
+            });
+        }
+
+        function openAddModal() {
+            var validator = $("#userForm").validate();
+            validator.resetForm();
+
+            $('#hdMode').val('add');
+            $('#hdUserId').val('');
+            $('#myLargeModalLabel').text('เพิ่มผู้ใช้งาน');
+            $('#txtUsername').prop('readonly', false);
+            $('#txtPassword').val('');
+            $('#ddlStatusModal').val('1');
+            $('#ddlPositionModal').val('');
+
+            $('#modalAddUser').modal('show');
+        }
+
+        // -------------------- Users --------------------
+        function GenerateUser() {
+
+            // API: POST /api/user-management/users/search
+            var username = $("#txtUserNameSearch").val() || "";
+            var firstname = $("#txtFirstNameSearch").val() || "";
+            var lastname = $("#txtLastNameSearch").val() || "";
+            var keyword = (username + " " + firstname + " " + lastname).trim();
+
+            var status = normalizeStatusToApi($("#ddlStatusSearch").val());
+            var positionId = $("#ddlPositionSearch").val();
+
+            var req = {
+                keyword: keyword,
+                status: status,
+                positionId: positionId ? parseInt(positionId) : null,
+                page: 1,
+                pageSize: 200
+            };
+
+            $.ajax({
+                type: "POST",
+                url: apiUrl("/api/user-management/users/search"),
+                headers: apiHeaders(),
+                data: JSON.stringify(req),
+                contentType: "application/json; charset=utf-8",
+                dataType: "json",
+                success: function (response) {
+                    var items = response.items || response.Items || response;
+                    renderUser(items);
+                },
+                error: function (xhr) {
+                    console.log(xhr);
+                    alert('ค้นหาผู้ใช้งานไม่สำเร็จ');
+                }
+            });
+        }
+
+        function ShowModalEdit(id) {
+
+            var validator = $("#userForm").validate();
+            validator.resetForm();
+
+            $('#hdMode').val('edit');
+            $('#hdUserId').val(id);
+            $('#myLargeModalLabel').text('แก้ไขผู้ใช้งาน');
+            $('#txtUsername').prop('readonly', true);
+            $('#txtPassword').val(''); // ไม่โชว์รหัสเดิม
+            $('#modalAddUser').modal('show');
+
+            // API: GET /api/user-management/users/{id}
+            $.ajax({
+                type: "GET",
+                url: apiUrl("/api/user-management/users/" + id),
+                headers: apiHeaders(),
+                contentType: "application/json; charset=utf-8",
+                dataType: "json",
+                success: function (u) {
+                    $("#txtUsername").val(u.username || "");
+                    $("#txtFirstname").val(u.firstname || "");
+                    $("#txtLastname").val(u.lastname || "");
+                    $("#ddlPositionModal").val(u.positionId || "");
+
+                    var st = isActiveStatus(u.status) ? "1" : "0";
+                    $("#ddlStatusModal").val(st);
+                },
+                error: function (xhr) {
+                    console.log(xhr);
+                    alert('โหลดข้อมูลผู้ใช้งานไม่สำเร็จ');
+                }
+            });
+
+        }
+
+        function DeleteUser(id) {
+
+            bootbox.confirm({
+                title: "ยืนยันการลบข้อมูล",
+                message: "คุณต้องการปิดใช้งานผู้ใช้งานนี้หรือไม่ ?",
+                buttons: {
+                    cancel: {
+                        label: '<i class="fa fa-times"></i> ยกเลิก'
+                    },
+                    confirm: {
+                        label: '<i class="fa fa-check"></i> ตกลง'
+                    }
+                },
+                callback: function (result) {
+                    if (result) {
+                        $.ajax({
+                            type: 'PATCH',
+                            headers: apiHeaders(),
+                            url: apiUrl("/api/user-management/users/" + id + "/active"),
+                            contentType: "application/json; charset=utf-8",
+                            data: JSON.stringify({ isActive: false }),
+                            success: function (result) {
+                                console.log(result);
+                                GenerateUser();
+                            },
+                            error: function () {
+                                alert('ปิดใช้งานผู้ใช้ไม่สำเร็จ');
+                                console.log('Failed ');
+                            }
+                        });
+                    }
+                }
+            });
+
+
+
+        }
+
+
+        // -------------------- Row Actions --------------------
+        function ShowModalEdit(id) {
+            $('#hdMode').val('edit');
+            $('#hdUserId').val(id);
+            $('#myLargeModalLabel').text('แก้ไขผู้ใช้งาน');
+
+            // reset validation messages
+            var validator = $("#userForm").validate();
+            validator.resetForm();
+
+            $.ajax({
+                type: "GET",
+                url: apiUrl("/api/user-management/users/" + id),
+                headers: apiHeaders(),
+                contentType: "application/json; charset=utf-8",
+                dataType: "json",
+                success: function (u) {
+                    // รองรับ key ทั้ง camelCase / snake_case / lowercase
+                    var username = u.username || u.Username || "";
+                    var firstname = u.firstname || u.Firstname || "";
+                    var lastname = u.lastname || u.Lastname || "";
+                    var status = u.status ?? u.Status ?? "1";
+                    var positionId = u.positionId ?? u.PositionId ?? "";
+
+                    $('#txtUsername').val(username).prop('readonly', true);
+                    $('#txtPassword').val(''); // ไม่โชว์รหัสเดิม
+                    $('#txtFirstname').val(firstname);
+                    $('#txtLastname').val(lastname);
+                    $('#ddlStatusModal').val(String(status));
+                    $('#ddlPositionModal').val(String(positionId));
+
+                    $('#modalAddUser').modal('show');
+                },
+                error: function (xhr) {
+                    console.log(xhr);
+                    alert('โหลดข้อมูลผู้ใช้งานไม่สำเร็จ');
+                }
+            });
+        }
+
+        function setUserActive(userId, isActive) {
+            $.ajax({
+                type: "PATCH",
+                url: apiUrl("/api/user-management/users/" + userId + "/active"),
+                headers: apiHeaders(),
+                contentType: "application/json; charset=utf-8",
+                data: JSON.stringify({ isActive: isActive }),
+                success: function () {
+                    GenerateUser();
+                },
+                error: function (xhr) {
+                    console.log(xhr);
+                    alert('อัปเดตสถานะผู้ใช้งานไม่สำเร็จ');
+                }
+            });
+        }
+
+        function DeleteUser(id) {
+            bootbox.confirm({
+                title: "ยืนยันการปิดใช้งาน",
+                message: "คุณต้องการปิดใช้งานผู้ใช้งานนี้หรือไม่ ?",
+                buttons: {
+                    cancel: { label: '<i class="fa fa-times"></i> ยกเลิก' },
+                    confirm: { label: '<i class="fa fa-check"></i> ตกลง' }
+                },
+                callback: function (result) {
+                    if (result) setUserActive(id, false);
+                }
+            });
+        }
+
+        function RecoverUser(id) {
+            bootbox.confirm({
+                title: "ยืนยันการเปิดใช้งาน",
+                message: "คุณต้องการเปิดใช้งานผู้ใช้งานนี้หรือไม่ ?",
+                buttons: {
+                    cancel: { label: '<i class="fa fa-times"></i> ยกเลิก' },
+                    confirm: { label: '<i class="fa fa-check"></i> ตกลง' }
+                },
+                callback: function (result) {
+                    if (result) setUserActive(id, true);
+                }
+            });
+        }
+
+        // -------------------- Save (Add/Edit) --------------------
+        function SaveUser() {
+
+            console.log("SaveUser called");
+
+            if (!$("#userForm").valid()) return;
+
+            var mode = $('#hdMode').val();
+            var userId = $('#hdUserId').val();
+
+            console.log("Mode:", mode, "UserId:", userId);
+
+            var payloadCommon = {
+                firstname: $("#txtFirstname").val(),
+                lastname: $("#txtLastname").val(),
+                status: $("#ddlStatusModal").val(),
+                positionId: Number($("#ddlPositionModal").val())
+            };
+
+            if (mode === 'add') {
+
+                var payloadCreate = {
+                    username: $("#txtUsername").val(),
+                    password: $("#txtPassword").val(),
+                    firstname: payloadCommon.firstname,
+                    lastname: payloadCommon.lastname,
+                    status: payloadCommon.status,
+                    positionId: payloadCommon.positionId
+                };
+
+                console.log("Payload for Create:", payloadCreate);
+
+                $.ajax({
+                    type: "POST",
+                    url: apiUrl("/api/user-management/users"),
+                    headers: apiHeaders(),
+                    contentType: "application/json; charset=utf-8",
+                    data: JSON.stringify(payloadCreate),
+                    success: function () {
+                        $('#modalAddUser').modal('hide');
+                        $('#success-alert-modal').modal('show');
+                        GenerateUser();
+                    },
+                    error: function (xhr) {
+                        console.log(xhr);
+                        alert('บันทึกผู้ใช้งานไม่สำเร็จ');
+                    }
+                });
+
+                return;
+            }
+
+            console.log("Payload for Edit:", payloadCommon);
+
+            // edit
+            $.ajax({
+                type: "PUT",
+                url: apiUrl("/api/user-management/users/" + userId),
+                headers: apiHeaders(),
+                contentType: "application/json; charset=utf-8",
+                data: JSON.stringify(payloadCommon),
+                success: function () {
+
+                    // ถ้ากรอก password ตอน edit -> เปลี่ยนรหัสผ่านด้วย
+                    var newPwd = $("#txtPassword").val();
+                    if (newPwd && newPwd.trim() !== "") {
+                        $.ajax({
+                            type: "PUT",
+                            url: apiUrl("/api/user-management/users/" + userId + "/password"),
+                            headers: apiHeaders(),
+                            contentType: "application/json; charset=utf-8",
+                            data: JSON.stringify({ newPassword: newPwd }),
+                            complete: function () {
+                                $('#modalAddUser').modal('hide');
+                                $('#success-alert-modal').modal('show');
+                                GenerateUser();
+                            }
+                        });
+                    } else {
+                        $('#modalAddUser').modal('hide');
+                        $('#success-alert-modal').modal('show');
+                        GenerateUser();
+                    }
+                },
+                error: function (xhr) {
+                    console.log(xhr);
+                    alert('แก้ไขผู้ใช้งานไม่สำเร็จ');
+                }
+            });
+        }
+
+        // -------------------- DataTable --------------------
+        function renderUser(dataSource) {
+
+            $.ajaxSetup({ cache: false });
+
+            $('#tableUser').DataTable({
+                data: dataSource,
+                columns: [
+                    { data: "id" },                 // checkbox
+                    { data: "username" },            // username
+                    {
+                        data: null,                  // fullname
+                        render: function (data, type, row) {
+                            var fn = row.firstname || row.firstName || row.Firstname || "";
+                            var ln = row.lastname || row.lastName || row.Lastname || "";
+                            return (fn + " " + ln).trim();
+                        }
+                    },
+                    {
+                        data: null,                  // position
+                        render: function (data, type, row) {
+                            return row.positionNameTh || row.positionName || row.positionNameTH || row.PositionNameTh || "";
+                        }
+                    },
+                    {
+                        data: "status",              // status
+                        render: function (data, type, row) {
+                            return isActiveStatus(row.status)
+                                ? '<i class="mdi mdi-circle text-success"></i>ใช้งาน'
+                                : '<i class="mdi mdi-circle text-danger"></i>ไม่ใช้งาน';
+                        }
+                    },
+                    { data: "id" }                   // actions
+                ],
+                columnDefs: [
+                    {
+                        targets: 0,
+                        render: function (data, type, row) {
+                            return '<input style="width:20px;height:20px;" value="' + row.id + '" type="checkbox" id="chk_' + row.id + '">';
+                        },
+                        width: "30px",
+                        className: "text-center"
+                    },
+                    {
+                        targets: 5,
+                        render: function (data, type, row) {
+                            if (isActiveStatus(row.status)) {
+                                return '<a href="javascript:void(0);" onclick="ShowModalEdit(' + row.id + ')" class="action-icon"><i class="mdi mdi-pencil"></i></a>' +
+                                       '<a href="javascript:void(0);" onclick="DeleteUser(' + row.id + ')" class="action-icon"><i class="mdi mdi-delete"></i></a>';
+                            }
+                            return '<a href="javascript:void(0);" onclick="ShowModalEdit(' + row.id + ')" class="action-icon"><i class="mdi mdi-pencil"></i></a>' +
+                                   '<a href="javascript:void(0);" onclick="RecoverUser(' + row.id + ')" class="action-icon"><i class="mdi mdi-delete-sweep"></i></a>';
+                        },
+                        className: "table-action"
+                    }
+                ],
+                destroy: true,
+                paging: true,
+                searching: true,
+                info: false,
+                order: [[1, "asc"]],
+                dom: '<"html5buttons"B>lTfgitp',
+                buttons: []
+            });
+        }
+
+
+    </script>
+
+</body>
+
+</html>
