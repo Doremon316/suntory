@@ -1,0 +1,1015 @@
+﻿@{
+    ViewBag.Title = "รายงานสรุปงานขนส่งประจำปี";
+    ViewBag.subTitle = "สรุปงาน Transport (รายปี)";
+    Layout = null;
+}
+
+@Html.Partial("~/Views/Shared/html.cshtml")
+
+<head>
+    @Html.Partial("~/Views/Shared/title-meta.cshtml")
+
+    <!-- Select2 Plugins css -->
+    <link href="~/assets/vendor/select2/css/select2.min.css" rel="stylesheet" type="text/css" />
+
+    <!-- Datatables css -->
+    <link href="~/assets/vendor/datatables.net-bs5/css/dataTables.bootstrap5.min.css" rel="stylesheet" type="text/css" />
+    <link href="~/assets/vendor/datatables.net-responsive-bs5/css/responsive.bootstrap5.min.css" rel="stylesheet" type="text/css" />
+
+    @Html.Partial("~/Views/Shared/head-css.cshtml")
+
+    <style>
+        .widget-flat .widget-icon {
+            font-size: 22px;
+        }
+
+        .kpi-value {
+            font-size: 1.45rem;
+            font-weight: 600;
+            line-height: 1.2;
+        }
+
+        .kpi-sub {
+            font-size: .85rem;
+        }
+
+        .money {
+            font-variant-numeric: tabular-nums;
+        }
+
+        .table thead th {
+            white-space: nowrap;
+        }
+
+        .select2-selection__clear {
+            display: none;
+        }
+
+        .form-floating .select2-container--bootstrap-5 .select2-selection {
+            height: calc(2.5rem + 20px);
+            padding: 1rem 0.75rem;
+        }
+
+        .form-floating .select2-container--bootstrap-5 .select2-selection__rendered {
+            margin-top: 0.6rem;
+            margin-left: 0.25rem;
+        }
+
+        .badge-soft {
+            background: rgba(114,124,245,.12);
+            color: #727cf5;
+        }
+
+        .chart-box {
+            min-height: 340px;
+        }
+
+        .mini-chart-box {
+            min-height: 300px;
+        }
+
+        .negative {
+            color: #fa5c7c;
+            font-weight: 600;
+        }
+
+        .positive {
+            color: #0acf97;
+            font-weight: 600;
+        }
+
+        .customer-col, .route-col, .employee-col {
+            max-width: 260px;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .tab-content {
+            padding-top: .25rem;
+        }
+
+        .apexcharts-legend-text {
+            font-family: inherit !important;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="wrapper">
+
+        @Html.Partial("~/Views/Shared/uni-menu.cshtml")
+
+        <div class="content-page">
+            <div class="content">
+                <div class="container-fluid">
+
+                    @Html.Partial("~/Views/Shared/page-title.cshtml")
+
+                    <!-- FILTERS -->
+                    <div class="row">
+                        <div class="col-12">
+                            <div class="card">
+                                <div class="card-body">
+                                    <div class="row g-2">
+                                        <div class="col-lg-3">
+                                            <div class="form-floating">
+                                                <select class="form-select" id="reportYear"></select>
+                                                <label for="reportYear">ปี</label>
+                                            </div>
+                                        </div>
+
+                                        <div class="col-lg-6">
+                                            <div class="form-floating">
+                                                <select class="form-select" id="customerId"></select>
+                                                <label for="customerId">ลูกค้า</label>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <div class="row mt-2">
+                                        <div class="col-xl-8">
+                                            <form class="row gy-2 gx-2 align-items-center justify-content-xl-start justify-content-between">
+                                                <div class="col-auto">
+                                                    <button type="button" id="btnSearch" class="btn btn-primary">
+                                                        <i class="mdi mdi-magnify me-1"></i>ค้นหา
+                                                    </button>
+                                                </div>
+                                                <div class="col-auto">
+                                                    <button type="button" id="btnReset" class="btn btn-light">
+                                                        <i class="mdi mdi-refresh me-1"></i>รีเซ็ต
+                                                    </button>
+                                                </div>
+                                                <div class="col-auto">
+                                                    <span class="text-muted" id="lblRange"></span>
+                                                </div>
+                                            </form>
+                                        </div>
+
+                                        <div class="col-xl-4">
+                                            <div class="text-xl-end mt-xl-0 mt-2">
+                                                @* reserve for export buttons later *@
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- KPI -->
+                    <div class="row" id="kpiRow">
+                        <div class="col-sm-6 col-xl-3">
+                            <div class="card widget-flat">
+                                <div class="card-body">
+                                    <div class="float-end"><i class="mdi mdi-truck-fast-outline widget-icon"></i></div>
+                                    <h6 class="text-muted fw-normal mt-0">จำนวนงานขนส่ง</h6>
+                                    <div class="kpi-value" id="kpiTotalJobs">0</div>
+                                    <div class="kpi-sub text-muted">
+                                        ปิดงานแล้ว <span id="kpiClosedJobs" class="badge badge-soft">0</span>
+                                        / <span id="kpiCompletionRate">0%</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="col-sm-6 col-xl-3">
+                            <div class="card widget-flat">
+                                <div class="card-body">
+                                    <div class="float-end"><i class="mdi mdi-package-variant-closed widget-icon"></i></div>
+                                    <h6 class="text-muted fw-normal mt-0">Container Volume</h6>
+                                    <div class="kpi-value" id="kpiContainers">0</div>
+                                    <div class="kpi-sub text-muted">รวมจำนวนตู้ทั้งปี</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="col-sm-6 col-xl-3">
+                            <div class="card widget-flat">
+                                <div class="card-body">
+                                    <div class="float-end"><i class="mdi mdi-cash-multiple widget-icon"></i></div>
+                                    <h6 class="text-muted fw-normal mt-0">รายได้รวม</h6>
+                                    <div class="kpi-value money" id="kpiRevenue">0.00</div>
+                                    <div class="kpi-sub text-muted">รับชำระแล้ว <span id="kpiPaidAmount">0.00</span></div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="col-sm-6 col-xl-3">
+                            <div class="card widget-flat">
+                                <div class="card-body">
+                                    <div class="float-end"><i class="mdi mdi-timer-sand widget-icon"></i></div>
+                                    <h6 class="text-muted fw-normal mt-0">ยอดค้างรับ</h6>
+                                    <div class="kpi-value money" id="kpiArOutstanding">0.00</div>
+                                    <div class="kpi-sub text-muted">Collection Rate <span id="kpiCollectionRate">0%</span></div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="col-sm-6 col-xl-3">
+                            <div class="card widget-flat">
+                                <div class="card-body">
+                                    <div class="float-end"><i class="mdi mdi-wallet-travel widget-icon"></i></div>
+                                    <h6 class="text-muted fw-normal mt-0">Transport Cost</h6>
+                                    <div class="kpi-value money" id="kpiTransportCost">0.00</div>
+                                    <div class="kpi-sub text-muted">เบี้ยเลี้ยงที่ allocate ตาม job</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="col-sm-6 col-xl-3">
+                            <div class="card widget-flat">
+                                <div class="card-body">
+                                    <div class="float-end"><i class="mdi mdi-store-outline widget-icon"></i></div>
+                                    <h6 class="text-muted fw-normal mt-0">Supplier Cost</h6>
+                                    <div class="kpi-value money" id="kpiSupplierCost">0.00</div>
+                                    <div class="kpi-sub text-muted">เฉพาะเอกสาร Approve</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="col-sm-6 col-xl-3">
+                            <div class="card widget-flat">
+                                <div class="card-body">
+                                    <div class="float-end"><i class="mdi mdi-account-cash-outline widget-icon"></i></div>
+                                    <h6 class="text-muted fw-normal mt-0">Commission Cost</h6>
+                                    <div class="kpi-value money" id="kpiCommissionCost">0.00</div>
+                                    <div class="kpi-sub text-muted">ค่า commission ลูกค้า</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="col-sm-6 col-xl-3">
+                            <div class="card widget-flat">
+                                <div class="card-body">
+                                    <div class="float-end"><i class="mdi mdi-finance widget-icon"></i></div>
+                                    <h6 class="text-muted fw-normal mt-0">กำไรสุทธิ</h6>
+                                    <div class="kpi-value money" id="kpiNetProfit">0.00</div>
+                                    <div class="kpi-sub text-muted">Gross Profit <span id="kpiGrossProfit">0.00</span></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- TABS -->
+                    <div class="row">
+                        <div class="col-12">
+                            <div class="card">
+                                <div class="card-header d-flex justify-content-between align-items-center">
+                                    <h4 class="header-title mb-0">Transport Annual Dashboard</h4>
+                                    <span class="text-muted">ภาพรวมรายปี / งาน / รายได้ / ลูกค้า / การเงิน / คนขับ</span>
+                                </div>
+                                <div class="card-body pt-2">
+                                    <ul class="nav nav-tabs nav-pills bg-nav-pills mb-2" role="tablist">
+                                        <li class="nav-item" role="presentation">
+                                            <a class="nav-link active" data-bs-toggle="tab" href="#tabOverview" role="tab">
+                                                <i class="mdi mdi-view-dashboard-outline d-md-none d-block"></i>
+                                                <span class="d-none d-md-block">Overview</span>
+                                            </a>
+                                        </li>
+                                        <li class="nav-item" role="presentation">
+                                            <a class="nav-link" data-bs-toggle="tab" href="#tabVolume" role="tab">
+                                                <i class="mdi mdi-chart-timeline-variant d-md-none d-block"></i>
+                                                <span class="d-none d-md-block">Volume</span>
+                                            </a>
+                                        </li>
+                                        <li class="nav-item" role="presentation">
+                                            <a class="nav-link" data-bs-toggle="tab" href="#tabRevenue" role="tab">
+                                                <i class="mdi mdi-cash-register d-md-none d-block"></i>
+                                                <span class="d-none d-md-block">Revenue & Profit</span>
+                                            </a>
+                                        </li>
+                                        <li class="nav-item" role="presentation">
+                                            <a class="nav-link" data-bs-toggle="tab" href="#tabCustomer" role="tab">
+                                                <i class="mdi mdi-account-group-outline d-md-none d-block"></i>
+                                                <span class="d-none d-md-block">Customer</span>
+                                            </a>
+                                        </li>
+                                        <li class="nav-item" role="presentation">
+                                            <a class="nav-link" data-bs-toggle="tab" href="#tabFinancial" role="tab">
+                                                <i class="mdi mdi-bank-outline d-md-none d-block"></i>
+                                                <span class="d-none d-md-block">Financial Health</span>
+                                            </a>
+                                        </li>
+                                        <li class="nav-item" role="presentation">
+                                            <a class="nav-link" data-bs-toggle="tab" href="#tabEfficiency" role="tab">
+                                                <i class="mdi mdi-account-hard-hat-outline d-md-none d-block"></i>
+                                                <span class="d-none d-md-block">Employee Efficiency</span>
+                                            </a>
+                                        </li>
+                                    </ul>
+
+                                    <div class="tab-content">
+                                        <!-- Overview -->
+                                        <div class="tab-pane show active" id="tabOverview" role="tabpanel">
+                                            <div class="row">
+                                                <div class="col-xl-8">
+                                                    <div class="card border">
+                                                        <div class="card-body">
+                                                            <h4 class="header-title mb-3">Revenue / Cost / Profit รายเดือน</h4>
+                                                            <div id="chartOverviewMonthly" class="chart-box"></div>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                                <div class="col-xl-4">
+                                                    <div class="card border">
+                                                        <div class="card-body">
+                                                            <h4 class="header-title mb-3">Cost Mix</h4>
+                                                            <div id="chartOverviewCostMix" class="mini-chart-box"></div>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+
+                                        <!-- Volume -->
+                                        <div class="tab-pane" id="tabVolume" role="tabpanel">
+                                            <div class="row">
+                                                <div class="col-xl-8">
+                                                    <div class="card border">
+                                                        <div class="card-body">
+                                                            <h4 class="header-title mb-3">Jobs / Closed Jobs / Containers รายเดือน</h4>
+                                                            <div id="chartVolumeMonthly" class="chart-box"></div>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                                <div class="col-xl-4">
+                                                    <div class="card border">
+                                                        <div class="card-body">
+                                                            <h4 class="header-title mb-3">Top Routes</h4>
+                                                            <div class="table-responsive">
+                                                                <table id="tblTopRoutes" class="table table-sm table-centered table-hover mb-0">
+                                                                    <thead class="table-light">
+                                                                        <tr>
+                                                                            <th>Route</th>
+                                                                            <th class="text-end">Jobs</th>
+                                                                            <th class="text-end">Containers</th>
+                                                                        </tr>
+                                                                    </thead>
+                                                                    <tbody></tbody>
+                                                                </table>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+
+                                        <!-- Revenue -->
+                                        <div class="tab-pane" id="tabRevenue" role="tabpanel">
+                                            <div class="row">
+                                                <div class="col-xl-8">
+                                                    <div class="card border">
+                                                        <div class="card-body">
+                                                            <h4 class="header-title mb-3">Revenue / Gross Profit / Net Profit รายเดือน</h4>
+                                                            <div id="chartRevenueProfit" class="chart-box"></div>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                                <div class="col-xl-4">
+                                                    <div class="card border">
+                                                        <div class="card-body">
+                                                            <h4 class="header-title mb-3">Top Customers by Revenue</h4>
+                                                            <div id="chartTopRevenueCustomers" class="mini-chart-box"></div>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+
+                                            <div class="card border">
+                                                <div class="card-body">
+                                                    <h4 class="header-title mb-3">Customer Summary</h4>
+                                                    <div class="table-responsive">
+                                                        <table id="tblCustomerSummary" class="table table-striped table-centered w-100">
+                                                            <thead class="table-light">
+                                                                <tr>
+                                                                    <th>Code</th>
+                                                                    <th>Customer</th>
+                                                                    <th class="text-end">Revenue</th>
+                                                                    <th class="text-end">Transport Cost</th>
+                                                                    <th class="text-end">Gross Profit</th>
+                                                                    <th class="text-end">Margin %</th>
+                                                                    <th class="text-end">Paid</th>
+                                                                    <th class="text-end">AR</th>
+                                                                </tr>
+                                                            </thead>
+                                                            <tbody></tbody>
+                                                        </table>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+
+                                        <!-- Customer -->
+                                        <div class="tab-pane" id="tabCustomer" role="tabpanel">
+                                            <div class="row">
+                                                <div class="col-xl-6">
+                                                    <div class="card border">
+                                                        <div class="card-body">
+                                                            <h4 class="header-title mb-3">Revenue Share (Top 10)</h4>
+                                                            <div id="chartCustomerShare" class="chart-box"></div>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                                <div class="col-xl-6">
+                                                    <div class="card border">
+                                                        <div class="card-body">
+                                                            <h4 class="header-title mb-3">Top Customers by Profit</h4>
+                                                            <div id="chartTopProfitCustomers" class="chart-box"></div>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+
+                                        <!-- Financial -->
+                                        <div class="tab-pane" id="tabFinancial" role="tabpanel">
+                                            <div class="row">
+                                                <div class="col-xl-8">
+                                                    <div class="card border">
+                                                        <div class="card-body">
+                                                            <h4 class="header-title mb-3">Invoice / Paid / AR รายเดือน</h4>
+                                                            <div id="chartFinancialMonthly" class="chart-box"></div>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                                <div class="col-xl-4">
+                                                    <div class="card border">
+                                                        <div class="card-body">
+                                                            <h4 class="header-title mb-3">AR Aging</h4>
+                                                            <div id="chartArAging" class="mini-chart-box"></div>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+
+                                            <div class="row">
+                                                <div class="col-sm-6 col-xl-3">
+                                                    <div class="card widget-flat">
+                                                        <div class="card-body">
+                                                            <div class="float-end"><i class="mdi mdi-file-document-outline widget-icon"></i></div>
+                                                            <h6 class="text-muted fw-normal mt-0">Invoice Amount</h6>
+                                                            <div class="kpi-value money" id="finInvoice">0.00</div>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                                <div class="col-sm-6 col-xl-3">
+                                                    <div class="card widget-flat">
+                                                        <div class="card-body">
+                                                            <div class="float-end"><i class="mdi mdi-cash-check widget-icon"></i></div>
+                                                            <h6 class="text-muted fw-normal mt-0">Paid Amount</h6>
+                                                            <div class="kpi-value money" id="finPaid">0.00</div>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                                <div class="col-sm-6 col-xl-3">
+                                                    <div class="card widget-flat">
+                                                        <div class="card-body">
+                                                            <div class="float-end"><i class="mdi mdi-timer-sand widget-icon"></i></div>
+                                                            <h6 class="text-muted fw-normal mt-0">AR Outstanding</h6>
+                                                            <div class="kpi-value money" id="finAR">0.00</div>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                                <div class="col-sm-6 col-xl-3">
+                                                    <div class="card widget-flat">
+                                                        <div class="card-body">
+                                                            <div class="float-end"><i class="mdi mdi-percent widget-icon"></i></div>
+                                                            <h6 class="text-muted fw-normal mt-0">Collection Rate</h6>
+                                                            <div class="kpi-value" id="finCollection">0%</div>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+
+                                        <!-- Efficiency -->
+                                        <div class="tab-pane" id="tabEfficiency" role="tabpanel">
+                                            <div class="row">
+                                                <div class="col-xl-6">
+                                                    <div class="card border">
+                                                        <div class="card-body">
+                                                            <h4 class="header-title mb-3">Top Drivers by Jobs</h4>
+                                                            <div id="chartEmployeeJobs" class="chart-box"></div>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                                <div class="col-xl-6">
+                                                    <div class="card border">
+                                                        <div class="card-body">
+                                                            <h4 class="header-title mb-3">Top Drivers by Transport Cost</h4>
+                                                            <div id="chartEmployeeCost" class="chart-box"></div>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+
+                                            <div class="card border">
+                                                <div class="card-body">
+                                                    <h4 class="header-title mb-3">Driver Summary</h4>
+                                                    <div class="table-responsive">
+                                                        <table id="tblEmployeeEfficiency" class="table table-striped table-centered w-100">
+                                                            <thead class="table-light">
+                                                                <tr>
+                                                                    <th>Code</th>
+                                                                    <th>Driver</th>
+                                                                    <th class="text-end">Jobs</th>
+                                                                    <th class="text-end">Closed Jobs</th>
+                                                                    <th class="text-end">Containers</th>
+                                                                    <th class="text-end">Transport Cost</th>
+                                                                    <th class="text-end">Avg Cost / Job</th>
+                                                                </tr>
+                                                            </thead>
+                                                            <tbody></tbody>
+                                                        </table>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div> <!-- tab-content -->
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+
+            @Html.Partial("~/Views/Shared/footer.cshtml")
+        </div>
+    </div>
+
+    @Html.Partial("~/Views/Shared/right-sidebar.cshtml")
+    @Html.Partial("~/Views/Shared/footer-scripts.cshtml")
+
+    <script src="~/assets/vendor/select2/js/select2.min.js"></script>
+    <script src="~/assets/vendor/datatables.net/js/jquery.dataTables.min.js"></script>
+    <script src="~/assets/vendor/datatables.net-bs5/js/dataTables.bootstrap5.min.js"></script>
+    <script src="~/assets/vendor/datatables.net-responsive/js/dataTables.responsive.min.js"></script>
+    <script src="~/assets/vendor/datatables.net-responsive-bs5/js/responsive.bootstrap5.min.js"></script>
+
+    <!-- ถ้ามีใน theme อยู่แล้วเอาออกได้ -->
+    <script src="https://cdn.jsdelivr.net/npm/apexcharts"></script>
+
+    <script>
+
+        const baseUrl = (window.AppConfig && AppConfig.ServiceBaseUrl) ? AppConfig.ServiceBaseUrl : '';
+
+
+        const dashboardApiUrl = `${baseUrl}/api/report/transport/annual-dashboard`;
+
+        const chartStore = {
+            overviewMonthly: null,
+            overviewCostMix: null,
+            volumeMonthly: null,
+            revenueProfit: null,
+            topRevenueCustomers: null,
+            customerShare: null,
+            topProfitCustomers: null,
+            financialMonthly: null,
+            arAging: null,
+            employeeJobs: null,
+            employeeCost: null
+        };
+
+        let dtCustomerSummary = null;
+        let dtEmployeeEfficiency = null;
+
+        $(document).ready(function () {
+            initYear();
+            initCustomerSelect();
+            initDataTables();
+            bindEvents();
+            loadDashboard();
+        });
+
+        function initYear() {
+            const currentYear = new Date().getFullYear();
+            $('#reportYear').empty();
+            for (let y = currentYear + 1; y >= currentYear - 5; y--) {
+                $('#reportYear').append(`<option value="${y}" ${y === currentYear ? 'selected' : ''}>${y}</option>`);
+            }
+        }
+
+        function initCustomerSelect() {
+            $('#customerId').select2({
+                theme: 'bootstrap-5',
+                placeholder: 'ทั้งหมด',
+                allowClear: true,
+                width: '100',
+                ajax: {
+                    url: `${baseUrl}/api/dropdown-info/customers`,
+                    dataType: 'json',
+                    delay: 250,
+                    processResults: function (data) {
+                        const rows = Array.isArray(data) ? data : (data?.data || []);
+                        return {
+                            results: rows.map(x => ({
+                                id: x.id ?? x.value ?? x.customerId,
+                                text: x.text ?? x.label ?? x.customerName ?? x.customers_name
+                            }))
+                        };
+                    }
+                }
+            });
+        }
+
+        function initDataTables() {
+            dtCustomerSummary = $('#tblCustomerSummary').DataTable({
+                searching: false,
+                paging: false,
+                info: false,
+                ordering: true,
+                responsive: true,
+                autoWidth: false,
+                language: {
+                    emptyTable: 'ไม่มีข้อมูล'
+                },
+                columns: [
+                    { data: 'customerCode', defaultContent: '' },
+                    { data: 'customerName', defaultContent: '', className: 'customer-col' },
+                    { data: 'revenue', className: 'text-end money', render: renderMoney },
+                    { data: 'transportOpCost', className: 'text-end money', render: renderMoney },
+                    {
+                        data: 'grossProfit',
+                        className: 'text-end money',
+                        render: function (data, type, row) {
+                            const val = Number(data || 0);
+                            if (type !== 'display') return val;
+                            const cls = val < 0 ? 'negative' : '';
+                            return `<span class="${cls}">${formatMoney(val)}</span>`;
+                        }
+                    },
+                    { data: 'marginPct', className: 'text-end', render: renderPercent },
+                    { data: 'paidAmount', className: 'text-end money', render: renderMoney },
+                    { data: 'arOutstanding', className: 'text-end money', render: renderMoney }
+                ]
+            });
+
+            dtEmployeeEfficiency = $('#tblEmployeeEfficiency').DataTable({
+                searching: false,
+                paging: false,
+                info: false,
+                ordering: true,
+                responsive: true,
+                autoWidth: false,
+                language: {
+                    emptyTable: 'ไม่มีข้อมูล'
+                },
+                columns: [
+                    { data: 'employeeCode', defaultContent: '' },
+                    { data: 'employeeName', defaultContent: '', className: 'employee-col' },
+                    { data: 'jobs', className: 'text-end', render: renderNumber },
+                    { data: 'closedJobs', className: 'text-end', render: renderNumber },
+                    { data: 'containers', className: 'text-end', render: renderNumber },
+                    { data: 'transportOpCost', className: 'text-end money', render: renderMoney },
+                    { data: 'avgCostPerJob', className: 'text-end money', render: renderMoney }
+                ]
+            });
+        }
+
+        function bindEvents() {
+            $('#btnSearch').on('click', function () {
+                loadDashboard();
+            });
+
+            $('#btnReset').on('click', function () {
+                initYear();
+                $('#customerId').val(null).trigger('change');
+                loadDashboard();
+            });
+        }
+
+        function loadDashboard() {
+            const payload = {
+                year: parseInt($('#reportYear').val() || new Date().getFullYear()),
+                customerId: $('#customerId').val() ? parseInt($('#customerId').val()) : null
+            };
+
+            $('#btnSearch').prop('disabled', true);
+
+            $.ajax({
+                url: dashboardApiUrl,
+                method: 'POST',
+                contentType: 'application/json',
+                data: JSON.stringify(payload)
+            }).done(function (res) {
+                $('#lblRange').text(`ข้อมูลปี ${payload.year}${payload.customerId ? ' (เฉพาะลูกค้าที่เลือก)' : ''}`);
+                renderDashboard(res);
+            }).fail(function (xhr) {
+                console.error(xhr);
+                Swal.fire({
+                    icon: 'error',
+                    title: 'โหลดข้อมูลไม่สำเร็จ',
+                    text: xhr?.responseText || 'เกิดข้อผิดพลาดในการเรียกข้อมูล'
+                });
+            }).always(function () {
+                $('#btnSearch').prop('disabled', false);
+            });
+        }
+
+        function renderDashboard(data) {
+            renderOverview(data);
+            renderVolume(data);
+            renderRevenue(data);
+            renderCustomer(data);
+            renderFinancial(data);
+            renderEfficiency(data);
+        }
+
+        function renderOverview(data) {
+            const x = data?.overview || {};
+            const monthly = data?.monthly || [];
+            const categories = monthly.map(m => monthShortName(m.month));
+
+            $('#kpiTotalJobs').text(formatNumber(x.totalJobs));
+            $('#kpiClosedJobs').text(formatNumber(x.closedJobs));
+            $('#kpiCompletionRate').text(formatPercent(x.completionRate));
+            $('#kpiContainers').text(formatNumber(x.totalContainers));
+
+            $('#kpiRevenue').text(formatMoney(x.revenue));
+            $('#kpiPaidAmount').text(formatMoney(x.paidAmount));
+            $('#kpiArOutstanding').text(formatMoney(x.arOutstanding));
+            $('#kpiCollectionRate').text(formatPercent(x.collectionRate));
+
+            $('#kpiTransportCost').text(formatMoney(x.transportOpCost));
+            $('#kpiSupplierCost').text(formatMoney(x.supplierCost));
+            $('#kpiCommissionCost').text(formatMoney(x.commissionCost));
+            $('#kpiGrossProfit').text(formatMoney(x.grossProfit));
+            $('#kpiNetProfit')
+                .text(formatMoney(x.netProfit))
+                .toggleClass('negative', Number(x.netProfit || 0) < 0)
+                .toggleClass('positive', Number(x.netProfit || 0) >= 0);
+
+            renderOrUpdateChart('overviewMonthly', '#chartOverviewMonthly', {
+                chart: { type: 'line', height: 340, toolbar: { show: true } },
+                stroke: { width: [0, 0, 3, 3] },
+                dataLabels: { enabled: false },
+                series: [
+                    { name: 'Revenue', type: 'column', data: monthly.map(m => m.revenue || 0) },
+                    { name: 'Transport Cost', type: 'column', data: monthly.map(m => m.transportOpCost || 0) },
+                    { name: 'Gross Profit', type: 'line', data: monthly.map(m => m.grossProfit || 0) },
+                    { name: 'Net Profit', type: 'line', data: monthly.map(m => m.netProfit || 0) }
+                ],
+                xaxis: { categories },
+                yaxis: { labels: { formatter: val => formatMoney(val) } },
+                tooltip: { y: { formatter: val => formatMoney(val) } },
+                legend: { position: 'top' }
+            });
+
+            renderOrUpdateChart('overviewCostMix', '#chartOverviewCostMix', {
+                chart: { type: 'donut', height: 300 },
+                series: [
+                    x.transportOpCost || 0,
+                    x.supplierCost || 0,
+                    x.commissionCost || 0
+                ],
+                labels: ['Transport Cost', 'Supplier Cost', 'Commission Cost'],
+                legend: { position: 'bottom' },
+                tooltip: { y: { formatter: val => formatMoney(val) } }
+            });
+        }
+
+        function renderVolume(data) {
+            const monthly = data?.monthly || [];
+            const routes = data?.topRoutes || [];
+            const categories = monthly.map(m => monthShortName(m.month));
+
+            renderOrUpdateChart('volumeMonthly', '#chartVolumeMonthly', {
+                chart: { type: 'line', height: 340, toolbar: { show: true } },
+                stroke: { width: [3, 3, 3] },
+                dataLabels: { enabled: false },
+                series: [
+                    { name: 'Jobs', data: monthly.map(m => m.jobs || 0) },
+                    { name: 'Closed Jobs', data: monthly.map(m => m.closedJobs || 0) },
+                    { name: 'Containers', data: monthly.map(m => m.containers || 0) }
+                ],
+                xaxis: { categories },
+                legend: { position: 'top' }
+            });
+
+            const tbody = $('#tblTopRoutes tbody');
+            tbody.empty();
+
+            if (!routes.length) {
+                tbody.append('<tr><td colspan="3" class="text-center text-muted">ไม่มีข้อมูล</td></tr>');
+                return;
+            }
+
+            routes.forEach(r => {
+                tbody.append(`
+                    <tr>
+                        <td class="route-col">${escapeHtml(r.pickupLocationName || '-')} → ${escapeHtml(r.returnLocationName || '-')}</td>
+                        <td class="text-end">${formatNumber(r.jobs)}</td>
+                        <td class="text-end">${formatNumber(r.containers)}</td>
+                    </tr>
+                `);
+            });
+        }
+
+        function renderRevenue(data) {
+            const monthly = data?.monthly || [];
+            const customers = data?.topCustomersByRevenue || [];
+            const categories = monthly.map(m => monthShortName(m.month));
+
+            renderOrUpdateChart('revenueProfit', '#chartRevenueProfit', {
+                chart: { type: 'line', height: 340, toolbar: { show: true } },
+                stroke: { width: [0, 3, 3] },
+                dataLabels: { enabled: false },
+                series: [
+                    { name: 'Revenue', type: 'column', data: monthly.map(m => m.revenue || 0) },
+                    { name: 'Gross Profit', type: 'line', data: monthly.map(m => m.grossProfit || 0) },
+                    { name: 'Net Profit', type: 'line', data: monthly.map(m => m.netProfit || 0) }
+                ],
+                xaxis: { categories },
+                yaxis: { labels: { formatter: val => formatMoney(val) } },
+                tooltip: { y: { formatter: val => formatMoney(val) } },
+                legend: { position: 'top' }
+            });
+
+            renderOrUpdateChart('topRevenueCustomers', '#chartTopRevenueCustomers', {
+                chart: { type: 'bar', height: 300, toolbar: { show: false } },
+                plotOptions: { bar: { horizontal: true, borderRadius: 4 } },
+                dataLabels: { enabled: false },
+                series: [{
+                    name: 'Revenue',
+                    data: customers.map(x => x.revenue || 0)
+                }],
+                xaxis: {
+                    categories: customers.map(x => shortLabel(x.customerName, 18)),
+                    labels: { formatter: val => formatMoney(val) }
+                },
+                tooltip: { y: { formatter: val => formatMoney(val) } }
+            });
+
+            dtCustomerSummary.clear();
+            dtCustomerSummary.rows.add(customers);
+            dtCustomerSummary.draw();
+        }
+
+        function renderCustomer(data) {
+            const revenue = data?.topCustomersByRevenue || [];
+            const profit = data?.topCustomersByProfit || [];
+
+            renderOrUpdateChart('customerShare', '#chartCustomerShare', {
+                chart: { type: 'donut', height: 340 },
+                series: revenue.map(x => x.revenue || 0),
+                labels: revenue.map(x => shortLabel(x.customerName, 22)),
+                legend: { position: 'bottom' },
+                tooltip: { y: { formatter: val => formatMoney(val) } }
+            });
+
+            renderOrUpdateChart('topProfitCustomers', '#chartTopProfitCustomers', {
+                chart: { type: 'bar', height: 340, toolbar: { show: false } },
+                plotOptions: { bar: { horizontal: true, borderRadius: 4 } },
+                dataLabels: { enabled: false },
+                series: [{
+                    name: 'Gross Profit',
+                    data: profit.map(x => x.grossProfit || 0)
+                }],
+                xaxis: {
+                    categories: profit.map(x => shortLabel(x.customerName, 18)),
+                    labels: { formatter: val => formatMoney(val) }
+                },
+                tooltip: { y: { formatter: val => formatMoney(val) } }
+            });
+        }
+
+        function renderFinancial(data) {
+            const financial = data?.financial || {};
+            const monthly = data?.monthly || [];
+            const aging = data?.arAging || [];
+            const categories = monthly.map(m => monthShortName(m.month));
+
+            $('#finInvoice').text(formatMoney(financial.invoiceAmount));
+            $('#finPaid').text(formatMoney(financial.paidAmount));
+            $('#finAR').text(formatMoney(financial.arOutstanding));
+            $('#finCollection').text(formatPercent(financial.collectionRate));
+
+            renderOrUpdateChart('financialMonthly', '#chartFinancialMonthly', {
+                chart: { type: 'line', height: 340, toolbar: { show: true } },
+                stroke: { width: [0, 0, 3] },
+                dataLabels: { enabled: false },
+                series: [
+                    { name: 'Invoice', type: 'column', data: monthly.map(m => m.revenue || 0) },
+                    { name: 'Paid', type: 'column', data: monthly.map(m => m.paidAmount || 0) },
+                    { name: 'AR', type: 'line', data: monthly.map(m => m.arOutstanding || 0) }
+                ],
+                xaxis: { categories },
+                yaxis: { labels: { formatter: val => formatMoney(val) } },
+                tooltip: { y: { formatter: val => formatMoney(val) } }
+            });
+
+            renderOrUpdateChart('arAging', '#chartArAging', {
+                chart: { type: 'pie', height: 300 },
+                series: aging.map(x => x.amount || 0),
+                labels: aging.map(x => x.bucket || ''),
+                legend: { position: 'bottom' },
+                tooltip: { y: { formatter: val => formatMoney(val) } }
+            });
+        }
+
+        function renderEfficiency(data) {
+            const rows = data?.employeeEfficiency || [];
+            const topByJobs = [...rows].sort((a, b) => (b.jobs || 0) - (a.jobs || 0)).slice(0, 10);
+            const topByCost = [...rows].sort((a, b) => (b.transportOpCost || 0) - (a.transportOpCost || 0)).slice(0, 10);
+
+            renderOrUpdateChart('employeeJobs', '#chartEmployeeJobs', {
+                chart: { type: 'bar', height: 340, toolbar: { show: false } },
+                plotOptions: { bar: { horizontal: true, borderRadius: 4 } },
+                dataLabels: { enabled: false },
+                series: [{
+                    name: 'Jobs',
+                    data: topByJobs.map(x => x.jobs || 0)
+                }],
+                xaxis: {
+                    categories: topByJobs.map(x => shortLabel(x.employeeName || x.employeeCode, 18))
+                }
+            });
+
+            renderOrUpdateChart('employeeCost', '#chartEmployeeCost', {
+                chart: { type: 'bar', height: 340, toolbar: { show: false } },
+                plotOptions: { bar: { horizontal: true, borderRadius: 4 } },
+                dataLabels: { enabled: false },
+                series: [{
+                    name: 'Transport Cost',
+                    data: topByCost.map(x => x.transportOpCost || 0)
+                }],
+                xaxis: {
+                    categories: topByCost.map(x => shortLabel(x.employeeName || x.employeeCode, 18)),
+                    labels: { formatter: val => formatMoney(val) }
+                },
+                tooltip: { y: { formatter: val => formatMoney(val) } }
+            });
+
+            dtEmployeeEfficiency.clear();
+            dtEmployeeEfficiency.rows.add(rows);
+            dtEmployeeEfficiency.draw();
+        }
+
+        function renderOrUpdateChart(key, selector, options) {
+            if (chartStore[key]) {
+                chartStore[key].destroy();
+                chartStore[key] = null;
+            }
+
+            const el = document.querySelector(selector);
+            if (!el) return;
+
+            chartStore[key] = new ApexCharts(el, options);
+            chartStore[key].render();
+        }
+
+        function renderMoney(data, type) {
+            const val = Number(data || 0);
+            if (type !== 'display') return val;
+            return formatMoney(val);
+        }
+
+        function renderNumber(data, type) {
+            const val = Number(data || 0);
+            if (type !== 'display') return val;
+            return formatNumber(val);
+        }
+
+        function renderPercent(data, type) {
+            const val = Number(data || 0);
+            if (type !== 'display') return val;
+            return formatPercent(val);
+        }
+
+        function formatMoney(val) {
+            return Number(val || 0).toLocaleString('en-US', {
+                minimumFractionDigits: 2,
+                maximumFractionDigits: 2
+            });
+        }
+
+        function formatNumber(val) {
+            return Number(val || 0).toLocaleString('en-US', {
+                maximumFractionDigits: 0
+            });
+        }
+
+        function formatPercent(val) {
+            return `${Number(val || 0).toLocaleString('en-US', {
+                minimumFractionDigits: 2,
+                maximumFractionDigits: 2
+            })}%`;
+        }
+
+        function monthShortName(month) {
+            const arr = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+            return arr[(month || 1) - 1] || '-';
+        }
+
+        function shortLabel(text, max) {
+            if (!text) return '-';
+            return text.length <= max ? text : text.substring(0, max) + '...';
+        }
+
+        function escapeHtml(text) {
+            return $('<div>').text(text || '').html();
+        }
+    </script>
+</body>

@@ -1,0 +1,520 @@
+﻿@{
+    ViewBag.Title = "รายงาน Job ลูกค้ารายเดือน";
+    ViewBag.subTitle = "Customer Job Monthly Report";
+    Layout = null;
+}
+
+@Html.Partial("~/Views/Shared/html.cshtml")
+
+<head>
+    @Html.Partial("~/Views/Shared/title-meta.cshtml")
+
+    <!-- Bootstrap Datepicker css -->
+    <link href="~/assets/vendor/bootstrap-datepicker/css/bootstrap-datepicker.min.css" rel="stylesheet" type="text/css" />
+
+    <!-- Select2 Plugins css -->
+    <link href="~/assets/vendor/select2/css/select2.min.css" rel="stylesheet" type="text/css" />
+
+    <link href="~/assets/vendor/datatables.net-bs5/css/dataTables.bootstrap5.min.css" rel="stylesheet" type="text/css" />
+    <link href="~/assets/vendor/datatables.net-responsive-bs5/css/responsive.bootstrap5.min.css" rel="stylesheet" type="text/css" />
+    <link href="~/assets/vendor/datatables.net-fixedcolumns-bs5/css/fixedColumns.bootstrap5.min.css" rel="stylesheet" type="text/css" />
+    <link href="~/assets/vendor/datatables.net-fixedheader-bs5/css/fixedHeader.bootstrap5.min.css" rel="stylesheet" type="text/css" />
+    <link href="~/assets/vendor/datatables.net-buttons-bs5/css/buttons.bootstrap5.min.css" rel="stylesheet" type="text/css" />
+    <link href="~/assets/vendor/datatables.net-select-bs5/css/select.bootstrap5.min.css" rel="stylesheet" type="text/css" />
+
+    <!-- Daterangepicker css -->
+    <link href="~/assets/vendor/daterangepicker/daterangepicker.css" rel="stylesheet" type="text/css" />
+
+    <!-- Bootstrap Touchspin css -->
+    <link href="~/assets/vendor/bootstrap-touchspin/jquery.bootstrap-touchspin.min.css" rel="stylesheet" type="text/css" />
+
+    <!-- Bootstrap Datepicker css -->
+    <link href="~/assets/vendor/bootstrap-datepicker/css/bootstrap-datepicker.min.css" rel="stylesheet" type="text/css" />
+
+    <!-- Bootstrap Timepicker css -->
+    <link href="~/assets/vendor/bootstrap-timepicker/css/bootstrap-timepicker.min.css" rel="stylesheet" type="text/css" />
+
+    <!-- Flatpickr Timepicker css -->
+    <link href="~/assets/vendor/flatpickr/flatpickr.min.css" rel="stylesheet" type="text/css" />
+
+
+    @Html.Partial("~/Views/Shared/head-css.cshtml")
+
+    <style>
+        .table thead th {
+            white-space: nowrap;
+        }
+
+        .report-table th,
+        .report-table td {
+            vertical-align: middle !important;
+            white-space: nowrap;
+        }
+
+        .dispatch-col { min-width: 160px; }
+        .date-col { min-width: 110px; }
+        .traffic-col { min-width: 120px; }
+        .container-col { min-width: 180px; }
+        .type-col { min-width: 100px; }
+
+        .form-floating .select2-container {
+            width: 100% !important;
+        }
+
+        .form-floating .select2-container--bootstrap-5 .select2-selection {
+            min-height: calc(3.5rem + 2px);
+            padding-top: 1.625rem;
+            padding-bottom: .625rem;
+        }
+
+        .form-floating .select2-container--bootstrap-5 .select2-selection__rendered {
+            line-height: 1.25rem;
+        }
+
+        .error {
+            color: red;
+        }
+
+        .select2-selection__clear {
+            display: none;
+        }
+
+        .form-floating .select2-container--bootstrap-5 .select2-selection {
+            height: calc(2.5rem + 20px); /* หรือค่าที่เหมาะสมกับ form-floating-height ของคุณ */
+            padding: 1rem 0.75rem; /* หรือค่าที่เหมาะสม */
+        }
+
+        .form-floating .select2-container--bootstrap-5 .select2-selection__rendered {
+            margin-top: 0.6rem; /* ปรับเพื่อเลื่อนข้อความที่เลือกให้ต่ำลง */
+            margin-left: 0.25rem; /* ปรับระยะห่างด้านซ้าย */
+        }
+
+        /* สำหรับ multiple select อาจต้องปรับ min-height แทน height */
+        .form-floating .select2-container--bootstrap-5 .select2-selection--multiple {
+            min-height: calc(3.5rem + 2px); /* ปรับ min-height */
+            padding-top: 1.25rem; /* อาจต้องปรับให้สูงขึ้นเพื่อรองรับ label */
+        }
+
+        .select2-container--bootstrap .select2-selection.is-invalid {
+            border-color: #dc3545;
+            box-shadow: 0 0 0 0.2rem rgba(220,53,69,.25);
+        }
+    </style>
+</head>
+
+<body>
+    <div class="wrapper">
+
+        @Html.Partial("~/Views/Shared/uni-menu.cshtml")
+
+        <div class="content-page">
+            <div class="content">
+                <div class="container-fluid">
+
+                    @Html.Partial("~/Views/Shared/page-title.cshtml")
+
+
+                    <div class="row">
+                        <div class="col-12">
+                            <div class="card">
+                                <div class="card-body">
+                                    <div class="row g-2">
+                                        <div class="col-lg-3">
+                                            <div class="form-floating">
+                                                <input type="month" class="form-control" id="reportMonth" />
+                                                <label for="reportMonth">เดือน/ปี</label>
+                                            </div>
+                                        </div>
+
+                                        <div class="col-lg-6" style="display:none;">
+                                            <div class="form-floating">
+                                                <select class="form-select" id="customerId"></select>
+                                                <label for="customerId">ลูกค้า</label>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <div class="row mt-2">
+                                        <div class="col-xl-8">
+                                            <form class="row gy-2 gx-2 align-items-center justify-content-xl-start justify-content-between">
+                                                <div class="col-auto">
+                                                    <button type="button" id="btnSearch" class="btn btn-primary">
+                                                        <i class="mdi mdi-magnify me-1"></i>ค้นหา
+                                                    </button>
+                                                </div>
+                                                <div class="col-auto">
+                                                    <button type="button" id="btnReset" class="btn btn-light">
+                                                        <i class="mdi mdi-refresh me-1"></i>รีเซ็ต
+                                                    </button>
+                                                </div>
+                                                <div class="col-auto">
+                                                    <span class="text-muted" id="lblRange"></span>
+                                                </div>
+                                            </form>
+                                        </div>
+
+                                        <div class="col-xl-4">
+                                            <div class="text-xl-end mt-xl-0 mt-2">
+                                                <button type="button" class="btn btn-success me-1" id="btnExportExcel">
+                                                    <i class="mdi mdi-file-excel-outline me-1"></i>ส่งออก Excel
+                                                </button>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="row">
+                        <div class="col-12">
+                            <div class="card">
+                                <div class="card-header d-flex justify-content-between align-items-center">
+                                    <h4 class="header-title mb-0">รายงาน Job ลูกค้ารายเดือน</h4>
+                                    <span class="text-muted">แสดงรายการ Job ตามลูกค้าและเดือนที่เลือก</span>
+                                </div>
+                                <div class="card-body pt-2">
+                                    <div class="table-responsive">
+                                        <table id="tblCustomerJobMonthly" class="table dt-responsive nowrap w-100 report-table">
+                                            <thead class="table-light">
+                                                <tr>
+                                                    <th class="dispatch-col">Dispatch No.</th>
+                                                    <th class="date-col">Ctnr Date</th>
+                                                    <th class="traffic-col">Traffic no</th>
+                                                    <th class="container-col">Ctnr No1</th>
+                                                    <th class="container-col">Ctnr No2</th>
+                                                    <th class="type-col">Ctnr Type</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody></tbody>
+                                        </table>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+            @Html.Partial("~/Views/Shared/footer.cshtml")
+
+        </div>
+    </div>
+
+    <!-- END wrapper -->
+    @Html.Partial("~/Views/Shared/right-sidebar.cshtml")
+
+    @Html.Partial("~/Views/Shared/footer-scripts.cshtml")
+
+    <!-- Base scripts: โหลดเองแทน partial ที่หาไม่เจอ -->
+    <script src="~/assets/js/app.js"></script>
+
+    <!-- Plugin scripts -->
+    <script src="~/assets/vendor/select2/js/select2.min.js"></script>
+    <script src="~/assets/vendor/datatables.net/js/jquery.dataTables.min.js"></script>
+    <script src="~/assets/vendor/datatables.net-bs5/js/dataTables.bootstrap5.min.js"></script>
+    <script src="~/assets/vendor/datatables.net-responsive/js/dataTables.responsive.min.js"></script>
+    <script src="~/assets/vendor/datatables.net-responsive-bs5/js/responsive.bootstrap5.min.js"></script>
+
+    <script>
+        const baseUrl = (window.AppConfig && AppConfig.ServiceBaseUrl) ? AppConfig.ServiceBaseUrl : '';
+        let customerJobTable = null;
+
+        $(document).ready(function () {
+            initDefaultMonth();
+            initCustomerDropdown();
+            initDataTable();
+            bindEvents();
+        });
+
+        function bindEvents() {
+            $('#btnSearch').on('click', function () {
+                searchReport();
+            });
+
+            $('#btnReset').on('click', function () {
+                resetFilter();
+            });
+
+            $('#btnExportExcel').on('click', function () {
+                exportExcel();
+            });
+
+            $('#reportMonth').on('change', function () {
+                updateRangeLabel();
+            });
+        }
+
+        function initDefaultMonth() {
+            const now = new Date();
+            const yyyy = now.getFullYear();
+            const mm = String(now.getMonth() + 1).padStart(2, '0');
+            $('#reportMonth').val(`${yyyy}-${mm}`);
+            updateRangeLabel();
+        }
+
+        function initCustomerDropdown() {
+            $('#customerId').select2({
+                theme: 'bootstrap-5',
+                placeholder: '-- ทั้งหมด --',
+                allowClear: true,
+                width: '100%'
+            });
+
+            loadCustomers();
+        }
+
+        function loadCustomers() {
+            $.ajax({
+                url: `${baseUrl}/api/dropdown-info/customers`,
+                type: 'GET',
+                success: function (res) {
+                    const items = res && res.data ? res.data : [];
+                    const $customer = $('#customerId');
+
+                    $customer.empty();
+                    $customer.append('<option value="">-- ทั้งหมด --</option>');
+
+                    $.each(items, function (i, item) {
+                        const id = item.id ?? '';
+                        const text = item.nameTh ?? item.name ?? item.text ?? '';
+                        $customer.append(`<option value="${id}">${text}</option>`);
+                    });
+
+                    $customer.trigger('change');
+                },
+                error: function (xhr) {
+                    console.error('Load customers failed', xhr);
+                    showError('ไม่สามารถโหลดข้อมูลลูกค้าได้');
+                }
+            });
+        }
+
+        function initDataTable() {
+            customerJobTable = $('#tblCustomerJobMonthly').DataTable({
+                processing: false,
+                serverSide: false,
+                searching: false,
+                paging: true,
+                lengthChange: true,
+                pageLength: 25,
+                autoWidth: false,
+                responsive: true,
+                order: [[1, 'asc']],
+                language: {
+                    emptyTable: 'ไม่พบข้อมูล'
+                },
+                columns: [
+                    { data: 'dispatchNo', defaultContent: '' },
+                    {
+                        data: 'ctnrDate',
+                        defaultContent: '',
+                        render: function (data) {
+                            return formatDate(data);
+                        }
+                    },
+                    { data: 'trafficNo', defaultContent: '' },
+                    { data: 'ctnrNo1', defaultContent: '' },
+                    { data: 'ctnrNo2', defaultContent: '' },
+                    { data: 'ctnrType', defaultContent: '' }
+                ]
+            });
+        }
+
+        function getPayload() {
+            const monthValue = $('#reportMonth').val();
+            const customerId = $('#customerId').val();
+
+            if (!monthValue || monthValue.indexOf('-') === -1) {
+                return null;
+            }
+
+            const parts = monthValue.split('-');
+
+            return {
+                customerId: customerId ? parseInt(customerId) : null,
+                month: parseInt(parts[1]),
+                year: parseInt(parts[0])
+            };
+        }
+
+        function updateRangeLabel() {
+            const monthValue = $('#reportMonth').val();
+            if (!monthValue || monthValue.indexOf('-') === -1) {
+                $('#lblRange').text('');
+                return;
+            }
+
+            const parts = monthValue.split('-');
+            $('#lblRange').text(`งวดข้อมูล: ${parts[1]}/${parts[0]}`);
+        }
+
+        function validatePayload(payload) {
+            if (!payload) {
+                showWarning('กรุณาเลือกเดือน/ปี');
+                return false;
+            }
+
+            if (!payload.month || payload.month < 1 || payload.month > 12) {
+                showWarning('เดือนไม่ถูกต้อง');
+                return false;
+            }
+
+            if (!payload.year || payload.year < 2000) {
+                showWarning('ปีไม่ถูกต้อง');
+                return false;
+            }
+
+            return true;
+        }
+
+        function searchReport() {
+            const payload = getPayload();
+            updateRangeLabel();
+
+            if (!validatePayload(payload)) return;
+
+            $.ajax({
+                url: `${baseUrl}/api/reports/customer-job-monthly/search`,
+                type: 'POST',
+                contentType: 'application/json; charset=utf-8',
+                data: JSON.stringify(payload),
+                beforeSend: function () {
+                    showLoading();
+                },
+                success: function (res) {
+                    const rows = res && res.data ? res.data : [];
+                    customerJobTable.clear();
+                    customerJobTable.rows.add(rows);
+                    customerJobTable.draw();
+                },
+                error: function (xhr) {
+                    console.error(xhr);
+                    showError(getErrorMessage(xhr, 'โหลดรายงานไม่สำเร็จ'));
+                },
+                complete: function () {
+                    hideLoading();
+                }
+            });
+        }
+
+        function exportExcel() {
+            const payload = getPayload();
+            updateRangeLabel();
+
+            if (!validatePayload(payload)) return;
+
+            $.ajax({
+                url: `${baseUrl}/api/reports/customer-job-monthly/export-excel`,
+                type: 'POST',
+                contentType: 'application/json; charset=utf-8',
+                data: JSON.stringify(payload),
+                xhrFields: { responseType: 'blob' },
+                beforeSend: function () {
+                    showLoading();
+                },
+                success: function (blob, status, xhr) {
+                    const contentType = xhr.getResponseHeader('Content-Type');
+
+                    if (contentType && contentType.indexOf('application/json') >= 0) {
+                        const reader = new FileReader();
+                        reader.onload = function () {
+                            try {
+                                const obj = JSON.parse(reader.result);
+                                showError(obj.message || 'ส่งออก Excel ไม่สำเร็จ');
+                            } catch {
+                                showError('ส่งออก Excel ไม่สำเร็จ');
+                            }
+                        };
+                        reader.readAsText(blob);
+                        return;
+                    }
+
+                    let fileName = `CustomerJobMonthly_${payload.year}_${String(payload.month).padStart(2, '0')}.xlsx`;
+                    const disposition = xhr.getResponseHeader('Content-Disposition');
+
+                    if (disposition && disposition.indexOf('filename=') !== -1) {
+                        fileName = disposition.split('filename=')[1].replace(/"/g, '').trim();
+                    }
+
+                    const url = window.URL.createObjectURL(blob);
+                    const a = document.createElement('a');
+                    a.href = url;
+                    a.download = fileName;
+                    document.body.appendChild(a);
+                    a.click();
+                    a.remove();
+                    window.URL.revokeObjectURL(url);
+                },
+                error: function (xhr) {
+                    console.error(xhr);
+                    showError(getErrorMessage(xhr, 'ส่งออก Excel ไม่สำเร็จ'));
+                },
+                complete: function () {
+                    hideLoading();
+                }
+            });
+        }
+
+        function resetFilter() {
+            initDefaultMonth();
+            $('#customerId').val('').trigger('change');
+
+            if (customerJobTable) {
+                customerJobTable.clear().draw();
+            }
+        }
+
+        function formatDate(data) {
+            if (!data) return '';
+            const date = new Date(data);
+            if (isNaN(date.getTime())) return '';
+            const dd = String(date.getDate()).padStart(2, '0');
+            const mm = String(date.getMonth() + 1).padStart(2, '0');
+            const yyyy = date.getFullYear();
+            return `${dd}/${mm}/${yyyy}`;
+        }
+
+        function getErrorMessage(xhr, defaultMessage) {
+            if (xhr && xhr.responseJSON) {
+                if (xhr.responseJSON.message) return xhr.responseJSON.message;
+                if (xhr.responseJSON.title) return xhr.responseJSON.title;
+            }
+            return defaultMessage;
+        }
+
+        function showLoading() {
+            if (window.Swal) {
+                Swal.fire({
+                    title: 'Loading...',
+                    text: 'Please wait',
+                    allowOutsideClick: false,
+                    didOpen: function () {
+                        Swal.showLoading();
+                    }
+                });
+            }
+        }
+
+        function hideLoading() {
+            if (window.Swal) Swal.close();
+        }
+
+        function showWarning(message) {
+            if (window.Swal) {
+                Swal.fire({ icon: 'warning', title: 'Warning', text: message });
+            } else {
+                alert(message);
+            }
+        }
+
+        function showError(message) {
+            if (window.Swal) {
+                Swal.fire({ icon: 'error', title: 'Error', text: message });
+            } else {
+                alert(message);
+            }
+        }
+    </script>
+</body>

@@ -1,0 +1,808 @@
+﻿@{
+    ViewBag.Title = "รายงานสรุปปริมาณงานขนส่ง";
+    ViewBag.subTitle = "สรุปปริมาณงานขนส่งรายเดือน";
+    Layout = null;
+}
+
+@Html.Partial("~/Views/Shared/html.cshtml")
+
+<head>
+    @Html.Partial("~/Views/Shared/title-meta.cshtml")
+
+    <!-- Select2 Plugins css -->
+    <link href="~/assets/vendor/select2/css/select2.min.css" rel="stylesheet" type="text/css" />
+
+    <!-- Bootstrap Datepicker css -->
+    <link href="~/assets/vendor/bootstrap-datepicker/css/bootstrap-datepicker.min.css" rel="stylesheet" type="text/css" />
+
+    <!-- Datatables css -->
+    <link href="~/assets/vendor/datatables.net-bs5/css/dataTables.bootstrap5.min.css" rel="stylesheet" type="text/css" />
+    <link href="~/assets/vendor/datatables.net-responsive-bs5/css/responsive.bootstrap5.min.css" rel="stylesheet" type="text/css" />
+
+    @Html.Partial("~/Views/Shared/head-css.cshtml")
+
+    <style>
+        .widget-flat .widget-icon {
+            font-size: 22px;
+        }
+
+        .kpi-value {
+            font-size: 1.6rem;
+            font-weight: 600;
+        }
+
+        .kpi-sub {
+            font-size: .85rem;
+        }
+
+        .table thead th {
+            white-space: nowrap;
+        }
+
+        .select2-selection__clear {
+            display: none;
+        }
+
+        .form-floating .select2-container--bootstrap-5 .select2-selection {
+            height: calc(2.5rem + 20px);
+            padding: 1rem 0.75rem;
+        }
+
+        .form-floating .select2-container--bootstrap-5 .select2-selection__rendered {
+            margin-top: 0.6rem;
+            margin-left: 0.25rem;
+        }
+
+        .badge-soft {
+            background: rgba(114,124,245,.12);
+            color: #727cf5;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="wrapper">
+
+        @Html.Partial("~/Views/Shared/uni-menu.cshtml")
+
+        <div class="content-page">
+            <div class="content">
+                <div class="container-fluid">
+
+                    @Html.Partial("~/Views/Shared/page-title.cshtml")
+
+                    <!-- FILTERS -->
+                    <div class="row">
+                        <div class="col-12">
+                            <div class="card">
+                                <div class="card-body">
+                                    <div class="row g-2">
+                                        <div class="col-lg-3">
+                                            <div class="form-floating">
+                                                <input type="month" class="form-control" id="reportMonth" />
+                                                <label for="reportMonth">เดือน/ปี</label>
+                                            </div>
+                                        </div>
+
+                                        <div class="col-lg-3">
+                                            <div class="form-floating">
+                                                <select class="form-select" id="pickupLocationId"></select>
+                                                <label for="pickupLocationId">สถานที่รับ-ส่งตู้</label>
+                                            </div>
+                                        </div>
+
+                                        <div class="col-lg-3">
+                                            <div class="form-floating">
+                                                <select class="form-select" id="customerId"></select>
+                                                <label for="customerId">ลูกค้า</label>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <div class="row mt-2">
+                                        <div class="col-xl-8">
+                                            <form class="row gy-2 gx-2 align-items-center justify-content-xl-start justify-content-between">
+                                                <div class="col-auto">
+                                                    <button type="button" id="btnSearch" class="btn btn-primary">
+                                                        <i class="mdi mdi-magnify me-1"></i>ค้นหา
+                                                    </button>
+                                                </div>
+                                                <div class="col-auto">
+                                                    <button type="button" id="btnReset" class="btn btn-light">
+                                                        <i class="mdi mdi-refresh me-1"></i>รีเซ็ต
+                                                    </button>
+                                                </div>
+                                                <div class="col-auto">
+                                                    <span class="text-muted" id="lblRange"></span>
+                                                </div>
+                                            </form>
+                                        </div>
+
+                                        <div class="col-xl-4">
+                                            <div class="text-xl-end mt-xl-0 mt-2">
+                                                @* ปิดไว้ก่อน *@
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- KPI -->
+                    <div class="row" id="kpiRow">
+                        <div class="col-sm-6 col-xl-2">
+                            <div class="card widget-flat">
+                                <div class="card-body">
+                                    <div class="float-end"><i class="mdi mdi-file-document-outline widget-icon"></i></div>
+                                    <h6 class="text-muted fw-normal mt-0">จำนวนออเดอร์</h6>
+                                    <div class="kpi-value" id="kpiOrders">0</div>
+                                    <div class="kpi-sub text-muted"><span id="kpiOrdersMoM" class="badge badge-soft">–</span> เทียบเดือนก่อน</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="col-sm-6 col-xl-2">
+                            <div class="card widget-flat">
+                                <div class="card-body">
+                                    <div class="float-end"><i class="mdi mdi-truck-fast widget-icon"></i></div>
+                                    <h6 class="text-muted fw-normal mt-0">จำนวนเที่ยวงาน (Job)</h6>
+                                    <div class="kpi-value" id="kpiTrips">0</div>
+                                    <div class="kpi-sub text-muted"><span id="kpiTripsMoM" class="badge badge-soft">–</span> เทียบเดือนก่อน</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="col-sm-6 col-xl-2">
+                            <div class="card widget-flat">
+                                <div class="card-body">
+                                    <div class="float-end"><i class="mdi mdi-cube-outline widget-icon"></i></div>
+                                    <h6 class="text-muted fw-normal mt-0">จำนวนตู้</h6>
+                                    <div class="kpi-value" id="kpiContainers">0</div>
+                                    <div class="kpi-sub text-muted"><span id="kpiContainersMoM" class="badge badge-soft">–</span> เทียบเดือนก่อน</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="col-sm-6 col-xl-2">
+                            <div class="card widget-flat">
+                                <div class="card-body">
+                                    <div class="float-end"><i class="mdi mdi-account-multiple widget-icon"></i></div>
+                                    <h6 class="text-muted fw-normal mt-0">ลูกค้าที่ใช้งาน</h6>
+                                    <div class="kpi-value" id="kpiCustomers">0</div>
+                                    <div class="kpi-sub text-muted">ลูกค้าไม่ซ้ำในเดือน</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="col-sm-6 col-xl-2">
+                            <div class="card widget-flat">
+                                <div class="card-body">
+                                    <div class="float-end"><i class="mdi mdi-chart-line widget-icon"></i></div>
+                                    <h6 class="text-muted fw-normal mt-0">เฉลี่ยเที่ยว/ออเดอร์</h6>
+                                    <div class="kpi-value" id="kpiAvgJobsPerOrder">0</div>
+                                    <div class="kpi-sub text-muted">Trips ÷ Orders</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="col-sm-6 col-xl-2">
+                            <div class="card widget-flat">
+                                <div class="card-body">
+                                    <div class="float-end"><i class="mdi mdi-chart-bell-curve widget-icon"></i></div>
+                                    <h6 class="text-muted fw-normal mt-0">เฉลี่ยตู้/เที่ยว</h6>
+                                    <div class="kpi-value" id="kpiAvgContainersPerJob">0</div>
+                                    <div class="kpi-sub text-muted">Containers ÷ Trips</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- ORDER FLOW STATUS -->
+                    <div class="row">
+                        <div class="col-12">
+                            <div class="card">
+                                <div class="card-header d-flex justify-content-between align-items-center">
+                                    <h4 class="header-title mb-0">สถานะการปล่อยตู้ (Order Flow)</h4>
+                                    <span class="text-muted">อิงตามวันที่เอกสาร Order</span>
+                                </div>
+                                <div class="card-body pt-2">
+
+                                    <div class="row g-2">
+                                        <div class="col-md-4">
+                                            <div class="border rounded p-3">
+                                                <div class="d-flex justify-content-between align-items-center">
+                                                    <div>
+                                                        <div class="text-muted">ออเดอร์ที่ยังไม่ปล่อยตู้ (ไม่มี Job)</div>
+                                                        <div class="h2 mb-0" id="flowNoJob">0</div>
+                                                    </div>
+                                                    <i class="mdi mdi-alert-circle-outline text-danger fs-1"></i>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-4">
+                                            <div class="border rounded p-3">
+                                                <div class="d-flex justify-content-between align-items-center">
+                                                    <div>
+                                                        <div class="text-muted">ปล่อยแล้วแต่ยังไม่ครบ (ตู้ค้างไม่ผูก Job)</div>
+                                                        <div class="h2 mb-0" id="flowPending">0</div>
+                                                    </div>
+                                                    <i class="mdi mdi-progress-clock text-warning fs-1"></i>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-4">
+                                            <div class="border rounded p-3">
+                                                <div class="d-flex justify-content-between align-items-center">
+                                                    <div>
+                                                        <div class="text-muted">ปล่อยครบแล้ว (ตู้ผูก Job ครบ)</div>
+                                                        <div class="h2 mb-0" id="flowComplete">0</div>
+                                                    </div>
+                                                    <i class="mdi mdi-check-circle-outline text-success fs-1"></i>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <div class="mt-3">
+                                        <ul class="nav nav-tabs nav-pills bg-nav-pills mb-2" role="tablist">
+                                            <li class="nav-item" role="presentation">
+                                                <a class="nav-link active" data-bs-toggle="tab" href="#tabDaily" role="tab">
+                                                    <span class="d-none d-md-block">สรุปรายวัน</span>
+                                                </a>
+                                            </li>
+                                            <li class="nav-item" role="presentation">
+                                                <a class="nav-link" data-bs-toggle="tab" href="#tabCustomer" role="tab">
+                                                    <span class="d-none d-md-block">สรุปตามลูกค้า</span>
+                                                </a>
+                                            </li>
+                                            <li class="nav-item" role="presentation">
+                                                <a class="nav-link" data-bs-toggle="tab" href="#tabLocation" role="tab">
+                                                    <span class="d-none d-md-block">สรุปตามสถานที่รับตู้</span>
+                                                </a>
+                                            </li>
+                                        </ul>
+
+                                        <div class="tab-content">
+                                            <div class="tab-pane show active" id="tabDaily" role="tabpanel">
+                                                <table id="tblDaily" class="table dt-responsive nowrap w-100">
+                                                    <thead class="table-light">
+                                                        <tr>
+                                                            <th>วันที่</th>
+                                                            <th class="text-end">ออเดอร์</th>
+                                                            <th class="text-end">เที่ยวงาน</th>
+                                                            <th class="text-end">ตู้</th>
+                                                            <th class="text-end">ลูกค้าที่ใช้งาน</th>
+                                                            <th class="text-end">เฉลี่ยตู้/ออเดอร์</th>
+                                                            <th class="d-none" style="width:110px;">Action</th>
+                                                        </tr>
+                                                    </thead>
+                                                    <tbody></tbody>
+                                                </table>
+                                            </div>
+
+                                            <div class="tab-pane" id="tabCustomer" role="tabpanel">
+                                                <table id="tblCustomer" class="table dt-responsive nowrap w-100">
+                                                    <thead class="table-light">
+                                                        <tr>
+                                                            <th>รหัสลูกค้า</th>
+                                                            <th>ชื่อลูกค้า</th>
+                                                            <th class="text-end">ออเดอร์</th>
+                                                            <th class="text-end">เที่ยวงาน</th>
+                                                            <th class="text-end">ตู้</th>
+                                                            <th class="text-end">เฉลี่ยตู้/ออเดอร์</th>
+                                                            <th class="text-end">เฉลี่ยเที่ยว/ออเดอร์</th>
+                                                            <th class="d-none" style="width:110px;">Action</th>
+                                                        </tr>
+                                                    </thead>
+                                                    <tbody></tbody>
+                                                </table>
+                                            </div>
+
+                                            <div class="tab-pane" id="tabLocation" role="tabpanel">
+                                                <table id="tblLocation" class="table dt-responsive nowrap w-100">
+                                                    <thead class="table-light">
+                                                        <tr>
+                                                            <th>รหัสสถานที่</th>
+                                                            <th>สถานที่รับตู้</th>
+                                                            <th class="text-end">ออเดอร์</th>
+                                                            <th class="text-end">เที่ยวงาน</th>
+                                                            <th class="text-end">ตู้</th>
+                                                            <th class="text-end">ลูกค้าที่ใช้งาน</th>
+                                                        </tr>
+                                                    </thead>
+                                                    <tbody></tbody>
+                                                </table>
+                                            </div>
+                                        </div>
+
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Drilldown Modal -->
+                    <div class="modal fade" id="detailModal" tabindex="-1" aria-hidden="true">
+                        <div class="modal-dialog modal-xl">
+                            <div class="modal-content">
+                                <div class="modal-header">
+                                    <h5 class="modal-title" id="detailModalTitle">รายละเอียด</h5>
+                                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                                </div>
+                                <div class="modal-body">
+                                    <table id="tblDetail" class="table dt-responsive nowrap w-100">
+                                        <thead class="table-light">
+                                            <tr>
+                                                <th>เลขที่ Order</th>
+                                                <th>วันที่ Order</th>
+                                                <th>ลูกค้า</th>
+                                                <th>เลขที่ Job</th>
+                                                <th>สถานะ Job</th>
+                                                <th class="text-end">จำนวนตู้</th>
+                                                <th>สถานที่รับตู้</th>
+                                                <th>ประเภทงาน</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody></tbody>
+                                    </table>
+                                </div>
+                                <div class="modal-footer">
+                                    <button type="button" class="btn btn-light" data-bs-dismiss="modal">ปิด</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+
+            @Html.Partial("~/Views/Shared/footer.cshtml")
+        </div>
+
+    </div>
+
+    @Html.Partial("~/Views/Shared/right-sidebar.cshtml")
+    @Html.Partial("~/Views/Shared/footer-scripts.cshtml")
+
+    <script src="~/assets/js/app.js"></script>
+
+    <!-- Select2 js  -->
+    <script src="~/assets/vendor/select2/js/select2.min.js"></script>
+
+    <!-- Bootstrap Datepicker Plugin js -->
+    <script src="~/assets/vendor/bootstrap-datepicker/js/bootstrap-datepicker.min.js"></script>
+
+    <!-- Datatables js -->
+    <script src="~/assets/vendor/datatables.net/js/jquery.dataTables.min.js"></script>
+    <script src="~/assets/vendor/datatables.net-bs5/js/dataTables.bootstrap5.min.js"></script>
+    <script src="~/assets/vendor/datatables.net-responsive/js/dataTables.responsive.min.js"></script>
+    <script src="~/assets/vendor/datatables.net-responsive-bs5/js/responsive.bootstrap5.min.js"></script>
+
+    <script>
+        // ================================
+        // Base URL (ตาม pattern ที่ใช้ใน Invoice_Create / SaleReportSummary)
+        // ================================
+        const baseUrl = (window.AppConfig && AppConfig.ServiceBaseUrl) ? AppConfig.ServiceBaseUrl : '';
+
+        // ================================
+        // API Endpoints
+        // ================================
+        const API = {
+            report: baseUrl + '/api/reports/transport-volume/monthly',
+            orderFlow: baseUrl + '/api/reports/transport-volume/order-flow/monthly',
+            ddlCustomers: baseUrl + '/api/customer/dropdown2',
+            ddlLocations: baseUrl + '/api/reports/transport-volume/dropdown/locations'
+        };
+
+        let dtDaily, dtCustomer, dtLocation, dtDetail;
+
+        $(function () {
+            initDefaultMonth();
+            initSelect2();
+            initTables();
+
+            $('#btnSearch').on('click', function () { loadReport(); });
+
+            $('#btnReset').on('click', function () {
+                initDefaultMonth();
+
+                // กลับเป็น “ทั้งหมด” (เป็น option จริง)
+                setSelect2All('#customerId');
+                setSelect2All('#pickupLocationId');
+
+                loadReport();
+            });
+
+            // โหลด dropdown + โหลดรายงานครั้งแรก
+            loadCustomerDropdown();
+            loadLocationDropdown();
+            loadReport();
+        });
+
+        function initDefaultMonth() {
+            const now = new Date();
+            const yyyy = now.getFullYear();
+            const mm = String(now.getMonth() + 1).padStart(2, '0');
+            $('#reportMonth').val(`${yyyy}-${mm}`);
+            updateRangeLabel();
+        }
+
+        function updateRangeLabel() {
+            const monthVal = $('#reportMonth').val(); // yyyy-mm
+            if (!monthVal) return;
+            const [yyyy, mm] = monthVal.split('-');
+            const dateFrom = `${yyyy}-${mm}-01`;
+
+            const d = new Date(parseInt(yyyy), parseInt(mm) - 1, 1);
+            d.setMonth(d.getMonth() + 1);
+            const dateTo = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-01`;
+
+            $('#lblRange').text(`ช่วงรายงาน: ${dateFrom} ถึงก่อน ${dateTo}`);
+        }
+
+        function initSelect2() {
+            // CUSTOMER (แบบเดียวกับ Sale: เติม option จาก API)
+            $('#customerId').select2({
+                theme: 'bootstrap-5',
+                placeholder: 'ทั้งหมด',
+                allowClear: false, // เพราะ “ทั้งหมด” เป็น option จริงอยู่แล้ว
+                width: '100%'
+            });
+
+            // LOCATION (เติม option จาก API)
+            $('#pickupLocationId').select2({
+                theme: 'bootstrap-5',
+                placeholder: 'ทั้งหมด',
+                allowClear: false,
+                width: '100%'
+            });
+
+            // default = “ทั้งหมด”
+            setSelect2All('#customerId');
+            setSelect2All('#pickupLocationId');
+
+            $('#reportMonth').on('change', function () {
+                updateRangeLabel();
+            });
+        }
+
+        // ทำให้ “ทั้งหมด” เป็น 1 ใน option และถูกเลือกเป็นค่าเริ่มต้น
+        function setSelect2All(selector) {
+            const $el = $(selector);
+
+            // ถ้ายังไม่มี option “ทั้งหมด” ให้ใส่
+            if ($el.find('option[value=""]').length === 0) {
+                $el.prepend(new Option('ทั้งหมด', '', true, true));
+            }
+
+            $el.val('').trigger('change');
+        }
+
+        // -------------------------
+        // Dropdown loaders (เหมือน Sale)
+        // -------------------------
+        function loadCustomerDropdown() {
+            $.ajax({
+                url: API.ddlCustomers,
+                method: 'GET'
+            }).done(function (res) {
+                // รองรับทั้ง [{...}] หรือ {results:[...]}
+                const rows = Array.isArray(res) ? res : (res.results || res.data || []);
+
+                const $el = $('#customerId');
+                $el.empty();
+
+                // default “ทั้งหมด”
+                $el.append(new Option('ทั้งหมด', '', true, true));
+
+                rows.forEach(x => {
+                    const val = x.id ?? x.value ?? x.customerId ?? x.Id;
+                    const txt =
+                        x.text ??
+                        x.name ??
+                        x.customerName ??
+                        x.customers_name ??
+                        x.CustomerName;
+
+                    if (val != null && String(val) !== '') {
+                        $el.append(new Option(txt, val, false, false));
+                    }
+                });
+
+                setSelect2All('#customerId');
+            }).fail(function (xhr) {
+                console.error('Customer dropdown failed', xhr.status, xhr.responseText);
+                const $el = $('#customerId');
+                $el.empty().append(new Option('ทั้งหมด', '', true, true));
+                setSelect2All('#customerId');
+            });
+        }
+
+        function loadLocationDropdown() {
+            $.ajax({
+                url: API.ddlLocations,
+                method: 'GET'
+            }).done(function (res) {
+                let rows = [];
+                if (Array.isArray(res)) rows = res;
+                else if (res && Array.isArray(res.results)) rows = res.results;
+                else if (res && Array.isArray(res.data)) rows = res.data;
+
+                const $el = $('#pickupLocationId');
+                $el.empty();
+
+                // default “ทั้งหมด”
+                $el.append(new Option('ทั้งหมด', '', true, true));
+
+                rows.forEach(x => {
+                    const id = x.id ?? x.Id ?? x.locationId ?? x.LocationId;
+                    const txt =
+                        x.text ??
+                        x.Text ??
+                        x.locationsName ??
+                        x.LocationsName ??
+                        x.locationName ??
+                        x.LocationName ??
+                        x.name ??
+                        x.Name;
+
+                    if (id != null && txt) {
+                        $el.append(new Option(txt, id, false, false));
+                    }
+                });
+
+                setSelect2All('#pickupLocationId');
+            }).fail(function (xhr) {
+                console.error('Location dropdown failed', xhr.status, xhr.responseText);
+                const $el = $('#pickupLocationId');
+                $el.empty().append(new Option('ทั้งหมด', '', true, true));
+                setSelect2All('#pickupLocationId');
+            });
+        }
+
+        // -------------------------
+        // DataTables
+        // -------------------------
+        function initTables() {
+            dtDaily = $('#tblDaily').DataTable({
+                responsive: true,
+                pageLength: 25,
+                ordering: true,
+                searching: false,
+                columns: [
+                    { data: 'docDate' },
+                    { data: 'orders', className: 'text-end' },
+                    { data: 'trips', className: 'text-end' },
+                    { data: 'containers', className: 'text-end' },
+                    { data: 'activeCustomers', className: 'text-end' },
+                    { data: 'avgContainersPerJob', className: 'text-end' },
+                    {
+                        data: null,
+                        orderable: false,
+                        visible: false, // ซ่อน Action ทั้งหัวตารางและคอลัมน์
+                        render: function (data, type, row) {
+                            return `<button class="btn btn-sm btn-light" onclick="openDailyDetail('${row.docDateIso || ''}','${row.docDate || ''}')"><i class="mdi mdi-eye-outline"></i></button>`;
+                        }
+                    }
+                ]
+            });
+
+            dtCustomer = $('#tblCustomer').DataTable({
+                responsive: true,
+                pageLength: 25,
+                ordering: true,
+                searching: true,
+                columns: [
+                    { data: 'customerCode' },
+                    { data: 'customerName' },
+                    { data: 'orders', className: 'text-end' },
+                    { data: 'trips', className: 'text-end' },
+                    { data: 'containers', className: 'text-end' },
+                    { data: 'avgContainersPerJob', className: 'text-end' },
+                    { data: 'avgJobsPerOrder', className: 'text-end' },
+                    {
+                        data: null,
+                        orderable: false,
+                        visible: false,
+                        render: function (data, type, row) {
+                            return `<button class="btn btn-sm btn-light" onclick="openCustomerDetail('${row.customerId || ''}','${escapeHtml(row.customerName || '')}')"><i class="mdi mdi-eye-outline"></i></button>`;
+                        }
+                    }
+                ]
+            });
+
+            dtLocation = $('#tblLocation').DataTable({
+                responsive: true,
+                pageLength: 25,
+                ordering: true,
+                searching: true,
+                columns: [
+                    { data: 'locationCode' },
+                    { data: 'locationName' },
+                    { data: 'orders', className: 'text-end' },
+                    { data: 'trips', className: 'text-end' },
+                    { data: 'containers', className: 'text-end' },
+                    { data: 'activeCustomers', className: 'text-end' }
+                ]
+            });
+
+            dtDetail = $('#tblDetail').DataTable({
+                responsive: true,
+                pageLength: 25,
+                ordering: true,
+                searching: true,
+                columns: [
+                    { data: 'orderNo' },
+                    { data: 'orderDate' },
+                    { data: 'customerName' },
+                    { data: 'jobNo' },
+                    { data: 'jobStatus' },
+                    { data: 'containers', className: 'text-end' },
+                    { data: 'pickupLocation' },
+                    { data: 'orderType' }
+                ]
+            });
+        }
+
+        // -------------------------
+        // Request / Load report
+        // -------------------------
+        function buildRequest() {
+            const monthVal = $('#reportMonth').val(); // yyyy-mm
+            const [yyyy, mm] = monthVal.split('-');
+
+            const customerVal = $('#customerId').val();         // '' หรือ '123'
+            const locationVal = $('#pickupLocationId').val();   // '' หรือ '45'
+
+            // default “ทั้งหมด” => ส่ง list ว่าง เพื่อให้ backend ตีความเป็น ALL
+            return {
+                year: parseInt(yyyy),
+                month: parseInt(mm),
+                customerIds: customerVal ? [parseInt(customerVal)] : [],
+                pickupLocationIds: locationVal ? [parseInt(locationVal)] : []
+            };
+        }
+
+        function loadReport() {
+            const req = buildRequest();
+
+            // main report
+            $.ajax({
+                url: API.report,
+                method: 'POST',
+                contentType: 'application/json',
+                data: JSON.stringify(req)
+            }).done(function (res) {
+                const summary = res.summary || res.Summary || res;
+                const daily = res.daily || res.Daily || [];
+                const byCustomer = res.byCustomer || res.ByCustomer || [];
+                const byPickup = res.byPickupLocation || res.ByPickupLocation || res.byLocation || res.ByLocation || [];
+
+                renderSummary(summary);
+
+                dtDaily.clear().rows.add(daily).draw();
+                dtCustomer.clear().rows.add(byCustomer).draw();
+                dtLocation.clear().rows.add(byPickup).draw();
+            }).fail(function (xhr) {
+                console.error('Report failed', xhr.status, xhr.responseText);
+                clearUI();
+            });
+
+            // order flow
+            $.ajax({
+                url: API.orderFlow,
+                method: 'POST',
+                contentType: 'application/json',
+                data: JSON.stringify(req)
+            }).done(function (res) {
+                const s = res.summary || res.Summary || res;
+                $('#flowNoJob').text(toNum(s.noJobOrders ?? s.NoJobOrders));
+                $('#flowPending').text(toNum(s.containerPendingOrders ?? s.ContainerPendingOrders));
+                $('#flowComplete').text(toNum(s.containerCompleteOrders ?? s.ContainerCompleteOrders));
+            }).fail(function (xhr) {
+                console.error('Order flow failed', xhr.status, xhr.responseText);
+                $('#flowNoJob').text('0');
+                $('#flowPending').text('0');
+                $('#flowComplete').text('0');
+            });
+        }
+
+        function renderSummary(s) {
+            $('#kpiOrders').text(toNum(getProp(s, 'orders', 'Orders')));
+            $('#kpiTrips').text(toNum(getProp(s, 'trips', 'Trips')));
+            $('#kpiContainers').text(toNum(getProp(s, 'containers', 'Containers')));
+            $('#kpiCustomers').text(toNum(getProp(s, 'activeCustomers', 'ActiveCustomers')));
+            $('#kpiAvgJobsPerOrder').text(toDecimal(getProp(s, 'avgJobsPerOrder', 'AvgJobsPerOrder')));
+            $('#kpiAvgContainersPerJob').text(toDecimal(getProp(s, 'avgContainersPerJob', 'AvgContainersPerJob')));
+
+            setMoMBadge('#kpiOrdersMoM', getProp(s, 'ordersMoM', 'OrdersMoM'));
+            setMoMBadge('#kpiTripsMoM', getProp(s, 'tripsMoM', 'TripsMoM'));
+            setMoMBadge('#kpiContainersMoM', getProp(s, 'containersMoM', 'ContainersMoM'));
+        }
+
+        function clearUI() {
+            renderSummary({
+                orders: 0,
+                trips: 0,
+                containers: 0,
+                activeCustomers: 0,
+                avgJobsPerOrder: 0,
+                avgContainersPerJob: 0
+            });
+
+            dtDaily.clear().draw();
+            dtCustomer.clear().draw();
+            dtLocation.clear().draw();
+
+            $('#flowNoJob').text('0');
+            $('#flowPending').text('0');
+            $('#flowComplete').text('0');
+        }
+
+        // -------------------------
+        // Drilldown placeholders
+        // -------------------------
+        function openDailyDetail(docDateIso, label) {
+            $('#detailModalTitle').text(`รายละเอียด (วันที่ ${label || docDateIso})`);
+            dtDetail.clear().draw();
+            $('#detailModal').modal('show');
+        }
+
+        function openCustomerDetail(customerId, customerName) {
+            $('#detailModalTitle').text(`รายละเอียด (ลูกค้า ${customerName})`);
+            dtDetail.clear().draw();
+            $('#detailModal').modal('show');
+        }
+
+        // -------------------------
+        // helpers
+        // -------------------------
+        function getProp(obj, camel, pascal) {
+            if (!obj) return undefined;
+            if (obj[camel] !== undefined) return obj[camel];
+            if (obj[pascal] !== undefined) return obj[pascal];
+            return undefined;
+        }
+
+        function toNum(v) {
+            if (v === null || v === undefined || v === '') return '0';
+            const n = Number(v);
+            if (Number.isNaN(n)) return '0';
+            return n.toLocaleString('en-US');
+        }
+
+        function toDecimal(v) {
+            const n = Number(v ?? 0);
+            if (Number.isNaN(n)) return '0.00';
+            return n.toFixed(2);
+        }
+
+        function setMoMBadge(selector, momValue) {
+            const $b = $(selector);
+            if (momValue === null || momValue === undefined || momValue === '') {
+                $b.text('–').removeClass('text-success text-danger');
+                return;
+            }
+            const n = Number(momValue);
+            if (Number.isNaN(n)) {
+                $b.text('–').removeClass('text-success text-danger');
+                return;
+            }
+            const sign = n > 0 ? '+' : '';
+            $b.text(`${sign}${n.toFixed(2)}%`);
+            $b.toggleClass('text-success', n > 0);
+            $b.toggleClass('text-danger', n < 0);
+        }
+
+        function escapeHtml(text) {
+            return String(text)
+                .replaceAll('&', '&amp;')
+                .replaceAll('<', '&lt;')
+                .replaceAll('>', '&gt;')
+                .replaceAll('"', '&quot;')
+                .replaceAll("'", '&#039;');
+        }
+    </script>
+</body>

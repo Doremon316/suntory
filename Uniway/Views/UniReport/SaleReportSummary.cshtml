@@ -1,0 +1,664 @@
+﻿@{
+    ViewBag.Title = "รายงานสรุปงานขายรายเดือน";
+    ViewBag.subTitle = "สรุปงานขาย (รายเดือน)";
+    Layout = null;
+}
+
+@Html.Partial("~/Views/Shared/html.cshtml")
+
+<head>
+    @Html.Partial("~/Views/Shared/title-meta.cshtml")
+
+    <!-- Select2 Plugins css -->
+    <link href="~/assets/vendor/select2/css/select2.min.css" rel="stylesheet" type="text/css" />
+
+    <!-- Datatables css -->
+    <link href="~/assets/vendor/datatables.net-bs5/css/dataTables.bootstrap5.min.css" rel="stylesheet" type="text/css" />
+    <link href="~/assets/vendor/datatables.net-responsive-bs5/css/responsive.bootstrap5.min.css" rel="stylesheet" type="text/css" />
+
+    @Html.Partial("~/Views/Shared/head-css.cshtml")
+
+    <style>
+        .widget-flat .widget-icon {
+            font-size: 22px;
+        }
+
+        .kpi-value {
+            font-size: 1.6rem;
+            font-weight: 600;
+        }
+
+        .kpi-sub {
+            font-size: .85rem;
+        }
+
+        .table thead th {
+            white-space: nowrap;
+        }
+
+        .select2-selection__clear {
+            display: none;
+        }
+
+        .form-floating .select2-container--bootstrap-5 .select2-selection {
+            height: calc(2.5rem + 20px);
+            padding: 1rem 0.75rem;
+        }
+
+        .form-floating .select2-container--bootstrap-5 .select2-selection__rendered {
+            margin-top: 0.6rem;
+            margin-left: 0.25rem;
+        }
+
+        .badge-soft {
+            background: rgba(114,124,245,.12);
+            color: #727cf5;
+        }
+
+        .money {
+            font-variant-numeric: tabular-nums;
+        }
+
+        .customer-col {
+            max-width: 250px;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="wrapper">
+
+        @Html.Partial("~/Views/Shared/uni-menu.cshtml")
+
+        <div class="content-page">
+            <div class="content">
+                <div class="container-fluid">
+
+                    @Html.Partial("~/Views/Shared/page-title.cshtml")
+
+                    <!-- FILTERS -->
+                    <div class="row">
+                        <div class="col-12">
+                            <div class="card">
+                                <div class="card-body">
+                                    <div class="row g-2">
+                                        <div class="col-lg-3">
+                                            <div class="form-floating">
+                                                <input type="month" class="form-control" id="reportMonth" />
+                                                <label for="reportMonth">เดือน/ปี</label>
+                                            </div>
+                                        </div>
+
+                                        <div class="col-lg-6">
+                                            <div class="form-floating">
+                                                <select class="form-select" id="customerId"></select>
+                                                <label for="customerId">ลูกค้า</label>
+                                            </div>
+                                        </div>
+
+                                        @* <div class="col-lg-3 d-flex align-items-stretch">
+                                            <div class="w-100 d-flex align-items-end justify-content-end">
+                                                <button type="button" id="btnSearch" class="btn btn-primary me-1">
+                                                    <i class="mdi mdi-magnify me-1"></i>ค้นหา
+                                                </button>
+                                                <button type="button" id="btnReset" class="btn btn-light">
+                                                    <i class="mdi mdi-refresh me-1"></i>รีเซ็ต
+                                                </button>
+                                            </div>
+                                        </div> *@
+                                    </div>
+                                    <div class="row mt-2">
+                                        <div class="col-xl-8">
+                                            <form class="row gy-2 gx-2 align-items-center justify-content-xl-start justify-content-between">
+                                                <div class="col-auto">
+                                                    <button type="button" id="btnSearch" class="btn btn-primary">
+                                                        <i class="mdi mdi-magnify me-1"></i>ค้นหา
+                                                    </button>
+                                                </div>
+                                                <div class="col-auto">
+                                                    <button type="button" id="btnReset" class="btn btn-light">
+                                                        <i class="mdi mdi-refresh me-1"></i>รีเซ็ต
+                                                    </button>
+                                                </div>
+                                                <div class="col-auto">
+                                                    <span class="text-muted" id="lblRange"></span>
+                                                </div>
+                                            </form>
+                                        </div>
+
+                                        <div class="col-xl-4">
+                                            <div class="text-xl-end mt-xl-0 mt-2">
+                                                @* ปิดไว้ก่อน *@
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    @* <div class="row mt-2">
+                                        <div class="col-xl-8">
+                                            <span class="text-muted" id="lblRange"></span>
+                                        </div>
+                                        <div class="col-xl-4">
+                                            <div class="text-xl-end mt-xl-0 mt-2">
+                                                <button type="button" class="btn btn-success me-1" id="btnExportExcel">
+                                                    <i class="mdi mdi-file-excel-outline me-1"></i>ส่งออก Excel
+                                                </button>
+                                                <button type="button" class="btn btn-primary" id="btnPrint">
+                                                    <i class="uil uil-print me-1"></i>พิมพ์รายงาน
+                                                </button>
+                                            </div>
+                                        </div>
+                                    </div> *@
+
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- KPI -->
+                    <div class="row" id="kpiRow">
+                        <div class="col-sm-6 col-xl-2">
+                            <div class="card widget-flat">
+                                <div class="card-body">
+                                    <div class="float-end"><i class="mdi mdi-file-document-outline widget-icon"></i></div>
+                                    <h6 class="text-muted fw-normal mt-0">ยอดใบแจ้งหนี้</h6>
+                                    <div class="kpi-value money" id="kpiInvoiceAmount">0</div>
+                                    <div class="kpi-sub text-muted">รวมยอดใบแจ้งหนี้ที่ออกในเดือน</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="col-sm-6 col-xl-2">
+                            <div class="card widget-flat">
+                                <div class="card-body">
+                                    <div class="float-end"><i class="mdi mdi-receipt-text-outline widget-icon"></i></div>
+                                    <h6 class="text-muted fw-normal mt-0">ยอดวางบิล</h6>
+                                    <div class="kpi-value money" id="kpiBillAmount">0</div>
+                                    <div class="kpi-sub text-muted">รวมยอดวางบิลในเดือน</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="col-sm-6 col-xl-2">
+                            <div class="card widget-flat">
+                                <div class="card-body">
+                                    <div class="float-end"><i class="mdi mdi-cash-multiple widget-icon"></i></div>
+                                    <h6 class="text-muted fw-normal mt-0">ยอดรับชำระ</h6>
+                                    <div class="kpi-value money" id="kpiReceiptAmount">0</div>
+                                    <div class="kpi-sub text-muted">อิงวันรับชำระ (Receipt.DocDate)</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="col-sm-6 col-xl-2">
+                            <div class="card widget-flat">
+                                <div class="card-body">
+                                    <div class="float-end"><i class="mdi mdi-timer-sand widget-icon"></i></div>
+                                    <h6 class="text-muted fw-normal mt-0">ยอดค้างรับ</h6>
+                                    <div class="kpi-value money" id="kpiOutstandingAmount">0</div>
+                                    <div class="kpi-sub text-muted"><span id="kpiOutstandingCount" class="badge badge-soft">0</span> ใบ</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="col-sm-6 col-xl-2">
+                            <div class="card widget-flat">
+                                <div class="card-body">
+                                    <div class="float-end"><i class="mdi mdi-counter widget-icon"></i></div>
+                                    <h6 class="text-muted fw-normal mt-0">จำนวนเอกสาร</h6>
+                                    <div class="kpi-value" id="kpiDocCounts">0</div>
+                                    <div class="kpi-sub text-muted">#ใบแจ้งหนี้ / #วางบิล / #ใบเสร็จ</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="col-sm-6 col-xl-2">
+                            <div class="card widget-flat">
+                                <div class="card-body">
+                                    <div class="float-end"><i class="mdi mdi-account-multiple widget-icon"></i></div>
+                                    <h6 class="text-muted fw-normal mt-0">จำนวนลูกค้า</h6>
+                                    <div class="kpi-value" id="kpiActiveCustomers">0</div>
+                                    <div class="kpi-sub text-muted">ลูกค้าที่มีรายการในเดือน</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- TABLES -->
+                    <div class="row">
+                        <div class="col-12">
+                            <div class="card">
+                                <div class="card-header d-flex justify-content-between align-items-center">
+                                    <h4 class="header-title mb-0">สรุปงานขายรายเดือน</h4>
+                                    <span class="text-muted">สรุปรายวัน / สรุปตามลูกค้า</span>
+                                </div>
+                                <div class="card-body pt-2">
+                                    <ul class="nav nav-tabs nav-pills bg-nav-pills mb-2" role="tablist">
+                                        <li class="nav-item" role="presentation">
+                                            <a class="nav-link active" data-bs-toggle="tab" href="#tabDaily" role="tab">
+                                                <i class="mdi mdi-calendar-month-outline d-md-none d-block"></i>
+                                                <span class="d-none d-md-block">สรุปวางบิลและรับชำระรายวัน</span>
+                                            </a>
+                                        </li>
+                                        <li class="nav-item" role="presentation">
+                                            <a class="nav-link" data-bs-toggle="tab" href="#tabCustomer" role="tab">
+                                                <i class="mdi mdi-account-outline d-md-none d-block"></i>
+                                                <span class="d-none d-md-block">สรุปตามลูกค้า</span>
+                                            </a>
+                                        </li>
+                                    </ul>
+
+                                    <div class="tab-content">
+                                        <div class="tab-pane show active" id="tabDaily" role="tabpanel">
+                                            <table id="tblDaily" class="table dt-responsive nowrap w-100">
+                                                <thead class="table-light">
+                                                    <tr>
+                                                        <th>วันที่</th>
+                                                        <th class="text-end">ยอดวางบิล</th>
+                                                        <th class="text-end">ยอดรับชำระ</th>
+                                                        <th class="text-end">จำนวนบิล</th>
+                                                        <th class="text-end">จำนวนใบเสร็จ</th>
+                                                        <th style="width:110px;">รายละเอียด</th>
+                                                    </tr>
+                                                </thead>
+                                                <tbody></tbody>
+                                            </table>
+                                        </div>
+
+                                        <div class="tab-pane" id="tabCustomer" role="tabpanel">
+                                            <table id="tblCustomer" class="table dt-responsive nowrap w-100">
+                                                <thead class="table-light">
+                                                    <tr>
+                                                        <th>รหัสลูกค้า</th>
+                                                        <th>ชื่อลูกค้า</th>
+                                                        <th class="text-end">ยอดใบแจ้งหนี้</th>
+                                                        <th class="text-end">ยอดวางบิล</th>
+                                                        <th class="text-end">ยอดรับชำระ</th>
+                                                        <th class="text-end">ยอดค้างรับ</th>
+                                                        <th class="text-end">จำนวนเอกสาร</th>
+                                                        <th style="width:110px;">รายละเอียด</th>
+                                                    </tr>
+                                                </thead>
+                                                <tbody></tbody>
+                                            </table>
+                                        </div>
+                                    </div>
+
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Drilldown Modal -->
+                    <div class="modal fade" id="detailModal" tabindex="-1" aria-hidden="true">
+                        <div class="modal-dialog modal-xl">
+                            <div class="modal-content">
+                                <div class="modal-header">
+                                    <h5 class="modal-title" id="detailModalTitle">รายละเอียดใบแจ้งหนี้</h5>
+                                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                                </div>
+                                <div class="modal-body">
+                                    <table id="tblDetail" class="table dt-responsive w-100">
+                                        <thead class="table-light">
+                                            <tr>
+                                                <th>เลขที่ใบแจ้งหนี้</th>
+                                                <th>วันที่ใบแจ้งหนี้</th>
+                                                <th class="customer-col">ลูกค้า</th>
+                                                <th class="text-end">ยอดเงิน</th>
+                                                <th>สถานะ</th>
+                                                <th>เลขที่วางบิล</th>
+                                                <th>วันที่วางบิล</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody></tbody>
+                                    </table>
+                                </div>
+                                <div class="modal-footer">
+                                    <button type="button" class="btn btn-light" data-bs-dismiss="modal">ปิด</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+
+            @Html.Partial("~/Views/Shared/footer.cshtml")
+        </div>
+
+    </div>
+
+    @Html.Partial("~/Views/Shared/right-sidebar.cshtml")
+    @Html.Partial("~/Views/Shared/footer-scripts.cshtml")
+
+    <script src="~/assets/js/app.js"></script>
+
+    <!-- Select2 js  -->
+    <script src="~/assets/vendor/select2/js/select2.min.js"></script>
+
+    <!-- Datatables js -->
+    <script src="~/assets/vendor/datatables.net/js/jquery.dataTables.min.js"></script>
+    <script src="~/assets/vendor/datatables.net-bs5/js/dataTables.bootstrap5.min.js"></script>
+    <script src="~/assets/vendor/datatables.net-responsive/js/dataTables.responsive.min.js"></script>
+    <script src="~/assets/vendor/datatables.net-responsive-bs5/js/responsive.bootstrap5.min.js"></script>
+
+    <script>
+        // ================================
+        // Base URL (ตาม pattern ที่ใช้ใน Invoice_Create.cshtml)
+        // ================================
+        const baseUrl = (window.AppConfig && AppConfig.ServiceBaseUrl) ? AppConfig.ServiceBaseUrl : '';
+
+        // ================================
+        // API Endpoints
+        // ================================
+        const API = {
+            report: baseUrl + '/api/reports/sales/monthly',
+            invoicesByDay: baseUrl + '/api/reports/sales/invoices-by-day',
+            invoicesByCustomer: baseUrl + '/api/reports/sales/invoices-by-customer',
+            ddlCustomers: baseUrl + '/api/customer/dropdown2'
+        };
+
+        let dtDaily, dtCustomer, dtDetail;
+
+        $(function () {
+            initDefaultMonth();
+            initSelect2();
+            initTables();
+
+            $('#reportMonth').on('change', updateRangeLabel);
+
+            $('#btnSearch').on('click', function () { loadReport(); });
+
+            $('#btnReset').on('click', function () {
+                initDefaultMonth();
+                $('#customerId').val('').trigger('change'); // กลับเป็น “ทั้งหมด”
+                loadReport();
+            });
+
+            loadReport();
+        });
+
+        function initDefaultMonth() {
+            const now = new Date();
+            const yyyy = now.getFullYear();
+            const mm = String(now.getMonth() + 1).padStart(2, '0');
+            $('#reportMonth').val(`${yyyy}-${mm}`);
+            updateRangeLabel();
+        }
+
+        function updateRangeLabel() {
+            const monthVal = $('#reportMonth').val(); // yyyy-mm
+            if (!monthVal) return;
+
+            const [yyyy, mm] = monthVal.split('-');
+            const dateFrom = `${yyyy}-${mm}-01`;
+            const d = new Date(parseInt(yyyy), parseInt(mm) - 1, 1);
+            d.setMonth(d.getMonth() + 1);
+            const dateTo = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-01`;
+            $('#lblRange').text(`ช่วงรายงาน: ${dateFrom} ถึงก่อน ${dateTo}`);
+        }
+
+        function initSelect2() {
+            $('#customerId').select2({
+                theme: 'bootstrap-5',
+                placeholder: 'ทั้งหมด',
+                allowClear: true,
+                width: '100%'
+            });
+
+            loadCustomerDropdown();
+        }
+
+        function loadCustomerDropdown() {
+            $.ajax({
+                url: API.ddlCustomers,
+                method: 'GET'
+            }).done(function (res) {
+                const rows = Array.isArray(res) ? res : (res.results || res.data || []);
+
+                const $el = $('#customerId');
+                $el.empty();
+
+                // default “ทั้งหมด”
+                $el.append(new Option('ทั้งหมด', '', true, true));
+
+                rows.forEach(x => {
+                    const val = x.id ?? x.value ?? x.customerId;
+                    const txt = x.text ?? x.name ?? x.customerName ?? x.customers_name;
+                    if (val != null) $el.append(new Option(txt, val, false, false));
+                });
+
+                $el.val('').trigger('change');
+            }).fail(function () {
+                const $el = $('#customerId');
+                $el.empty().append(new Option('ทั้งหมด', '', true, true)).val('').trigger('change');
+            });
+        }
+
+        function initTables() {
+            dtDaily = $('#tblDaily').DataTable({
+                responsive: true,
+                pageLength: 25,
+                ordering: true,
+                searching: false,
+                columns: [
+                    { data: 'docDate', render: v => formatDate(v) },
+                    { data: 'billAmount', className: 'text-end money', render: v => toMoney(v) },
+                    { data: 'receiptAmount', className: 'text-end money', render: v => toMoney(v) },
+                    { data: 'billCount', className: 'text-end', render: v => toInt(v) },
+                    { data: 'receiptCount', className: 'text-end', render: v => toInt(v) },
+                    {
+                        data: null,
+                        orderable: false,
+                        render: function (data, type, row) {
+                            const iso = row.docDateIso || toIsoDate(row.docDate);
+                            return `<button class="btn btn-sm btn-light" onclick="openDailyInvoices('${iso}')"><i class="mdi mdi-eye-outline"></i></button>`;
+                        }
+                    }
+                ]
+            });
+
+            dtCustomer = $('#tblCustomer').DataTable({
+                responsive: true,
+                pageLength: 25,
+                ordering: true,
+                searching: true,
+                columns: [
+                    { data: 'customerCode' },
+                    { data: "customerName",
+                    render: function(data) {
+                        return `<span class="customer-col" title="${data}">${data}</span>`;
+                    } },
+                    { data: 'invoiceAmount', className: 'text-end money', render: v => toMoney(v) },
+                    { data: 'billAmount', className: 'text-end money', render: v => toMoney(v) },
+                    { data: 'receiptAmount', className: 'text-end money', render: v => toMoney(v) },
+                    { data: 'outstandingAmount', className: 'text-end money', render: v => toMoney(v) },
+                    {
+                        data: null, className: 'text-end',
+                        render: function (d, t, row) {
+                            return `${toInt(row.invoiceCount)}/${toInt(row.billCount)}/${toInt(row.receiptCount)}`;
+                        }
+                    },
+                    {
+                        data: null,
+                        orderable: false,
+                        render: function (data, type, row) {
+                            return `<button class="btn btn-sm btn-light" onclick="openCustomerInvoices('${row.customerId}','${escapeHtml(row.customerName || '')}')"><i class="mdi mdi-eye-outline"></i></button>`;
+                        }
+                    }
+                ]
+            });
+
+            dtDetail = $('#tblDetail').DataTable({
+                responsive: true,
+                pageLength: 25,
+                ordering: true,
+                searching: true,
+                columns: [
+                    { data: 'invoiceDocNo' },
+                    { data: 'invoiceDocDate', render: v => formatDate(v) },
+                    { data: 'customerName' },
+                    { data: 'grandTotal', className: 'text-end money', render: v => toMoney(v) },
+                    { data: 'statusName' },
+                    { data: 'billDocNo' },
+                    { data: 'billDocDate', render: v => formatDate(v) }
+                ]
+            });
+        }
+
+        function buildMonthlyRequest() {
+            const monthVal = $('#reportMonth').val(); // yyyy-mm
+            if (!monthVal) return null;
+
+            const [yyyy, mm] = monthVal.split('-');
+            updateRangeLabel();
+
+            const cid = $('#customerId').val();
+            return {
+                year: parseInt(yyyy),
+                month: parseInt(mm),
+                customerIds: cid ? [parseInt(cid)] : null
+            };
+        }
+
+        function loadReport() {
+            const req = buildMonthlyRequest();
+            if (!req) return;
+
+            $.ajax({
+                url: API.report,
+                method: 'POST',
+                contentType: 'application/json',
+                data: JSON.stringify(req)
+            }).done(function (res) {
+                renderSummary(res.summary || {});
+                renderTables(res);
+            }).fail(function (xhr) {
+                console.error(xhr);
+                clearUI();
+            });
+        }
+
+        function renderSummary(s) {
+            $('#kpiInvoiceAmount').text(toMoney(s.invoiceAmount));
+            $('#kpiBillAmount').text(toMoney(s.billAmount));
+            $('#kpiReceiptAmount').text(toMoney(s.receiptAmount));
+            $('#kpiOutstandingAmount').text(toMoney(s.outstandingAmount));
+            $('#kpiOutstandingCount').text(toInt(s.outstandingInvoices));
+
+            $('#kpiDocCounts').text(`${toInt(s.invoiceCount)}/${toInt(s.billCount)}/${toInt(s.receiptCount)}`);
+            $('#kpiActiveCustomers').text(toInt(s.activeCustomers));
+        }
+
+        function renderTables(res) {
+            dtDaily.clear().rows.add(res.daily || []).draw();
+            dtCustomer.clear().rows.add(res.byCustomer || []).draw();
+        }
+
+        function clearUI() {
+            renderSummary({
+                invoiceAmount: 0, billAmount: 0, receiptAmount: 0,
+                outstandingAmount: 0, outstandingInvoices: 0,
+                invoiceCount: 0, billCount: 0, receiptCount: 0,
+                activeCustomers: 0
+            });
+            dtDaily.clear().draw();
+            dtCustomer.clear().draw();
+        }
+
+        // ================================
+        // Modal drilldown
+        // ================================
+        function openDailyInvoices(isoDate) {
+            $('#detailModalTitle').text(`รายละเอียดใบแจ้งหนี้ (วางบิลวันที่ ${isoDate})`);
+            dtDetail.clear().draw();
+
+            const req = buildMonthlyRequest();
+            const customerIds = (req && req.customerIds) ? req.customerIds : null;
+
+            $.ajax({
+                url: API.invoicesByDay,
+                method: 'POST',
+                contentType: 'application/json',
+                data: JSON.stringify({ date: isoDate, customerIds: customerIds })
+            }).done(function (rows) {
+                dtDetail.clear().rows.add(rows || []).draw();
+                $('#detailModal').modal('show');
+            }).fail(function (xhr) {
+                console.error(xhr);
+                $('#detailModal').modal('show');
+            });
+        }
+
+        function openCustomerInvoices(customerId, customerName) {
+            const req = buildMonthlyRequest();
+            if (!req) return;
+
+            $('#detailModalTitle').text(`รายละเอียดใบแจ้งหนี้ของลูกค้า: ${customerName}`);
+            dtDetail.clear().draw();
+
+            $.ajax({
+                url: API.invoicesByCustomer,
+                method: 'POST',
+                contentType: 'application/json',
+                data: JSON.stringify({
+                    year: req.year,
+                    month: req.month,
+                    customerId: parseInt(customerId)
+                })
+            }).done(function (rows) {
+                dtDetail.clear().rows.add(rows || []).draw();
+                $('#detailModal').modal('show');
+            }).fail(function (xhr) {
+                console.error(xhr);
+                $('#detailModal').modal('show');
+            });
+        }
+
+        // ================================
+        // helpers
+        // ================================
+        function toInt(v) {
+            const n = Number(v ?? 0);
+            if (Number.isNaN(n)) return '0';
+            return n.toLocaleString('en-US');
+        }
+
+        function toMoney(v) {
+            const n = Number(v ?? 0);
+            if (Number.isNaN(n)) return '0.00';
+            return n.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+        }
+
+        function formatDate(v) {
+            if (!v) return '';
+            const d = new Date(v);
+            if (isNaN(d.getTime())) return String(v);
+            const yyyy = d.getFullYear();
+            const mm = String(d.getMonth() + 1).padStart(2, '0');
+            const dd = String(d.getDate()).padStart(2, '0');
+            return `${yyyy}-${mm}-${dd}`;
+        }
+
+        function toIsoDate(v) {
+            if (!v) return '';
+            const d = new Date(v);
+            if (isNaN(d.getTime())) return '';
+            const yyyy = d.getFullYear();
+            const mm = String(d.getMonth() + 1).padStart(2, '0');
+            const dd = String(d.getDate()).padStart(2, '0');
+            return `${yyyy}-${mm}-${dd}`;
+        }
+
+        function escapeHtml(text) {
+            return String(text)
+                .replaceAll('&', '&amp;')
+                .replaceAll('<', '&lt;')
+                .replaceAll('>', '&gt;')
+                .replaceAll('"', '&quot;')
+                .replaceAll("'", '&#039;');
+        }
+    </script>
+</body>
