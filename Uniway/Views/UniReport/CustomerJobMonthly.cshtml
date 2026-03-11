@@ -417,6 +417,7 @@
                 success: function (blob, status, xhr) {
                     const contentType = xhr.getResponseHeader('Content-Type');
 
+                    // กรณี Server ส่ง error กลับมาเป็น JSON
                     if (contentType && contentType.indexOf('application/json') >= 0) {
                         const reader = new FileReader();
                         reader.onload = function () {
@@ -431,24 +432,36 @@
                         return;
                     }
 
+                    // จัดการชื่อไฟล์ให้สวยงามและถูกต้องตามมาตรฐาน
                     let fileName = `CustomerJobMonthly_${payload.year}_${String(payload.month).padStart(2, '0')}.xlsx`;
                     const disposition = xhr.getResponseHeader('Content-Disposition');
 
-                    if (disposition && disposition.indexOf('filename=') !== -1) {
-                        fileName = disposition.split('filename=')[1].replace(/"/g, '').trim();
+                    if (disposition) {
+                        // Regex แยกชื่อไฟล์ออกจาก Header (รองรับทั้งแบบปกติและ UTF-8)
+                        const utf8Match = disposition.match(/filename\*=UTF-8''([^;]+)/i);
+                        const standardMatch = disposition.match(/filename=["']?([^"';]+)["']?/i);
+
+                        if (utf8Match) {
+                            fileName = decodeURIComponent(utf8Match[1]);
+                        } else if (standardMatch) {
+                            fileName = standardMatch[1].trim();
+                        }
                     }
 
+                    // สร้างลิงก์ดาวน์โหลด
                     const url = window.URL.createObjectURL(blob);
                     const a = document.createElement('a');
                     a.href = url;
                     a.download = fileName;
                     document.body.appendChild(a);
                     a.click();
+
+                    // ล้างหน่วยความจำ
                     a.remove();
                     window.URL.revokeObjectURL(url);
                 },
                 error: function (xhr) {
-                    console.error(xhr);
+                    console.error('Export Error:', xhr);
                     showError(getErrorMessage(xhr, 'ส่งออก Excel ไม่สำเร็จ'));
                 },
                 complete: function () {
