@@ -282,16 +282,16 @@
                                                                     <thead class="table-light text-center align-middle">
                                                                         <tr>
                                                                             <th rowspan="2" class="text-center align-middle">วันที่</th>
-                                                                            <th rowspan="2" class="text-center align-middle">สถานที่ลากตู้</th>
+                                                                            <th rowspan="2" class="text-center align-middle">รับตู้</th>
+                                                                            <th rowspan="2" class="text-center align-middle">ส่งตู้</th>
                                                                             <th rowspan="2" class="text-center align-middle">เลขที่ใบงาน</th>
                                                                             <th rowspan="2" class="text-center align-middle">เบี้ยเลี้ยง</th>
-                                                                            <th colspan="2"class="text-center align-middle">ยอดเบิก</th>
+                                                                            <th colspan="2" class="text-center align-middle">ยอดเบิก</th>
                                                                             <th colspan="2" class="text-center align-middle">ค่าใช้จ่าย</th>
                                                                             <th rowspan="2" class="text-center align-middle">คงเหลือ</th>
                                                                         </tr>
                                                                         <tr>
-                                                                        
-                                                                            <th class ="text-center align-middle">ทางด่วน</th>
+                                                                            <th class="text-center align-middle">ทางด่วน</th>
                                                                             <th class="text-center align-middle">ผ่านท่า</th>
                                                                             <th class="text-center align-middle">ทางด่วน</th>
                                                                             <th class="text-center align-middle">ผ่านท่า</th>
@@ -1008,6 +1008,9 @@
                     return; // ข้ามการโหลดถ้าเป็นโหมดแก้ไข
                 }
 
+
+                isLoadByIdMode = false;
+
                 const employeeId = $('#ddlEmployee').val();
                 const year = $('#ddlYear').val();
                 const month = $('#ddlMonth').val();
@@ -1076,7 +1079,12 @@
                         : '<a href="javascript:void(0);" class="btn btn-sm text-danger" title="Delete"><i class="uil uil-trash"></i></a>';
 
                     let paidAmount = it.paidAmount || 0;
-                    if(it.masterId === 1){
+
+                    // if(it.masterId === 1){
+                    //     paidAmount = loadedRemainSummary;
+                    // }
+
+                    if (pageMode !== 'edit' && it.masterId === 1) {
                         paidAmount = loadedRemainSummary;
                     }
 
@@ -1134,6 +1142,133 @@
 
 
 
+            // // function renderJobTransaction(rows) {
+            // //     loadedRemainSummary = 0;
+            // //     const $thead = $('#tblJobTransaction thead');
+            // //     const $tbody = $('#tblJobTransaction tbody');
+            // //     $thead.empty();
+            // //     $tbody.empty();
+
+            // //     if (!rows || rows.length === 0) {
+            // //         $tbody.append('<tr><td colspan="10" class="text-center">ไม่พบข้อมูลงาน</td></tr>');
+            // //         return;
+            // //     }
+
+            // //     // 👉 เรียงตาม jobDate ASC, ถ้าเท่ากันให้เรียงตาม jobNo ASC
+            // //     const sorted = rows.slice().sort((a, b) => {
+            // //         const da = new Date(a.jobDate || 0).getTime();
+            // //         const db = new Date(b.jobDate || 0).getTime();
+            // //         if (da !== db) return da - db;
+            // //         return (a.jobNo || '').localeCompare(b.jobNo || '');
+            // //     });
+
+            // //     // รวมชื่อค่าใช้จ่ายทั้งหมด
+            // //     // const expenseNames = [];
+            // //     // sorted.forEach(r => {
+            // //     //     (r.jobExpenses || []).forEach(ex => {
+            // //     //         if (!expenseNames.includes(ex.expensesName)) {
+            // //     //             expenseNames.push(ex.expensesName);
+            // //     //         }
+            // //     //     });
+            // //     // });
+
+            // //     const expenseNames = ["ทางด่วน","ผ่านท่า"];
+
+            // //     // thead 2 ชั้น
+            // //     let headTop = `
+            // //         <tr class="text-center align-middle">
+            // //             <th rowspan="2">วันที่</th>
+            // //             <th rowspan="2">สถานที่ลากตู้</th>
+            // //             <th rowspan="2">เลขที่ใบงาน</th>
+            // //             <th rowspan="2" class="text-end">เบี้ยเลี้ยง</th>
+            // //             <th colspan="${expenseNames.length}">ยอดเบิก</th>
+            // //             <th colspan="${expenseNames.length}">ค่าใช้จ่าย</th>
+            // //             <th rowspan="2" class="text-end">คงเหลือ</th>
+            // //         </tr>`;
+            // //     let headSub = `
+            // //         <tr class="text-center align-middle">
+            // //             ${expenseNames.map(n => `<th>${n}</th>`).join('')}
+            // //             ${expenseNames.map(n => `<th>${n}</th>`).join('')}
+            // //         </tr>`;
+            // //     $thead.append(headTop).append(headSub);
+
+            // //     let sumAllowance = 0;
+            // //     let sumAdvToll = 0, sumAdvPort = 0;
+            // //     let sumActToll = 0, sumActPort = 0;
+            // //     let sumRemain = 0;
+            // //     // tbody
+            // //     sorted.forEach(function (r) {
+
+            // //         const expenseToll = r.jobExpenses.find(x => x.expensesId === 1);
+            // //         console.log("expenseToll:", expenseToll);
+            // //         let advancdToll = 0;
+            // //         let actualToll = 0;
+            // //         if (expenseToll) {
+            // //           advancdToll = expenseToll.advancdAmount;
+            // //           actualToll = expenseToll.actualExpense;
+            // //         }
+            // //         console.log("advancdToll:", advancdToll);
+            // //         console.log("actualToll:", actualToll);
+
+            // //         const expensePort = r.jobExpenses.find(x => x.expensesId === 3);
+            // //         console.log("expensePort:", expensePort);
+            // //         let advancdPort = 0;
+            // //         let actualPort = 0;
+            // //         if (expensePort) {
+            // //           advancdPort = expensePort.advancdAmount;
+            // //           actualPort = expensePort.actualExpense;
+            // //         }
+
+            // //         console.log("advancdPort:", advancdPort);
+            // //         console.log("actualPort:", actualPort);
+
+            // //         const allowance = (r.netAllowance ?? 0);
+            // //         const remain = allowance + (actualToll + actualPort) - (advancdToll + advancdPort);
+
+
+            // //         sumAllowance += allowance;
+            // //         sumAdvToll += advancdToll;
+            // //         sumAdvPort += advancdPort;
+            // //         sumActToll += actualToll;
+            // //         sumActPort += actualPort;
+            // //         sumRemain += remain;
+                    
+            // //         const jobDateStr = r.jobDate
+            // //             ? new Date(r.jobDate).toLocaleDateString('th-TH') // 👉 format เป็นวัน/เดือน/ปี ไทย
+            // //             : '';
+
+            // //         const row = `
+            // //             <tr data-job-id="${r.jobId}">
+            // //                 <td>${jobDateStr}</td>
+            // //                 <td>${r.locationPickupName || ''}</td>
+            // //                 <td>${r.jobNo || ''}</td>
+            // //                 <td class="text-end">${(allowance || 0).toFixed(2)}</td>
+            // //                 <td class="text-end">${(advancdToll || 0).toFixed(2)}</td>
+            // //                 <td class="text-end">${(advancdPort || 0).toFixed(2)}</td>
+            // //                 <td class="text-end">${(actualToll || 0).toFixed(2)}</td>
+            // //                 <td class="text-end">${(actualPort || 0).toFixed(2)}</td>
+            // //                 <td class="text-end">${(remain || 0).toFixed(2)}</td>
+            // //             </tr>
+            // //         `;
+            // //         $tbody.append(row);
+            // //     });
+            // //     // ✅ append summary row (ล่างสุด)
+            // //     const summaryRow = `
+            // //         <tr class="table-light fw-bold">
+            // //             <td colspan="3" class="text-end">รวม</td>
+            // //             <td class="text-end">${sumAllowance.toFixed(2)}</td>
+            // //             <td class="text-end">${sumAdvToll.toFixed(2)}</td>
+            // //             <td class="text-end">${sumAdvPort.toFixed(2)}</td>
+            // //             <td class="text-end">${sumActToll.toFixed(2)}</td>
+            // //             <td class="text-end">${sumActPort.toFixed(2)}</td>
+            // //             <td class="text-end">${sumRemain.toFixed(2)}</td>
+            // //         </tr>
+            // //     `;
+            // //     $tbody.append(summaryRow);
+
+            // //     loadedRemainSummary = sumRemain;
+            // // }
+
             function renderJobTransaction(rows) {
                 loadedRemainSummary = 0;
                 const $thead = $('#tblJobTransaction thead');
@@ -1146,7 +1281,6 @@
                     return;
                 }
 
-                // 👉 เรียงตาม jobDate ASC, ถ้าเท่ากันให้เรียงตาม jobNo ASC
                 const sorted = rows.slice().sort((a, b) => {
                     const da = new Date(a.jobDate || 0).getTime();
                     const db = new Date(b.jobDate || 0).getTime();
@@ -1154,69 +1288,42 @@
                     return (a.jobNo || '').localeCompare(b.jobNo || '');
                 });
 
-                // รวมชื่อค่าใช้จ่ายทั้งหมด
-                // const expenseNames = [];
-                // sorted.forEach(r => {
-                //     (r.jobExpenses || []).forEach(ex => {
-                //         if (!expenseNames.includes(ex.expensesName)) {
-                //             expenseNames.push(ex.expensesName);
-                //         }
-                //     });
-                // });
-
-                const expenseNames = ["ทางด่วน","ผ่านท่า"];
-
-                // thead 2 ชั้น
                 let headTop = `
                     <tr class="text-center align-middle">
                         <th rowspan="2">วันที่</th>
-                        <th rowspan="2">สถานที่ลากตู้</th>
+                        <th rowspan="2">รับตู้</th>
+                        <th rowspan="2">ส่งตู้</th>
                         <th rowspan="2">เลขที่ใบงาน</th>
                         <th rowspan="2" class="text-end">เบี้ยเลี้ยง</th>
-                        <th colspan="${expenseNames.length}">ยอดเบิก</th>
-                        <th colspan="${expenseNames.length}">ค่าใช้จ่าย</th>
+                        <th colspan="2">ยอดเบิก</th>
+                        <th colspan="2">ค่าใช้จ่าย</th>
                         <th rowspan="2" class="text-end">คงเหลือ</th>
                     </tr>`;
+
                 let headSub = `
                     <tr class="text-center align-middle">
-                        ${expenseNames.map(n => `<th>${n}</th>`).join('')}
-                        ${expenseNames.map(n => `<th>${n}</th>`).join('')}
+                        <th>ทางด่วน</th>
+                        <th>ผ่านท่า</th>
+                        <th>ทางด่วน</th>
+                        <th>ผ่านท่า</th>
                     </tr>`;
+
                 $thead.append(headTop).append(headSub);
 
                 let sumAllowance = 0;
                 let sumAdvToll = 0, sumAdvPort = 0;
                 let sumActToll = 0, sumActPort = 0;
                 let sumRemain = 0;
-                // tbody
+
                 sorted.forEach(function (r) {
+                    const allowance = Number(r.netAllowance ?? 0);
 
-                    const expenseToll = r.jobExpenses.find(x => x.expensesId === 1);
-                    console.log("expenseToll:", expenseToll);
-                    let advancdToll = 0;
-                    let actualToll = 0;
-                    if (expenseToll) {
-                      advancdToll = expenseToll.advancdAmount;
-                      actualToll = expenseToll.actualExpense;
-                    }
-                    console.log("advancdToll:", advancdToll);
-                    console.log("actualToll:", actualToll);
+                    const advancdToll = Number(r.advancdToll ?? 0);
+                    const advancdPort = Number(r.advancdPort ?? 0);
+                    const actualToll = Number(r.actualToll ?? 0);
+                    const actualPort = Number(r.actuclPort ?? 0);
 
-                    const expensePort = r.jobExpenses.find(x => x.expensesId === 3);
-                    console.log("expensePort:", expensePort);
-                    let advancdPort = 0;
-                    let actualPort = 0;
-                    if (expensePort) {
-                      advancdPort = expensePort.advancdAmount;
-                      actualPort = expensePort.actualExpense;
-                    }
-
-                    console.log("advancdPort:", advancdPort);
-                    console.log("actualPort:", actualPort);
-
-                    const allowance = (r.netAllowance ?? 0);
                     const remain = allowance + (actualToll + actualPort) - (advancdToll + advancdPort);
-
 
                     sumAllowance += allowance;
                     sumAdvToll += advancdToll;
@@ -1224,30 +1331,31 @@
                     sumActToll += actualToll;
                     sumActPort += actualPort;
                     sumRemain += remain;
-                    
+
                     const jobDateStr = r.jobDate
-                        ? new Date(r.jobDate).toLocaleDateString('th-TH') // 👉 format เป็นวัน/เดือน/ปี ไทย
+                        ? new Date(r.jobDate).toLocaleDateString('th-TH')
                         : '';
 
                     const row = `
                         <tr data-job-id="${r.jobId}">
                             <td>${jobDateStr}</td>
                             <td>${r.locationPickupName || ''}</td>
+                            <td>${r.locationReturnName || ''}</td>
                             <td>${r.jobNo || ''}</td>
-                            <td class="text-end">${(allowance || 0).toFixed(2)}</td>
-                            <td class="text-end">${(advancdToll || 0).toFixed(2)}</td>
-                            <td class="text-end">${(advancdPort || 0).toFixed(2)}</td>
-                            <td class="text-end">${(actualToll || 0).toFixed(2)}</td>
-                            <td class="text-end">${(actualPort || 0).toFixed(2)}</td>
-                            <td class="text-end">${(remain || 0).toFixed(2)}</td>
+                            <td class="text-end">${allowance.toFixed(2)}</td>
+                            <td class="text-end">${advancdToll.toFixed(2)}</td>
+                            <td class="text-end">${advancdPort.toFixed(2)}</td>
+                            <td class="text-end">${actualToll.toFixed(2)}</td>
+                            <td class="text-end">${actualPort.toFixed(2)}</td>
+                            <td class="text-end">${remain.toFixed(2)}</td>
                         </tr>
                     `;
                     $tbody.append(row);
                 });
-                // ✅ append summary row (ล่างสุด)
+
                 const summaryRow = `
                     <tr class="table-light fw-bold">
-                        <td colspan="3" class="text-end">รวม</td>
+                        <td colspan="4" class="text-end">รวม</td>
                         <td class="text-end">${sumAllowance.toFixed(2)}</td>
                         <td class="text-end">${sumAdvToll.toFixed(2)}</td>
                         <td class="text-end">${sumAdvPort.toFixed(2)}</td>
@@ -1840,9 +1948,15 @@
             /***********************
             * โหลดด้วย Id (โหมด Edit)
             ***********************/
+
+           let isLoadByIdMode = false;
+
             async function loadByIdAndRender(id) {
 
                 console.log("loadByIdAndRender:", id);
+                 
+                isLoadByIdMode = true;
+
                 const $loading = $('#loadingIndicator'); // ถ้ามี
                 try {
                     $loading && $loading.show();

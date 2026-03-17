@@ -126,7 +126,7 @@
                                             </div>
                                         </div>
 
-                                        <div class="col-lg-6" style="display:none;">
+                                        <div class="col-lg-6" >
                                             <div class="form-floating">
                                                 <select class="form-select" id="customerId"></select>
                                                 <label for="customerId">ลูกค้า</label>
@@ -185,6 +185,7 @@
                                                     <th class="container-col">Ctnr No1</th>
                                                     <th class="container-col">Ctnr No2</th>
                                                     <th class="type-col">Ctnr Type</th>
+                                                    <th class="type-col">CustomerName</th>
                                                 </tr>
                                             </thead>
                                             <tbody></tbody>
@@ -255,19 +256,48 @@
         }
 
         function initCustomerDropdown() {
+
+            console.log('Initializing customer dropdown with Select2');
             $('#customerId').select2({
                 theme: 'bootstrap-5',
-                placeholder: '-- ทั้งหมด --',
+                placeholder: 'ทั้งหมด',
                 allowClear: true,
                 width: '100%'
             });
 
-            loadCustomers();
+            loadCustomerDropdown();
+        }
+
+        function loadCustomerDropdown() {
+            $.ajax({
+                url:  `${baseUrl}/api/customer/dropdown2`,
+                method: 'GET'
+            }).done(function (res) {
+                const rows = Array.isArray(res) ? res : (res.results || res.data || []);
+
+                const $el = $('#customerId');
+                $el.empty();
+
+                // default “ทั้งหมด”
+                $el.append(new Option('ทั้งหมด', '', true, true));
+
+                rows.forEach(x => {
+                    const val = x.id ?? x.value ?? x.customerId;
+                    const txt = x.text ?? x.name ?? x.customerName ?? x.customers_name;
+                    if (val != null) $el.append(new Option(txt, val, false, false));
+                });
+
+                $el.val('').trigger('change');
+            }).fail(function () {
+                const $el = $('#customerId');
+                $el.empty().append(new Option('ทั้งหมด', '', true, true)).val('').trigger('change');
+            });
         }
 
         function loadCustomers() {
+
             $.ajax({
-                url: `${baseUrl}/api/dropdown-info/customers`,
+                url: `${baseUrl}/api/customer/dropdown2`,
                 type: 'GET',
                 success: function (res) {
                     const items = res && res.data ? res.data : [];
@@ -317,7 +347,8 @@
                     { data: 'trafficNo', defaultContent: '' },
                     { data: 'ctnrNo1', defaultContent: '' },
                     { data: 'ctnrNo2', defaultContent: '' },
-                    { data: 'ctnrType', defaultContent: '' }
+                    { data: 'ctnrType', defaultContent: '' },
+                     { data: 'customerName', defaultContent: '' }
                 ]
             });
         }
