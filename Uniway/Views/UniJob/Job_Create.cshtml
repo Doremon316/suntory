@@ -1674,8 +1674,8 @@
 
         function SelectJobEdit(id) {
 
-            //clearAllJobFormAndClose();
-
+            clearAllJobFormAndClose();
+            //clearCloseJobForm();
             //clearContainer();
             $.ajax({
                 type: 'POST',
@@ -1691,7 +1691,7 @@
                     $('#txtJobIdClose').val(result.docNo);
                     $('#txtJobDate').val(moment(result.docDate).format('D-MMM-YYYY')); // Assuming result.jobDate is a valid date string/object
                     $('#txtCarTails').val(result.tailNo);
-                    $('#txtCloseDate').val(moment(result.closeDate).format('D-MMM-YYYY')); // Assuming result.jobDate is a valid date string/object
+                    $('#txtCloseDate').val(result.closeDate ? moment(result.closeDate).format('D-MMM-YYYY') : ''); // Assuming result.jobDate is a valid date string/object
                     // Employee (Driver)
 
                     if (result.empId) {
