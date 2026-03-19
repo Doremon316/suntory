@@ -663,97 +663,59 @@
         }
 
         function SaveCars() {
-
-            $("#CarsForm").valid();
-
-
-            var d = new Date();
-            var month = d.getMonth() + 1;
-            var day = d.getDate();
-
-            var currentDate = d.getFullYear() + '-' +
-                (('' + month).length < 2 ? '0' : '') + month + '-' +
-                (('' + day).length < 2 ? '0' : '') + day;
-            var id = 0;
-            var mode = "";
-            if ($('#hdMode').val() == 'add') {
-                mode = "SaveCars";
-                id = 0
-            } else {
-                mode = "EditCars";
-                id = $('#hdCarsId').val();
+            // ตรวจสอบ Validation
+            if (!$("#CarsForm").valid()) {
+                return; // ถ้า Form ไม่ผ่าน Validation ให้หยุดทำงานตรงนี้
             }
 
+            var id = ($('#hdMode').val() == 'add') ? 0 : $('#hdCarsId').val();
+            var mode = ($('#hdMode').val() == 'add') ? "SaveCars" : "EditCars";
 
-            var CarNo = $('#txtCarNo').val();
-            var CarRegis = $('#txtCarRegis').val();
+            // จัดการเรื่องวันที่ (แนะนำใช้ ISO String)
+            var BuyDate = $('#txtBuyDate').val() ? new Date($('#txtBuyDate').val()).toISOString() : null;
+            var TaxDate = $('#txtTaxDate').val() ? new Date($('#txtTaxDate').val()).toISOString() : null;
 
-            var BuyDate = $('#txtBuyDate').val()
-                ? new Date($('#txtBuyDate').val()).toISOString()
-                : null;
-
-            var TaxDate = $('#txtTaxDate').val()
-                ? new Date($('#txtTaxDate').val()).toISOString()
-                : null;
-
-
-            var Brand = $('#txtBrand').val();
-            var Model = $('#txtModel').val();
-            var Price = $('#txtPrice').val().replace(/,/g, '');
-            var Vat = $("#txtVat").val().replace(/,/g, '');
-            var DriverId = $('#ddlDriver').val();
-            var update_date = currentDate;
-            var update_by = window.localStorage.getItem("userId");
-            var status = "1";
-
-
+            // แก้ปัญหา Decimal: แปลง String เป็น Number
+            var Price = parseFloat($('#txtPrice').val().replace(/,/g, '')) || 0;
+            var Vat = parseFloat($("#txtVat").val().replace(/,/g, '')) || 0;
 
             var dataToSend = {
-                id: id,
-                CarCode: CarNo,
-                CarRegis: CarRegis,
+                id: parseInt(id),
+                CarCode: $('#txtCarNo').val(),
+                CarRegis: $('#txtCarRegis').val(),
                 PurchaseDate: BuyDate,
                 TaxDate: TaxDate,
-                CarBrand: Brand,
-                CarModel: Model,
-                CarPrice: Price,
-                CarVat: Vat,
-                DriverId: DriverId,
-                UpdateDate: update_date,
-                UpdateBy: update_by,
-                Status: status,
+                CarBrand: $('#txtBrand').val(),
+                CarModel: $('#txtModel').val(),
+                CarPrice: Price, // ส่งเป็นตัวเลข (Number)
+                CarVat: Vat,     // ส่งเป็นตัวเลข (Number)
+                DriverId: $('#ddlDriver').val() ? parseInt($('#ddlDriver').val()) : null,
+                UpdateBy: window.localStorage.getItem("userId"),
+                Status: "1"
             };
 
-
-            if (CarNo != "" && CarRegis != "" && BuyDate != "" && TaxDate != "") {
-
+            // ตรวจสอบเงื่อนไขการส่งข้อมูล
+            if (dataToSend.CarCode != "" && dataToSend.CarRegis != "") {
                 $.ajax({
                     type: 'POST',
                     headers: { "Authorization": "Bearer " + window.localStorage.getItem("token") },
                     url: AppConfig.ServiceBaseUrl + "/Masterservice/" + mode,
                     contentType: "application/json; charset=utf-8",
-                    data: JSON.stringify(dataToSend),
+                    data: JSON.stringify(dataToSend), // ตรวจสอบตรงนี้ว่า API ต้องการ { car: dataToSend } หรือไม่
                     success: function (result) {
                         $('#success-alert-modal').modal('show');
-                        if (mode == 'SaveCars') {
-                            $("#CarsForm")[0].reset();
-
-                        }
-                        else {
-                            $("#CarsForm")[0].reset();
+                        $("#CarsForm")[0].reset();
+                        if (mode != 'SaveCars') {
                             $('#modalAddCars').modal('toggle');
                         }
-                        console.log(result);
                         GenerateCars();
                     },
-                    error: function () {
-                        alert('Failed to receive the Data');
-                        console.log('Failed ');
+                    error: function (xhr) {
+                        // ช่วย debug ดูว่า API บ่นเรื่องอะไร
+                        console.log("Error Response:", xhr.responseText);
+                        alert('บันทึกข้อมูลไม่สำเร็จ: ' + xhr.statusText);
                     }
                 });
-            }
-            else {
-
             }
         }
 

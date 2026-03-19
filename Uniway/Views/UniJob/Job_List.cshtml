@@ -39,6 +39,20 @@
     <!-- Flatpickr Timepicker css -->
     <link href="~/assets/vendor/flatpickr/flatpickr.min.css" rel="stylesheet" type="text/css" />
 
+ 
+    <style>
+        .col-customer {
+            max-width: 250px;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+            .col-customer span {
+                cursor: help;
+            }
+    </style>
+
 
     @Html.Partial("~/Views/Shared/head-css.cshtml")
 </head>
@@ -865,7 +879,6 @@
         }
 
         function renderOrder(dataSource) {
-
             $.ajaxSetup({
                 cache: false
             });
@@ -873,104 +886,128 @@
             $('#tableOrder').dataTable({
                 "data": dataSource,
                 "responsive": true,
-                "columns": [{
-                    "data": "docNo",
-                }, {
-                    "data": "docDate",
-                    // Add a render function for docDate
-                    "render": function (data, type, row) {
-                        if (data) {
-                            var date = new Date(data);
-                            var day = String(date.getDate()).padStart(2, '0');
-                            var month = String(date.getMonth() + 1).padStart(2, '0'); // Months are 0-indexed
-                            var year = date.getFullYear();
-                            return day + '/' + month + '/' + year;
-                        }
-                        return '';
-                    }
-                }, {
-                    "data": "customer.customers_name",
-                }, {
-                    "data": "bookingNo1",
-                    "render": function (data, type, row) {
-                        let displayValue = data || ''; // Start with bookingNo1, default to empty string if null
-                        if (row.bookingNo2) { // Only add bookingNo2 if it exists
-                            displayValue += '<br>' + row.bookingNo2; // Add a line break and bookingNo2
-                        }
-                        return displayValue;
-                    }
-                }, {
-                    "data": "pickupDate",
-                    "render": function (data, type, row) {
-                        if (data) {
-                            var date = new Date(data);
-                            var day = String(date.getDate()).padStart(2, '0');
-                            var month = String(date.getMonth() + 1).padStart(2, '0'); // Months are 0-indexed
-                            var year = date.getFullYear();
-                            return day + '/' + month + '/' + year;
-                        }
-                        return '';
-                    }
-                }, {
-                    "data": "pickupLocation.locationsName",
-                }, {
-                    "data": "returnDate",
-                    "render": function (data, type, row) {
-                        if (data) {
-                            var date = new Date(data);
-                            var day = String(date.getDate()).padStart(2, '0');
-                            var month = String(date.getMonth() + 1).padStart(2, '0'); // Months are 0-indexed
-                            var year = date.getFullYear();
-                            return day + '/' + month + '/' + year;
-                        }
-                        return '';
-                    }
-                }, {
-                    "data": "returnLocation.locationsName",
-                }, {
-                    "data": "status.nameTh",
-                    render: function (data, type, row) {
-                        return '<span class="badge badge-info-lighten">' + row.status.nameTh + '</span>';
+                "autoWidth": false,
+                "order": [[1, "desc"]],
+                "columns": [
+                    {
+                        "data": "docNo",
+                        "width": "12%"
                     },
-                }, {
-                    "data": "orderContainer", // อ้างอิงถึง property OrderContainer
-                    "render": function (data, type, row) {
-                        if (data && Array.isArray(data)) { // ตรวจสอบว่า OrderContainer เป็น array หรือไม่
-                            const totalContainers = data.length; // จำนวน OrderContainer ทั้งหมด
-                            const zeroJobIdCount = data.filter(container => container.jobId == null).length; // นับจำนวนที่มี jobId เป็น 0
-
-                            return `${totalContainers - zeroJobIdCount}/${totalContainers}`;
+                    {
+                        "data": "docDate",
+                        "render": function (data, type, row) {
+                            if (!data) return '';
+                            if (type === 'sort' || type === 'type') {
+                                return data;
+                            }
+                            var date = new Date(data);
+                            var day = String(date.getDate()).padStart(2, '0');
+                            var month = String(date.getMonth() + 1).padStart(2, '0');
+                            var year = date.getFullYear();
+                            return day + '/' + month + '/' + year;
                         }
-                        return '0/0'; // ถ้าไม่มี OrderContainer หรือไม่ถูกต้อง ให้แสดง 0/0
-                    }
-                }, {
-                    "data": "id",
-                },],
-                "columnDefs": [{
-                    "targets": 10,
-                    data: 'id',
-                    render: function (data, type, row) {
-                        return '<a href="Create?docNo=' + row.docNo + '" class="action-icon"> <i class="mdi mdi-pencil"></i></a>';
                     },
-                    "className": "table-action",
-
-                }],
+                    {
+                        "data": "customer.customers_name",
+                        "className": "col-customer", // เพิ่ม Class สำหรับควบคุม CSS
+                        "render": function (data, type, row) {
+                            if (!data) return '';
+                            // ใส่ title เพื่อให้ขึ้น Tooltip พื้นฐานของ Browser เมื่อเอาเมาส์ชี้
+                            return '<span title="' + data + '">' + data + '</span>';
+                        }
+                    },
+                    {
+                        "data": "bookingNo1",
+                        "render": function (data, type, row) {
+                            let displayValue = data || '';
+                            if (row.bookingNo2) {
+                                displayValue += '<br>' + row.bookingNo2;
+                            }
+                            return displayValue;
+                        }
+                    },
+                    {
+                        "data": "pickupDate",
+                        "render": function (data, type, row) {
+                            if (data) {
+                                var date = new Date(data);
+                                var day = String(date.getDate()).padStart(2, '0');
+                                var month = String(date.getMonth() + 1).padStart(2, '0');
+                                var year = date.getFullYear();
+                                return day + '/' + month + '/' + year;
+                            }
+                            return '';
+                        }
+                    },
+                    {
+                        "data": "pickupLocation.locationsName",
+                        "defaultContent": ""
+                    },
+                    {
+                        "data": "returnDate",
+                        "render": function (data, type, row) {
+                            if (data) {
+                                var date = new Date(data);
+                                var day = String(date.getDate()).padStart(2, '0');
+                                var month = String(date.getMonth() + 1).padStart(2, '0');
+                                var year = date.getFullYear();
+                                return day + '/' + month + '/' + year;
+                            }
+                            return '';
+                        }
+                    },
+                    {
+                        "data": "returnLocation.locationsName",
+                        "defaultContent": ""
+                    },
+                    {
+                        "data": "status.nameTh",
+                        "render": function (data, type, row) {
+                            if (row.status && row.status.nameTh) {
+                                return '<span class="badge badge-info-lighten">' + row.status.nameTh + '</span>';
+                            }
+                            return '';
+                        },
+                    },
+                    {
+                        "data": "orderContainer",
+                        "className": "text-center",
+                        "render": function (data, type, row) {
+                            if (data && Array.isArray(data)) {
+                                const totalContainers = data.length;
+                                const zeroJobIdCount = data.filter(container => container.jobId == null || container.jobId == 0).length;
+                                const released = totalContainers - zeroJobIdCount;
+                                return `<strong>${released}/${totalContainers}</strong>`;
+                            }
+                            return '0/0';
+                        }
+                    },
+                    {
+                        "data": "id",
+                        "orderable": false
+                    }
+                ],
+                "columnDefs": [
+                    {
+                        "targets": 10,
+                        "render": function (data, type, row) {
+                            return '<a href="Create?docNo=' + row.docNo + '" class="action-icon text-primary"> <i class="mdi mdi-pencil font-20"></i></a>';
+                        },
+                        "className": "table-action text-center",
+                    }
+                ],
                 "bDestroy": true,
                 "bSort": true,
                 "paging": true,
                 "filter": true,
                 "info": false,
-                "dom": 'Zlfrtip',
-                "colResize": {
-                    "tableWidthFixed": false
-                },
+                "pageLength": 10,
                 "dom": '<"html5buttons"B>lTfgitp',
                 "buttons": []
             });
         }
 
         function renderOrderFull(dataSource) {
-
             $.ajaxSetup({
                 cache: false
             });
@@ -978,102 +1015,122 @@
             $('#tableOrderFull').dataTable({
                 "data": dataSource,
                 "responsive": true,
-                "columns": [{
-                    "data": "docNo",
-                }, {
-                    "data": "docDate",
-                    // Add a render function for docDate
-                    "render": function (data, type, row) {
-                        if (data) {
-                            var date = new Date(data);
-                            var day = String(date.getDate()).padStart(2, '0');
-                            var month = String(date.getMonth() + 1).padStart(2, '0'); // Months are 0-indexed
-                            var year = date.getFullYear();
-                            return day + '/' + month + '/' + year;
-                        }
-                        return '';
-                    }
-                }, {
-                    "data": "customer.customers_name",
-                }, {
-                    "data": "bookingNo1",
-                    "render": function (data, type, row) {
-                        let displayValue = data || ''; // Start with bookingNo1, default to empty string if null
-                        if (row.bookingNo2) { // Only add bookingNo2 if it exists
-                            displayValue += '<br>' + row.bookingNo2; // Add a line break and bookingNo2
-                        }
-                        return displayValue;
-                    }
-                }, {
-                    "data": "pickupDate",
-                    "render": function (data, type, row) {
-                        if (data) {
-                            var date = new Date(data);
-                            var day = String(date.getDate()).padStart(2, '0');
-                            var month = String(date.getMonth() + 1).padStart(2, '0'); // Months are 0-indexed
-                            var year = date.getFullYear();
-                            return day + '/' + month + '/' + year;
-                        }
-                        return '';
-                    }
-                }, {
-                    "data": "pickupLocation.locationsName",
-                }, {
-                    "data": "returnDate",
-                    "render": function (data, type, row) {
-                        if (data) {
-                            var date = new Date(data);
-                            var day = String(date.getDate()).padStart(2, '0');
-                            var month = String(date.getMonth() + 1).padStart(2, '0'); // Months are 0-indexed
-                            var year = date.getFullYear();
-                            return day + '/' + month + '/' + year;
-                        }
-                        return '';
-                    }
-                }, {
-                    "data": "returnLocation.locationsName",
-                }, {
-                    "data": "status.nameTh",
-                    render: function (data, type, row) {
-                        return '<span class="badge badge-info-lighten">' + row.status.nameTh + '</span>';
+                // กำหนดให้เรียงลำดับคอลัมน์ที่ 1 (docDate) จากมากไปน้อย (desc)
+                "order": [[1, "desc"]],
+                "columns": [
+                    {
+                        "data": "docNo",
                     },
-                }, {
-                    "data": "orderContainer", // อ้างอิงถึง property OrderContainer
-                    "render": function (data, type, row) {
-                        if (data && Array.isArray(data)) { // ตรวจสอบว่า OrderContainer เป็น array หรือไม่
-                            const totalContainers = data.length; // จำนวน OrderContainer ทั้งหมด
-                            const zeroJobIdCount = data.filter(container => container.jobId == null).length; // นับจำนวนที่มี jobId เป็น 0
+                    {
+                        "data": "docDate",
+                        "render": function (data, type, row) {
+                            if (!data) return '';
 
-                            return `${totalContainers - zeroJobIdCount}/${totalContainers}`;
+                            // สำหรับการ Sort ให้ใช้ค่าดิบจาก Database เพื่อความแม่นยำ
+                            if (type === 'sort' || type === 'type') {
+                                return data;
+                            }
+
+                            // สำหรับการแสดงผลให้เปลี่ยนเป็น dd/mm/yyyy
+                            var date = new Date(data);
+                            var day = String(date.getDate()).padStart(2, '0');
+                            var month = String(date.getMonth() + 1).padStart(2, '0');
+                            var year = date.getFullYear();
+                            return day + '/' + month + '/' + year;
                         }
-                        return '0/0'; // ถ้าไม่มี OrderContainer หรือไม่ถูกต้อง ให้แสดง 0/0
+                    },
+                    {
+                        "data": "customer.customers_name",
+                        "defaultContent": ""
+                    },
+                    {
+                        "data": "bookingNo1",
+                        "render": function (data, type, row) {
+                            let displayValue = data || '';
+                            if (row.bookingNo2) {
+                                displayValue += '<br>' + row.bookingNo2;
+                            }
+                            return displayValue;
+                        }
+                    },
+                    {
+                        "data": "pickupDate",
+                        "render": function (data, type, row) {
+                            if (data) {
+                                var date = new Date(data);
+                                var day = String(date.getDate()).padStart(2, '0');
+                                var month = String(date.getMonth() + 1).padStart(2, '0');
+                                var year = date.getFullYear();
+                                return day + '/' + month + '/' + year;
+                            }
+                            return '';
+                        }
+                    },
+                    {
+                        "data": "pickupLocation.locationsName",
+                        "defaultContent": ""
+                    },
+                    {
+                        "data": "returnDate",
+                        "render": function (data, type, row) {
+                            if (data) {
+                                var date = new Date(data);
+                                var day = String(date.getDate()).padStart(2, '0');
+                                var month = String(date.getMonth() + 1).padStart(2, '0');
+                                var year = date.getFullYear();
+                                return day + '/' + month + '/' + year;
+                            }
+                            return '';
+                        }
+                    },
+                    {
+                        "data": "returnLocation.locationsName",
+                        "defaultContent": ""
+                    },
+                    {
+                        "data": "status.nameTh",
+                        "render": function (data, type, row) {
+                            if (row.status && row.status.nameTh) {
+                                return '<span class="badge badge-info-lighten">' + row.status.nameTh + '</span>';
+                            }
+                            return '';
+                        },
+                    },
+                    {
+                        "data": "orderContainer",
+                        "render": function (data, type, row) {
+                            if (data && Array.isArray(data)) {
+                                const totalContainers = data.length;
+                                // นับเฉพาะที่ปล่อยตู้แล้ว (jobId ไม่เป็น null และไม่เป็น 0)
+                                const releasedCount = data.filter(container => container.jobId != null && container.jobId != 0).length;
+                                return `${releasedCount}/${totalContainers}`;
+                            }
+                            return '0/0';
+                        }
+                    },
+                    {
+                        "data": "id",
+                        "orderable": false // ปิดการกด Sort ที่คอลัมน์ปุ่ม
                     }
-                }, {
-                    "data": "id",
-                },],
+                ],
                 "columnDefs": [{
                     "targets": 10,
-                    data: 'id',
-                    render: function (data, type, row) {
-                        return ' <a href="Create?id=' + row.id + '" class="action-icon"> <i class="mdi mdi-pencil"></i></a>';
+                    "render": function (data, type, row) {
+                        // เปลี่ยนเป็น id ตามที่คุณต้องการใน Create?id=...
+                        return '<a href="Create?id=' + row.id + '" class="action-icon text-primary"> <i class="mdi mdi-pencil font-18"></i></a>';
                     },
-                    "className": "table-action",
-
+                    "className": "table-action text-center",
                 }],
                 "bDestroy": true,
                 "bSort": true,
                 "paging": true,
                 "filter": true,
                 "info": false,
-                "dom": 'Zlfrtip',
-                "colResize": {
-                    "tableWidthFixed": false
-                },
+                "pageLength": 10,
                 "dom": '<"html5buttons"B>lTfgitp',
                 "buttons": []
             });
         }
-
 
         function renderJob(dataSource) {
             $.ajaxSetup({
