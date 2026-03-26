@@ -201,7 +201,7 @@
                                                     <i class=""></i> สร้าง
                                                 </a>
 
-                                                <button href="javascript:void(0);" id="btn-print-job" class="btn btn-light mb-2 me-1" onclick="openPrintModal('multi', null, getSelectedJobIds())" title="Print"><i class="uil uil-print"></i> </button>
+                                                
                                                 <a href="javascript:void(0);" class="btn btn-light mb-2" data-bs-toggle="modal" data-bs-target="#printJobModal" title="Print"><i class="uil uil-print me-1"></i> ตามลำตับ </a>
 
                                             </div>
@@ -231,9 +231,9 @@
 
                                     <div class="row ">
                                         <div class="d-flex justify-content-between align-items-center">
-                                            <div style="display:none;">
-                                                <a href="javascript:void(0);" class="btn btn-light mb-2 me-1" data-bs-toggle="modal" data-bs-target="#pdfModal" title="Print"><i class="uil uil-print"></i> </a>
-                                                <a href="javascript:void(0);" class="btn btn-danger mb-2" onclick="DeleteSelectedJobs()" title="delete"><i class="uil uil-trash"></i> </a>
+                                            <div id="dvPrintJob" style="display:none;">
+                                                <button href="javascript:void(0);" id="btn-print-job" class="btn btn-light mb-2 me-1" onclick="openPrintModal('multi', null, getSelectedJobIds())" title="Print"><i class="uil uil-print"></i> </button>
+                                                @*<a href="javascript:void(0);" class="btn btn-danger mb-2" onclick="DeleteSelectedJobs()" title="delete"><i class="uil uil-trash"></i> </a>*@
                                             </div>
                                             <div id="selected-tab-title" style="text-align: center;" class="fw-bold text-primary mb-3 d-md-none px-2"></div>
                                         </div>
@@ -598,6 +598,27 @@
             GenerateTableOrderFull();
             GenerateTableJob();
 
+            // ดักจับเหตุการณ์ตอนเปลี่ยน Tab
+            $('a[data-bs-toggle="tab"]').on('shown.bs.tab', function (e) {
+                // e.target คือ Tab ที่ถูกคลิก (Current Tab)
+                var targetHref = $(e.target).attr("href");
+
+                if (targetHref === "#joblist") {
+                    // ถ้าเลือก "รายการใบสั่งงานทั้งหมด" ให้แสดงปุ่ม Print
+                    $('#dvPrintJob').fadeIn(); // หรือ .show()
+                } else {
+                    // ถ้าเลือก Tab อื่น ให้ซ่อนปุ่ม Print
+                    $('#dvPrintJob').fadeOut(); // หรือ .hide()
+                }
+            });
+
+            // ตรวจสอบตอนโหลดหน้าครั้งแรก (Initial Check)
+            // กรณีที่ Tab 'active' ตั้งต้นเป็น #joblist ให้แสดงเลย
+            if ($('.nav-link.active').attr('href') === "#joblist") {
+                $('#dvPrintJob').show();
+            } else {
+                $('#dvPrintJob').hide();
+            }
 
             var activeTab = $('.nav-link.active').text();
             $('#selected-tab-title').text(activeTab);
