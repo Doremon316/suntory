@@ -1316,7 +1316,8 @@
                 contTypeText = $('#ddlInvoiceItemContType option:selected').text();
                 contTypeId = $('#ddlInvoiceItemContType').val();
                 count        = $('#invoiceItemContCount').val() || 0;
-                unitPrice    = $('#invoiceItemPrice').val()    || 0;
+                //unitPrice    = $('#invoiceItemPrice').val()    || 0;
+                unitPrice    =$('#invoiceItemPrice').val()    || 0;
                 desc         = $('#invoiceItemDesc').val()     || '';
                 amount       = parseFloat(count) * parseFloat(unitPrice);
                 } else {
@@ -1574,12 +1575,17 @@
                         invoiceItemContCount.focus();
                         return false; // หยุดไม่ให้ดำเนินการต่อ
                     }
+                   
                 }
 
                 // เมื่อกดปุ่ม "เพิ่มรายการ" ใน Modal
                 addInvoiceItemRow();
                 // คำนวณ VAT/ยอดสุทธิใหม่
                 recalcInvoiceTotals();
+
+                if (ddlInvoiceItemType && ddlInvoiceItemType.value === "1") {
+                    $('#invoiceItemPrice').val(defaultTarifPrice);
+                }
             });
              // ลบแถวเมื่อคลิกปุ่มลบ และ recalc ใหม่
             $('#tblInvoiceItemList').on('click', '.delete-invoice-item-row', function(){
@@ -1717,7 +1723,12 @@
 
             //======================= ส่วนโหลดข้อมูล Order + Invoice จาก Order ที่เลือก =======================
             // load Order Details และ Invoice List
+
+            let defaultTarifPrice = 0;
             function loadOrderInvoiceInfo(key){
+
+                console.log("loadOrderInvoiceInfo with key : ",key);
+                defaultTarifPrice = 0;
 
                 if(!key) {
                 alert('กรุณาระบุ Order ID หรือ Order No ก่อน');
@@ -1753,6 +1764,9 @@
 
                     //set sear order input
                     $('#orderSearch').val(dto.docNo).attr('data-order-id', dto.id);
+
+                    defaultTarifPrice = dto.defaultTarifPrice;
+                    console.log("defaultTarifPrice : ",defaultTarifPrice);
 
                     // เก็บ global
                     window.currentOrderData = dto;
@@ -2733,6 +2747,9 @@
                 }
 
 
+              
+
+
 
                 // 1) เมื่อเปลี่ยน dropdown ประเภทตู้
                 $('#ddlInvoiceItemContType').on('change', function(){
@@ -2931,6 +2948,12 @@
                 // คำนวณ Max count จากจำนวนตู้ว่าง - จำนวนที่ใช้ในใบนี้แล้ว
                 if (typeof updateContCountMax === 'function') {
                     updateContCountMax(window.currentEditingItemId || null);
+                }
+
+                const ddlInvoiceItemType = document.getElementById("ddlInvoiceItemType");
+
+                if (ddlInvoiceItemType && ddlInvoiceItemType.value === "1") {
+                    $('#invoiceItemPrice').val(defaultTarifPrice);
                 }
             });
 
