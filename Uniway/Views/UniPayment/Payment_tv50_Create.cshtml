@@ -1559,6 +1559,7 @@
               id:           Number(x.id) || 0,
               itemId:       Number(x.itemId) || 0,
               itemName:     x.itemName || "",
+              // itemDate:     toIsoDate(x.itemDate) || null,
               itemDate:     toIsoDate(x.itemDate) || null,
               paidAmount:   Number(x.paidAmount) || 0,
               taxSubmitted: Number(x.taxSubmitted) || 0,
@@ -1603,6 +1604,7 @@
         });
         // ----- Call API -----
         function saveOrUpdate() {
+
           console.log("saveOrUpdate called");
           const payload = buildPayload();
           console.log("Payload:", payload);
@@ -1627,7 +1629,18 @@
             contentType: 'application/json; charset=utf-8',
             dataType: 'json',
             data: JSON.stringify(payload)
-          });
+                }).done(function (res) {
+
+                  // เฉพาะ create เท่านั้น
+                  if (!isUpdate) {
+                    setTimeout(() => {
+                        location.reload();
+                    }, 500);
+                }
+
+            });
+
+
         }
 
 

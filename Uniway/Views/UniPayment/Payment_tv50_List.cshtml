@@ -758,7 +758,8 @@
                 supplierPaymentId: docId
             };
 
-            fetch(AppConfig.ServiceBaseUrl + "/api/pdf/50tawi-single", {
+            //fetch(AppConfig.ServiceBaseUrl + "/api/pdf/50tawi-single", {
+            fetch(AppConfig.ServiceBaseUrl + "/api/report-wht/50tawi-single-template", {
                 method: "POST",
                 headers: {
                     "Content-Type": "application/json",
@@ -793,7 +794,8 @@
                 supplierPaymentIds: docIds
             };
 
-            fetch(AppConfig.ServiceBaseUrl + "/api/pdf/50tawi-single", {
+           // fetch(AppConfig.ServiceBaseUrl + "/api/pdf/50tawi-single", {
+            fetch(AppConfig.ServiceBaseUrl + "/api/report-wht/50tawi-many-template", {
                 method: "POST",
                 headers: {
                     "Content-Type": "application/json",
