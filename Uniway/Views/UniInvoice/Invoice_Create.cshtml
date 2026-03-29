@@ -1677,7 +1677,7 @@
                     const typeId = $tr.attr('type-id'); // อ่าน attribute type-id
                      //console.log("typeId,",typeId);
 
-                    if (typeId == 1) {
+                    if (typeId == 1 || typeId == 2) {
                         // ถ้าเป็นค่าขนส่ง ให้คำนวน item-total-amt = item-price * item-cont-count
                         const cnt = parseFloat($tr.find('.item-cont-count').val()) || 0;
                         const price = parseFloat(

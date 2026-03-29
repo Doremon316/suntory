@@ -958,7 +958,15 @@
         // === เปิด Modal จากปุ่ม Print เดี่ยว (ในแต่ละ row)
         $(document).on('click', '.uil-print', function () {
             const $tr = $(this).closest('tr');
-            selectedBillId = $tr.data('bill-id');
+
+            // ถ้าเป็น child row → หา parent row จริง
+            const $realTr = $tr.hasClass('child')
+            ? $tr.prev()
+            : $tr;
+             selectedBillId = $realTr.data('bill-id');
+
+            // selectedBillId = $tr.data('bill-id');
+            console.log('Selected Bill ID for printing:', selectedBillId);
             isMultiBillPrint = false;
 
             const modal = new bootstrap.Modal(document.getElementById('confirmBillPrintModal'));

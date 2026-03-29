@@ -236,7 +236,16 @@
                                                         <input type="hidden" id="recipientSupplierId" name="recipientSupplierId" />
                                                         <input type="hidden" id="recipientEmployeeId" name="recipientEmployeeId" />
 
-
+                                                        <div class="row d-flex align-items-center mt-2">
+                                                            <!-- recipientTaxId -->
+                                                            <div class="col-md-12">
+                                                                <div class="form-floating">
+                                                                    <input class="form-control form-control-sm" id="displayRecipientName" name="displayRecipientName" value="" placeholder="" readonly />
+                                                                    <label for="displayRecipientName">ผู้รับเงิน</label>
+                                                                </div>
+                                                            </div>
+                                                            <!--recipientAddress-->
+                                                        </div>
                                                         <div class="row d-flex align-items-center mt-2">
                                                             <!-- recipientTaxId -->
                                                             <div class="col-md-12">
@@ -1086,6 +1095,7 @@
         }
 
         function clearRecipientSnapshot(){
+             $('#displayRecipientName').val('');
           $('#recipientTaxId').val('');
           $('#recipientAddress').val('');
         }
@@ -1182,7 +1192,11 @@
             // snapshot: recipientName
             // ถ้าคุณอยากให้ name เป็น Name อย่างเดียว ใช้ selected.rawName
             // ถ้าอยากให้เก็บแบบที่แสดงใน dropdown ใช้ selected.text
-            $('#recipientName').val((selected.rawName || selected.text || '').trim());
+                    // snapshot: recipientName
+            const recipientName = (selected.rawName || selected.text || '').trim();
+
+            $('#recipientName').val(recipientName);
+            $('#displayRecipientName').val(recipientName);
 
             // snapshot: taxId / address จาก DTO
             $('#recipientTaxId').val((selected.taxId || '').trim());
@@ -1265,6 +1279,7 @@
                 $('#recipientEmployeeId').val(res.recipientEmployeeId ?? '');
 
                 $('#recipientName').val(res.recipientName || '');
+                $('#displayRecipientName').val(res.recipientName || '');
                 $('#recipientTaxId').val(res.recipientTaxId || '');
                 // หมายเหตุ: บางหน้าใช้ id="recipientAddr" (สั้น) ให้แมตช์ id จริงในฟอร์ม
                 ($('#recipientAddress').length ? $('#recipientAddress') : $('#recipientAddress')).val(res.recipientAddress || '');
@@ -1286,7 +1301,7 @@
                 if (refId > 0) {
                   setSelect2Value($('#ddlRecipientRef'), refId, res.recipientName || '');
                 }
-              
+                $('#displayRecipientName').val(res.recipientName || '');
 
                 $('#payTo01').val(res.payTo01 ?? 0);
                 $('#payTo02').val(res.payTo02 ?? 0);
