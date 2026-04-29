@@ -1436,12 +1436,11 @@
 
         $('#btnPrintInvoiceSort').on('click', function () {
 
-
             const docDateFrom = $('#printDocDateFrom').val();
             const docDateTo = $('#printDocDateTo').val();
             const revenueType = parseInt($('#revnueTypeSort').val()) || 0;
             const sortBy = $('#sortBySelect').val() || "date";
-            const sortDirection = "asc"; // ถ้าพี่อยากเพิ่ม dropdown สำหรับ sort direction ก็ทำเพิ่มได้
+            const sortDirection = "asc";
             const printType = parseInt($('input[name="printTypeSort"]:checked').val()) || 3;
 
             if (!docDateFrom || !docDateTo) {
@@ -1449,15 +1448,25 @@
                 return;
             }
 
-            // ปิด modal ก่อนเปิด pdf
+            // ฟังก์ชันช่วยจัดการวันที่ (เพื่อให้โค้ดดูสะอาด)
+            function toSafeIso(dateStr) {
+                const d = new Date(dateStr);
+                if (isNaN(d.getTime())) return null;
+                const year = d.getFullYear();
+                const month = ("0" + (d.getMonth() + 1)).slice(-2);
+                const day = ("0" + d.getDate()).slice(-2);
+                return `${year}-${month}-${day}T12:00:00Z`;
+            }
+
             $('#printInvoiceSortModal').modal('hide');
 
             const payload = {
-                docDateFrom: new Date(docDateFrom).toISOString(),
-                docDateTo: new Date(docDateTo).toISOString(),
+                // แก้ไขจุดนี้: เลิกใช้ new Date().toISOString()
+                docDateFrom: toSafeIso(docDateFrom),
+                docDateTo: toSafeIso(docDateTo),
                 sortBy: sortBy,
                 sortDirection: sortDirection,
-                ptintType: printType,
+                ptintType: printType, // ระวังคำว่า ptintType นะครับพี่ (น่าจะเป็น printType หรือเปล่า?)
                 revenueType: revenueType
             };
 
@@ -1467,12 +1476,11 @@
         
         $('#btnPreviewInvoiceSort').on('click', function () {
 
-
             const docDateFrom = $('#printDocDateFrom').val();
             const docDateTo = $('#printDocDateTo').val();
             const revenueType = parseInt($('#revnueTypeSort').val()) || 0;
             const sortBy = $('#sortBySelect').val() || "date";
-            const sortDirection = "asc"; // ถ้าพี่อยากเพิ่ม dropdown สำหรับ sort direction ก็ทำเพิ่มได้
+            const sortDirection = "asc";
             const printType = parseInt($('input[name="printTypeSort"]:checked').val()) || 3;
 
             if (!docDateFrom || !docDateTo) {
@@ -1480,19 +1488,34 @@
                 return;
             }
 
-            // ปิด modal ก่อนเปิด pdf
+            // ฟังก์ชันภายในเพื่อสร้าง ISO String แบบ "เที่ยงวันสากล"
+            function toSafeIso(dateStr) {
+                if (!dateStr) return null;
+                const d = new Date(dateStr);
+                if (isNaN(d.getTime())) return null;
+
+                const y = d.getFullYear();
+                const m = ("0" + (d.getMonth() + 1)).slice(-2);
+                const day = ("0" + d.getDate()).slice(-2);
+
+                // ใช้ 12:00:00Z เพื่อสร้างระยะปลอดภัย ไม่ให้วันที่ขยับข้ามวัน
+                return `${y}-${m}-${day}T12:00:00Z`;
+            }
+
+            // ปิด modal
             $('#printInvoiceSortModal').modal('hide');
 
             const payload = {
-                docDateFrom: new Date(docDateFrom).toISOString(),
-                docDateTo: new Date(docDateTo).toISOString(),
+                // แก้ไข: เลิกใช้ .toISOString() ตรงๆ
+                docDateFrom: toSafeIso(docDateFrom),
+                docDateTo: toSafeIso(docDateTo),
                 sortBy: sortBy,
                 sortDirection: sortDirection,
-                ptintType: printType,
+                ptintType: printType, // พี่เช็กตัวสะกด "ptint" อีกทีนะพี่ว่าใน C# ใช้ตัวนี้มั้ย
                 revenueType: revenueType
             };
 
-            console.log("📄 ส่งพิมพ์ตามช่วงวันที่:", payload);
+            console.log("📄 ส่ง Preview รายงานตามช่วงวันที่:", payload);
             previewInvoiceSortPdfPreview(payload);
         });
 
@@ -1508,9 +1531,20 @@
             $select.append(option).trigger('change');
         }
         function toIsoDate(str) {
-            // สมมติ str = "dd/MM/yyyy"
-            const [d, m, y] = str.split('/');
-            return new Date(`${y}-${m}-${d}T00:00:00Z`).toISOString();
+            if (!str) return null;
+
+            // 1. แยก วัน/เดือน/ปี
+            const parts = str.split('/');
+            if (parts.length !== 3) return null;
+
+            const d = parts[0].padStart(2, '0');
+            const m = parts[1].padStart(2, '0');
+            const y = parts[2];
+
+            // 2. ส่งออกเป็น String ISO แบบเที่ยงวัน (T12:00:00Z)
+            // ไม่ต้องใช้ new Date().toISOString() ให้มันคำนวณซ้ำซ้อน
+            // ส่งแบบนี้ C# จะได้รับวันที่ตรงเป๊ะ และ PostgreSQL จะยอมรับทันที
+            return `${y}-${m}-${d}T12:00:00Z`;
         }
         function badgeClass(data) {
             switch (data) {

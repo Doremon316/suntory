@@ -1545,42 +1545,60 @@
 
         // ----- Build request body จากฟอร์ม -----
         function buildPayload() {
-          const items = (typeof getWhtItemsFromTable === 'function') ? getWhtItemsFromTable() : [];
+            const items = (typeof getWhtItemsFromTable === 'function') ? getWhtItemsFromTable() : [];
 
-          // รวมยอดเพื่อนำไปใส่หัวเอกสาร
-          const sums = sumPaidAndTax(items);
+            // รวมยอดเพื่อนำไปใส่หัวเอกสาร
+            const sums = sumPaidAndTax(items);
 
-          return {
-            docNo:           $('#docNo').val()?.trim() || "",
-            bookNo:          $('#bookNo').val()?.trim() || "",
-            docDate:         $('#docDate').val()             ? new Date($('#docDate').val()).toISOString() : null,
-            formTypeId:      Number($('#ddlFormTypes').val()) || 0,
-            statusId:        Number($('#ddlStatus').val())   || 0, // ถ้ามี ddlStatus
-            empId:           Number($('#empId').val())       || 0, // ถ้ามี empId ซ่อนไว้
-            recipientName:   $('#recipientName').val()?.trim() || "",
-            recipientTaxId:  $('#recipientTaxId').val()?.trim() || "",
-            recipientAddress:$('#recipientAddress').val()?.trim() || "",
-            recipientCustomerId: Number($('#recipientCustomerId').val()) || null,
-            recipientSupplierId: Number($('#recipientSupplierId').val()) || null,
-            recipientEmployeeId: Number($('#recipientEmployeeId').val()) || null,
-            totalPaidAmount:   sums.paid,
-            totalTaxSubmitted: sums.tax,
-            payTo01: Number($('#payTo01').val()) || 0,
-            payTo02: Number($('#payTo02').val()) || 0,
-            payTo03: Number($('#payTo03').val()) || 0,
-            description: $('#description').val()?.trim() || "",
-            recipientTypeId:      Number($('#ddlRecipientTypes').val()) || 0,
-            items: items.map(x => ({
-              id:           Number(x.id) || 0,
-              itemId:       Number(x.itemId) || 0,
-              itemName:     x.itemName || "",
-              // itemDate:     toIsoDate(x.itemDate) || null,
-              itemDate:     toIsoDate(x.itemDate) || null,
-              paidAmount:   Number(x.paidAmount) || 0,
-              taxSubmitted: Number(x.taxSubmitted) || 0,
-              isDeleted:    !!x.isDeleted
-            }))
-          };
+            // ฟังก์ชันช่วยจัดการวันที่ (Safe Date for Cloud)
+            function toSafeIso(val) {
+                if (!val) return null;
+                const d = new Date(val);
+                if (isNaN(d.getTime())) return null;
+
+                // บังคับเป็นเที่ยงวัน UTC (T12:00:00Z) เพื่อสร้าง Safe Zone 12 ชม.
+                // ป้องกันวันที่ดีดกลับไปวันก่อนหน้าเมื่อรันบน Cloud Contabo
+                return `${d.getFullYear()}-${("0" + (d.getMonth() + 1)).slice(-2)}-${("0" + d.getDate()).slice(-2)}T12:00:00Z`;
+            }
+
+            return {
+                docNo: $('#docNo').val()?.trim() || "",
+                bookNo: $('#bookNo').val()?.trim() || "",
+
+                // แก้ไข: ใช้ Safe ISO แทน .toISOString()
+                docDate: toSafeIso($('#docDate').val()),
+
+                formTypeId: Number($('#ddlFormTypes').val()) || 0,
+                statusId: Number($('#ddlStatus').val()) || 0,
+                empId: Number($('#empId').val()) || 0,
+                recipientName: $('#recipientName').val()?.trim() || "",
+                recipientTaxId: $('#recipientTaxId').val()?.trim() || "",
+                recipientAddress: $('#recipientAddress').val()?.trim() || "",
+                recipientCustomerId: Number($('#recipientCustomerId').val()) || null,
+                recipientSupplierId: Number($('#recipientSupplierId').val()) || null,
+                recipientEmployeeId: Number($('#recipientEmployeeId').val()) || null,
+                totalPaidAmount: sums.paid,
+                totalTaxSubmitted: sums.tax,
+                payTo01: Number($('#payTo01').val()) || 0,
+                payTo02: Number($('#payTo02').val()) || 0,
+                payTo03: Number($('#payTo03').val()) || 0,
+                description: $('#description').val()?.trim() || "",
+                recipientTypeId: Number($('#ddlRecipientTypes').val()) || 0,
+
+                items: items.map(x => ({
+                    id: Number(x.id) || 0,
+                    itemId: Number(x.itemId) || 0,
+                    itemName: x.itemName || "",
+
+                    // แก้ไข: มั่นใจว่าฟังก์ชัน toIsoDate ของพี่ถูกแก้ให้เป็น T12:00:00Z แล้ว
+                    // หรือจะใช้ toSafeIso(x.itemDate) ตรงนี้เลยก็ได้ครับ
+                    itemDate: toSafeIso(x.itemDate),
+
+                    paidAmount: Number(x.paidAmount) || 0,
+                    taxSubmitted: Number(x.taxSubmitted) || 0,
+                    isDeleted: !!x.isDeleted
+                }))
+            };
         }
         // ----- Click: Save -----
         $('#btnSavePage').on('click', function (e) {

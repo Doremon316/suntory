@@ -623,8 +623,8 @@
                 success: function (data) {
 
                     $('#txtOrderNo').val(data.docNo);
-                    $('#txtOrderDate').datepicker('setDate', data.docDate);
-
+                   
+                    setDocDateFromResponse(data.docDate, "txtOrderDate")
                     // $('#ddlCustomer').val(data.customerId);
                     if (data.customerId) {
 
@@ -677,7 +677,8 @@
 
                     }
 
-                    $('#txtPickupDate').datepicker('setDate', data.pickupDate);
+                  
+                    setDocDateFromResponse(data.pickupDate, "txtPickupDate")
                     $('#txtPickupContact').val(data.pickupContact);
                     //$('#dllReturnLocation').val(data.returnLocationId);
                     //$('#dllReturnLocation').trigger('change');
@@ -702,8 +703,8 @@
                         });
 
                     }
-
-                    $('#txtReturnDate').datepicker('setDate', data.returnDate);
+                    setDocDateFromResponse(data.returnDate, "txtReturnDate")
+                    
                     $('#txtReturnContact').val(data.returnContact);
                     GenerateEditContainer(data.containers);
                 },
@@ -885,17 +886,20 @@
             const orderData = {
                 Id: id,
                 DocNo: $('#txtOrderNo').val(),
-                DocDate: $('#txtOrderDate').val() ? new Date($('#txtOrderDate').val()).toISOString() : null,
+                DocDate: $('#txtOrderDate').val() ? moment($('#txtOrderDate').val()).format('YYYY-MM-DD') : null,
+                //DocDate: $('#txtOrderDate').val() ? new Date($('#txtOrderDate').val()).toISOString() : null,
                 CustomerId: $('#ddlCustomer').val() ? parseInt($('#ddlCustomer').val()) : null,
                 OrderTypeId: $('#ddlOrderType').val() !== "ทั้งหมด" ? parseInt($('#ddlOrderType').val()) : null,
                 StatusId: 1,
                 BookingNo1: $('#txtBooking1').val(),
                 BookingNo2: $('#txtBooking2').val(),
                 PickupLocationId: $('#dllPickupLocation').val() ? parseInt($('#dllPickupLocation').val()) : null,
-                PickupDate: $('#txtPickupDate').val() ? new Date($('#txtPickupDate').val()).toISOString() : null,
+                //PickupDate: $('#txtPickupDate').val() ? new Date($('#txtPickupDate').val()).toISOString() : null,
+                PickupDate: $('#txtPickupDate').val() ? moment($('#txtPickupDate').val()).format('YYYY-MM-DD') : null,
                 PickupContact: $('#txtPickupContact').val(),
                 ReturnLocationId: $('#dllReturnLocation').val() ? parseInt($('#dllReturnLocation').val()) : null,
-                ReturnDate: $('#txtReturnDate').val() ? new Date($('#txtReturnDate').val()).toISOString() : null,
+                //ReturnDate: $('#txtReturnDate').val() ? new Date($('#txtReturnDate').val()).toISOString() : null,
+                ReturnDate: $('#txtReturnDate').val() ? moment($('#txtReturnDate').val()).format('YYYY-MM-DD') : null,
                 ReturnContact: $('#txtReturnContact').val(),
                 Description: '',
                 UpdateDate: new Date().toISOString(),
@@ -1034,6 +1038,20 @@
             var regex = new RegExp('[\\?&]' + name + '=([^&#]*)');
             var results = regex.exec(location.search);
             return results === null ? '' : decodeURIComponent(results[1].replace(/\+/g, ' '));
+        }
+
+        function parseIsoToLocal(iso) {
+            if (!iso) return null;
+            // รองรับทั้ง "2025-10-16T00:00:00" และ "2025-10-16T00:00:00Z"
+            const s = String(iso);
+            const d = new Date(s);
+            return isNaN(d) ? null : d;   // ให้ browser parse เป็น local
+        }
+        // ใช้ตอนโหลดเอกสาร
+        //setDocDateFromResponse(invoice.docDate,"docDate");
+        function setDocDateFromResponse(dateFromDb, dateId) {
+            const d = parseIsoToLocal(dateFromDb);
+            $('#' + dateId).datepicker('setDate', d); // ← ให้ datepicker จัดรูปแบบให้
         }
 
     </script>

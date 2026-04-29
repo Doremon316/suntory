@@ -1034,9 +1034,21 @@
         //==========================================Utility Functions==========================================
 
         function toIsoDate(dmy) {
-            // สมมติ dmy = "25-06-2025"
-            const [d, m, y] = dmy.split('-');
-            return new Date(`${y}-${m}-${d}`).toISOString();
+            if (!dmy) return null;
+
+            // รองรับทั้งแบบ - และ /
+            const separator = dmy.includes('-') ? '-' : '/';
+            const [d, m, y] = dmy.split(separator);
+
+            if (!d || !m || !y) return null;
+
+            // เติม 0 ข้างหน้ากรณีเลขหลักเดียว (เช่น 5 -> 05)
+            const cleanD = d.padStart(2, '0');
+            const cleanM = m.padStart(2, '0');
+
+            // ส่งออกเป็น "YYYY-MM-DDT12:00:00Z"
+            // ท่านี้จะทำให้วันที่ไม่กระโดดแน่นอน ไม่ว่าจะเปิดจากที่ไหนในโลก
+            return `${y}-${cleanM}-${cleanD}T12:00:00Z`;
         }
         function formatDate(dateStr) {
             if (!dateStr) return '-';
@@ -1059,10 +1071,32 @@
         function formatNumber(v) { return (safeFloat(v, 0)).toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 }); }
         function parsePickerToIso(s) { // รับ d-M-yyyy หรือ dd/MM/yyyy
             if (!s) return null;
+
+            // 1. พยายามดึงตัวเลข วัน, เดือน, ปี ด้วย Regex
             const m = s.match(/(\d{1,2})[\/\-](\d{1,2})[\/\-](\d{2,4})/);
-            if (!m) { const d = new Date(s); return isNaN(d.getTime()) ? null : d.toISOString(); }
-            let [, dd, mm, yy] = m; if (yy.length === 2) yy = (parseInt(yy, 10) + 2000) + '';
-            const d = new Date(+yy, +mm - 1, +dd); return isNaN(d.getTime()) ? null : d.toISOString();
+
+            let dd, mm, yyyy;
+
+            if (m) {
+                [, dd, mm, yyyy] = m;
+                // กรณีปีส่งมา 2 หลัก (เช่น 25) ให้แปลงเป็น 4 หลัก (2025)
+                if (yyyy.length === 2) yyyy = (parseInt(yyyy, 10) + 2000) + '';
+            } else {
+                // กรณี format ไม่ตรง regex แต่ JavaScript พอจะ parse ได้
+                const d = new Date(s);
+                if (isNaN(d.getTime())) return null;
+                dd = d.getDate();
+                mm = d.getMonth() + 1;
+                yyyy = d.getFullYear();
+            }
+
+            // 2. เติม 0 ข้างหน้าให้เป็น format dd และ mm
+            const cleanDD = ("0" + dd).slice(-2);
+            const cleanMM = ("0" + mm).slice(-2);
+
+            // 3. ส่งออกแบบ "เที่ยงวันสากล" (T12:00:00Z)
+            // ท่านี้ปลอดภัยที่สุดสำหรับ Cloud (Contabo) และ PostgreSQL
+            return `${yyyy}-${cleanMM}-${cleanDD}T12:00:00Z`;
         }
         function dtResetAndFill($table, rowsHtml) {
             if ($.fn.DataTable && $.fn.DataTable.isDataTable($table)) {

@@ -616,83 +616,48 @@
         }
 
         function SaveEmployee() {
-
+            // 1. ตรวจสอบ Validation
             if (!$("#EmployeeForm").valid()) {
-                // ถ้าฟอร์มไม่ถูกต้อง จะแสดงข้อความ Error Message
-                // และหยุดการทำงานของฟังก์ชันทันที
                 return;
             }
 
+            // 2. กำหนด Mode และ ID
+            var mode = $('#hdMode').val() === 'add' ? "SaveEmployee" : "EditEmployee";
+            var id = $('#hdMode').val() === 'add' ? 0 : parseInt($('#hdEmployeeId').val());
 
-            var d = new Date();
-            var month = d.getMonth() + 1;
-            var day = d.getDate();
+            var update_by = window.localStorage.getItem("userId") || "System";
 
-            var currentDate = d.getFullYear() + '-' +
-                (('' + month).length < 2 ? '0' : '') + month + '-' +
-                (('' + day).length < 2 ? '0' : '') + day;
-            var id = 0;
-            var mode = "";
-            if ($('#hdMode').val() == 'add') {
-                mode = "SaveEmployee";
-                id = 0
-            } else {
-                mode = "EditEmployee";
-                id = $('#hdEmployeeId').val();
-            }
-
-
-            var EmployeeCode = $('#txtEmployeeCode').val();
-            var EmployeeIdCard = $('#txtEmployeeIdCard').val();
-            var firstName = $('#txtFirstname').val();
-            var lastName = $('#txtLastname').val();
-            var maritalStatus = $('#dllMStatus').val(); // ค่าที่เลือกจาก dropdown
-            var birthday = $('#txtBirthday').val()
-                ? new Date($('#txtBirthday').val()).toISOString()
-                : null;
-
-            var age = $('#txtAge').val();
-            var startDate = $('#txtStartday').val()
-                ? new Date($('#txtStartday').val()).toISOString()
-                : null;
-
-
-            var retireDate = $('#txtRetireday').val()
-                ? new Date($('#txtRetireday').val()).toISOString()
-                : null;
-
-            var address = $('#txtAddress').val();
-            var province = $('#txtProvince').val();
-            var zipCode = $('#txtZipCode').val();
-            var tel = $('#txtTel').val();
-            var update_by = window.localStorage.getItem("userId");
-            var remark = $('#txtRemark').val();
-
-
+            // 3. รวบรวมข้อมูล
             var dataToSend = {
                 id: id,
-                EmployeeCode: EmployeeCode,
-                Id13: EmployeeIdCard,
-                Firstname: firstName,
-                Lastname: lastName,
-                MarrieStatus: maritalStatus,
-                BirthDate: birthday,
-                Age: age,
-                StartDate: startDate,
-                EndDate: retireDate,
-                Address: address,
-                Province: province,
-                ZipCode: zipCode,
-                PhoneNumber: tel,
-                UpdateDate: currentDate,
+                EmployeeCode: $('#txtEmployeeCode').val(),
+                Id13: $('#txtEmployeeIdCard').val(),
+                Firstname: $('#txtFirstname').val(),
+                Lastname: $('#txtLastname').val(),
+                MarrieStatus: $('#dllMStatus').val(),
+
+                // ใช้ท่ามาตรฐาน: ส่ง YYYY-MM-DD สตริงเพียวๆ 
+                // Backend C# จะได้รับวันที่ตรงเป๊ะ ไม่โดน Timezone Browser ดึงถอยหลัง
+                BirthDate: $('#txtBirthday').val() ? moment($('#txtBirthday').val()).format('YYYY-MM-DD') : null,
+                StartDate: $('#txtStartday').val() ? moment($('#txtStartday').val()).format('YYYY-MM-DD') : null,
+                EndDate: $('#txtRetireday').val() ? moment($('#txtRetireday').val()).format('YYYY-MM-DD') : null,
+
+                Age: $('#txtAge').val() ? parseInt($('#txtAge').val()) : 0,
+                Address: $('#txtAddress').val(),
+                Province: $('#txtProvince').val(),
+                ZipCode: $('#txtZipCode').val(),
+                PhoneNumber: $('#txtTel').val(),
+                Remark: $('#txtRemark').val(),
+
+                // สำหรับ UpdateDate: 
+                // ถ้า PostgreSQL บังคับ UTC ให้ส่งแบบมี T...Z หรือให้ C# เป็นคนใส่ DateTime.UtcNow จะดีที่สุด
+                UpdateDate: new Date().toISOString(),
                 UpdateBy: update_by,
-                Status: "1",
+                Status: "1"
             };
 
-
-
-            if (EmployeeCode != "" && EmployeeIdCard != "" && firstName != "" && lastName != "") {
-
+            // 4. AJAX Call
+            if (dataToSend.EmployeeCode && dataToSend.Id13 && dataToSend.Firstname && dataToSend.Lastname) {
                 $.ajax({
                     type: 'POST',
                     headers: { "Authorization": "Bearer " + window.localStorage.getItem("token") },
@@ -700,26 +665,28 @@
                     contentType: "application/json; charset=utf-8",
                     data: JSON.stringify(dataToSend),
                     success: function (result) {
-                        $('#success-alert-modal').modal('show');
-                        if (mode == 'SaveEmployee') {
-                            $("#EmployeeForm")[0].reset();
+                        // แสดง Modal สำเร็จ (ใช้ชื่อตามที่คุณมีในโปรเจกต์)
+                        if ($('#success-alert-modal').length) {
+                            $('#success-alert-modal').modal('show');
+                        } else {
+                            alert('บันทึกข้อมูลสำเร็จ');
+                        }
 
+                        // ล้างฟอร์มและปิด Modal
+                        $("#EmployeeForm")[0].reset();
+                        if (mode !== 'SaveEmployee') {
+                            $('#modalAddEmployee').modal('hide'); // ใช้ hide แทน toggle จะชัวร์กว่า
                         }
-                        else {
-                            $("#EmployeeForm")[0].reset();
-                            $('#modalAddEmployee').modal('toggle');
-                        }
-                        console.log(result);
-                        GenerateEmployee();
+
+                        GenerateEmployee(); // Refresh ตารางพนักงาน
                     },
-                    error: function () {
-                        alert('Failed to receive the Data');
-                        console.log('Failed ');
+                    error: function (xhr, status, error) {
+                        console.error('Error:', xhr.responseText);
+                        alert('เกิดข้อผิดพลาด: ' + (xhr.responseText || error));
                     }
                 });
-            }
-            else {
-
+            } else {
+                alert('กรุณากรอกข้อมูลที่จำเป็นให้ครบถ้วน');
             }
         }
 
@@ -818,9 +785,18 @@
         }
 
         function toIsoDate(str) {
+            if (!str) return null;
             // สมมติ str = "dd/MM/yyyy"
-            const [d, m, y] = str.split('/');
-            return new Date(`${y}-${m}-${d}T00:00:00Z`).toISOString();
+            const parts = str.split('/');
+            if (parts.length !== 3) return null;
+
+            const d = parts[0];
+            const m = parts[1];
+            const y = parts[2];
+
+            // สร้างวันที่โดยระบุเวลาเป็น 12:00:00 (เที่ยงวัน) แทน 00:00:00
+            // วิธีนี้จะทำให้วันที่ 29 ไม่ว่าจะบวกหรือลบ Timezone ยังไง ก็ยังเป็นวันที่ 29
+            return `${y}-${m}-${d}T12:00:00Z`;
         }
     </script>
 

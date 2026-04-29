@@ -26,7 +26,7 @@
 <head>
     @Html.Partial("~/Views/Shared/title-meta.cshtml")
 
-   <!-- Bootstrap Datepicker css -->
+    <!-- Bootstrap Datepicker css -->
     <link href="~/assets/vendor/bootstrap-datepicker/css/bootstrap-datepicker.min.css" rel="stylesheet" type="text/css" />
 
     <!-- Select2 Plugins css -->
@@ -1037,7 +1037,7 @@
                     success: function (res) {
                         console.log('Allowance response:', res);
 
-                       
+
                         renderJobTransaction(res.jobTransaction || []);
 
                         renderAllowancePaymentItem(res.allowancePaymentItem || []);
@@ -1232,7 +1232,7 @@
             // //         sumActToll += actualToll;
             // //         sumActPort += actualPort;
             // //         sumRemain += remain;
-                    
+
             // //         const jobDateStr = r.jobDate
             // //             ? new Date(r.jobDate).toLocaleDateString('th-TH') // 👉 format เป็นวัน/เดือน/ปี ไทย
             // //             : '';
@@ -1954,7 +1954,7 @@
             async function loadByIdAndRender(id) {
 
                 console.log("loadByIdAndRender:", id);
-                 
+
                 isLoadByIdMode = true;
 
                 const $loading = $('#loadingIndicator'); // ถ้ามี
@@ -1980,7 +1980,7 @@
                     // Items & Jobs
                     console.log("Rendering allowancePaymentItem and jobTransaction:", res);
 
-                   
+
                     renderJobTransaction(res?.jobTransaction || []);
 
                     renderAllowancePaymentItem(res?.allowancePaymentItem || []);
@@ -2016,21 +2016,49 @@
             $select.append(option).trigger('change');
         }
         function toIsoDate(str) {
-            // สมมติ str = "dd/MM/yyyy"
-            const [d,m,y] = str.split('/');
-            return new Date(`${y}-${m}-${d}T00:00:00Z`).toISOString();
+            if (!str) return null;
+
+            // 1. แยก วัน/เดือน/ปี ออกจากกัน
+            const parts = str.split('/');
+            if (parts.length !== 3) return null;
+
+            // เตรียมตัวเลขให้เป็น 2 หลักเสมอ (Padding)
+            const d = parts[0].padStart(2, '0');
+            const m = parts[1].padStart(2, '0');
+            const y = parts[2];
+
+            // 2. ส่งออกเป็น String ISO แบบเที่ยงวัน (T12:00:00Z)
+            // เลิกใช้ new Date().toISOString() เพื่อตัดปัญหาการคำนวณผิดพลาดของ Browser
+            return `${y}-${m}-${d}T12:00:00Z`;
         }
         function toIsoFromPicker(s) {
             if (!s) return null;
+
+            // 1. ดึงตัวเลข วัน, เดือน, ปี ด้วย Regex
             const m = s.match(/(\d{1,2})[\/\-](\d{1,2})[\/\-](\d{2,4})/);
-            if (!m) {
+
+            let dd, mm, yyyy;
+
+            if (m) {
+                [, dd, mm, yyyy] = m;
+                // จัดการกรณีปี 2 หลัก (เช่น 26 -> 2026)
+                if (yyyy.length === 2) yyyy = (parseInt(yyyy, 10) + 2000) + '';
+            } else {
+                // กรณี format ไม่ตรง แต่พยายาม parse ด้วย Date ปกติ
                 const d = new Date(s);
-                return isNaN(d.getTime()) ? null : d.toISOString();
+                if (isNaN(d.getTime())) return null;
+                dd = d.getDate();
+                mm = d.getMonth() + 1;
+                yyyy = d.getFullYear();
             }
-            let [ , dd, mm, yyyy ] = m;
-            if (yyyy.length === 2) yyyy = (parseInt(yyyy,10) + 2000) + '';
-            const iso = new Date(+yyyy, +mm - 1, +dd);
-            return isNaN(iso.getTime()) ? null : iso.toISOString();
+
+            // 2. เติม 0 ข้างหน้าให้เป็น format dd และ mm (เช่น 5 -> 05)
+            const cleanDD = ("0" + dd).slice(-2);
+            const cleanMM = ("0" + mm).slice(-2);
+
+            // 3. ส่งออกเป็น String ISO รูปแบบเที่ยงวันสากล (T12:00:00Z)
+            // วิธีนี้จะทำให้ไม่ว่าเครื่องจะอยู่ Timezone ไหน วันที่ก็จะไม่ขยับข้ามวันแน่นอนครับ
+            return `${yyyy}-${cleanMM}-${cleanDD}T12:00:00Z`;
         }
         function badgeClass(data) {
             switch (data) {
@@ -2089,14 +2117,25 @@
         }
         function fmtNum(v){ return (safeFloat(v,0)).toLocaleString(undefined,{minimumFractionDigits:2, maximumFractionDigits:2}); }
         // แปลงวันที่รูปแบบ d-M-yyyy ของ input datepicker → ISO string (UTC)
-        function dmyToIsoOrNull(s){
-        if(!s) return null;
-        // รองรับทั้ง d-M-yyyy และ d/M/yyyy
-        const m = s.trim().match(/^(\d{1,2})[-/](\d{1,2})[-/](\d{4})$/);
-        if(!m) return null;
-        const d = parseInt(m[1],10), mo = parseInt(m[2],10)-1, y = parseInt(m[3],10);
-        const dt = new Date(Date.UTC(y, mo, d, 0, 0, 0));
-        return isNaN(dt.getTime()) ? null : dt.toISOString();
+        function dmyToIsoOrNull(s) {
+            if (!s) return null;
+
+            // 1. ตัดช่องว่างและตรวจสอบ Format ด้วย Regex
+            const m = s.trim().match(/^(\d{1,2})[-/](\d{1,2})[-/](\d{4})$/);
+            if (!m) return null;
+
+            // 2. แยกค่า วัน, เดือน, ปี
+            const day = m[1].padStart(2, '0');
+            const month = m[2].padStart(2, '0');
+            const year = m[3];
+
+            // 3. ตรวจสอบความถูกต้องของวันที่ (เช็กว่าวันที่ไม่มีอยู่จริงหรือไม่ เช่น 31/02)
+            const dt = new Date(`${year}-${month}-${day}T12:00:00Z`);
+            if (isNaN(dt.getTime())) return null;
+
+            // 4. ส่งออกเป็น String ISO แบบเที่ยงวันสากลตรงๆ
+            // การต่อ String แบบนี้ชัวร์ที่สุด เพราะไม่ต้องผ่านการคำนวณซ้ำของ Browser
+            return `${year}-${month}-${day}T12:00:00Z`;
         }
 
         function parseNumber(val) {

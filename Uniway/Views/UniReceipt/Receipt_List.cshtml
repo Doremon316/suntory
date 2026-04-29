@@ -1054,9 +1054,22 @@
         //==========================================Utility Functions==========================================
 
         function toIsoDate(dmy) {
-            // สมมติ dmy = "25-06-2025"
-            const [d, m, y] = dmy.split('-');
-            return new Date(`${y}-${m}-${d}`).toISOString();
+            if (!dmy) return null;
+
+            // รองรับทั้งแบบที่ใช้ขีด (-) และสแลช (/)
+            const separator = dmy.includes('-') ? '-' : '/';
+            const parts = dmy.split(separator);
+
+            if (parts.length !== 3) return null;
+
+            // เตรียมตัวเลขให้เป็น 2 หลัก (เช่น 5 กลายเป็น 05)
+            const d = parts[0].padStart(2, '0');
+            const m = parts[1].padStart(2, '0');
+            const y = parts[2];
+
+            // ส่งออกเป็น String ISO แบบเที่ยงวันสากลตรงๆ
+            // วิธีนี้จะไม่โดน Browser หักลบเวลาจนวันที่เพี้ยนแน่นอนครับ
+            return `${y}-${m}-${d}T12:00:00Z`;
         }
         function formatDate(dateStr) {
             if (!dateStr) return '-';
@@ -1079,10 +1092,32 @@
         function formatNumber(v) { return (safeFloat(v, 0)).toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 }); }
         function parsePickerToIso(s) { // รับ d-M-yyyy หรือ dd/MM/yyyy
             if (!s) return null;
+
+            // 1. ดึงตัวเลข วัน, เดือน, ปี ด้วย Regex
             const m = s.match(/(\d{1,2})[\/\-](\d{1,2})[\/\-](\d{2,4})/);
-            if (!m) { const d = new Date(s); return isNaN(d.getTime()) ? null : d.toISOString(); }
-            let [, dd, mm, yy] = m; if (yy.length === 2) yy = (parseInt(yy, 10) + 2000) + '';
-            const d = new Date(+yy, +mm - 1, +dd); return isNaN(d.getTime()) ? null : d.toISOString();
+
+            let dd, mm, yyyy;
+
+            if (m) {
+                [, dd, mm, yyyy] = m;
+                // จัดการกรณีปี 2 หลัก (เช่น 26 -> 2026)
+                if (yyyy.length === 2) yyyy = (parseInt(yyyy, 10) + 2000) + '';
+            } else {
+                // กรณี format ไม่ตรง regex แต่พอจะ parse ได้
+                const d = new Date(s);
+                if (isNaN(d.getTime())) return null;
+                dd = d.getDate();
+                mm = d.getMonth() + 1;
+                yyyy = d.getFullYear();
+            }
+
+            // 2. ปรับตัวเลขให้เป็น 2 หลักเสมอ (Padding)
+            const cleanDD = ("0" + dd).slice(-2);
+            const cleanMM = ("0" + mm).slice(-2);
+
+            // 3. ส่งออกแบบ String ISO เที่ยงวันสากล (T12:00:00Z)
+            // วิธีนี้จะล็อควันที่ให้นิ่งสนิท ป้องกันปัญหา "วันที่ติดลบ" ในโปรเจกต์ Uniway ครับ
+            return `${yyyy}-${cleanMM}-${cleanDD}T12:00:00Z`;
         }
         function dtResetAndFill($table, rowsHtml) {
 

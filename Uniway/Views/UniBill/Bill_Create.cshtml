@@ -1221,23 +1221,50 @@
              // เพิ่มเข้าไปใน <select> แล้วบังคับให้ Select2 รีเฟรช
              $select.append(option).trigger('change');
          }
-         function toIsoDate(str) {
-             // สมมติ str = "dd/MM/yyyy"
-             const [d,m,y] = str.split('/');
-             return new Date(`${y}-${m}-${d}T00:00:00Z`).toISOString();
-         }
-         function toIsoFromPicker(s) {
-             if (!s) return null;
-             const m = s.match(/(\d{1,2})[\/\-](\d{1,2})[\/\-](\d{2,4})/);
-             if (!m) {
-                 const d = new Date(s);
-                 return isNaN(d.getTime()) ? null : d.toISOString();
-             }
-             let [ , dd, mm, yyyy ] = m;
-             if (yyyy.length === 2) yyyy = (parseInt(yyyy,10) + 2000) + '';
-             const iso = new Date(+yyyy, +mm - 1, +dd);
-             return isNaN(iso.getTime()) ? null : iso.toISOString();
-         }
+        function toIsoDate(str) {
+            if (!str) return null;
+            // สมมติ str = "dd/MM/yyyy"
+            const parts = str.split('/');
+            if (parts.length !== 3) return null;
+
+            const d = parts[0];
+            const m = parts[1];
+            const y = parts[2];
+
+            // สร้างวันที่โดยระบุเวลาเป็น 12:00:00 (เที่ยงวัน) แทน 00:00:00
+            // วิธีนี้จะทำให้วันที่ 29 ไม่ว่าจะบวกหรือลบ Timezone ยังไง ก็ยังเป็นวันที่ 29
+            return `${y}-${m}-${d}T12:00:00Z`;
+        }
+        function toIsoFromPicker(s) {
+            if (!s) return null;
+
+            // 1. พยายามดึงตัวเลข วัน, เดือน, ปี ออกมา
+            const m = s.match(/(\d{1,2})[\/\-](\d{1,2})[\/\-](\d{2,4})/);
+
+            let dd, mm, yyyy;
+
+            if (m) {
+                [, dd, mm, yyyy] = m;
+                if (yyyy.length === 2) yyyy = (parseInt(yyyy, 10) + 2000) + '';
+            } else {
+                // กรณีไม่ใช่ format dd/mm/yyyy ให้ใช้ Date Object ช่วยดึงเลขออกมา
+                const d = new Date(s);
+                if (isNaN(d.getTime())) return null;
+                dd = d.getDate();
+                mm = d.getMonth() + 1;
+                yyyy = d.getFullYear();
+            }
+
+            // 2. จัด Format ใหม่ให้เป็น String ISO แบบ "เที่ยงวันสากล"
+            // เติม 0 ข้างหน้าถ้าเลขหลักเดียว
+            const cleanDD = ("0" + dd).slice(-2);
+            const cleanMM = ("0" + mm).slice(-2);
+
+            // ส่งออกเป็น 2026-04-29T12:00:00Z 
+            // วิธีนี้ C# จะได้รับวันที่ 29 แน่นอน และ PostgreSQL ก็ยอมรับเพราะมีตัว Z
+            return `${yyyy}-${cleanMM}-${cleanDD}T12:00:00Z`;
+        }
+
          function badgeClass(data) {
              switch (data) {
                  case -1: return 'badge-info-lighten';   // ร่าง / Draft
@@ -1274,7 +1301,15 @@
          }
         function formatDateYYYYMMDD(dateStr) {
             if (!dateStr) return '';
-            return new Date(dateStr).toISOString().split('T')[0];
+
+            var date = new Date(dateStr);
+
+            // ดึง วัน เดือน ปี แยกกันตาม "Local Time" ของเครื่อง ไม่ใช้ ISO
+            var year = date.getFullYear();
+            var month = ("0" + (date.getMonth() + 1)).slice(-2);
+            var day = ("0" + date.getDate()).slice(-2);
+
+            return year + "-" + month + "-" + day;
         }
          // ฟังก์ชันเช็คสถานะปุ่ม
          function updateNewInvoiceButtonState() {

@@ -1060,7 +1060,9 @@
             const docDateTo = $('#printDocDateTo').val();
             const revenueType = parseInt($('#revnueTypeSort').val()) || 0;
             const sortBy = $('#sortBySelect').val() || "date";
-            const sortDirection = "asc"; // ถ้าพี่อยากเพิ่ม dropdown สำหรับ sort direction ก็ทำเพิ่มได้
+            const sortDirection = "asc";
+
+            // สังเกตชื่อ name ของ radio ให้ดีนะครับ (ในโค้ดพี่เขียน printType เฉยๆ แต่ใน payload เขียน ptintType)
             const printType = parseInt($('input[name="printType"]:checked').val()) || 3;
 
             if (!docDateFrom || !docDateTo) {
@@ -1068,19 +1070,34 @@
                 return;
             }
 
-            // ปิด modal ก่อนเปิด pdf
+            // ฟังก์ชันช่วยจัดการวันที่ให้ปลอดภัยจาก Timezone (Safe Date)
+            function toSafeIso(dateStr) {
+                if (!dateStr) return null;
+                const d = new Date(dateStr);
+                if (isNaN(d.getTime())) return null;
+
+                const y = d.getFullYear();
+                const m = ("0" + (d.getMonth() + 1)).slice(-2);
+                const day = ("0" + d.getDate()).slice(-2);
+
+                // ส่งเป็นเที่ยงวัน UTC เพื่อล็อควันที่ให้ตรงกันทั้ง Local และ Cloud
+                return `${y}-${m}-${day}T12:00:00Z`;
+            }
+
+            // ปิด modal
             $('#printInvoiceSortModal').modal('hide');
 
             const payload = {
-                docDateFrom: new Date(docDateFrom).toISOString(),
-                docDateTo: new Date(docDateTo).toISOString(),
+                // แก้ไข: เลิกใช้ .toISOString() ตรงๆ
+                docDateFrom: toSafeIso(docDateFrom),
+                docDateTo: toSafeIso(docDateTo),
                 sortBy: sortBy,
                 sortDirection: sortDirection,
-                ptintType: printType,
+                ptintType: printType, // พี่เช็กตัวสะกด "ptint" อีกทีนะพี่ว่าใน C# ใช้ตัวนี้มั้ย
                 revenueType: revenueType
             };
 
-            console.log("📄 ส่งพิมพ์ตามช่วงวันที่:", payload);
+            console.log("📄 ส่งพิมพ์ตามช่วงวันที่ (Safe Date):", payload);
             previewInvoiceSortPdf(payload);
         });
 
