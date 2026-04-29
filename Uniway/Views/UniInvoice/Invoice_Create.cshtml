@@ -3291,6 +3291,8 @@
                 }
                 clearManageInvoiceForm();
 
+                console.log("Invoice data to load into form:", invoice);
+
                 window.currentInvoiceId = invoice.id; // เก็บ ID ของ Invoice ที่จะแก้ไข
 
                 // ✅ 1. SET ค่าลงในฟอร์ม
@@ -3308,7 +3310,7 @@
                 $('#frmManageInvoice input[name="chequeNo"]').val(invoice.chequeNo);
                 //$('#frmManageInvoice select[name="revenueTypeId"]').val(invoice.revenueTypeId).trigger('change');
                 $('#ddlInvoiceType').val(invoice.revenueTypeId).trigger('change');
-                $('#frmManageInvoice input[name="description"]').val(invoice.description);
+                $('#invoiceDescription').val(invoice.description);
                 $('#frmManageInvoice input[name="totalAmount"]').val(invoice.totalAmount);
                 $('#frmManageInvoice input[name="totalVat"]').val(invoice.totalVat);
                 $('#frmManageInvoice input[name="grandTotal"]').val(invoice.grandTotal);
