@@ -672,9 +672,11 @@
             var mode = ($('#hdMode').val() == 'add') ? "SaveCars" : "EditCars";
 
             // จัดการเรื่องวันที่ (แนะนำใช้ ISO String)
-            var BuyDate = $('#txtBuyDate').val() ? new Date($('#txtBuyDate').val()).toISOString() : null;
-            var TaxDate = $('#txtTaxDate').val() ? new Date($('#txtTaxDate').val()).toISOString() : null;
+      
 
+            var BuyDate = $('#txtBuyDate').val() ? moment($('#txtBuyDate').val()).format('YYYY-MM-DD') : null;
+           
+            var TaxDate = $('#txtTaxDate').val() ? moment($('#txtTaxDate').val()).format('YYYY-MM-DD') : null;
             // แก้ปัญหา Decimal: แปลง String เป็น Number
             var Price = parseFloat($('#txtPrice').val().replace(/,/g, '')) || 0;
             var Vat = parseFloat($("#txtVat").val().replace(/,/g, '')) || 0;
@@ -828,9 +830,18 @@
         }
 
         function toIsoDate(str) {
+            if (!str) return null;
             // สมมติ str = "dd/MM/yyyy"
-            const [d, m, y] = str.split('/');
-            return new Date(`${y}-${m}-${d}T00:00:00Z`).toISOString();
+            const parts = str.split('/');
+            if (parts.length !== 3) return null;
+
+            const d = parts[0];
+            const m = parts[1];
+            const y = parts[2];
+
+            // สร้างวันที่โดยระบุเวลาเป็น 12:00:00 (เที่ยงวัน) แทน 00:00:00
+            // วิธีนี้จะทำให้วันที่ 29 ไม่ว่าจะบวกหรือลบ Timezone ยังไง ก็ยังเป็นวันที่ 29
+            return `${y}-${m}-${d}T12:00:00Z`;
         }
     </script>
 

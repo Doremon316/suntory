@@ -636,54 +636,68 @@
             }
 
             function saveData() {
-                // 1. สร้างอ็อบเจ็กต์ payload ตาม DTO ที่ API ต้องการ
+                // 1. เตรียมข้อมูลพื้นฐาน
                 let supplierId = parseInt($('#ddlSupplier').val()) || 0;
                 let supplierName = $('#ddlSupplier').select2('data')[0]?.text || '';
                 let bankName = $('#ddlBank').select2('data')[0]?.text || '';
                 let bankId = parseInt($('#ddlBank').val()) || 0;
 
+                // ฟังก์ชันช่วยจัดการวันที่ (Safe Date for Cloud)
+                function toSafeIso(selector) {
+                    const val = $(selector).val();
+                    if (!val) return null;
+                    const d = new Date(val);
+                    if (isNaN(d.getTime())) return null;
+
+                    // ดึง ปี-เดือน-วัน จากเครื่อง User แล้วต่อ String เป็นเที่ยงวันสากล
+                    // วิธีนี้จะช่วยสร้างระยะปลอดภัย 12 ชม. ป้องกันวันที่ดีดกลับไปวันก่อนหน้า
+                    return `${d.getFullYear()}-${("0" + (d.getMonth() + 1)).slice(-2)}-${("0" + d.getDate()).slice(-2)}T12:00:00Z`;
+                }
+
                 const payload = {
-                    supplierId:       supplierId,
-                    docNo:            $('#docNo').val()               || '',
-                    docDate:          $('#docDate').val()             ? new Date($('#docDate').val()).toISOString() : null,
-                    statusId:         '1', //default status
-                    supplierName:     supplierName,
-                    supplierAddress:  '',// ถ้าไม่ใช้ฝั่ง client ก็เว้นว่าง
-                    supplierTaxId:    '',// ถ้าไม่ใช้ฝั่ง client ก็เว้นว่าง
-                    supplierBranch:   '',// ถ้าไม่ใช้ฝั่ง client ก็เว้นว่าง
-                    description:      $('#description').val()         || '',
-                    bankId:           bankId,
-                    bankName:         bankName,
-                    bankAccountNo:    $('#bankAccountNo').val()         || '',
-                    bankBranch:       $('#bankBranch').val()         || '',
-                    chequeNo:         $('#chqNo').val()             || '',
-                    paymentDate:      $('#payDate').val()         ? new Date($('#payDate').val()).toISOString() : null,
-                    paymentMethodId:  parseInt($('input[name=radioPayType]:checked').val()) || 0,
-                    totalAmount:      parseFloat($('#totalAmount').val().replace(/,/g,'')) || 0,
-                    totalVat:         parseFloat($('#vatAmount').val().replace(/,/g,''))     || 0,
-                    grandTotal:       parseFloat($('#grandTotal').val().replace(/,/g,''))   || 0,
-                    isVatable:        $('#vatCheck').is(':checked'),
-                    items:            [],   // จะเติม array ของ items ด้านล่าง
-                    statusName:       ''    // ถ้าไม่ใช้ฝั่ง client ก็เว้นว่าง
+                    supplierId: supplierId,
+                    docNo: $('#docNo').val() || '',
+
+                    // แก้ไข: เลิกใช้ .toISOString() ตรงๆ
+                    docDate: toSafeIso('#docDate'),
+                    paymentDate: toSafeIso('#payDate'),
+
+                    statusId: '1',
+                    supplierName: supplierName,
+                    supplierAddress: '',
+                    supplierTaxId: '',
+                    supplierBranch: '',
+                    description: $('#description').val() || '',
+                    bankId: bankId,
+                    bankName: bankName,
+                    bankAccountNo: $('#bankAccountNo').val() || '',
+                    bankBranch: $('#bankBranch').val() || '',
+                    chequeNo: $('#chqNo').val() || '',
+                    paymentMethodId: parseInt($('input[name=radioPayType]:checked').val()) || 0,
+                    totalAmount: parseFloat($('#totalAmount').val().replace(/,/g, '')) || 0,
+                    totalVat: parseFloat($('#vatAmount').val().replace(/,/g, '')) || 0,
+                    grandTotal: parseFloat($('#grandTotal').val().replace(/,/g, '')) || 0,
+                    isVatable: $('#vatCheck').is(':checked'),
+                    items: []
                 };
 
                 // 2. เติมรายการ items จากตาราง
-                $('#tableItemList tbody tr').not('.table-light') // ข้ามแถว VAT/Total
-                    .each(function(){
+                $('#tableItemList tbody tr').not('.table-light')
+                    .each(function () {
+                        const itemName = $(this).find('.rowItemList').val() || '';
+                        const rawAmt = $(this).find('.rowAmountInput').val() || '';
+                        const amount = parseFloat(rawAmt.replace(/,/g, '')) || 0;
+                        const desc = $(this).find('.rowItemDesc').val() || '';
 
-                    const itemName  = $(this).find('.rowItemList').val()   || '';
-                    let rawAmt = $(this).find('.rowAmountInput').val() || '';
-                    const amount    = parseFloat(rawAmt.replace(/,/g,'')) || 0;
-                    const desc      = $(this).find('.rowItemDesc').val()   || '';
-
-
-                    payload.items.push({
-                    supplierPaymentId: payload.supplierId,
-                    itemName:          itemName,
-                    totalAmount:       amount,
-                    description:       desc
+                        payload.items.push({
+                            // ตรงนี้ต้องระวัง: ปกติ Item ควรมี ID ของมันเอง หรือถ้าเป็นงานใหม่ส่ง 0
+                            // หรือถ้าพี่ใช้ supplierId ผูกไว้ใน DTO ก็ตามเดิมครับ
+                            supplierPaymentId: 0,
+                            itemName: itemName,
+                            totalAmount: amount,
+                            description: desc
+                        });
                     });
-                });
 
                 console.log('Payload to POST:', payload);
 
@@ -692,93 +706,107 @@
                     url: AppConfig.ServiceBaseUrl + '/api/supplier-payments',
                     type: 'POST',
                     headers: {
-                    'Authorization': 'Bearer ' + window.localStorage.getItem('token')
+                        'Authorization': 'Bearer ' + window.localStorage.getItem('token')
                     },
                     contentType: 'application/json',
                     data: JSON.stringify(payload),
-                    success: function(res) {
-                    console.log('Save response:', res);
-                    alert('บันทึกสำเร็จ! เลขที่เอกสาร : '+ res.docNo);
-                        // ถ้าต้องการ redirect หรือ reset form ก็ตามสะดวก
-                        clearPage();
+                    success: function (res) {
+                        console.log('Save response:', res);
+                        alert('บันทึกสำเร็จ! เลขที่เอกสาร : ' + (res.docNo || ''));
+                        if (typeof clearPage === "function") clearPage();
                     },
-                    error: function(xhr) {
-                    console.error('Error saving:', xhr.responseText);
-                    alert('เกิดข้อผิดพลาด: ' + xhr.status);
+                    error: function (xhr) {
+                        console.error('Error saving:', xhr.responseText);
+                        alert('เกิดข้อผิดพลาดในการบันทึก: ' + xhr.status);
                     }
                 });
             }
 
             function updateData() {
-                // 1. สร้างอ็อบเจ็กต์ payload ตาม DTO ที่ API ต้องการ
+                console.log("updateData called with pageId:", pageId);
+
+                // 1. ฟังก์ชันช่วยจัดการวันที่ (Safe Date for Cloud)
+                function toSafeIso(selector) {
+                    const val = $(selector).val();
+                    if (!val) return null;
+                    const d = new Date(val);
+                    if (isNaN(d.getTime())) return null;
+
+                    // ส่งเป็นเที่ยงวัน UTC (T12:00:00Z) เพื่อป้องกันวันที่ดีดกลับไปวันก่อนหน้า
+                    return `${d.getFullYear()}-${("0" + (d.getMonth() + 1)).slice(-2)}-${("0" + d.getDate()).slice(-2)}T12:00:00Z`;
+                }
+
+                // 2. รวบรวมค่าจากฟอร์ม
                 let supplierId = parseInt($('#ddlSupplier').val()) || 0;
                 let supplierName = $('#ddlSupplier').select2('data')[0]?.text || '';
                 let bankName = $('#ddlBank').select2('data')[0]?.text || '';
                 let bankId = parseInt($('#ddlBank').val()) || 0;
 
                 const payload = {
-                    Id : pageId, // ใช้ ID เดิมเพื่ออัพเดต
-                    supplierId:       supplierId,
-                    docNo:            $('#docNo').val()               || '',
-                    docDate:          $('#docDate').val()             ? new Date($('#docDate').val()).toISOString() : null,
-                    statusId:         '1', //default status
-                    supplierName:     supplierName,
-                    supplierAddress:  '',// ถ้าไม่ใช้ฝั่ง client ก็เว้นว่าง
-                    supplierTaxId:    '',// ถ้าไม่ใช้ฝั่ง client ก็เว้นว่าง
-                    supplierBranch:   '',// ถ้าไม่ใช้ฝั่ง client ก็เว้นว่าง
-                    description:      $('#description').val()         || '',
-                    bankId:           bankId,
-                    bankName:         bankName,
-                    bankAccountNo:    $('#bankAccountNo').val()         || '',
-                    bankBranch:       $('#bankBranch').val()         || '',
-                    chequeNo:         $('#chqNo').val()             || '',
-                    paymentDate:      $('#payDate').val()         ? new Date($('#payDate').val()).toISOString() : null,
-                    paymentMethodId:  parseInt($('input[name=radioPayType]:checked').val()) || 0,
-                    totalAmount:      parseFloat($('#totalAmount').val().replace(/,/g,'')) || 0,
-                    totalVat:         parseFloat($('#vatAmount').val().replace(/,/g,''))     || 0,
-                    grandTotal:       parseFloat($('#grandTotal').val().replace(/,/g,''))   || 0,
-                    isVatable:        $('#vatCheck').is(':checked'),
-                    items:            [],   // จะเติม array ของ items ด้านล่าง
-                    statusName:       ''    // ถ้าไม่ใช้ฝั่ง client ก็เว้นว่าง
+                    Id: pageId, // ใช้ ID เดิมเพื่ออัพเดต
+                    supplierId: supplierId,
+                    docNo: $('#docNo').val() || '',
+
+                    // แก้ไข: เลิกใช้ .toISOString() ตรงๆ
+                    docDate: toSafeIso('#docDate'),
+                    paymentDate: toSafeIso('#payDate'),
+
+                    statusId: '1',
+                    supplierName: supplierName,
+                    supplierAddress: '',
+                    supplierTaxId: '',
+                    supplierBranch: '',
+                    description: $('#description').val() || '',
+                    bankId: bankId,
+                    bankName: bankName,
+                    bankAccountNo: $('#bankAccountNo').val() || '',
+                    bankBranch: $('#bankBranch').val() || '',
+                    chequeNo: $('#chqNo').val() || '',
+                    paymentMethodId: parseInt($('input[name=radioPayType]:checked').val()) || 0,
+                    totalAmount: parseFloat($('#totalAmount').val().replace(/,/g, '')) || 0,
+                    totalVat: parseFloat($('#vatAmount').val().replace(/,/g, '')) || 0,
+                    grandTotal: parseFloat($('#grandTotal').val().replace(/,/g, '')) || 0,
+                    isVatable: $('#vatCheck').is(':checked'),
+                    items: [],
+                    statusName: ''
                 };
 
-                // 2. เติมรายการ items จากตาราง
-                $('#tableItemList tbody tr').not('.table-light') // ข้ามแถว VAT/Total
-                    .each(function(){
+                // 3. เติมรายการ items จากตาราง
+                $('#tableItemList tbody tr').not('.table-light, .summary')
+                    .each(function () {
+                        const itemName = $(this).find('.rowItemList').val() || '';
+                        const rawAmt = $(this).find('.rowAmountInput').val() || '';
+                        const amount = parseFloat(rawAmt.replace(/,/g, '')) || 0;
+                        const desc = $(this).find('.rowItemDesc').val() || '';
 
-                    const itemName  = $(this).find('.rowItemList').val()   || '';
-                    let rawAmt = $(this).find('.rowAmountInput').val() || '';
-                    const amount    = parseFloat(rawAmt.replace(/,/g,'')) || 0;
-                    const desc      = $(this).find('.rowItemDesc').val()   || '';
-
-
-                    payload.items.push({
-                    supplierPaymentId: payload.supplierId,
-                    itemName:          itemName,
-                    totalAmount:       amount,
-                    description:       desc
+                        payload.items.push({
+                            supplierPaymentId: pageId, // ในการ Update ควรผูกกับ ID ของตัวแม่
+                            itemName: itemName,
+                            totalAmount: amount,
+                            description: desc
+                        });
                     });
-                });
 
                 console.log('Payload to UPDATE:', payload);
 
-                // 3. ส่ง AJAX
+                // 4. ส่ง AJAX อัปเดต
                 $.ajax({
                     url: AppConfig.ServiceBaseUrl + '/api/supplier-payments/update',
                     type: 'POST',
                     headers: {
-                    'Authorization': 'Bearer ' + window.localStorage.getItem('token')
+                        'Authorization': 'Bearer ' + window.localStorage.getItem('token')
                     },
                     contentType: 'application/json',
                     data: JSON.stringify(payload),
-                    success: function(res) {
-                    alert('บันทึกแก้ไขข้อมูล สำเร็จ!');
-                        // ถ้าต้องการ redirect หรือ reset form ก็ตามสะดวก
-                        loadSupplierPaymentData(pageId); // โหลดข้อมูลใหม่
+                    success: function (res) {
+                        alert('บันทึกแก้ไขข้อมูล สำเร็จ!');
+                        if (typeof loadSupplierPaymentData === "function") {
+                            loadSupplierPaymentData(pageId); // โหลดข้อมูลใหม่มาโชว์
+                        }
                     },
-                    error: function(xhr) {
-                    console.error('Error saving:', xhr.responseText);
-                    alert('เกิดข้อผิดพลาด: ' + xhr.status);
+                    error: function (xhr) {
+                        console.error('Update error:', xhr.responseText);
+                        alert('เกิดข้อผิดพลาดในการอัปเดต: ' + xhr.status);
                     }
                 });
             }

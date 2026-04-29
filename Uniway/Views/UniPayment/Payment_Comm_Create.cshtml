@@ -922,48 +922,60 @@
             let bankName = $('#ddlBank').select2('data')[0]?.text || '';
             let bankId = parseInt($('#ddlBank').val()) || 0;
 
+            // ฟังก์ชันช่วยจัดการวันที่ (Safe Date)
+            function toSafeIso(selector) {
+                const val = $(selector).val();
+                if (!val) return null;
+                const d = new Date(val);
+                if (isNaN(d.getTime())) return null;
+                // บังคับเป็นเที่ยงวัน UTC เพื่อป้องกัน Timezone Offset
+                return `${d.getFullYear()}-${("0" + (d.getMonth() + 1)).slice(-2)}-${("0" + d.getDate()).slice(-2)}T12:00:00Z`;
+            }
 
             // 1. สร้าง payload จากฟอร์ม
             const payload = {
-                customerId:       customerId || 0,
-                docNo:            $('#docNo').val().trim() || '',
-                docDate:          $('#docDate').val() ? new Date($('#docDate').val()).toISOString() : null,
-                dueDate:          null,
-                statusId:         '1', //default status
-                customerName:     customerName || '',
-                customerAddress:  $('#customerAddress').val().trim() || '',
-                customerTaxId:    $('#customerTaxId').val().trim() || '',
-                customerBranch:   $('#customerBranch').val().trim() || '',
-                description:      $('#description').val().trim() || '',
-                bankId:           bankId || 0,
-                bankName:         bankName || '',
-                bankAccountNo:    $('#bankAccountNo').val().trim() || '',
-                bankBranch:       $('#bankBranch').val().trim() || '',
-                chequeNo:         $('#chqNo').val().trim() || '',
-                paymentDueDate:   $('#payDate').val() ? new Date($('#payDate').val()).toISOString() : null,
-                paymentMethodId:  parseInt($('input[name=paymentMethod]:checked').val()) || 0,
-                totalAmount:      parseFloat($('#commissionTotal').val().replace(/,/g, '')) || 0,
-                totalVat:         0,
-                grandTotal:       parseFloat($('#commissionTotal').val().replace(/,/g, '')) || 0,
-                isVatable:        false, // ไม่ใช้ VAT
+                customerId: customerId || 0,
+                docNo: $('#docNo').val().trim() || '',
+
+                // แก้ไข: ใช้ Safe ISO แทน .toISOString()
+                docDate: toSafeIso('#docDate'),
+                paymentDueDate: toSafeIso('#payDate'),
+
+                dueDate: null,
+                statusId: '1',
+                customerName: customerName || '',
+                customerAddress: $('#customerAddress').val().trim() || '',
+                customerTaxId: $('#customerTaxId').val().trim() || '',
+                customerBranch: $('#customerBranch').val().trim() || '',
+                description: $('#description').val().trim() || '',
+                bankId: bankId || 0,
+                bankName: bankName || '',
+                bankAccountNo: $('#bankAccountNo').val().trim() || '',
+                bankBranch: $('#bankBranch').val().trim() || '',
+                chequeNo: $('#chqNo').val().trim() || '',
+                paymentMethodId: parseInt($('input[name=paymentMethod]:checked').val()) || 0,
+                totalAmount: parseFloat($('#commissionTotal').val().replace(/,/g, '')) || 0,
+                totalVat: 0,
+                grandTotal: parseFloat($('#commissionTotal').val().replace(/,/g, '')) || 0,
+                isVatable: false,
                 items: []
             };
 
             // 2. เติม items จากตาราง Commission
             $('#tableCommissionList tbody tr')
                 .not('.summary')
-                .each(function() {
-                const $tr = $(this);
-                payload.items.push({
-                        id:                     parseInt($tr.attr('comm-item-id')) || 0,
-                        commissionPaymentsId:   0,
-                        receiptId:              parseInt($tr.data('receipt-id')) || 0,
-                        tripCount:              parseFloat($tr.find('.rounds').val()) || 0,
-                        pricePerTrip:           parseFloat($tr.find('.price-per-round').val()) || 0,
-                        totalAmount:            parseFloat($tr.find('.amount-paid').val().replace(/,/g, '')) || 0,
-                        description:            $tr.find('.description').text().trim() || ''
+                .each(function () {
+                    const $tr = $(this);
+                    payload.items.push({
+                        id: parseInt($tr.attr('comm-item-id')) || 0,
+                        commissionPaymentsId: 0,
+                        receiptId: parseInt($tr.data('receipt-id')) || 0,
+                        tripCount: parseFloat($tr.find('.rounds').val()) || 0,
+                        pricePerTrip: parseFloat($tr.find('.price-per-round').val()) || 0,
+                        totalAmount: parseFloat($tr.find('.amount-paid').val().replace(/,/g, '')) || 0,
+                        description: $tr.find('.description').text().trim() || ''
+                    });
                 });
-            });
 
             console.log('Commission Payload:', payload);
 
@@ -974,115 +986,107 @@
                 headers: { 'Authorization': 'Bearer ' + localStorage.getItem('token') },
                 contentType: 'application/json',
                 data: JSON.stringify(payload),
-                success: function(res) {
-                alert('บันทึกสำเร็จ! ID: ' + res.id);
-                    clearPage();
+                success: function (res) {
+                    alert('บันทึกสำเร็จ!');
+                    if (typeof clearPage === "function") clearPage();
                 },
-                error: function(xhr) {
-                console.error('Save error:', xhr.responseText);
-                alert('เกิดข้อผิดพลาด: ' + xhr.status);
+                error: function (xhr) {
+                    console.error('Save error:', xhr.responseText);
+                    alert('เกิดข้อผิดพลาด: ' + (xhr.status || 'Unknown Error'));
                 }
             });
         }
         function updateData() {
-
             console.log("updateData called with pageId:", pageId);
 
+            // 1. ฟังก์ชันช่วยจัดการวันที่ (Safe Date) - ป้องกันวันที่ติดลบ 1 วัน
+            function toSafeIso(selector) {
+                const val = $(selector).val();
+                if (!val) return null;
+                const d = new Date(val);
+                if (isNaN(d.getTime())) return null;
+                // ส่งเป็นเที่ยงวัน UTC เพื่อล็อควันที่ให้ตรงกันทั้ง Local และ Cloud
+                return `${d.getFullYear()}-${("0" + (d.getMonth() + 1)).slice(-2)}-${("0" + d.getDate()).slice(-2)}T12:00:00Z`;
+            }
 
-            // 1. รวบรวมค่าจากฟอร์ม
-            const id               = pageId; // สมมติเก็บไว้ที่ตัวแปร pageId
-            const customerId       = parseInt($('#ddlCustomer').val(), 10) || 0;
-            const customerName     = $('#ddlCustomer').select2('data')[0]?.text || '';
-            const docNo            = $('#docNo').val() || '';
-            const docDate          = $('#docDate').val() ? new Date($('#docDate').val()).toISOString()  : null;
-            const dueDate          = null;         // ถ้ามี input ชื่อ dueDate
-            const statusId         = parseInt($('#ddlStatus').val(), 10) || 0;  // สมมติมี dropdown สถานะ
-            const customerAddress  = $('#address').val() || '';
-            const customerTaxId    = $('#taxId').val() || '';
-            const customerBranch   = $('#branch').val() || '';
-            const description      = $('#description').val() || '';
-            const bankId           = parseInt($('#ddlBank').val(), 10) || 0;
-            const bankName         = $('#ddlBank').select2('data')[0]?.text || '';
-            const bankAccountNo    = $('#bankAccountNo').val() || '';
-            const bankBranch       = $('#bankBranch').val() || '';
-            const chequeNo         = $('#chqNo').val() || '';
-            const paymentDueDate   = $('#payDate').val()
-                                        ? new Date($('#payDate').val()).toISOString()
-                                        : null;
-            const paymentMethodId  = parseInt($('input[name=radioPayType]:checked').val(), 10) || 0;
-            const totalAmount      = parseFloat($('#commissionTotal').val().replace(/,/g, '')) || 0;
-            const totalVat         = 0;
-            const grandTotal       = parseFloat($('#commissionTotal').val().replace(/,/g, '')) || 0;
-            const isVatable        = false; // ไม่ใช้ VAT
+            // 2. รวบรวมค่าจากฟอร์ม
+            const customerId = parseInt($('#ddlCustomer').val(), 10) || 0;
+            const customerName = $('#ddlCustomer').select2('data')[0]?.text || '';
+            const bankId = parseInt($('#ddlBank').val(), 10) || 0;
+            const bankName = $('#ddlBank').select2('data')[0]?.text || '';
+            const totalAmount = parseFloat($('#commissionTotal').val().replace(/,/g, '')) || 0;
 
-            // 2. สร้าง payload ตาม CommissionPaymentUpdateDto
+            // 3. สร้าง payload ตาม CommissionPaymentUpdateDto
             const payload = {
-                Id:                  id,
-                CustomerId:          customerId,
-                DocNo:               docNo,
-                DocDate:             docDate,
-                DueDate:             dueDate,
-                StatusId:            statusId,
-                CustomerName:        customerName,
-                CustomerAddress:     customerAddress,
-                CustomerTaxId:       customerTaxId,
-                CustomerBranch:      customerBranch,
-                Description:         description,
-                BankId:              bankId,
-                BankName:            bankName,
-                BankAccountNo:       bankAccountNo,
-                BankBranch:          bankBranch,
-                ChequeNo:            chequeNo,
-                PaymentDueDate:      paymentDueDate,
-                PaymentMethodId:     paymentMethodId,
-                TotalAmount:         totalAmount,
-                TotalVat:            totalVat,
-                GrandTotal:          grandTotal,
-                IsVatable:           isVatable,
-                Items:               []    // เติมรายการด้านล่าง
+                Id: pageId,
+                CustomerId: customerId,
+                DocNo: $('#docNo').val() || '',
+
+                // แก้ไข: ใช้ Safe ISO แทน .toISOString()
+                DocDate: toSafeIso('#docDate'),
+                PaymentDueDate: toSafeIso('#payDate'),
+
+                DueDate: null,
+                StatusId: parseInt($('#ddlStatus').val(), 10) || 0,
+                CustomerName: customerName,
+                CustomerAddress: $('#address').val() || '',
+                CustomerTaxId: $('#taxId').val() || '',
+                CustomerBranch: $('#branch').val() || '',
+                Description: $('#description').val() || '',
+                BankId: bankId,
+                BankName: bankName,
+                BankAccountNo: $('#bankAccountNo').val() || '',
+                BankBranch: $('#bankBranch').val() || '',
+                ChequeNo: $('#chqNo').val() || '',
+                PaymentMethodId: parseInt($('input[name=radioPayType]:checked').val(), 10) || 0,
+                TotalAmount: totalAmount,
+                TotalVat: 0,
+                GrandTotal: totalAmount,
+                IsVatable: false,
+                Items: []
             };
 
-            // 3. เติม Items จากตาราง Commission
-            $('#tableCommissionList tbody tr').not('.table-light').each(function() {
-                const $tr           = $(this);
-                const commItemId    = parseInt($tr.attr('comm-item-id'), 10)        || 0;
-                const receiptId     = parseInt($tr.data('receipt-id'), 10)          || 0;
-                 const tripCount     = parseFloat($tr.find('.rounds').val())  || 0;
-                const pricePerTrip  = parseFloat($tr.find('.price-per-round').val())  || 0;
-                const amountPaid    = parseFloat($tr.find('.amount-paid').val())      || 0;
+            // 4. เติม Items จากตาราง Commission
+            $('#tableCommissionList tbody tr').not('.table-light, .summary').each(function () {
+                const $tr = $(this);
+                const commItemId = parseInt($tr.attr('comm-item-id'), 10) || 0;
+                const receiptId = parseInt($tr.data('receipt-id'), 10) || 0;
+                const tripCount = parseFloat($tr.find('.rounds').val()) || 0;
+                const pricePerTrip = parseFloat($tr.find('.price-per-round').val()) || 0;
+                const amountPaid = parseFloat($tr.find('.amount-paid').val().replace(/,/g, '')) || 0;
 
                 payload.Items.push({
-                Id:                     commItemId,
-                CommissionPaymentsId:   id,
-                ReceiptId:              receiptId,
-                TripCount:              tripCount,
-                PricePerTrip:           pricePerTrip,
-                TotalAmount:            amountPaid,
-                Description:            ''        // ถ้ามี input อื่น เก็บได้ที่นี่
+                    Id: commItemId,
+                    CommissionPaymentsId: pageId,
+                    ReceiptId: receiptId,
+                    TripCount: tripCount,
+                    PricePerTrip: pricePerTrip,
+                    TotalAmount: amountPaid,
+                    Description: ''
                 });
             });
 
             console.log('PUT payload:', payload);
 
-            // 4. ส่ง AJAX อัพเดต
+            // 5. ส่ง AJAX อัพเดต
             $.ajax({
                 url: AppConfig.ServiceBaseUrl + '/api/commission-payments/update',
-                method: 'POST',           // ตาม API ของคุณ
+                method: 'POST', // หรือ 'PUT' ตามที่ API พี่กำหนด
                 headers: {
-                'Authorization': 'Bearer ' + window.localStorage.getItem('token')
+                    'Authorization': 'Bearer ' + window.localStorage.getItem('token')
                 },
                 contentType: 'application/json',
                 data: JSON.stringify(payload),
-                success: function(res) {
-                alert('อัปเดตสำเร็จ! ID: ' + res.id);
-                // ถ้าต้องการ รีโหลด หรือนำทางต่อ
+                success: function (res) {
+                    alert('อัปเดตสำเร็จ! ID: ' + (res.id || pageId));
+                    // นำทางกลับหรือรีโหลดตามความต้องการ
                 },
-                error: function(xhr) {
-                console.error('Error updating:', xhr.responseText);
-                alert('อัปเดตไม่สำเร็จ: ' + xhr.status);
+                error: function (xhr) {
+                    console.error('Error updating:', xhr.responseText);
+                    alert('อัปเดตไม่สำเร็จ: ' + xhr.status + " - " + xhr.responseText);
                 }
             });
-            }
+        }
 
         //================================== Load data from Commission Payment ID EditMode ==================================
         //Mode Edit Function

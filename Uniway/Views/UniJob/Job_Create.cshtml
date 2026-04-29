@@ -1248,59 +1248,75 @@
             var month = d.getMonth() + 1;
             var day = d.getDate();
 
-
-
             var status = $("#ddlOrderStatusSearch").val();
             var pickupDate = $('#txtPickUpDateSerach').val() || null;
             var returnDate = $('#txtReturnDateSerach').val() || null;
-            //let formattedDate = $.format.date(pickupDate, "dd/MM/yyyy");
 
             var update_by = window.localStorage.getItem("userId");
+
+            // currentDate สำหรับ DocDate (ถ้า backend ไม่ซีเรียสเรื่องเวลา ส่งแค่ yyyy-mm-dd ก็พอ)
             var currentDate = d.getFullYear() + '-' +
                 (('' + month).length < 2 ? '0' : '') + month + '-' +
                 (('' + day).length < 2 ? '0' : '') + day;
 
-            const orderData = {
+            // ฟังก์ชันช่วยแปลงวันที่จาก Picker (dd/mm/yyyy) ให้เป็น ISO แบบเที่ยงวัน
+            function toSafeIsoFromPicker(val) {
+                if (!val) return null;
+                try {
+                    // สมมติ Picker ส่งมาเป็น dd/mm/yyyy หรือตามที่ convertDateFormat ทำ
+                    // ถ้าพี่มีฟังก์ชัน parsePickerToIso ที่เราแก้กันไว้ก่อนหน้านี้ ใช้ตัวนั้นได้เลยครับ
+                    // แต่ถ้าจะเขียนตรงนี้:
+                    const parts = val.split('/'); // หรือตาม format ที่พี่ใช้
+                    if (parts.length === 3) {
+                        return `${parts[2]}-${parts[1]}-${parts[0]}T12:00:00Z`;
+                    }
+                    // ถ้าไม่ใช่ format / ลองใช้ Date parse ปกติแต่บังคับเที่ยงวัน
+                    const dt = new Date(val);
+                    return `${dt.getFullYear()}-${("0" + (dt.getMonth() + 1)).slice(-2)}-${("0" + dt.getDate()).slice(-2)}T12:00:00Z`;
+                } catch (e) {
+                    return null;
+                }
+            }
 
+            const orderData = {
                 Id: 0,
                 DocNo: null,
-                DocDate: currentDate, // Convert to ISO string for backend
-                CustomerId: null, // Convert to int
+                DocDate: currentDate,
+                CustomerId: null,
                 OrderTypeId: null,
-                StatusId: status, // You'll need to set a default or dynamic status ID
+                StatusId: status,
                 BookingNo1: null,
                 BookingNo2: null,
-                PickupLocationId: null, // Convert to int
-                PickupDate: pickupDate ? toIsoDate(convertDateFormat(pickupDate)) : null,
-                PickupContact: '',
-                ReturnLocationId: null,
-                ReturnDate: returnDate ? toIsoDate(convertDateFormat(returnDate)) : null,
-                ReturnContact: '',
-                Description: '', // Add a field for description if you have one, or leave empty
-                UpdateDate: new Date().toISOString(), // Set current date/time
-                UpdateBy: 'System', // Replace with actual user if logged in
-                IsDeleted: false
+                PickupLocationId: null,
 
+                // แก้ไขจุดนี้: ใช้ฟังก์ชันที่ปลอดภัยจาก Timezone
+                PickupDate: toSafeIsoFromPicker(pickupDate),
+                ReturnDate: toSafeIsoFromPicker(returnDate),
+
+                PickupContact: '',
+                ReturnContact: '',
+                Description: '',
+                UpdateDate: new Date().toISOString(), // ตัวนี้เป็น Timestamp ของระบบ ใช้ ISO ปกติได้
+                UpdateBy: 'System',
+                IsDeleted: false
             };
 
             $.ajax({
                 type: "POST",
                 url: AppConfig.ServiceBaseUrl + "/Transportservice/GetOrdersList",
-                // use token
                 headers: { "Authorization": "Bearer " + window.localStorage.getItem("token") },
                 data: JSON.stringify(orderData),
                 contentType: "application/json; charset=utf-8",
                 dataType: "json",
                 success: function (response) {
-                    console.log("renderOrder" + response.d);
+                    console.log("renderOrder Success");
                     renderOrder(response);
                 },
-                failure: function (response) {
-                    alert(response.d);
+                error: function (xhr) {
+                    console.error("Error:", xhr.responseText);
+                    // alert("ไม่สามารถดึงข้อมูลรายการได้");
                 }
-
             });
-
         }
 
         function GenerateOrderContainer() {
@@ -2084,7 +2100,8 @@
 
                 }],
                 "bDestroy": true,
-                "bSort": false,
+                "bSort": true,             // 1. เปิดการเรียงลำดับ
+                "order": [[1, "asc"]],     // 2
                 "paging": false,
                 "filter": false,
                 "info": false,
@@ -2577,153 +2594,81 @@
         }
 
         function SaveJob(status) {
+            // 1. Validation ด้วย jQuery
+            const $jobForm = $("#jobForm");
+            const $jobCloseForm = $("#jobCloseForm");
 
             if (status == '1') {
-                if (!$("#jobForm").valid()) {
-                    console.log("Form validation failed. Stopping save operation.");
-                    return;
-                }
-
-
-
-            }
-            else {
-
-                if (!$("#jobForm").valid()) {
-                    console.log("Form validation failed. Stopping save operation.");
-                    return;
-                }
-
-                if (!$("#jobCloseForm").valid()) {
-
-                    console.log("Form validation failed. Stopping save operation.");
-                    return;
-                }
-
-            }
-
-            var d = new Date();
-            var month = d.getMonth() + 1;
-            var day = d.getDate();
-
-            var currentDate = d.getFullYear() + '-' +
-                (('' + month).length < 2 ? '0' : '') + month + '-' +
-                (('' + day).length < 2 ? '0' : '') + day;
-            var id = 0;
-            var mode = "";
-            if ($('#hdMode').val() == 'add') {
-                mode = "SaveJob";
-                id = 0
+                if (!$jobForm.valid()) return;
             } else {
-                mode = "EditJob";
-                id = $('#hdJobId').val();
+                if (!$jobForm.valid() || !$jobCloseForm.valid()) return;
             }
 
+            // 2. กำหนด Mode และ ID
+            const mode = $('#hdMode').val() === 'add' ? "SaveJob" : "EditJob";
+            const id = parseInt($('#hdJobId').val()) || 0;
+            const orderId = parseInt($('#hddOrderId').val()) || 0;
+            const update_by = window.localStorage.getItem("userId");
 
-
-
-
-            const empId = document.getElementById('ddlEmployee').value;
-            const carId = document.getElementById('ddlCars').value;
-            // const tailId = document.getElementById('ddlCarTails').value;
-            const tailNo = document.getElementById('txtCarTails').value;
-            const orderId = document.getElementById('hddOrderId').value;
-            const container1Id = document.getElementById('hdContainerId1_1').value;
-            const container2Id = document.getElementById('hdContainerId1_2').value;
-            const containerCode1 = document.getElementById('txtContainer2_2').value; // Note: You're sending container1Id for ContainerCode1 in dataToSend
-            const containerCode2 = document.getElementById('txtContainer2_4').value; // Note: You're sending container2Id for ContainerCode2 in dataToSend
-            const docDateString = document.getElementById('txtJobDate').value;
-            const closeDateString = document.getElementById('txtCloseDate').value;
-            const closeDescription = document.getElementById('txtCloseDescription').value;
-            let formattedDocDate = null;
-            if (docDateString) {
-                const dateObject = new Date(docDateString);
-                if (!isNaN(dateObject.getTime())) {
-                    formattedDocDate = dateObject.toISOString();
-                } else {
-                    console.warn("Invalid date format from txtJobDate:", docDateString);
-                }
+            // 3. ฟังก์ชันช่วยจัดการวันที่ (Safe Date สำหรับ Cloud)
+            function toSafeIso(selector) {
+                const val = $(selector).val();
+                if (!val) return null;
+                const d = new Date(val);
+                if (isNaN(d.getTime())) return null;
+                return `${d.getFullYear()}-${("0" + (d.getMonth() + 1)).slice(-2)}-${("0" + d.getDate()).slice(-2)}T12:00:00Z`;
             }
 
-            let formattedCloseDate = null;
-            if (closeDateString) {
-                const dateObject = new Date(closeDateString);
-                if (!isNaN(dateObject.getTime())) {
-                    formattedCloseDate = dateObject.toISOString();
-                } else {
-                    console.warn("Invalid date format from txtJobDate:", closeDateString);
-                }
-            }
-
-            var update_by = window.localStorage.getItem("userId");
-
-            // Initialize total amounts
-            let totalAdvanceAmount = 0;
-            let totalActualExpense = 0;
-
-            const jobStatusExpense = [];
-            const dataTable = $('#tableJobExpense').DataTable();
-
-            dataTable.rows().every(function () {
-                const rowNode = this.node();
-                const amountInput = $(rowNode).find('input.job-expense-amount');
-                const amount = parseFloat(amountInput.val()) || 0;
-                const jobExpenseIdInput = $(rowNode).find('input[type="hidden"]');
-                const jobExpenseId = parseInt(jobExpenseIdInput.val()) || null;
-
-                if (amount > 0) {
-                    jobStatusExpense.push({
-                        Amount: amount,
-                        JobExpenseId: jobExpenseId,
-                    });
-                    totalAdvanceAmount += amount; // Accumulate for TotalAdvanceAmount
-                }
-            });
-
-            const jobStatusExpenseReal = [];
-            const dataTableReal = $('#tableJobExpenseReal').DataTable();
-
-            dataTableReal.rows().every(function () {
-                const rowNodeReal = this.node();
-                const amountInputReal = $(rowNodeReal).find('input.job-expense-amount');
-                const amountReal = parseFloat(amountInputReal.val()) || 0;
-                const jobExpenseRealIdInput = $(rowNodeReal).find('input[type="hidden"]');
-                const jobExpenseRealId = parseInt(jobExpenseRealIdInput.val()) || null;
-
-                if (amountReal > 0) {
-                    jobStatusExpenseReal.push({
-                        Amount: amountReal,
-                        JobExpenseId: jobExpenseRealId,
-                    });
-                    totalActualExpense += amountReal; // Accumulate for TotalActualExpense
-                }
-            });
-
+            // 4. รวบรวมข้อมูลด้วย jQuery Selectors
             const dataToSend = {
-                Container1: container1Id,
-                Container2: container2Id,
-                ContainerCode1: containerCode1, // Use the actual container code input
-                ContainerCode2: containerCode2, // Use the actual container code input
+                Container1: $('#hdContainerId1_1').val(),
+                Container2: $('#hdContainerId1_2').val(),
+                ContainerCode1: $('#txtContainer2_2').val(),
+                ContainerCode2: $('#txtContainer2_4').val(),
                 Job: {
                     Id: id,
                     OrderId: orderId,
-                    DocDate: formattedDocDate,
-                    CloseDate: formattedCloseDate,
+                    DocDate: toSafeIso('#txtJobDate'),
+                    CloseDate: toSafeIso('#txtCloseDate'),
                     StatusId: parseInt(status),
-                    EmpId: empId ? parseInt(empId) : null,
-                    CarId: carId ? parseInt(carId) : null,
-                    TailNo: tailNo,
+                    EmpId: parseInt($('#ddlEmployee').val()) || null,
+                    CarId: parseInt($('#ddlCars').val()) || null,
+                    TailNo: $('#txtCarTails').val(),
                     UpdateDate: new Date().toISOString(),
                     UpdateBy: update_by,
                     IsDeleted: false,
-                    CloseDescription: closeDescription,
-                    TotalAdvanceAmount: totalAdvanceAmount, // Add TotalAdvanceAmount
-                    TotalActualExpense: totalActualExpense, // Add TotalActualExpense
+                    CloseDescription: $('#txtCloseDescription').val(),
+                    TotalAdvanceAmount: 0, // จะถูกแทนที่ด้านล่าง
+                    TotalActualExpense: 0  // จะถูกแทนที่ด้านล่าง
                 },
-                JobStatusExpense: jobStatusExpense,
-                JobStatusExpenseReal: jobStatusExpenseReal
+                JobStatusExpense: [],
+                JobStatusExpenseReal: []
             };
 
+            // 5. ดึงข้อมูลจาก DataTables (คงไว้ตามเดิมเพราะทำงานกับ Table Object)
+            const dtAdvance = $('#tableJobExpense').DataTable();
+            dtAdvance.rows().every(function () {
+                const row = $(this.node());
+                const amt = parseFloat(row.find('input.job-expense-amount').val()) || 0;
+                const expId = parseInt(row.find('input[type="hidden"]').val()) || null;
+                if (amt > 0) {
+                    dataToSend.JobStatusExpense.push({ Amount: amt, JobExpenseId: expId });
+                    dataToSend.Job.TotalAdvanceAmount += amt;
+                }
+            });
+
+            const dtReal = $('#tableJobExpenseReal').DataTable();
+            dtReal.rows().every(function () {
+                const row = $(this.node());
+                const amt = parseFloat(row.find('input.job-expense-amount').val()) || 0;
+                const expId = parseInt(row.find('input[type="hidden"]').val()) || null;
+                if (amt > 0) {
+                    dataToSend.JobStatusExpenseReal.push({ Amount: amt, JobExpenseId: expId });
+                    dataToSend.Job.TotalActualExpense += amt;
+                }
+            });
+
+            // 6. ส่งข้อมูล AJAX
             $.ajax({
                 type: 'POST',
                 headers: { "Authorization": "Bearer " + window.localStorage.getItem("token") },
@@ -2732,24 +2677,14 @@
                 data: JSON.stringify(dataToSend),
                 success: function (result) {
                     alert('บันทึกข้อมูลสำเร็จ');
-                    console.log(result);
-                    SelectOrderByDocNo()
-                    showJobManageDiv();
+                    if (typeof SelectOrderByDocNo === "function") SelectOrderByDocNo();
                     hideJobManageDiv();
-                    // location.reload();
                 },
-                error: function () {
-                    alert('Failed to receive the Data');
-                    console.log('Failed Save');
+                error: function (xhr) {
+                    console.error('Save Error:', xhr.responseText);
+                    alert('ไม่สามารถบันทึกข้อมูลได้: ' + (xhr.statusText || "Unknown Error"));
                 }
             });
-            //} else {
-            //    // Form is not valid, validation messages will be displayed automatically
-            //    console.log("Form validation failed. Cannot save data.");
-            //}
-
-
-
         }
 
         function getUrlParameter(name) {
@@ -2843,9 +2778,21 @@
         }
 
         function toIsoDate(dmy) {
-            // สมมติ dmy = "25-06-2025"
-            const [d, m, y] = dmy.split('-');
-            return new Date(`${y}-${m}-${d}`).toISOString();
+            if (!dmy) return null;
+
+            // รองรับทั้งแบบที่ใช้ขีด (-) และสแลช (/)
+            const separator = dmy.includes('-') ? '-' : '/';
+            const parts = dmy.split(separator);
+
+            if (parts.length !== 3) return null;
+
+            const d = parts[0].padStart(2, '0');
+            const m = parts[1].padStart(2, '0');
+            const y = parts[2];
+
+            // ส่งออกแบบ String ISO เที่ยงวันสากลตรงๆ
+            // ไม่ต้องผ่าน new Date().toISOString() เพื่อเลี่ยงการคำนวณ Timezone ที่ผิดพลาด
+            return `${y}-${m}-${d}T12:00:00Z`;
         }
 
         function convertDateFormat(dateString) {

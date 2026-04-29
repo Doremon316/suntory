@@ -1055,9 +1055,22 @@
         //==========================================Utility Functions==========================================
 
         function toIsoDate(dmy) {
-            // สมมติ dmy = "25-06-2025"
-            const [d, m, y] = dmy.split('-');
-            return new Date(`${y}-${m}-${d}`).toISOString();
+            if (!dmy) return null;
+
+            // รองรับทั้งแบบที่ใช้ขีด (-) และสแลช (/)
+            const separator = dmy.includes('-') ? '-' : '/';
+            const parts = dmy.split(separator);
+
+            if (parts.length !== 3) return null;
+
+            // เตรียม วัน และ เดือน ให้มี 2 หลักเสมอ (เช่น 5 เป็น 05)
+            const d = parts[0].padStart(2, '0');
+            const m = parts[1].padStart(2, '0');
+            const y = parts[2];
+
+            // ส่งออกเป็น String ISO เที่ยงวันสากลตรงๆ 
+            // วิธีนี้จะไม่โดน JavaScript หักลบเวลาจนข้ามวันเหมือนวิธีเดิม
+            return `${y}-${m}-${d}T12:00:00Z`;
         }
         function formatDate(dateStr) {
             if (!dateStr) return '-';

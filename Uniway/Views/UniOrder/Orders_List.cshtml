@@ -392,25 +392,44 @@
             var month = d.getMonth() + 1;
             var day = d.getDate();
 
-
-
             var status = $("#ddlOrderStatusSearch").val();
             var pickupDate = $('#txtPickUpDateSerach').val() || null;
             var pickupDateEnd = $('#txtPickUpDateEndSerach').val() || null;
             var returnDate = $('#txtReturnDateSerach').val() || null;
             var returnDateEnd = $('#txtReturnDateEndSerach').val() || null;
-            //let formattedDate = $.format.date(pickupDate, "dd/MM/yyyy");
 
             var update_by = window.localStorage.getItem("userId");
+
+            // 1. จัดการวันที่ปัจจุบัน (DocDate) ให้เป็น YYYY-MM-DD
             var currentDate = d.getFullYear() + '-' +
                 (('' + month).length < 2 ? '0' : '') + month + '-' +
                 (('' + day).length < 2 ? '0' : '') + day;
 
+            // 2. ฟังก์ชันภายในสำหรับจัดการ Safe Date (ใช้มาตรฐานเดียวกับที่แก้ไปก่อนหน้า)
+            function toSafeIsoFromValue(val) {
+                if (!val) return null;
+                // ถ้าพี่แก้ฟังก์ชัน toIsoDate และ convertDateFormat แล้ว สามารถเรียกใช้ท่าเดิมได้
+                // แต่ถ้าจะเขียนแบบชัวร์ๆ ตรงนี้เลย ให้ใช้ท่านี้ครับ:
+                try {
+                    // กรณี picker ส่งมาเป็น dd/mm/yyyy หรือ dd-mm-yyyy
+                    const parts = val.split(/[\/\-]/);
+                    if (parts.length === 3) {
+                        // จัดเรียงใหม่เป็น yyyy-mm-ddT12:00:00Z
+                        // เช็กนิดนึงว่า parts ไหนคือปี (ปกติปีจะอยู่ท้าย index 2)
+                        let d = parts[0].padStart(2, '0');
+                        let m = parts[1].padStart(2, '0');
+                        let y = parts[2];
+                        return `${y}-${m}-${d}T12:00:00Z`;
+                    }
+                    return null;
+                } catch (e) {
+                    return null;
+                }
+            }
+
             const customer = {
                 Customers_name: $('#txtCustomerSerach').val()
             };
-
-            const job = null;
 
             const pickupLocation = {
                 LocationsName: $('#txtPickupLocationSerach').val()
@@ -421,51 +440,51 @@
             };
 
             const orderData = {
-
                 Id: 0,
                 DocNo: $('#txtOrderNoSearch').val(),
-                DocDate: currentDate, // Convert to ISO string for backend
-                CustomerId: null, // Convert to int
-                OrderTypeId: $('#ddlOrderType').val() !== "ทั้งหมด" ? parseInt($('#ddlOrderType').val()) : null, // Convert to int
-                StatusId: status, // You'll need to set a default or dynamic status ID
+                DocDate: currentDate,
+                CustomerId: null,
+                OrderTypeId: $('#ddlOrderType').val() !== "ทั้งหมด" ? parseInt($('#ddlOrderType').val()) : null,
+                StatusId: status,
                 BookingNo1: $('#txtBookingSerach').val(),
                 BookingNo2: $('#txtBookingSerach').val(),
-                PickupLocationId:  null, // Convert to int
-                PickupDate: pickupDate ? toIsoDate(convertDateFormat(pickupDate)) : null,
-                PickupDateEnd: pickupDateEnd ? toIsoDate(convertDateFormat(pickupDateEnd)) : null,
+                PickupLocationId: null,
+
+                // --- แก้ไขจุดวันที่ค้นหา: ใช้ Safe ISO (T12:00:00Z) ---
+                PickupDate: toSafeIsoFromValue(pickupDate),
+                PickupDateEnd: toSafeIsoFromValue(pickupDateEnd),
+                ReturnDate: toSafeIsoFromValue(returnDate),
+                ReturnDateEnd: toSafeIsoFromValue(returnDateEnd),
+                // -----------------------------------------------
+
                 PickupContact: '',
-                ReturnLocationId: $('#dllReturnLocation').val() ? parseInt($('#dllReturnLocation').val()) : null, // Convert to int
-                ReturnDate: returnDate ? toIsoDate(convertDateFormat(returnDate)) : null,
-                ReturnDateEnd: returnDateEnd ? toIsoDate(convertDateFormat(returnDateEnd)) : null,
+                ReturnLocationId: $('#dllReturnLocation').val() ? parseInt($('#dllReturnLocation').val()) : null,
                 ReturnContact: '',
-                Description: '', // Add a field for description if you have one, or leave empty
-                UpdateDate: new Date().toISOString(), // Set current date/time
-                UpdateBy: 'System', // Replace with actual user if logged in
-                IsDeleted: false ,// Default to false
+                Description: '',
+                UpdateDate: new Date().toISOString(), // Timestamp ระบบ ใช้แบบปกติได้
+                UpdateBy: 'System',
+                IsDeleted: false,
                 Customer: customer,
                 PickupLocation: pickupLocation,
                 ReturnLocation: returnLocation
             };
 
-
             $.ajax({
                 type: "POST",
                 url: AppConfig.ServiceBaseUrl + "/Transportservice/GetOrdersList",
-                // use token
                 headers: { "Authorization": "Bearer " + window.localStorage.getItem("token") },
                 data: JSON.stringify(orderData),
                 contentType: "application/json; charset=utf-8",
                 dataType: "json",
                 success: function (response) {
-                    console.log("renderOrder" + response.d);
+                    console.log("renderOrder Success");
                     renderOrder(response);
                 },
-                failure: function (response) {
-                    alert(response.d);
+                error: function (xhr) {
+                    console.error("Search Error:", xhr.responseText);
+                    // alert("เกิดข้อผิดพลาดในการค้นหาข้อมูล");
                 }
-
             });
-
         }
 
         function ShowEdit(id) {
@@ -703,11 +722,23 @@
             });
         }
 
-
         function toIsoDate(dmy) {
-            // สมมติ dmy = "25-06-2025"
-            const [d, m, y] = dmy.split('-');
-            return new Date(`${y}-${m}-${d}`).toISOString();
+            if (!dmy) return null;
+
+            // รองรับทั้งแบบที่ใช้ขีด (-) และสแลช (/)
+            const separator = dmy.includes('-') ? '-' : '/';
+            const parts = dmy.split(separator);
+
+            if (parts.length !== 3) return null;
+
+            // เตรียม วัน และ เดือน ให้มี 2 หลักเสมอ (เช่น 5 เป็น 05)
+            const d = parts[0].padStart(2, '0');
+            const m = parts[1].padStart(2, '0');
+            const y = parts[2];
+
+            // ส่งออกเป็น String ISO เที่ยงวันสากลตรงๆ 
+            // วิธีนี้จะไม่โดน JavaScript หักลบเวลาจนข้ามวันเหมือนวิธีเดิม
+            return `${y}-${m}-${d}T12:00:00Z`;
         }
 
         function convertDateFormat(dateString) {

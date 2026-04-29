@@ -1375,39 +1375,47 @@
         function previewJobManyPdf() {
             console.log("previewJobManyPdf");
 
+            var docDateFrom = $("#printStartDate").val();
+            var docDateTo = $("#printEndDate").val();
 
-            var docDateFrom = $("#printStartDate").val()
-            var docDateTo = $("#printEndDate").val()
-
-            // ✅ เพิ่มการตรวจสอบ: ถ้า docDateFrom หรือ docDateTo เป็นค่าว่าง ให้แสดงการแจ้งเตือนและหยุดการทำงาน
+            // 1. ตรวจสอบค่าว่าง
             if (!docDateFrom || !docDateTo) {
                 alert("กรุณาเลือกวันเริ่มต้นและวันสิ้นสุด");
-                return; // หยุดการทำงานของ function
+                return;
             }
 
+            // 2. จัดการเรื่อง Sorting
             var selectedOrderValue = $('input[name="printOrder"]:checked').val();
+            var sortBy = selectedOrderValue || "date";
 
-            // ตัวอย่างผลลัพธ์:
-            // ถ้าเลือก 'พขร.' (customRadio6) จะได้ค่าเป็น "driver"
-            // ถ้าเลือก 'วันที่' (customRadio4) จะได้ค่าเป็น "date"
-
-            if (selectedOrderValue) {
-                var sortBy = selectedOrderValue;
-                // คุณสามารถนำ selectedOrderValue ไปใช้ต่อ เช่น ส่งไปที่ Server
-            } else {
-                console.log("ไม่มีตัวเลือกถูกเลือก");
-            }
-
+            // 3. ปิด Modal
             $('#printModal').modal('hide');
 
+            // 4. ฟังก์ชันช่วยแปลงวันที่ให้ปลอดภัย (Safe Date for Cloud)
+            function toSafeIso(dateStr) {
+                if (!dateStr) return null;
+                const d = new Date(dateStr);
+                if (isNaN(d.getTime())) return null;
+
+                const y = d.getFullYear();
+                const m = ("0" + (d.getMonth() + 1)).slice(-2);
+                const day = ("0" + d.getDate()).slice(-2);
+
+                // ส่งเที่ยงวันสากลเพื่อให้วันที่นิ่ง 100% ไม่ขยับข้ามวัน
+                return `${y}-${m}-${day}T12:00:00Z`;
+            }
 
             const payload = {
-                docDateFrom: new Date(docDateFrom).toISOString(),
-                docDateTo: new Date(docDateTo).toISOString(),
+                // แก้ไข: เปลี่ยนจาก new Date().toISOString() เป็น toSafeIso
+                docDateFrom: toSafeIso(docDateFrom),
+                docDateTo: toSafeIso(docDateTo),
                 sortBy: sortBy,
                 sortDirection: "asc"
             };
 
+            console.log("📄 Requesting PDF with Payload:", payload);
+
+            // 5. Fetch PDF
             fetch(AppConfig.ServiceBaseUrl + "/api/pdf/job-sort", {
                 method: "POST",
                 headers: {
@@ -1422,10 +1430,10 @@
                 })
                 .then(blob => {
                     const url = URL.createObjectURL(blob);
-                    window.open(url, "_blank"); // ✅ เปิดไฟล์ในแท็บใหม่
+                    window.open(url, "_blank"); // เปิด PDF ในแท็บใหม่
                 })
                 .catch(err => {
-                    console.error("Error loading invoice-many PDF:", err);
+                    console.error("Error loading PDF:", err);
                     alert("เกิดข้อผิดพลาดขณะสร้างเอกสารหลายใบ");
                 });
         }
@@ -1469,41 +1477,48 @@
 
 
         function previewJobManyPdfPreview() {
-            console.log("previewJobManyPdf");
+            console.log("previewJobManyPdfPreview");
 
+            var docDateFrom = $("#printStartDate").val();
+            var docDateTo = $("#printEndDate").val();
 
-            var docDateFrom = $("#printStartDate").val()
-            var docDateTo = $("#printEndDate").val()
-
-            // ✅ เพิ่มการตรวจสอบ: ถ้า docDateFrom หรือ docDateTo เป็นค่าว่าง ให้แสดงการแจ้งเตือนและหยุดการทำงาน
+            // 1. Validation
             if (!docDateFrom || !docDateTo) {
                 alert("กรุณาเลือกวันเริ่มต้นและวันสิ้นสุด");
-                return; // หยุดการทำงานของ function
+                return;
             }
 
             var selectedOrderValue = $('input[name="printOrder"]:checked').val();
+            var sortBy = selectedOrderValue || "date";
 
-            // ตัวอย่างผลลัพธ์:
-            // ถ้าเลือก 'พขร.' (customRadio6) จะได้ค่าเป็น "driver"
-            // ถ้าเลือก 'วันที่' (customRadio4) จะได้ค่าเป็น "date"
-
-            if (selectedOrderValue) {
-                var sortBy = selectedOrderValue;
-                // คุณสามารถนำ selectedOrderValue ไปใช้ต่อ เช่น ส่งไปที่ Server
-            } else {
-                console.log("ไม่มีตัวเลือกถูกเลือก");
-            }
-
+            // 2. ปิด Modal
             $('#printModal').modal('hide');
 
+            // 3. ฟังก์ชันช่วยจัดการวันที่ (เพื่อให้ค่าที่ส่งไป Server ไม่เพี้ยน)
+            function toSafeIso(dateStr) {
+                if (!dateStr) return null;
+                const d = new Date(dateStr);
+                if (isNaN(d.getTime())) return null;
+
+                // ดึง ปี-เดือน-วัน ตามเวลาท้องถิ่นเครื่อง
+                const y = d.getFullYear();
+                const m = ("0" + (d.getMonth() + 1)).slice(-2);
+                const day = ("0" + d.getDate()).slice(-2);
+
+                // ส่งเป็น 12:00:00 UTC เพื่อให้ Backend (C#) มองเห็นเป็นวันที่ต้องการแน่นอน 100%
+                return `${y}-${m}-${day}T12:00:00Z`;
+            }
 
             const payload = {
-                docDateFrom: new Date(docDateFrom).toISOString(),
-                docDateTo: new Date(docDateTo).toISOString(),
+                docDateFrom: toSafeIso(docDateFrom),
+                docDateTo: toSafeIso(docDateTo),
                 sortBy: sortBy,
                 sortDirection: "asc"
             };
 
+            console.log("📄 Preview Payload:", payload);
+
+            // 4. Fetch Preview PDF
             fetch(AppConfig.ServiceBaseUrl + "/api/pdf/job-sort-preview", {
                 method: "POST",
                 headers: {
@@ -1518,11 +1533,11 @@
                 })
                 .then(blob => {
                     const url = URL.createObjectURL(blob);
-                    window.open(url, "_blank"); // ✅ เปิดไฟล์ในแท็บใหม่
+                    window.open(url, "_blank");
                 })
                 .catch(err => {
-                    console.error("Error loading invoice-many PDF:", err);
-                    alert("เกิดข้อผิดพลาดขณะสร้างเอกสารหลายใบ");
+                    console.error("Error previewing PDF:", err);
+                    alert("เกิดข้อผิดพลาดขณะสร้างเอกสาร Preview");
                 });
         }
 
@@ -1612,9 +1627,22 @@
         }
 
         function toIsoDate(dmy) {
-            // สมมติ dmy = "25-06-2025"
-            const [d, m, y] = dmy.split('-');
-            return new Date(`${y}-${m}-${d}`).toISOString();
+            if (!dmy) return null;
+
+            // รองรับทั้งแบบที่ใช้ขีด (-) และสแลช (/)
+            const separator = dmy.includes('-') ? '-' : '/';
+            const parts = dmy.split(separator);
+
+            if (parts.length !== 3) return null;
+
+            // เตรียม วัน และ เดือน ให้มี 2 หลักเสมอ (เช่น 5 เป็น 05)
+            const d = parts[0].padStart(2, '0');
+            const m = parts[1].padStart(2, '0');
+            const y = parts[2];
+
+            // ส่งออกเป็น String ISO เที่ยงวันสากลตรงๆ 
+            // วิธีนี้จะไม่โดน JavaScript หักลบเวลาจนข้ามวันเหมือนวิธีเดิม
+            return `${y}-${m}-${d}T12:00:00Z`;
         }
 
         function convertDateFormat(dateString) {
@@ -1646,9 +1674,20 @@
         });
 
         function toIsoDate(str) {
-            // สมมติ str = "dd/MM/yyyy"
-            const [d, m, y] = str.split('/');
-            return new Date(`${y}-${m}-${d}T00:00:00Z`).toISOString();
+            if (!str) return null;
+
+            // 1. แยก วัน/เดือน/ปี ออกจากกัน
+            const parts = str.split('/');
+            if (parts.length !== 3) return null;
+
+            // เตรียมตัวเลขให้เป็น 2 หลักเสมอ (Padding)
+            const d = parts[0].padStart(2, '0');
+            const m = parts[1].padStart(2, '0');
+            const y = parts[2];
+
+            // 2. ส่งออกเป็น String ISO แบบเที่ยงวัน (T12:00:00Z)
+            // เลิกใช้ new Date().toISOString() เพื่อตัดปัญหาการคำนวณผิดพลาดของ Browser
+            return `${y}-${m}-${d}T12:00:00Z`;
         }
 
         // ตัวอย่างฟังก์ชันเลือกใบแจ้งหนี้หลายใบจาก checkbox
