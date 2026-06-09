@@ -499,7 +499,25 @@
                     case 4: return 'badge badge-secondary-lighten';
                     default:return 'badge bg-light text-dark';
                 }
-            }
+             }
+
+
+             function scrollToSection() {
+                 const element = document.getElementById("invoiceManageDiv");
+                 if (element) {
+                     // หาตำแหน่งของ element เทียบกับด้านบนสุดของหน้าจอ
+                     const elementPosition = element.getBoundingClientRect().top + window.scrollY;
+
+                     // ลบด้วยค่าความสูงของ Header หรือช่องว่างที่ต้องการ (ปรับเลข 50-100 ได้ตามความเหมาะสม)
+                     const offsetPosition = elementPosition - 100;
+
+                     window.scrollTo({
+                         top: offsetPosition,
+                         behavior: "smooth"
+                     });
+                 }
+             }
+
              function GenerateDdl() {
 
                  console.log("GenerateDdl");
@@ -814,6 +832,8 @@
                  `;
 
                  $('#tblInvoiceList tbody').append(row);
+
+
              }
              // Append a single bill-item row into tblBillItemList before the summary row
              function addRowBillItemList(inv) {
@@ -842,7 +862,7 @@
                  const $tbody = $('#tblBillItemList tbody');
                  $tbody.find('tr.table-light').first().before(row);
                 // console.log("Row appended" );
-
+             
              }
              // Event: Add invoice to bill items
              $(document).on('click', '#tblInvoiceList .btn-add-invoice', function() {
@@ -866,6 +886,9 @@
                  addRowBillItemList(inv);
                  recalcBillInvoiceTable()
                  console.log("billItemMap:", billItemMap);
+                 setTimeout(() => {
+                     scrollToSection();
+                 }, 150);
              });
 
              // Event: Remove invoice from bill items back to unused list

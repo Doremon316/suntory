@@ -975,10 +975,28 @@
             document.getElementById('home-b1').classList.add('show', 'active');
             document.getElementById('profile-b1').classList.remove('show', 'active');
             GenerateJobExpense();
-
+            setTimeout(() => {
+                scrollToJobSection();
+            }, 150); 
         }
         function hideJobManageDiv() {
             document.getElementById("jobManageDiv").classList.add("d-none");
+        }
+
+        function scrollToJobSection() {
+            const element = document.getElementById("jobManageDiv");
+            if (element) {
+                // หาตำแหน่งของ element เทียบกับด้านบนสุดของหน้าจอ
+                const elementPosition = element.getBoundingClientRect().top + window.scrollY;
+
+                // ลบด้วยค่าความสูงของ Header หรือช่องว่างที่ต้องการ (ปรับเลข 50-100 ได้ตามความเหมาะสม)
+                const offsetPosition = elementPosition - 100;
+
+                window.scrollTo({
+                    top: offsetPosition,
+                    behavior: "smooth"
+                });
+            }
         }
 
         function updateTotalExpenseDisplay() {
@@ -1691,6 +1709,7 @@
         function SelectJobEdit(id) {
 
             clearAllJobFormAndClose();
+           
             //clearCloseJobForm();
             //clearContainer();
             $.ajax({
@@ -1887,7 +1906,9 @@
 
                     // หลังจากอัปเดตค่าในทุก input field แล้ว ให้อัปเดตรวมท้ายตาราง
                     updateTotalExpenseDisplayReal();
-
+                    setTimeout(() => {
+                        scrollToJobSection();
+                    }, 150);
                 },
                 error: function () {
                     alert('Failed to receive the Data');

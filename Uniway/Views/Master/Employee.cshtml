@@ -621,23 +621,26 @@
                 return;
             }
 
-            // 2. กำหนด Mode และ ID
-            var mode = $('#hdMode').val() === 'add' ? "SaveEmployee" : "EditEmployee";
-            var id = $('#hdMode').val() === 'add' ? 0 : parseInt($('#hdEmployeeId').val());
+            // 2. กำหนด Mode และ ID (เปลี่ยนชื่อตัวแปรเพื่อไม่ให้ชนกับชื่อฟังก์ชัน)
+            var currentMode = $('#hdMode').val() === 'add' ? "SaveEmployee" : "EditEmployee";
+
+            // ตรวจสอบและ Parse เป็นตัวเลขให้ปลอดภัย 100% ทั้งในโหมดเพิ่มและแก้ไข
+            var currentId = 0;
+            if ($('#hdMode').val() !== 'add') {
+                currentId = parseInt($('#hdEmployeeId').val()) || 0;
+            }
 
             var update_by = window.localStorage.getItem("userId") || "System";
 
             // 3. รวบรวมข้อมูล
             var dataToSend = {
-                id: id,
+                id: currentId, // 👈 ใช้ currentId ที่การันตีว่าเป็นเลข int แน่นอน
                 EmployeeCode: $('#txtEmployeeCode').val(),
                 Id13: $('#txtEmployeeIdCard').val(),
                 Firstname: $('#txtFirstname').val(),
                 Lastname: $('#txtLastname').val(),
                 MarrieStatus: $('#dllMStatus').val(),
 
-                // ใช้ท่ามาตรฐาน: ส่ง YYYY-MM-DD สตริงเพียวๆ 
-                // Backend C# จะได้รับวันที่ตรงเป๊ะ ไม่โดน Timezone Browser ดึงถอยหลัง
                 BirthDate: $('#txtBirthday').val() ? moment($('#txtBirthday').val()).format('YYYY-MM-DD') : null,
                 StartDate: $('#txtStartday').val() ? moment($('#txtStartday').val()).format('YYYY-MM-DD') : null,
                 EndDate: $('#txtRetireday').val() ? moment($('#txtRetireday').val()).format('YYYY-MM-DD') : null,
@@ -649,8 +652,6 @@
                 PhoneNumber: $('#txtTel').val(),
                 Remark: $('#txtRemark').val(),
 
-                // สำหรับ UpdateDate: 
-                // ถ้า PostgreSQL บังคับ UTC ให้ส่งแบบมี T...Z หรือให้ C# เป็นคนใส่ DateTime.UtcNow จะดีที่สุด
                 UpdateDate: new Date().toISOString(),
                 UpdateBy: update_by,
                 Status: "1"
@@ -661,24 +662,22 @@
                 $.ajax({
                     type: 'POST',
                     headers: { "Authorization": "Bearer " + window.localStorage.getItem("token") },
-                    url: AppConfig.ServiceBaseUrl + "/Masterservice/" + mode,
+                    url: AppConfig.ServiceBaseUrl + "/Masterservice/" + currentMode, // 👈 เปลี่ยนเป็น currentMode
                     contentType: "application/json; charset=utf-8",
                     data: JSON.stringify(dataToSend),
                     success: function (result) {
-                        // แสดง Modal สำเร็จ (ใช้ชื่อตามที่คุณมีในโปรเจกต์)
                         if ($('#success-alert-modal').length) {
                             $('#success-alert-modal').modal('show');
                         } else {
                             alert('บันทึกข้อมูลสำเร็จ');
                         }
 
-                        // ล้างฟอร์มและปิด Modal
                         $("#EmployeeForm")[0].reset();
-                        if (mode !== 'SaveEmployee') {
-                            $('#modalAddEmployee').modal('hide'); // ใช้ hide แทน toggle จะชัวร์กว่า
+                        if (currentMode !== 'SaveEmployee') { // 👈 เปลี่ยนเป็น currentMode
+                            $('#modalAddEmployee').modal('hide');
                         }
 
-                        GenerateEmployee(); // Refresh ตารางพนักงาน
+                        GenerateEmployee();
                     },
                     error: function (xhr, status, error) {
                         console.error('Error:', xhr.responseText);

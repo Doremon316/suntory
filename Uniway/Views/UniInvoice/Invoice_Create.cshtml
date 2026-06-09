@@ -935,7 +935,11 @@
         let mode = '@mode'; // 'Create' หรือ 'Edit'
 
         function showInvoiceManageDiv() {
-          document.getElementById("invoiceManageDiv").classList.remove("d-none");
+            document.getElementById("invoiceManageDiv").classList.remove("d-none");
+
+            setTimeout(() => {
+                scrollToSection();
+            }, 150);
 
         }
         function hideInvoiceManageDiv() {
@@ -953,6 +957,22 @@
         function clearAssignedContainers() {
             for (let key in assignedContainers) {
                 delete assignedContainers[key];
+            }
+        }
+
+        function scrollToSection() {
+            const element = document.getElementById("invoiceManageDiv");
+            if (element) {
+                // หาตำแหน่งของ element เทียบกับด้านบนสุดของหน้าจอ
+                const elementPosition = element.getBoundingClientRect().top + window.scrollY;
+
+                // ลบด้วยค่าความสูงของ Header หรือช่องว่างที่ต้องการ (ปรับเลข 50-100 ได้ตามความเหมาะสม)
+                const offsetPosition = elementPosition - 100;
+
+                window.scrollTo({
+                    top: offsetPosition,
+                    behavior: "smooth"
+                });
             }
         }
 

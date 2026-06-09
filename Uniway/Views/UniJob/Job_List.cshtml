@@ -598,6 +598,10 @@
             GenerateTableOrderFull();
             GenerateTableJob();
 
+            $('#customCheck1').on('click', function () {
+                // Toggle the 'checked' state of all checkboxes in the table body
+                $('#tableJob tbody input[type="checkbox"]').prop('checked', this.checked);
+            });
             // ดักจับเหตุการณ์ตอนเปลี่ยน Tab
             $('a[data-bs-toggle="tab"]').on('shown.bs.tab', function (e) {
                 // e.target คือ Tab ที่ถูกคลิก (Current Tab)
