@@ -921,7 +921,7 @@
 
         function showJobManageDiv() {
             document.getElementById("jobManageDiv").classList.remove("d-none");
-
+            document.getElementById('hdJobId').value = '';
             document.getElementById('txtJobId').value = ''; // Clear "เลขที่ใบสั่งงาน"
             $('#txtJobDate').datepicker('setDate', new Date());
             //$('#txtCloseDate').datepicker('setDate', new Date());

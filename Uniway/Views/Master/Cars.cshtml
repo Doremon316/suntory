@@ -30,6 +30,12 @@
             display: none;
         }
 
+        /* กำหนดความสูงสูงสุดของผลลัพธ์ใน Select2 */
+        .select2-results__options {
+            max-height: 300px; /* ปรับความสูงตามต้องการ */
+            overflow-y: auto; /* ให้แสดง Scroll Bar เมื่อเกินความสูงที่กำหนด */
+        }
+
         .form-floating .select2-container--bootstrap-5 .select2-selection {
             height: calc(2.5rem + 30px); /* หรือค่าที่เหมาะสมกับ form-floating-height ของคุณ */
             padding: 1rem 0.75rem; /* หรือค่าที่เหมาะสม */
@@ -45,6 +51,8 @@
             min-height: calc(3.5rem + 2px); /* ปรับ min-height */
             padding-top: 1.25rem; /* อาจต้องปรับให้สูงขึ้นเพื่อรองรับ label */
         }
+
+
     </style>
 
     @Html.Partial("~/Views/Shared/head-css.cshtml")
@@ -428,6 +436,7 @@
                 tags: true,
                 theme: "bootstrap-5",
                 placeholder: 'พนักงานขับรถ', // Placeholder text for the dropdown
+                dropdownParent: $('#ddlDriver').closest('.form-floating'),
 
                 ajax: {
                     url: AppConfig.ServiceBaseUrl + "/Masterservice/GetEmployeeForSelect", // ตัวอย่าง: API ของ GitHub

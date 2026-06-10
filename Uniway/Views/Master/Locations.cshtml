@@ -515,80 +515,69 @@
         }
 
         function SaveLocations() {
+            // 1. เรียกใช้งานการ validate ฟอร์ม
+            if (!$("#LocationsForm").valid()) {
+                return; // ถ้า validate ไม่ผ่าน ให้หยุดการทำงานทันที
+            }
 
-            $("#LocationsForm").valid();
-
-
+            // 2. ถ้าผ่านแล้ว ให้ดำเนินการต่อ
             var d = new Date();
             var month = d.getMonth() + 1;
             var day = d.getDate();
-
             var currentDate = d.getFullYear() + '-' +
                 (('' + month).length < 2 ? '0' : '') + month + '-' +
                 (('' + day).length < 2 ? '0' : '') + day;
+
             var id = 0;
             var mode = "";
             if ($('#hdMode').val() == 'add') {
                 mode = "SaveLocations";
-                id = 0
+                id = 0;
             } else {
                 mode = "EditLocations";
                 id = $('#hdLocationsId').val();
             }
 
             var update_by = window.localStorage.getItem("userId");
-            var status = "1";
-
-
 
             const locationsData = {
-                // Frontend ID        : Backend Model Property
                 Id: id,
-                LocationsCode: $('#txtLocationsCode').val(),     // txtYardCode maps to YardCode
-                LocationsType: $('#txtLocationsType').val(),     // txtYardType maps to YardType
-                LocationsName: $('#txtLocationsname').val(),     // txtYardname maps to YardName
-                Address: $('#txtAddress').val(),       // txtAddress maps to Address
-                Province: $('#txtProvince').val(),     // txtProvince maps to Province
-                ZipCode: $('#txtPostCode').val(),      // txtPostCode maps to ZipCode (Important: Renamed from PostCode)
-                Telephone: $('#txtTel').val(),         // txtTel maps to Telephone
-                Email: $('#txtEmail').val(),           // txtEmail maps to Email
-                ContactName: $('#txtContractName').val(), // txtContractName maps to ContactName
-                ContactTel: $('#txtContractTel').val(),   // txtContractTel maps to ContactTel
+                LocationsCode: $('#txtLocationsCode').val(),
+                LocationsType: $('#txtLocationsType').val(),
+                LocationsName: $('#txtLocationsname').val(),
+                Address: $('#txtAddress').val(),
+                Province: $('#txtProvince').val(),
+                ZipCode: $('#txtPostCode').val(),
+                Telephone: $('#txtTel').val(),
+                Email: $('#txtEmail').val(),
+                ContactName: $('#txtContractName').val(),
+                ContactTel: $('#txtContractTel').val(),
                 UpdateDate: currentDate,
                 UpdateBy: update_by,
                 Status: "1",
             };
 
-            if ($('#txtLocationsCode').val() != "" && $('#txtLocationsname').val() != "" && $('#txtContractName').val() != "" && $('#txtContractTel').val() != "") {
+            // 3. เรียก Ajax ส่งข้อมูล
+            $.ajax({
+                type: 'POST',
+                headers: { "Authorization": "Bearer " + window.localStorage.getItem("token") },
+                url: AppConfig.ServiceBaseUrl + "/Masterservice/" + mode,
+                contentType: "application/json; charset=utf-8",
+                data: JSON.stringify(locationsData),
+                success: function (result) {
+                    $('#success-alert-modal').modal('show');
+                    $("#LocationsForm")[0].reset();
 
-                $.ajax({
-                    type: 'POST',
-                    headers: { "Authorization": "Bearer " + window.localStorage.getItem("token") },
-                    url: AppConfig.ServiceBaseUrl + "/Masterservice/" + mode,
-                    contentType: "application/json; charset=utf-8",
-                    data: JSON.stringify(locationsData),
-                    success: function (result) {
-                        $('#success-alert-modal').modal('show');
-                        if (mode == 'SaveLocations') {
-                            $("#LocationsForm")[0].reset();
-
-                        }
-                        else {
-                            $("#LocationsForm")[0].reset();
-                            $('#modalAddLocations').modal('toggle');
-                        }
-                        console.log(result);
-                        GenerateLocations();
-                    },
-                    error: function () {
-                        alert('Failed to receive the Data');
-                        console.log('Failed ');
+                    if (mode != 'SaveLocations') {
+                        $('#modalAddLocations').modal('toggle');
                     }
-                });
-            }
-            else {
 
-            }
+                    GenerateLocations();
+                },
+                error: function () {
+                    alert('Failed to receive the Data');
+                }
+            });
         }
 
         function renderLocations(dataSource) {

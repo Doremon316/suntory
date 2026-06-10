@@ -946,7 +946,21 @@
                     contentType: "application/json; charset=utf-8",
                     data: JSON.stringify(orderData),
                     success: function (result) {
-                        alert('บันทึกข้อมูลสำเร็จ');
+                        // ดึงค่า DocNo ที่ถูกส่งกลับมาจาก C# ผ่านตัวแปร result.DocNo
+                        var docNo = result.docNo;
+
+                        var customerName = $("#ddlCustomer option:selected").text();
+                        var totalContainers = containers.length;
+
+                        var message = "บันทึกข้อมูลสำเร็จ!\n" +
+                            "--------------------------\n" +
+                            "เลขที่ออเดอร์: " + docNo + "\n" + // ใช้ docNo จาก Server
+                            "วันที่ออเดอร์: " + $('#txtOrderDate').val() + "\n" +
+                            "ชื่อลูกค้า: " + customerName + "\n" +
+                            "จำนวนตู้: " + totalContainers + " ตู้";
+
+                        alert(message);
+
                         console.log(result);
                         location.reload();
                     },
