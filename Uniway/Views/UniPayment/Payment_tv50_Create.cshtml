@@ -1496,7 +1496,8 @@
             ddlFormTypes: { valueNotEquals: "" }, // ต้องเลือก
             ddlRecipientTypes: { valueNotEquals: "" }, // ต้องเลือก
             // recipientName:  { required: true, minlength: 1 },
-            ddlRecipientRef: { valueNotEquals: "-1" },   // <-- เพิ่ม
+            //ddlRecipientRef: { valueNotEquals: "-1" },   // <-- เพิ่ม
+            displayRecipientName: { required: true, minlength: 1 }, // เปลี่ยนเป็นเช็ค Display
             recipientTaxId:  { required: true, minlength: 1 },
             recipientAddress:  { required: true, minlength: 1 }
             // ถ้าต้องการบังคับช่องอื่นเพิ่มได้
@@ -1508,7 +1509,8 @@
             ddlFormTypes: { valueNotEquals: "กรุณาเลือกประเภทแบบฟอร์ม" },
             ddlRecipientTypes: { valueNotEquals: "กรุณาเลือกประเภทแบบการจ่าย" },
             // recipientName: { required: "กรุณากรอกชื่อผู้รับเงิน", minlength: "อย่างน้อย 1 ตัวอักษร"  },
-            ddlRecipientRef: { valueNotEquals: "กรุณาเลือกผู้รับเงิน" }, // <-- เพิ่ม
+            //ddlRecipientRef: { valueNotEquals: "กรุณาเลือกผู้รับเงิน" }, // <-- เพิ่ม
+            displayRecipientName: { required: "เลือกผู้รับเงิน", minlength: "อย่างน้อย 1 ตัวอักษร"  }, // <-- เพิ่ม
             recipientTaxId: { required: "กรุณากรอก Tax Id ผู้รับเงิน", minlength: "อย่างน้อย 1 ตัวอักษร"  },
             recipientAddress: { required: "กรุณากรอกที่อยู่ผู้รับเงิน", minlength: "อย่างน้อย 1 ตัวอักษร"  }
           },
@@ -1592,7 +1594,8 @@
 
                     // แก้ไข: มั่นใจว่าฟังก์ชัน toIsoDate ของพี่ถูกแก้ให้เป็น T00:00:00Z แล้ว
                     // หรือจะใช้ toSafeIso(x.itemDate) ตรงนี้เลยก็ได้ครับ
-                    itemDate: toSafeIso(x.itemDate),
+                    // itemDate: toSafeIso(x.itemDate),
+                    itemDate: x.itemDate,
 
                     paidAmount: Number(x.paidAmount) || 0,
                     taxSubmitted: Number(x.taxSubmitted) || 0,
