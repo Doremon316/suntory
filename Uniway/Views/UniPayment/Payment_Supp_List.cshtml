@@ -1070,7 +1070,7 @@
 
             // ส่งออกเป็น String ISO เที่ยงวันสากลตรงๆ 
             // วิธีนี้จะไม่โดน JavaScript หักลบเวลาจนข้ามวันเหมือนวิธีเดิม
-            return `${y}-${m}-${d}T12:00:00Z`;
+            return `${y}-${m}-${d}T00:00:00Z`;
         }
         function formatDate(dateStr) {
             if (!dateStr) return '-';

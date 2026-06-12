@@ -1081,7 +1081,7 @@
                 const day = ("0" + d.getDate()).slice(-2);
 
                 // ส่งเป็นเที่ยงวัน UTC เพื่อล็อควันที่ให้ตรงกันทั้ง Local และ Cloud
-                return `${y}-${m}-${day}T12:00:00Z`;
+                return `${y}-${m}-${day}T00:00:00Z`;
             }
 
             // ปิด modal

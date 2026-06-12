@@ -1286,11 +1286,11 @@
                     // แต่ถ้าจะเขียนตรงนี้:
                     const parts = val.split('/'); // หรือตาม format ที่พี่ใช้
                     if (parts.length === 3) {
-                        return `${parts[2]}-${parts[1]}-${parts[0]}T12:00:00Z`;
+                        return `${parts[2]}-${parts[1]}-${parts[0]}T00:00:00Z`;
                     }
                     // ถ้าไม่ใช่ format / ลองใช้ Date parse ปกติแต่บังคับเที่ยงวัน
                     const dt = new Date(val);
-                    return `${dt.getFullYear()}-${("0" + (dt.getMonth() + 1)).slice(-2)}-${("0" + dt.getDate()).slice(-2)}T12:00:00Z`;
+                    return `${dt.getFullYear()}-${("0" + (dt.getMonth() + 1)).slice(-2)}-${("0" + dt.getDate()).slice(-2)}T00:00:00Z`;
                 } catch (e) {
                     return null;
                 }
@@ -2637,7 +2637,7 @@
                 if (!val) return null;
                 const d = new Date(val);
                 if (isNaN(d.getTime())) return null;
-                return `${d.getFullYear()}-${("0" + (d.getMonth() + 1)).slice(-2)}-${("0" + d.getDate()).slice(-2)}T12:00:00Z`;
+                return `${d.getFullYear()}-${("0" + (d.getMonth() + 1)).slice(-2)}-${("0" + d.getDate()).slice(-2)}T00:00:00Z`;
             }
 
             // 4. รวบรวมข้อมูลด้วย jQuery Selectors
@@ -2813,7 +2813,7 @@
 
             // ส่งออกแบบ String ISO เที่ยงวันสากลตรงๆ
             // ไม่ต้องผ่าน new Date().toISOString() เพื่อเลี่ยงการคำนวณ Timezone ที่ผิดพลาด
-            return `${y}-${m}-${d}T12:00:00Z`;
+            return `${y}-${m}-${d}T00:00:00Z`;
         }
 
         function convertDateFormat(dateString) {

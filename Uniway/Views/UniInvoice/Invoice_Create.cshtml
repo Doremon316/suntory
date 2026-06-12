@@ -2368,7 +2368,7 @@
                     const day = ("0" + d.getDate()).slice(-2);
 
                     // ส่งเที่ยงวัน UTC เพื่อให้การค้นหาครอบคลุมวันที่ต้องการแน่นอน
-                    return `${year}-${month}-${day}T12:00:00Z`;
+                    return `${year}-${month}-${day}T00:00:00Z`;
                 }
 
                 const filter = {
@@ -3618,10 +3618,10 @@
             const m = parts[1].padStart(2, '0');
             const y = parts[2];
 
-            // 2. ส่งออกเป็น String ISO แบบเที่ยงวัน (T12:00:00Z)
+            // 2. ส่งออกเป็น String ISO แบบเที่ยงวัน (T00:00:00Z)
             // ไม่ต้องใช้ new Date().toISOString() ให้มันคำนวณซ้ำซ้อน
             // ส่งแบบนี้ C# จะได้รับวันที่ตรงเป๊ะ และ PostgreSQL จะยอมรับทันที
-            return `${y}-${m}-${d}T12:00:00Z`;
+            return `${y}-${m}-${d}T00:00:00Z`;
         }
         function badgeClass(data) {
             switch (data) {

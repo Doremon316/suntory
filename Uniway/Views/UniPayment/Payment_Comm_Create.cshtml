@@ -929,7 +929,7 @@
                 const d = new Date(val);
                 if (isNaN(d.getTime())) return null;
                 // บังคับเป็นเที่ยงวัน UTC เพื่อป้องกัน Timezone Offset
-                return `${d.getFullYear()}-${("0" + (d.getMonth() + 1)).slice(-2)}-${("0" + d.getDate()).slice(-2)}T12:00:00Z`;
+                return `${d.getFullYear()}-${("0" + (d.getMonth() + 1)).slice(-2)}-${("0" + d.getDate()).slice(-2)}T00:00:00Z`;
             }
 
             // 1. สร้าง payload จากฟอร์ม
@@ -1006,7 +1006,7 @@
                 const d = new Date(val);
                 if (isNaN(d.getTime())) return null;
                 // ส่งเป็นเที่ยงวัน UTC เพื่อล็อควันที่ให้ตรงกันทั้ง Local และ Cloud
-                return `${d.getFullYear()}-${("0" + (d.getMonth() + 1)).slice(-2)}-${("0" + d.getDate()).slice(-2)}T12:00:00Z`;
+                return `${d.getFullYear()}-${("0" + (d.getMonth() + 1)).slice(-2)}-${("0" + d.getDate()).slice(-2)}T00:00:00Z`;
             }
 
             // 2. รวบรวมค่าจากฟอร์ม

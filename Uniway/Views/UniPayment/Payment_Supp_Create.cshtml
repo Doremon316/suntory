@@ -651,7 +651,7 @@
 
                     // ดึง ปี-เดือน-วัน จากเครื่อง User แล้วต่อ String เป็นเที่ยงวันสากล
                     // วิธีนี้จะช่วยสร้างระยะปลอดภัย 12 ชม. ป้องกันวันที่ดีดกลับไปวันก่อนหน้า
-                    return `${d.getFullYear()}-${("0" + (d.getMonth() + 1)).slice(-2)}-${("0" + d.getDate()).slice(-2)}T12:00:00Z`;
+                    return `${d.getFullYear()}-${("0" + (d.getMonth() + 1)).slice(-2)}-${("0" + d.getDate()).slice(-2)}T00:00:00Z`;
                 }
 
                 const payload = {
@@ -732,8 +732,8 @@
                     const d = new Date(val);
                     if (isNaN(d.getTime())) return null;
 
-                    // ส่งเป็นเที่ยงวัน UTC (T12:00:00Z) เพื่อป้องกันวันที่ดีดกลับไปวันก่อนหน้า
-                    return `${d.getFullYear()}-${("0" + (d.getMonth() + 1)).slice(-2)}-${("0" + d.getDate()).slice(-2)}T12:00:00Z`;
+                    // ส่งเป็นเที่ยงวัน UTC (T00:00:00Z) เพื่อป้องกันวันที่ดีดกลับไปวันก่อนหน้า
+                    return `${d.getFullYear()}-${("0" + (d.getMonth() + 1)).slice(-2)}-${("0" + d.getDate()).slice(-2)}T00:00:00Z`;
                 }
 
                 // 2. รวบรวมค่าจากฟอร์ม
