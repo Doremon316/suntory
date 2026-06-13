@@ -1243,8 +1243,10 @@
         **********************************/
         function buildReceiptSaveDto(){
         const customerId = safeInt($('#ddlCustomer').val(), 0);
-        const docDateIso = dmyToIsoOrNull($('#docDate').val());
-        const payDateIso = dmyToIsoOrNull($('#payDate').val());
+        // const docDateIso = dmyToIsoOrNull($('#docDate').val());
+        // const payDateIso = dmyToIsoOrNull($('#payDate').val
+        const docDateIso = toIsoFromPicker($('#docDate').val());
+        const payDateIso = toIsoFromPicker($('#payDate').val());
         const paymentMethodId = safeInt($('input[name="radioPayType"]:checked').val(), 0);
         const bankId = (() => {
             const v = $('#ddlBank').val();

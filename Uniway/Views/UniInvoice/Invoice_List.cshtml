@@ -198,6 +198,8 @@
                                                     <i class=""></i> สร้าง
                                                 </a>
                                                 <a href="javascript:void(0);" class="btn btn-primary mb-2 me-1" data-bs-toggle="modal" data-bs-target="#printInvoiceSortModal" title="Print"><i class="uil uil-print"></i>ตามประเภท </a>
+                                                <a href="javascript:void(0);" class="btn btn-primary mb-2 me-1" data-bs-toggle="modal" data-bs-target="#printInvoiceMonthlyModal" title="Print"><i class="uil uil-print"></i>ประจำเดือน</a>
+                                                
                                                 <button type="button"
                                                         class="btn btn-secondary mb-2 me-1"
                                                         id="btnOpenSignatureConfig">
@@ -490,6 +492,34 @@
                                         </div>
                                     </div>
                                     <!-- Modal -->
+                                    <div class="modal fade" id="printInvoiceMonthlyModal" tabindex="-1" aria-labelledby="printInvoiceMonthlyModalLabel" aria-hidden="true">
+                                        <div class="modal-dialog">
+                                            <div class="modal-content">
+                                                <div class="modal-header">
+                                                    <h5 class="modal-title" id="printInvoiceMonthlyModalLabel">พิมพ์รายงานสรุป Invoice ประจำเดือน</h5>
+                                                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                                                </div>
+                                                <div class="modal-body">
+                                                    <div class="row">
+                                                        <div class="col-md-6 mb-3">
+                                                            <label for="reportStartMonth" class="form-label">ตั้งแต่เดือน / ปี</label>
+                                                            <input type="month" class="form-control" id="reportStartMonth">
+                                                        </div>
+                                                        <div class="col-md-6 mb-3">
+                                                            <label for="reportEndMonth" class="form-label">ถึงเดือน / ปี</label>
+                                                            <input type="month" class="form-control" id="reportEndMonth">
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                                <div class="modal-footer">
+                                                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">ยกเลิก</button>
+                                                    <button type="button" class="btn btn-primary" id="btnSubmitPrintMonthly">
+                                                        <i class="fas fa-print"></i> พิมพ์
+                                                    </button>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
                                     <div class="modal fade" id="mdlSignatureConfig" tabindex="-1" aria-hidden="true">
                                         <div class="modal-dialog modal-lg">
                                             <div class="modal-content">
@@ -704,6 +734,107 @@
             $('#btnSearch').on('click', function () {
                 searcOrderInvoice();
             });
+
+
+                   // เมื่อกดปุ่ม "พิมพ์รายงาน" ภายใน Modal
+        $('#btnSubmitPrintMonthly').on('click', function () {
+            const startMonthVal = $('#reportStartMonth').val(); // ได้ค่ามาเป็น format: "2026-02"
+            const endMonthVal = $('#reportEndMonth').val();     // ได้ค่ามาเป็น format: "2026-06"
+
+            // 1. ตรวจสอบว่าเลือกข้อมูลครบหรือไม่
+            if (!startMonthVal || !endMonthVal) {
+                alert('กรุณาเลือกเดือนเริ่มต้นและเดือนสิ้นสุดให้ครบถ้วน');
+                return;
+            }
+
+            // 2. ดึงปีและเดือนออกมาเพื่อหาวันสุดท้ายของเดือนสิ้นสุด
+            const endParts = endMonthVal.split('-');
+            const endYear = parseInt(endParts[0], 10);
+            const endMonth = parseInt(endParts[1], 10);
+
+            // Trick: Date(ปี, เดือน, วันที่ 0) จะคืนค่าวันสุดท้ายของเดือนนั้นเสมอ (เช่น 28, 29, 30 หรือ 31)
+            const lastDay = new Date(endYear, endMonth, 0).getDate();
+
+            // 3. ประกอบ String วันที่เองตรงๆ (หลีกเลี่ยงการใช้ .toISOString() เพื่อป้องกัน Timezone เพี้ยน)
+            // PadStart(2, '0') คือการเติมเลข 0 ข้างหน้าถ้าเป็นเลขหลักเดียว (เช่น '5' กลายเป็น '05')
+            const startDateIso = `${startMonthVal}-01T00:00:00`;
+            const endDateIso = `${endMonthVal}-${lastDay.toString().padStart(2, '0')}T23:59:59`;
+
+            // 4. เตรียม Payload
+            const payload = {
+                startDate: startDateIso,
+                endDate: endDateIso
+            };
+
+            // ... (ส่วนการเปลี่ยนข้อความปุ่ม และ $.ajax ให้คงไว้เหมือนเดิมครับ) ...
+            const $btn = $(this);
+            const originalText = $btn.html();
+            $btn.html('<i class="fas fa-spinner fa-spin"></i> กำลังสร้าง PDF...').prop('disabled', true);
+
+            // ... $.ajax({...}) ...
+
+            // 4. ยิง AJAX เพื่อขอไฟล์ PDF
+            $.ajax({
+                url: AppConfig.ServiceBaseUrl +'/api/pdf/monthly-report-pdf', // แก้ไข Path ให้ตรงกับ Route ของ API คุณ
+                type: 'POST',
+                contentType: 'application/json',
+                data: JSON.stringify(payload),
+                xhrFields: {
+                    responseType: 'blob' // ❗️สำคัญมาก: ต้องบอกว่าเราขอรับข้อมูลเป็น Blob (ไฟล์) ไม่ใช่ Text
+                },
+                success: function (blob, status, xhr) {
+                    // คืนค่าปุ่มกลับ
+                    $btn.html(originalText).prop('disabled', false);
+
+                    // หากไม่มีข้อมูลหรือขนาดไฟล์เล็กผิดปกติ อาจจะเกิดจากตีบกลับเป็น JSON (เช่น หาไม่เจอ)
+                    if (blob.size === 0) {
+                        alert('ไม่พบข้อมูลในช่วงเดือนที่เลือก');
+                        return;
+                    }
+
+                    // 5. ดึงชื่อไฟล์จาก Header Content-Disposition (ถ้า C# ส่งมาให้)
+                    let filename = "InvoiceMonthlyReport.pdf";
+                    const disposition = xhr.getResponseHeader('Content-Disposition');
+                    if (disposition && disposition.indexOf('attachment') !== -1) {
+                        const filenameRegex = /filename[^;=\n]*=((['"]).*?\2|[^;\n]*)/;
+                        const matches = filenameRegex.exec(disposition);
+                        if (matches != null && matches[1]) {
+                            filename = matches[1].replace(/['"]/g, '');
+                        }
+                    }
+
+                    // 6. สร้าง Object URL และสั่งดาวน์โหลดไฟล์อัตโนมัติ
+                    // const url = window.URL.createObjectURL(blob);
+                    // const a = document.createElement('a');
+                    // a.style.display = 'none';
+                    // a.href = url;
+                    // a.download = filename;
+                    // document.body.appendChild(a);
+                    // a.click();
+
+                    // // คืนหน่วยความจำและปิด Modal
+                    // window.URL.revokeObjectURL(url);
+                    // a.remove();
+                    // $('#printInvoiceMonthlyModal').modal('hide');
+
+                    // 1. สร้าง Object URL
+                    const url = window.URL.createObjectURL(blob);
+
+                    // 2. สั่งเปิด URL นั้นในแท็บใหม่
+                    window.open(url, '_blank');
+
+                    // 3. ปิด Modal
+                    $('#printInvoiceMonthlyModal').modal('hide');
+                },
+                error: function (xhr, status, error) {
+                    // คืนค่าปุ่มกลับ
+                    $btn.html(originalText).prop('disabled', false);
+
+                    alert('เกิดข้อผิดพลาดในการสร้าง PDF กรุณาลองใหม่อีกครั้ง');
+                    console.error("PDF Generation Error:", error);
+                }
+            });
+        });
 
           
             
