@@ -39,7 +39,7 @@
     <!-- Flatpickr Timepicker css -->
     <link href="~/assets/vendor/flatpickr/flatpickr.min.css" rel="stylesheet" type="text/css" />
 
- 
+
     <style>
         .col-customer {
             max-width: 250px;
@@ -97,7 +97,7 @@
                                                 <label for="floatingInput">วันที่ใบสั่งงาน</label>
                                             </div>
                                         </div>
-                                    
+
                                     </div>
 
 
@@ -203,7 +203,7 @@
                                                     <i class=""></i> สร้าง
                                                 </a>
 
-                                                
+
                                                 <a href="javascript:void(0);" class="btn btn-light mb-2" data-bs-toggle="modal" data-bs-target="#printJobModal" title="Print"><i class="uil uil-print me-1"></i> ตามลำตับ </a>
 
                                             </div>
@@ -411,15 +411,16 @@
                                                         <div class="col-lg-12">
                                                             <div class="d-flex align-items-center mt-2">
                                                                 <label class="me-3 fw-semibold">ลำดับการพิมพ์:</label>
+                                                                <div id="dvSort">
+                                                                    <div class="form-check form-check-inline">
+                                                                        <input type="radio" id="customRadio6" name="printOrder" class="form-check-input" value="truckno" checked>
+                                                                        <label class="form-check-label" for="customRadio6">พขร.</label>
+                                                                    </div>
 
-                                                                <div class="form-check form-check-inline">
-                                                                    <input type="radio" id="customRadio6" name="printOrder" class="form-check-input" value="truckno" checked>
-                                                                    <label class="form-check-label" for="customRadio6">พขร.</label>
-                                                                </div>
-
-                                                                <div class="form-check form-check-inline">
-                                                                    <input type="radio" id="customRadio4" name="printOrder" class="form-check-input" value="docdate">
-                                                                    <label class="form-check-label" for="customRadio4">วันที่</label>
+                                                                    <div class="form-check form-check-inline">
+                                                                        <input type="radio" id="customRadio4" name="printOrder" class="form-check-input" value="docdate">
+                                                                        <label class="form-check-label" for="customRadio4">วันที่</label>
+                                                                    </div>
                                                                 </div>
                                                             </div>
                                                         </div>
@@ -1591,7 +1592,7 @@
                 finalIds.reverse();
             }
 
-           
+
 
             fetch(AppConfig.ServiceBaseUrl + "/api/pdf/jobs-many-preview", {
                 method: "POST",
@@ -1599,7 +1600,7 @@
                     "Content-Type": "application/json",
                     "Authorization": "Bearer " + (window.localStorage.getItem("token") || "")
                 },
-                body: JSON.stringify(finalIds) 
+                body: JSON.stringify(finalIds)
             })
                 .then(response => {
                     if (!response.ok) throw new Error("ไม่สามารถสร้างเอกสาร Preview ได้");
@@ -1703,6 +1704,12 @@
             selectedJobId = jobId;
             selectedJobIds = jobIds || [];
             $('#printModal').modal('show');
+            // บังคับเปลี่ยน CSS display โดยตรง
+            if (mode == "single") {
+                $('#dvSort').css('display', 'none');
+            } else {
+                $('#dvSort').css('display', 'block'); // หรือ 'flex' ตามความเหมาะสม
+            }
         }
 
         function toIsoDate(dmy) {
@@ -1719,7 +1726,7 @@
             const m = parts[1].padStart(2, '0');
             const y = parts[2];
 
-            // ส่งออกเป็น String ISO เที่ยงวันสากลตรงๆ 
+            // ส่งออกเป็น String ISO เที่ยงวันสากลตรงๆ
             // วิธีนี้จะไม่โดน JavaScript หักลบเวลาจนข้ามวันเหมือนวิธีเดิม
             return `${y}-${m}-${d}T00:00:00Z`;
         }
