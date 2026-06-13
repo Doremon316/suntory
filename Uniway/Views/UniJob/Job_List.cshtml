@@ -90,18 +90,14 @@
                                                 </div>
                                             </form>
                                         </div>
+
                                         <div class="col-lg-6">
-                                            <form>
-                                                <div class="form-floating mb-3">
-                                                    <select class="form-select" id="ddlStatusSearch" aria-label="สถานะออเดอร์">
-                                                        <option value="0" selected>ทั้งหมด</option>
-                                                        <option value="1">ระหว่างขนส่ง</option>
-                                                        <option value="2">ปิดงานแล้ว</option>
-                                                    </select>
-                                                    <label for="ddlStatusSearch">สถานะใบสั่งงาน</label>
-                                                </div>
-                                            </form>
+                                            <div class="form-floating mb-3 position-relative" id="datepicker1">
+                                                <input type="text" class="form-control" id="txtJobDateSearch" data-provide="datepicker" data-date-container="#datepicker1" data-date-format="d-M-yyyy" data-date-autoclose="true">
+                                                <label for="floatingInput">วันที่ใบสั่งงาน</label>
+                                            </div>
                                         </div>
+                                    
                                     </div>
 
 
@@ -116,10 +112,16 @@
                                                 </form>
                                             </div>
                                             <div class="col-lg-6">
-                                                <div class="form-floating mb-3 position-relative" id="datepicker1">
-                                                    <input type="text" class="form-control" id="txtJobDateSearch" data-provide="datepicker" data-date-container="#datepicker1" data-date-format="d-M-yyyy" data-date-autoclose="true">
-                                                    <label for="floatingInput">วันที่ใบสั่งงาน</label>
-                                                </div>
+                                                <form>
+                                                    <div class="form-floating mb-3">
+                                                        <select class="form-select" id="ddlStatusSearch" aria-label="สถานะออเดอร์">
+                                                            <option value="0" selected>ทั้งหมด</option>
+                                                            <option value="1">ระหว่างขนส่ง</option>
+                                                            <option value="2">ปิดงานแล้ว</option>
+                                                        </select>
+                                                        <label for="ddlStatusSearch">สถานะใบสั่งงาน</label>
+                                                    </div>
+                                                </form>
                                             </div>
 
                                         </div>
@@ -608,6 +610,25 @@
         }
 
         $(document).ready(function () {
+
+            var today = new Date();
+
+            // 2. จัดรูปแบบให้ตรงกับ d-M-yyyy
+            // รายชื่อเดือนภาษาอังกฤษ (ให้ตรงกับ format ของ bootstrap-datepicker)
+            var months = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+
+            var day = today.getDate();
+            var month = months[today.getMonth()];
+            var year = today.getFullYear();
+
+            var formattedDate = day + "-" + month + "-" + year;
+
+            // 3. กำหนดค่าให้ input
+            $('#txtJobDateSearch').val(formattedDate);
+
+            // 4. สั่งให้ Datepicker อัปเดตค่า (ถ้าจำเป็น)
+            $('#txtJobDateSearch').datepicker('update', formattedDate);
+
             GenerateTableOrder();
             GenerateTableOrderFull();
             GenerateTableJob();
@@ -1234,20 +1255,26 @@
                         },
                     },
                     {
-                        "targets": 7, // คอลัมน์สำหรับ preContainerNo (เบอร์ตู้)
+                        "targets": 7, // คอลัมน์สำหรับแสดงเบอร์ตู้ (เปลี่ยนตาม StatusId)
                         render: function (data, type, row) {
                             if (row.orderContainer && Array.isArray(row.orderContainer)) {
-                                const preContainerNumbers = row.orderContainer.map(container => {
-                                    if (container && container.preContainerNo) {
-                                        const value = container.preContainerNo;
-                                        if (!isNaN(value) && value !== null && value !== '') {
+                                const containerNumbers = row.orderContainer.map(container => {
+                                    // เช็คเงื่อนไข StatusId: 1 ใช้ preContainerNo, 2 ใช้ actualContainer
+                                    let value = (row.statusId === 2 && container.actualContainerNo)
+                                        ? container.actualContainerNo
+                                        : container.preContainerNo;
+
+                                    if (value !== null && value !== '' && value !== undefined) {
+                                        // ถ้าเป็นตัวเลขให้จัดรูปแบบ ถ้าเป็นตัวอักษรให้แสดงปกติ
+                                        if (!isNaN(value)) {
                                             return Number(value).toLocaleString();
                                         }
                                         return value;
                                     }
                                     return '';
                                 }).filter(Boolean);
-                                return preContainerNumbers.join('<br>');
+
+                                return containerNumbers.join('<br>');
                             }
                             return '';
                         },
@@ -1728,17 +1755,32 @@
         function toIsoDate(str) {
             if (!str) return null;
 
-            // 1. แยก วัน/เดือน/ปี ออกจากกัน
-            const parts = str.split('/');
-            if (parts.length !== 3) return null;
+            // รองรับทั้งแบบ d/M/yyyy (split ด้วย /) และ d-M-yyyy (split ด้วย -)
+            let parts;
+            if (str.includes('/')) {
+                parts = str.split('/');
+            } else if (str.includes('-')) {
+                parts = str.split('-');
+            } else {
+                return null;
+            }
 
-            // เตรียมตัวเลขให้เป็น 2 หลักเสมอ (Padding)
             const d = parts[0].padStart(2, '0');
-            const m = parts[1].padStart(2, '0');
+            const mStr = parts[1];
+            let m = "";
+
+            // แปลงชื่อเดือนภาษาอังกฤษ (Jun) เป็นเลข (06)
+            const months = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+
+            if (isNaN(mStr)) { // ถ้าเป็นชื่อเดือน (เช่น Jun)
+                let monthIndex = months.indexOf(mStr) + 1;
+                m = monthIndex.toString().padStart(2, '0');
+            } else { // ถ้าเป็นตัวเลข (เช่น 06)
+                m = mStr.padStart(2, '0');
+            }
+
             const y = parts[2];
 
-            // 2. ส่งออกเป็น String ISO แบบเที่ยงวัน (T00:00:00Z)
-            // เลิกใช้ new Date().toISOString() เพื่อตัดปัญหาการคำนวณผิดพลาดของ Browser
             return `${y}-${m}-${d}T00:00:00Z`;
         }
 
