@@ -1558,9 +1558,9 @@
                 const d = new Date(val);
                 if (isNaN(d.getTime())) return null;
 
-                // บังคับเป็นเที่ยงวัน UTC (T12:00:00Z) เพื่อสร้าง Safe Zone 12 ชม.
+                // บังคับเป็นเที่ยงวัน UTC (T00:00:00Z) เพื่อสร้าง Safe Zone 12 ชม.
                 // ป้องกันวันที่ดีดกลับไปวันก่อนหน้าเมื่อรันบน Cloud Contabo
-                return `${d.getFullYear()}-${("0" + (d.getMonth() + 1)).slice(-2)}-${("0" + d.getDate()).slice(-2)}T12:00:00Z`;
+                return `${d.getFullYear()}-${("0" + (d.getMonth() + 1)).slice(-2)}-${("0" + d.getDate()).slice(-2)}T00:00:00Z`;
             }
 
             return {
@@ -1592,7 +1592,7 @@
                     itemId: Number(x.itemId) || 0,
                     itemName: x.itemName || "",
 
-                    // แก้ไข: มั่นใจว่าฟังก์ชัน toIsoDate ของพี่ถูกแก้ให้เป็น T12:00:00Z แล้ว
+                    // แก้ไข: มั่นใจว่าฟังก์ชัน toIsoDate ของพี่ถูกแก้ให้เป็น T00:00:00Z แล้ว
                     // หรือจะใช้ toSafeIso(x.itemDate) ตรงนี้เลยก็ได้ครับ
                     // itemDate: toSafeIso(x.itemDate),
                     itemDate: x.itemDate,

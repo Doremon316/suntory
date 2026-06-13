@@ -414,12 +414,12 @@
                     // กรณี picker ส่งมาเป็น dd/mm/yyyy หรือ dd-mm-yyyy
                     const parts = val.split(/[\/\-]/);
                     if (parts.length === 3) {
-                        // จัดเรียงใหม่เป็น yyyy-mm-ddT12:00:00Z
+                        // จัดเรียงใหม่เป็น yyyy-mm-ddT00:00:00Z
                         // เช็กนิดนึงว่า parts ไหนคือปี (ปกติปีจะอยู่ท้าย index 2)
                         let d = parts[0].padStart(2, '0');
                         let m = parts[1].padStart(2, '0');
                         let y = parts[2];
-                        return `${y}-${m}-${d}T12:00:00Z`;
+                        return `${y}-${m}-${d}T00:00:00Z`;
                     }
                     return null;
                 } catch (e) {
@@ -450,7 +450,7 @@
                 BookingNo2: $('#txtBookingSerach').val(),
                 PickupLocationId: null,
 
-                // --- แก้ไขจุดวันที่ค้นหา: ใช้ Safe ISO (T12:00:00Z) ---
+                // --- แก้ไขจุดวันที่ค้นหา: ใช้ Safe ISO (T00:00:00Z) ---
                 PickupDate: toSafeIsoFromValue(pickupDate),
                 PickupDateEnd: toSafeIsoFromValue(pickupDateEnd),
                 ReturnDate: toSafeIsoFromValue(returnDate),
@@ -738,7 +738,7 @@
 
             // ส่งออกเป็น String ISO เที่ยงวันสากลตรงๆ 
             // วิธีนี้จะไม่โดน JavaScript หักลบเวลาจนข้ามวันเหมือนวิธีเดิม
-            return `${y}-${m}-${d}T12:00:00Z`;
+            return `${y}-${m}-${d}T00:00:00Z`;
         }
 
         function convertDateFormat(dateString) {

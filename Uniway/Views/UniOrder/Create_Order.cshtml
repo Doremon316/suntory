@@ -946,22 +946,27 @@
                     contentType: "application/json; charset=utf-8",
                     data: JSON.stringify(orderData),
                     success: function (result) {
-                        // ดึงค่า DocNo ที่ถูกส่งกลับมาจาก C# ผ่านตัวแปร result.DocNo
-                        var docNo = result.docNo;
-
+                        var docNo = result.docNo || "ไม่พบเลขที่ออเดอร์";
                         var customerName = $("#ddlCustomer option:selected").text();
-                        var totalContainers = containers.length;
 
+                        // 1. สร้างรายการสรุปขนาดตู้และจำนวน
+                        var containerDetails = "";
+                        containers.forEach(function (item) {
+                            // ดึงชื่อประเภทตู้ (ในที่นี้สมมติว่า item.ContainerName คือชื่อขนาดตู้)
+                            containerDetails += "\n - " + item.ContainerName + ": " + item.ContainerCount + " ตู้";
+                        });
+
+                        // 2. สร้างข้อความ Alert
                         var message = "บันทึกข้อมูลสำเร็จ!\n" +
                             "--------------------------\n" +
-                            "เลขที่ออเดอร์: " + docNo + "\n" + // ใช้ docNo จาก Server
+                            "เลขที่ออเดอร์: " + docNo + "\n" +
                             "วันที่ออเดอร์: " + $('#txtOrderDate').val() + "\n" +
                             "ชื่อลูกค้า: " + customerName + "\n" +
-                            "จำนวนตู้: " + totalContainers + " ตู้";
+                            "รายละเอียดตู้:" + containerDetails + "\n" +
+                            "--------------------------\n" +
+                            "รวมทั้งหมด: " + containers.length + " รายการ";
 
                         alert(message);
-
-                        console.log(result);
                         location.reload();
                     },
                     // **แก้ไข Error Handling ตรงนี้ เพื่อแสดงข้อความจาก Backend (C#)**

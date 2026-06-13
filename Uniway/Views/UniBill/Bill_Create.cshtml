@@ -1256,7 +1256,7 @@
 
             // สร้างวันที่โดยระบุเวลาเป็น 12:00:00 (เที่ยงวัน) แทน 00:00:00
             // วิธีนี้จะทำให้วันที่ 29 ไม่ว่าจะบวกหรือลบ Timezone ยังไง ก็ยังเป็นวันที่ 29
-            return `${y}-${m}-${d}T12:00:00Z`;
+            return `${y}-${m}-${d}T00:00:00Z`;
         }
         function toIsoFromPicker(s) {
             if (!s) return null;
@@ -1283,9 +1283,9 @@
             const cleanDD = ("0" + dd).slice(-2);
             const cleanMM = ("0" + mm).slice(-2);
 
-            // ส่งออกเป็น 2026-04-29T12:00:00Z 
+            // ส่งออกเป็น 2026-04-29T00:00:00Z 
             // วิธีนี้ C# จะได้รับวันที่ 29 แน่นอน และ PostgreSQL ก็ยอมรับเพราะมีตัว Z
-            return `${yyyy}-${cleanMM}-${cleanDD}T12:00:00Z`;
+            return `${yyyy}-${cleanMM}-${cleanDD}T00:00:00Z`;
         }
 
          function badgeClass(data) {

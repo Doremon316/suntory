@@ -892,7 +892,7 @@
 
             // ส่งออกเป็น String ISO แบบเที่ยงวันสากลตรงๆ
             // วิธีนี้จะไม่โดน Browser หักลบเวลาจนวันที่เพี้ยนแน่นอนครับ
-            return `${y}-${m}-${d}T12:00:00Z`;
+            return `${y}-${m}-${d}T00:00:00Z`;
         }
         function formatDate(dateStr) {
             if (!dateStr) return '-';

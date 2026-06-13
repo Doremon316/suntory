@@ -1069,7 +1069,7 @@
 
             // ส่งออกเป็น String ISO แบบเที่ยงวันสากลตรงๆ
             // วิธีนี้จะไม่โดน Browser หักลบเวลาจนวันที่เพี้ยนแน่นอนครับ
-            return `${y}-${m}-${d}T12:00:00Z`;
+            return `${y}-${m}-${d}T00:00:00Z`;
         }
         function formatDate(dateStr) {
             if (!dateStr) return '-';
@@ -1115,9 +1115,9 @@
             const cleanDD = ("0" + dd).slice(-2);
             const cleanMM = ("0" + mm).slice(-2);
 
-            // 3. ส่งออกแบบ String ISO เที่ยงวันสากล (T12:00:00Z)
+            // 3. ส่งออกแบบ String ISO เที่ยงวันสากล (T00:00:00Z)
             // วิธีนี้จะล็อควันที่ให้นิ่งสนิท ป้องกันปัญหา "วันที่ติดลบ" ในโปรเจกต์ Uniway ครับ
-            return `${yyyy}-${cleanMM}-${cleanDD}T12:00:00Z`;
+            return `${yyyy}-${cleanMM}-${cleanDD}T00:00:00Z`;
         }
         function dtResetAndFill($table, rowsHtml) {
 

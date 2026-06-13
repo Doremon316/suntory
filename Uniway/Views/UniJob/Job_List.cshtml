@@ -473,7 +473,21 @@
                                                     <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
                                                 </div>
 
-
+                                                <div class="modal-body">
+                                                    <div class="mb-3">
+                                                        <label class="form-label fw-bold">ทิศทางการเรียงลำดับ:</label>
+                                                        <div>
+                                                            <div class="form-check form-check-inline">
+                                                                <input class="form-check-input" type="radio" name="printOrder" id="orderAsc" value="asc" checked>
+                                                                <label class="form-check-label" for="orderAsc">บนลงล่าง</label>
+                                                            </div>
+                                                            <div class="form-check form-check-inline">
+                                                                <input class="form-check-input" type="radio" name="printOrder" id="orderDesc" value="desc">
+                                                                <label class="form-check-label" for="orderDesc">ล่างขึ้นบน</label>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                </div>
 
                                                 <div class="modal-footer py-2">
                                                     <button type="button" class="btn btn-primary btn-sm" id="btnPreviewPrint">Preview</button>
@@ -1302,8 +1316,8 @@
                     }
                 ],
                 "bDestroy": true,
-                "bSort": false,
-                "paging": false,
+                "bSort": true,
+                "paging": true,
                 "filter": false,
                 "info": false,
                 "dom": '<"html5buttons"B>lTfgitp',
@@ -1406,7 +1420,7 @@
                 const day = ("0" + d.getDate()).slice(-2);
 
                 // ส่งเที่ยงวันสากลเพื่อให้วันที่นิ่ง 100% ไม่ขยับข้ามวัน
-                return `${y}-${m}-${day}T12:00:00Z`;
+                return `${y}-${m}-${day}T00:00:00Z`;
             }
 
             const payload = {
@@ -1442,31 +1456,29 @@
                 });
         }
 
-        // =============== 📑 3) พิมพ์หลายกดจาก checkbok  ===============
-        function previewJobMultiPdf(jobIds = []) {
-            console.log("previewJobMultiPdf", jobIds);
+        function previewJobMultiPdf(jobIds = [], sortDirection = 'asc') {
+            console.log("previewJobMultiPdf", jobIds, sortDirection);
 
-            if (!jobIds || jobIds.length === 0) {
-                alert("กรุณาเลือกรายการอย่างน้อย 1 รายการ");
-                return;
+            if (!jobIds || jobIds.length === 0) return;
+
+            // สร้างสำเนา array เพื่อไม่ให้กระทบข้อมูลต้นฉบับ
+            let finalIds = [...jobIds];
+
+            // ถ้าเลือก "ล่างขึ้นบน" ให้ทำการกลับลำดับ array
+            if (sortDirection === 'desc') {
+                finalIds.reverse();
             }
 
-            $('#printModal').modal('hide');
-
-            // ส่ง jobIds ไปโดยตรง ไม่ต้องห่อด้วย Object
-            fetch(AppConfig.ServiceBaseUrl + "/api/pdf/jobs-many", { // เช็คสะกด jobs-many ให้ตรงกับ C#
+            fetch(AppConfig.ServiceBaseUrl + "/api/pdf/jobs-many", {
                 method: "POST",
                 headers: {
                     "Content-Type": "application/json",
                     "Authorization": "Bearer " + (window.localStorage.getItem("token") || "")
                 },
-                body: JSON.stringify(jobIds) // แก้ไขจุดนี้
+                body: JSON.stringify(finalIds) // ส่งลำดับที่จัดเรียงแล้วไป
             })
                 .then(response => {
-                    if (!response.ok) {
-                        // ถ้าพัง ให้ลองอ่าน error message จาก server
-                        return response.text().then(text => { throw new Error(text || "ไม่สามารถสร้างเอกสารได้") });
-                    }
+                    if (!response.ok) throw new Error("ไม่สามารถสร้างเอกสารได้");
                     return response.blob();
                 })
                 .then(blob => {
@@ -1474,19 +1486,19 @@
                     window.open(url, "_blank");
                 })
                 .catch(err => {
-                    console.error("Error loading PDF:", err);
-                    alert("เกิดข้อผิดพลาด: " + err.message);
+                    console.error("Error:", err);
+                    alert("เกิดข้อผิดพลาด");
                 });
         }
 
 
-        function previewJobManyPdfPreview() {
-            console.log("previewJobManyPdfPreview");
+        // ปรับให้รับค่า sortDirection เพิ่มเข้ามา
+        function previewJobManyPdfPreview(sortDirection = "asc") {
+            console.log("previewJobManyPdfPreview - Direction:", sortDirection);
 
             var docDateFrom = $("#printStartDate").val();
             var docDateTo = $("#printEndDate").val();
 
-            // 1. Validation
             if (!docDateFrom || !docDateTo) {
                 alert("กรุณาเลือกวันเริ่มต้นและวันสิ้นสุด");
                 return;
@@ -1495,34 +1507,26 @@
             var selectedOrderValue = $('input[name="printOrder"]:checked').val();
             var sortBy = selectedOrderValue || "date";
 
-            // 2. ปิด Modal
-            $('#printModal').modal('hide');
-
-            // 3. ฟังก์ชันช่วยจัดการวันที่ (เพื่อให้ค่าที่ส่งไป Server ไม่เพี้ยน)
+            // ฟังก์ชันจัดการวันที่
             function toSafeIso(dateStr) {
                 if (!dateStr) return null;
                 const d = new Date(dateStr);
                 if (isNaN(d.getTime())) return null;
-
-                // ดึง ปี-เดือน-วัน ตามเวลาท้องถิ่นเครื่อง
                 const y = d.getFullYear();
                 const m = ("0" + (d.getMonth() + 1)).slice(-2);
                 const day = ("0" + d.getDate()).slice(-2);
-
-                // ส่งเป็น 12:00:00 UTC เพื่อให้ Backend (C#) มองเห็นเป็นวันที่ต้องการแน่นอน 100%
-                return `${y}-${m}-${day}T12:00:00Z`;
+                return `${y}-${m}-${day}T00:00:00Z`;
             }
 
             const payload = {
                 docDateFrom: toSafeIso(docDateFrom),
                 docDateTo: toSafeIso(docDateTo),
                 sortBy: sortBy,
-                sortDirection: "asc"
+                sortDirection: sortDirection // ส่งทิศทางที่เลือก (asc/desc) ไปให้ Backend
             };
 
             console.log("📄 Preview Payload:", payload);
 
-            // 4. Fetch Preview PDF
             fetch(AppConfig.ServiceBaseUrl + "/api/pdf/job-sort-preview", {
                 method: "POST",
                 headers: {
@@ -1545,33 +1549,68 @@
                 });
         }
 
+        // เพิ่มพารามิเตอร์ jobIds เข้าไป
+        function previewJobMultiPdfPreview(jobIds = [], sortDirection = "asc") {
+            console.log("previewJobMultiPdfPreview - IDs:", jobIds, "Direction:", sortDirection);
+
+            if (!jobIds || jobIds.length === 0) {
+                alert("กรุณาเลือกรายการที่ต้องการ Preview");
+                return;
+            }
+
+            // สร้างสำเนา array เพื่อจัดเรียงตามทิศทาง
+            let finalIds = [...jobIds];
+            if (sortDirection === 'desc') {
+                finalIds.reverse();
+            }
+
+           
+
+            fetch(AppConfig.ServiceBaseUrl + "/api/pdf/jobs-many-preview", {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json",
+                    "Authorization": "Bearer " + (window.localStorage.getItem("token") || "")
+                },
+                body: JSON.stringify(finalIds) 
+            })
+                .then(response => {
+                    if (!response.ok) throw new Error("ไม่สามารถสร้างเอกสาร Preview ได้");
+                    return response.blob();
+                })
+                .then(blob => {
+                    const url = URL.createObjectURL(blob);
+                    window.open(url, "_blank");
+                })
+                .catch(err => {
+                    console.error("Error previewing PDF:", err);
+                    alert("เกิดข้อผิดพลาดขณะสร้างเอกสาร Preview");
+                });
+        }
+
 
         let selectedJobIds = [];
         let selectedPrintMode = "single"; // ค่า default = single / many
         let selectedJobId = null;
 
-        // ==== เมื่อกดปุ่มพิมพ์ใน Modal ====
         $('#btnConfirmPrint').on('click', function () {
             const printType = +$('input[name="printType"]:checked').val() || 3;
+            // ดึงค่าทิศทางที่เลือก
+            const sortDirection = $('input[name="printOrder"]:checked').val();
 
-            console.log("printType " + printType);
+            console.log("Sort Direction: " + sortDirection);
 
             selectedJobIds = getSelectedJobIds();
-            console.log("Selected Job IDs for many print:", selectedJobIds);
-            console.log("Mode : " + selectedPrintMode);
-            console.log("selectedJobId " + selectedJobId);
-            console.log("selectedJobIds ");
-            console.log(selectedJobIds);
 
             if (selectedPrintMode === "single" && selectedJobId) {
                 previewJobSinglePdf(selectedJobId, printType);
             }
-
             else if (selectedPrintMode === "many" && selectedJobIds.length > 0) {
                 previewJobManyPdf(selectedJobIds, printType);
             }
             else if (selectedPrintMode === "multi" && selectedJobIds.length > 0) {
-                previewJobMultiPdf(selectedJobIds);
+                // ส่ง sortDirection เข้าไปในฟังก์ชัน
+                previewJobMultiPdf(selectedJobIds, sortDirection);
             }
             else {
                 alert("กรุณาเลือกรายการสำหรับพิมพ์");
@@ -1579,8 +1618,13 @@
 
             $('#printModal').modal('hide');
         });
+
+
         $('#btnPreviewPrint').on('click', function () {
             const printType = +$('input[name="printType"]:checked').val() || 3;
+
+            // ดึงค่าทิศทางจาก Radio Button (asc หรือ desc)
+            const sortDirection = $('input[name="printOrder"]:checked').val() || "asc";
 
             selectedJobIds = getSelectedJobIds();
             console.log("Selected Job IDs for many print:", selectedJobIds);
@@ -1588,9 +1632,13 @@
             if (selectedPrintMode === "single" && selectedJobId) {
                 previewJobSinglePdfPreview(selectedJobId, printType);
             }
-
-            else if (selectedPrintMode === "many" && selectedJobIdIds.length > 0) {
-                previewJobManyPdfPreview(selectedJobIdIds, printType);
+            else if (selectedPrintMode === "many") {
+                // เรียกใช้ฟังก์ชันที่ปรับปรุงแล้ว โดยส่งทิศทางเข้าไปด้วย
+                previewJobManyPdfPreview(sortDirection);
+            }
+            else if (selectedPrintMode === "multi") {
+                // เรียกใช้ฟังก์ชันที่ปรับปรุงแล้ว โดยส่งทิศทางเข้าไปด้วย
+                previewJobMultiPdfPreview(selectedJobIds, sortDirection);
             }
             else {
                 alert("กรุณาเลือกรายการสำหรับพิมพ์");
@@ -1646,7 +1694,7 @@
 
             // ส่งออกเป็น String ISO เที่ยงวันสากลตรงๆ 
             // วิธีนี้จะไม่โดน JavaScript หักลบเวลาจนข้ามวันเหมือนวิธีเดิม
-            return `${y}-${m}-${d}T12:00:00Z`;
+            return `${y}-${m}-${d}T00:00:00Z`;
         }
 
         function convertDateFormat(dateString) {
@@ -1689,9 +1737,9 @@
             const m = parts[1].padStart(2, '0');
             const y = parts[2];
 
-            // 2. ส่งออกเป็น String ISO แบบเที่ยงวัน (T12:00:00Z)
+            // 2. ส่งออกเป็น String ISO แบบเที่ยงวัน (T00:00:00Z)
             // เลิกใช้ new Date().toISOString() เพื่อตัดปัญหาการคำนวณผิดพลาดของ Browser
-            return `${y}-${m}-${d}T12:00:00Z`;
+            return `${y}-${m}-${d}T00:00:00Z`;
         }
 
         // ตัวอย่างฟังก์ชันเลือกใบแจ้งหนี้หลายใบจาก checkbox
