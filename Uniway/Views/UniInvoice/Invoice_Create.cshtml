@@ -2074,7 +2074,7 @@
               const day = String(d.getDate()).padStart(2, '0');
 
               // ส่งแบบไม่มี timezone ให้ ASP.NET แปลงเป็น DateTime ปกติ (local/unspecified)
-              return `${y}-${m}-${day}T00:00:00`;
+              return `${y}-${m}-${day}T00:00:00Z`;
               // หรือถ้าชอบให้เป็นแค่วันที่:  `${y}-${m}-${day}`;
             }
             function buildInvoiceDto() {
@@ -2088,9 +2088,11 @@
                 // docDate: $('#docDate').val()
                 //     ? new Date($('#docDate').val()).toISOString()
                 //     : null,
-                 docDate: $('#docDate').val()
-                    ? new Date($('#docDate').val())
-                    : null,
+                 // docDate: $('#docDate').val()
+                 //    ? new Date($('#docDate').val())
+                 //    : null,
+
+               docDate: buildDocDateForApi(),
                 // assuming you want this tied to the Invoice-type dropdown
                 revenueTypeId: safeInt($('#ddlInvoiceType').val()),
                 statusId: window.currentInvoiceData?.statusId || 1,
