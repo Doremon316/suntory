@@ -649,8 +649,8 @@
                                     </div>
 
                                     <!-- 🧾 Modal: Print Options -->
-                                    <div class="modal fade" id="printModal" tabindex="-1" aria-labelledby="printModalLabel" aria-hidden="true">
-                                        <div class="modal-dialog modal-sm">
+                                    @* <div class="modal fade" id="printModal" tabindex="-1" aria-labelledby="printModalLabel" aria-hidden="true">
+                                        <div class="modal-dialog modal-md">
                                             <div class="modal-content">
 
                                                 <div class="modal-header py-2">
@@ -674,12 +674,100 @@
                                                         </div>
                                                     </form>
                                                 </div>
+                                                <hr class="my-2">
+                                                <h6 class="mb-3">วันที่ลายเซ็น (เว้นว่างได้)</h6>
+                                                <div class="row">
+                                                    <div class="col-md-6">
+                                                        <div class="form-floating mb-3 position-relative" id="dp-print-sig1">
+                                                            <input type="text" id="printSignDate1" class="form-control" data-provide="datepicker" data-date-container="#dp-print-sig1" data-date-format="yyyy-mm-dd" data-date-autoclose="true">
+                                                            <label for="printSignDate1">วันที่ลายเซ็น ผู้ออกใบวางบิล</label>
+                                                        </div>
+                                                    </div>
+                                                    <div class="col-md-6">
+                                                        <div class="form-floating mb-3 position-relative" id="dp-print-sig2">
+                                                            <input type="text" id="printSignDate2" class="form-control" data-provide="datepicker" data-date-container="#dp-print-sig2" data-date-format="yyyy-mm-dd" data-date-autoclose="true">
+                                                            <label for="printSignDate2">วันที่ลายเซ็น ผู้มีอำนาจวางบิล</label>
+                                                        </div>
+                                                    </div>
+                                                    <div class="col-md-6">
+                                                        <div class="form-floating mb-3 position-relative" id="dp-print-sig3">
+                                                            <input type="text" id="printSignDate3" class="form-control" data-provide="datepicker" data-date-container="#dp-print-sig3" data-date-format="yyyy-mm-dd" data-date-autoclose="true">
+                                                            <label for="printSignDate3">วันที่ลายเซ็น ผู้รับวางบิล</label>
+                                                        </div>
+                                                    </div>
+                                                    <div class="col-md-6">
+                                                        <div class="form-floating mb-3 position-relative" id="dp-print-sig4">
+                                                            <input type="text" id="printSignDate4" class="form-control" data-provide="datepicker" data-date-container="#dp-print-sig4" data-date-format="yyyy-mm-dd" data-date-autoclose="true">
+                                                            <label for="printSignDate4">วันที่ลายเซ็น ผู้รับเงิน</label>
+                                                        </div>
+                                                    </div>
+                                                </div>
 
                                                 <div class="modal-footer py-2">
                                                     <button type="button" class="btn btn-primary btn-sm" id="btnConfirmPrint">พิมพ์</button>
                                                     <button type="button" class="btn btn-light btn-sm" data-bs-dismiss="modal">ปิด</button>
                                                 </div>
 
+                                            </div>
+                                        </div>
+                                    </div> *@
+                                    <div class="modal fade" id="printModal" tabindex="-1" aria-labelledby="printModalLabel" aria-hidden="true">
+                                        <div class="modal-dialog modal-md">
+                                            <div class="modal-content">
+                                                <div class="modal-header py-2">
+                                                    <h5 class="modal-title" id="printModalLabel">พิมพ์เอกสาร</h5>
+                                                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                                                </div>
+                                                <div class="modal-body">
+                                                    <form id="frmPrintOption">
+                                                        <div class="form-check mb-2">
+                                                            <input class="form-check-input" type="radio" name="printType" id="printTypeAll" value="3" checked>
+                                                            <label class="form-check-label" for="printTypeAll">พิมพ์ทั้งหมด</label>
+                                                        </div>
+                                                        <div class="form-check mb-2">
+                                                            <input class="form-check-input" type="radio" name="printType" id="printTypeInvoice" value="1">
+                                                            <label class="form-check-label" for="printTypeInvoice">ใบกำกับภาษีเท่านั้น</label>
+                                                        </div>
+                                                        <div class="form-check mb-2">
+                                                            <input class="form-check-input" type="radio" name="printType" id="printTypeAttach" value="2">
+                                                            <label class="form-check-label" for="printTypeAttach">เอกสารแนบเท่านั้น</label>
+                                                        </div>
+                                                    </form>
+
+                                                    <hr class="my-2">
+                                                    <h6 class="mb-3">วันที่ลายเซ็น (เว้นว่างได้)</h6>
+                                                    <div class="row">
+                                                        <div class="col-md-6">
+                                                            <div class="form-floating mb-3 position-relative" id="dp-print-sig1">
+                                                                <input type="text" id="printSignDate1" class="form-control" data-provide="datepicker" data-date-container="#dp-print-sig1" data-date-format="yyyy-mm-dd" data-date-autoclose="true">
+                                                                <label for="printSignDate1">วันที่ลายเซ็น ผู้ออกใบวางบิล</label>
+                                                            </div>
+                                                        </div>
+                                                        <div class="col-md-6">
+                                                            <div class="form-floating mb-3 position-relative" id="dp-print-sig2">
+                                                                <input type="text" id="printSignDate2" class="form-control" data-provide="datepicker" data-date-container="#dp-print-sig2" data-date-format="yyyy-mm-dd" data-date-autoclose="true">
+                                                                <label for="printSignDate2">วันที่ลายเซ็น ผู้มีอำนาจวางบิล</label>
+                                                            </div>
+                                                        </div>
+                                                        <div class="col-md-6">
+                                                            <div class="form-floating mb-3 position-relative" id="dp-print-sig3">
+                                                                <input type="text" id="printSignDate3" class="form-control" data-provide="datepicker" data-date-container="#dp-print-sig3" data-date-format="yyyy-mm-dd" data-date-autoclose="true">
+                                                                <label for="printSignDate3">วันที่ลายเซ็น ผู้รับวางบิล</label>
+                                                            </div>
+                                                        </div>
+                                                        <div class="col-md-6">
+                                                            <div class="form-floating mb-3 position-relative" id="dp-print-sig4">
+                                                                <input type="text" id="printSignDate4" class="form-control" data-provide="datepicker" data-date-container="#dp-print-sig4" data-date-format="yyyy-mm-dd" data-date-autoclose="true">
+                                                                <label for="printSignDate4">วันที่ลายเซ็น ผู้รับเงิน</label>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+
+                                                </div>
+                                                <div class="modal-footer py-2">
+                                                    <button type="button" class="btn btn-primary btn-sm" id="btnConfirmPrint">พิมพ์</button>
+                                                    <button type="button" class="btn btn-light btn-sm" data-bs-dismiss="modal">ปิด</button>
+                                                </div>
                                             </div>
                                         </div>
                                     </div>
@@ -3499,16 +3587,25 @@
 
 
         //================================== Print function ==================================
-        function previewInvoiceSinglePdf(invoiceId, printType = 3) {
+        function previewInvoiceSinglePdf(invoiceId, printType = 3, signDates = {}) {
             console.log("previewInvoiceSinglePdf", invoiceId, printType);
             if (!invoiceId || invoiceId <= 0) {
                 alert("ไม่พบเลขที่ Invoice สำหรับพิมพ์");
                 return;
             }
 
-            const payload = {
+            // const payload = {
+            //     invoiceId: invoiceId,
+            //     ptintType: printType // 1 = invoice, 2 = attachment, 3 = set
+            // };
+             const payload = {
                 invoiceId: invoiceId,
-                ptintType: printType // 1 = invoice, 2 = attachment, 3 = set
+                ptintType: printType, // 1 = invoice, 2 = attachment, 3 = set
+                // เพิ่ม Payload วันที่ลายเซ็น
+                signDate1: signDates.signDate1 || null,
+                signDate2: signDates.signDate2 || null,
+                signDate3: signDates.signDate3 || null,
+                signDate4: signDates.signDate4 || null
             };
 
             fetch(AppConfig.ServiceBaseUrl + "/api/pdf/invoice-single", {
@@ -3533,7 +3630,7 @@
             });
         }
         // =============== 📑 2) พิมพ์หลายใบ (Invoice-Many) ===============
-        function previewInvoiceManyPdf(invoiceIds = [], printType = 0) {
+        function previewInvoiceManyPdf(invoiceIds = [], printType = 0, signDates = {}) {
             console.log("previewInvoiceManyPdf", invoiceIds, printType);
 
             if (!invoiceIds || invoiceIds.length === 0) {
@@ -3541,9 +3638,19 @@
                 return;
             }
 
-            const payload = {
+            // const payload = {
+            //     ptintType: printType, // 0 = ตามที่ระบบกำหนด
+            //     invoiceIds: invoiceIds
+            // };
+
+             const payload = {
                 ptintType: printType, // 0 = ตามที่ระบบกำหนด
-                invoiceIds: invoiceIds
+                invoiceIds: invoiceIds,
+                // เพิ่ม Payload วันที่ลายเซ็น
+                signDate1: signDates.signDate1 || null,
+                signDate2: signDates.signDate2 || null,
+                signDate3: signDates.signDate3 || null,
+                signDate4: signDates.signDate4 || null
             };
 
             fetch(AppConfig.ServiceBaseUrl + "/api/pdf/invoice-many", {
@@ -3586,13 +3693,21 @@
             //selectedInvoiceIds = getSelectedInvoiceIds();
             console.log("Selected Invoice IDs for many print:", selectedInvoiceIds);
 
+             // ดึงค่าวันที่ลายเซ็นทั้ง 4 ช่อง
+            const signDates = {
+                signDate1: toSafeIso($('#printSignDate1').val()),
+                signDate2: toSafeIso($('#printSignDate2').val()),
+                signDate3: toSafeIso($('#printSignDate3').val()),
+                signDate4: toSafeIso($('#printSignDate4').val())
+            };
+
             if (selectedPrintMode === "single" && selectedInvoiceId) {
-                previewInvoiceSinglePdf(selectedInvoiceId, printType);
+                previewInvoiceSinglePdf(selectedInvoiceId, printType, signDates);
             }
 
 
             else if (selectedPrintMode === "many" && selectedInvoiceIds.length > 0) {
-                previewInvoiceManyPdf(selectedInvoiceIds, printType);
+                previewInvoiceManyPdf(selectedInvoiceIds, printType, signDates);
             }
             else {
                 alert("กรุณาเลือกรายการสำหรับพิมพ์");
@@ -3673,6 +3788,15 @@
         }
         function makeRandomKey() {
             return Math.random().toString(36).substring(2, 10);
+        }
+        // ฟังก์ชันช่วยจัดการวันที่ (เพื่อให้โค้ดดูสะอาด)
+        function toSafeIso(dateStr) {
+            const d = new Date(dateStr);
+            if (isNaN(d.getTime())) return null;
+            const year = d.getFullYear();
+            const month = ("0" + (d.getMonth() + 1)).slice(-2);
+            const day = ("0" + d.getDate()).slice(-2);
+            return `${year}-${month}-${day}T00:00:00Z`;
         }
 
 
