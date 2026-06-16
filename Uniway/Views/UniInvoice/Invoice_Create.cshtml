@@ -2276,20 +2276,21 @@
                         }
 
                         // ถ้าวันที่ที่เลือก < วันที่ล่าสุดใน DB → แจ้งเตือน + บังคับกลับเป็นวันที่ล่าสุด
-                        if (selectedDate < latest) {
-                            alert(
-                                'วันที่เอกสารที่เลือก น้อยกว่าวันที่เอกสารล่าสุดในระบบ (' +
-                                formatDisplayDate(latest) + ') \nระบบจะปรับวันที่ให้เป็นวันที่ล่าสุดแทน'
-                            );
+                        // Bypass
+                        // if (selectedDate < latest) {
+                        //     alert(
+                        //         'วันที่เอกสารที่เลือก น้อยกว่าวันที่เอกสารล่าสุดในระบบ (' +
+                        //         formatDisplayDate(latest) + ') \nระบบจะปรับวันที่ให้เป็นวันที่ล่าสุดแทน'
+                        //     );
 
-                            // alert(
-                            //     'วันที่เอกสารที่เลือก น้อยกว่าวันที่เอกสารล่าสุดในระบบ (' + formatDisplayDate(latest) + ') '
-                            // );
+                        //     // alert(
+                        //     //     'วันที่เอกสารที่เลือก น้อยกว่าวันที่เอกสารล่าสุดในระบบ (' + formatDisplayDate(latest) + ') '
+                        //     // );
 
-                            isAdjustingDocDate = true;
-                            $('#docDate').datepicker('update', latest);
-                            isAdjustingDocDate = false;
-                        }
+                        //     isAdjustingDocDate = true;
+                        //     $('#docDate').datepicker('update', latest);
+                        //     isAdjustingDocDate = false;
+                        // }
                     },
                     error: function () {
                         console.warn('เรียก API /api/checkLastestDocDate ไม่สำเร็จ');
