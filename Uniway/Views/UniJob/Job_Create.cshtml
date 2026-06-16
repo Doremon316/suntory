@@ -911,7 +911,9 @@
             document.getElementById("jobManageDiv").classList.remove("d-none");
             document.getElementById('hdJobId').value = '';
             document.getElementById('txtJobId').value = ''; // Clear "เลขที่ใบสั่งงาน"
-            $('#txtJobDate').datepicker('setDate', new Date());
+            var tomorrow = new Date();
+            tomorrow.setDate(tomorrow.getDate() + 1); // บวกไป 1 วัน
+            $('#txtJobDate').datepicker('setDate', tomorrow);
             //$('#txtCloseDate').datepicker('setDate', new Date());
             //document.getElementById('ddlEmployee').selectedIndex = 0
             $("#ddlEmployee").val('').trigger('change')
