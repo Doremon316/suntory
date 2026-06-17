@@ -2072,26 +2072,30 @@
                         return '';
                     },
                 }, {
-                    "targets": 3, // คอลัมน์สำหรับ preContainerNo
-                    render: function (data, type, row) {
-                        if (row.orderContainer && Array.isArray(row.orderContainer)) {
-                            const preContainerNumbers = row.orderContainer.map(container => {
-                                if (container && container.preContainerNo) {
-                                    const value = container.preContainerNo;
-                                    if (!isNaN(value) && value !== null && value !== '') {
-                                        return Number(value).toLocaleString();
-                                    }
-                                    return value;
-                                }
-                                return '';
-                            }).filter(Boolean);
+                        "targets": 3, // คอลัมน์สำหรับแสดงเบอร์ตู้ (เปลี่ยนตาม StatusId)
+                        render: function (data, type, row) {
+                            if (row.orderContainer && Array.isArray(row.orderContainer)) {
+                                const containerNumbers = row.orderContainer.map(container => {
+                                    // เช็คเงื่อนไข StatusId: 1 ใช้ preContainerNo, 2 ใช้ actualContainer
+                                    let value = (row.statusId === 2 && container.actualContainerNo)
+                                        ? container.actualContainerNo
+                                        : container.preContainerNo;
 
-                            // เปลี่ยนจาก .join(', ') เป็น .join('<br>')
-                            return preContainerNumbers.join('<br>');
-                        }
-                        return '';
-                    },
-                }, {
+                                    if (value !== null && value !== '' && value !== undefined) {
+                                        // ถ้าเป็นตัวเลขให้จัดรูปแบบ ถ้าเป็นตัวอักษรให้แสดงปกติ
+                                        if (!isNaN(value)) {
+                                            return Number(value).toLocaleString();
+                                        }
+                                        return value;
+                                    }
+                                    return '';
+                                }).filter(Boolean);
+
+                                return containerNumbers.join('<br>');
+                            }
+                            return '';
+                        },
+                    }, {
                     "targets": 4, // นี่คือคอลัมน์สำหรับ employee.firstname
                     render: function (data, type, row) {
                         // ตรวจสอบว่า employee และ firstname/lastname มีอยู่หรือไม่ เพื่อป้องกัน error
