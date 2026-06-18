@@ -1901,8 +1901,11 @@
             $('#btnLoadOrderInvoice').on('click', function(){
                 // อ่าน key ที่จะส่งใน URL
                 // ถ้ามี data-order-id ให้ใช้ ถ้าไม่มีก็ใช้ค่าที่กรอกใน input
-                let key = $('#orderSearch').data('order-id')
-                            || $('#orderSearch').val().trim();
+                // let key = $('#orderSearch').data('order-id')
+                //             || $('#orderSearch').val().trim();
+
+                let key = $('#orderSearch').val().trim();
+
 
                 loadOrderInvoiceInfo(key);
 

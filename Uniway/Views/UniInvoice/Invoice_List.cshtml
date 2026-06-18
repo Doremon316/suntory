@@ -111,6 +111,7 @@
                                                         <option value="1">รอดำเนินการ</option>
                                                         <option value="2">วางบิลแล้ว</option>
                                                         <option value="3">ชำระแล้ว</option>
+                                                        <option value="4">ยกเลิก</option>
                                                     </select>
                                                     <label for="statusId">สถานะใบกำกับภาษี</label>
                                                 </div>
@@ -1137,6 +1138,7 @@
                         render: function (_data, _type, row) {
 
                             const canDelete = row.statusId === 1;
+                            const canEdit = row.statusId !== 4;
 
                             // ปุ่มพิมพ์
                             const btnPrint = `
@@ -1157,14 +1159,24 @@
                             //         <i class="uil uil-pen"></i>
                             //     </a>`;
 
-                            const btnEdit = `
-                            <a href="Create?orderId=${row.orderId}"
-                                class="font-18 text-primary me-2"
-                                data-bs-toggle="tooltip"
-                                data-bs-placement="top"
-                                title="Edit">
-                                <i class="uil uil-pen"></i>
-                            </a>`;
+                            // const btnEdit = `
+                            // <a href="Create?orderId=${row.orderId}"
+                            //     class="font-18 text-primary me-2"
+                            //     data-bs-toggle="tooltip"
+                            //     data-bs-placement="top"
+                            //     title="Edit">
+                            //     <i class="uil uil-pen"></i>
+                            // </a>`;
+                            // ปุ่มแก้ไข (แสดงเฉพาะเมื่อ canEdit เป็น true)
+                            const btnEdit = canEdit
+                                ? `<a href="Create?orderId=${row.orderId}"
+                                    class="font-18 text-primary me-2"
+                                    data-bs-toggle="tooltip"
+                                    data-bs-placement="top"
+                                    title="Edit">
+                                    <i class="uil uil-pen"></i>
+                                </a>`
+                                : '';
 
                             // ปุ่มลบ (เฉพาะถ้า statusId == 1)
                             const btnDelete = canDelete
