@@ -1896,6 +1896,69 @@
 
             }
 
+            function loadOrderInvoiceInfoDocNo(key){
+
+                console.log("loadOrderInvoiceInfoDocNo with key : ",key);
+                defaultTarifPrice = 0;
+
+                if(!key) {
+                alert('กรุณาระบุ Order ID หรือ Order No ก่อน');
+
+                $('#orderSearch').val("").attr('data-order-id', -1);
+                return;
+                }
+                hideInvoiceManageDiv(); // ซ่อนฟอร์มจัดการ Invoice ก่อน
+                clearManageInvoiceForm(); // ล้างข้อมูลในฟอร์มจัดการ Invoice ก่อน
+
+                $.ajax({
+                    type: 'GET',
+                    url: `${AppConfig.ServiceBaseUrl}/api/invoices/order/doc/${encodeURIComponent(key)}`,
+                    headers: {
+                    'Authorization': 'Bearer ' + window.localStorage.getItem('token')
+                    },
+                    success: function(dto) {
+                    // dto ควรมี structure ตาม OrderInvoiceDto
+                    console.log('โหลดข้อมูลออเดอร์:', dto);
+                    console.log(dto.customerName);
+
+                    // 1) แสดงข้อมูล header
+                    $('#orderNumber').text(dto.docNo || '-');
+                    $('#orderDate').text(dto.docDate ? formatDateDDMMYYYY(dto.docDate) : '-');
+                    $('#totalContainer').text(dto.containers?.length ?? 0);
+
+                    $('#customerName').text(dto.customerName || '-');
+                    $('#bookingNo1').text(dto.bookingNo1 || '-');
+                    $('#bookingNo2').text(dto.bookingNo2 || '-');
+                    $('#departureDate').text(dto.pickupDate ? formatDateDDMMYYYY(dto.pickupDate) : '-');
+                    $('#returnDate').text(dto.returnDate ? formatDateDDMMYYYY(dto.returnDate) : '-');
+
+
+                    //set sear order input
+                    $('#orderSearch').val(dto.docNo).attr('data-order-id', dto.id);
+
+                    defaultTarifPrice = dto.defaultTarifPrice;
+                    console.log("defaultTarifPrice : ",defaultTarifPrice);
+
+                    // เก็บ global
+                    window.currentOrderData = dto;
+                     // เติม dropdown container-type
+                    populateContTypeOptions();
+
+                    // 2.3 แสดงตาราง Invoice ปัจจุบัน
+                    populateInvoiceList(dto.invoiceDto);
+
+                    //4 Enabke Create invoicer botton
+                    updateNewInvoiceButtonState();
+
+                    },
+                    error: function(xhr) {
+                    console.error(xhr);
+                    alert('ไม่สามารถโหลดข้อมูลได้ ('+xhr.status+')');
+                    }
+                });
+
+            }
+
 
             // เมื่อคลิกปุ่มโหลดข้อมูล
             $('#btnLoadOrderInvoice').on('click', function(){
@@ -1907,7 +1970,9 @@
                 let key = $('#orderSearch').val().trim();
 
 
-                loadOrderInvoiceInfo(key);
+                //loadOrderInvoiceInfo(key);
+
+                loadOrderInvoiceInfoDocNo(key);
 
             });
 
