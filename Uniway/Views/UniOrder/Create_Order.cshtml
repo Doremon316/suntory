@@ -775,87 +775,83 @@
 
             $('#tableContainter').dataTable({
                 "data": dataSource,
-                "columns": [{
-                    "data": "containerName",
-                }, {
-                    "data": "containerCount",
-                }, {
-                    "data": "containerStatus",
-                }, {
-                    "data": "containerTypeId",
-                }],
-                "columnDefs": [{
-                    "targets": 0,
-                    data: 'containerName',
-                    render: function (data, type, row) {
-                        if (row.isShort) {
-                            return row.containerName + ' (ตู้สั้น)';
+                "columns": [
+                    { "data": "containerName" },
+                    { "data": "containerCount" },
+                    { "data": "containerStatus" },
+                    { "data": "containerTypeId" }
+                ],
+                "columnDefs": [
+                    {
+                        "targets": 0,
+                        data: 'containerName',
+                        render: function (data, type, row) {
+                            return row.isShort ? row.containerName + ' (ตู้สั้น)' : row.containerName + ' (ตู้ยาว)';
+                        },
+                        "className": 'dt-left',
+                    },
+                    {
+                        "targets": 1,
+                        data: 'containerCount',
+                        render: function (data, type, row) {
+                            let isUsed = (row.jobId && row.jobId > 0);
+                            let isDisabled = isUsed ? 'disabled' : '';
+
+                            return '<input name="txtTouchSpin" data-toggle="touchspin" type="text" ' +
+                                'value=' + row.containerCount +
+                                ' data-original-count=' + row.containerCount +
+                                ' data-job-id=' + (row.jobId || 0) +
+                                ' ' + isDisabled + '>';
+                        },
+                        "width": "120px"
+                    },
+                    {
+                        "targets": 2,
+                        data: 'containerStatus',
+                        render: function (data, type, row) {
+                            let isDisabled = (row.jobId && row.jobId > 0) ? 'disabled' : '';
+                            let statusValue = data || "0";
+
+                            let selectedEmpty = (statusValue == "0") ? 'selected' : '';
+                            let selectedFull = (statusValue == "1") ? 'selected' : '';
+
+                            return ' <select class="form-select" id="example-select" ' + isDisabled + '>' +
+                                '<option value="0" ' + selectedEmpty + ' >Empty</option>' +
+                                '<option value="1" ' + selectedFull + ' >Full</option>' +
+                                '</select>';
+                        },
+                        "width": "120px"
+                    },
+                    {
+                        "targets": 3,
+                        data: 'ContainerTypeId',
+                        render: function (data, type, row) {
+                            return '<input type="hidden" value=' + row.containerTypeId + '>';
                         }
-                        else {
-                            return row.containerName + ' (ตู้ยาว)';
-                        }
-                    },
-                    "className": 'dt-left',
-
-                }, {
-                    "targets": 1,
-                    data: 'containerCount',
-                    render: function (data, type, row) {
-                        // กำหนดให้เป็น disabled ถ้ามี jobId และ jobId > 0
-                        let isUsed = (row.jobId && row.jobId > 0);
-                        let isDisabled = isUsed ? 'disabled' : '';
-
-                        return '<input name="txtTouchSpin" data-toggle="touchspin" type="text" ' +
-                            'value=' + row.containerCount +
-                            ' data-original-count=' + row.containerCount +
-                            ' data-job-id=' + (row.jobId || 0) + // ส่ง jobId ไปด้วย
-                            ' ' + isDisabled + '>'; // <-- ล็อก input ถ้าถูกใช้แล้ว
-                    },
-                    "width": "120px"
-
-                }, {
-                    "targets": 2, // คอลัมน์สำหรับ Container Status (Select)
-                    data: 'containerStatus', // ใช้ data จาก row (อาจเป็น null หรือค่าเดิม)
-                    render: function (data, type, row) {
-                        // ตรวจสอบว่าตู้ถูกใช้แล้วหรือไม่ (JobId > 0)
-                        let isDisabled = (row.jobId && row.jobId > 0) ? 'disabled' : '';
-
-                        // กำหนดค่าเริ่มต้นของสถานะ (ใช้ data ที่มาจาก row หรือกำหนดค่า default)
-                        // ตรวจสอบ data.containerStatus หรือใช้ data ตัวเดียว
-                        let statusValue = data || "0"; // ถ้าไม่มีค่า ให้ default เป็น "0" (Empty)
-
-                        let selectedEmpty = (statusValue == "0") ? 'selected' : '';
-                        let selectedFull = (statusValue == "1") ? 'selected' : '';
-
-                        // สร้าง Select Box เสมอ
-                        return ' <select class="form-select" id="example-select" ' + isDisabled + '>' +
-                            '<option value="0" ' + selectedEmpty + ' >Empty</option>' +
-                            '<option value="1" ' + selectedFull + ' >Full</option>' +
-                            '</select>';
-                    },
-                    "width": "120px" // อาจจะเพิ่มความกว้างเพื่อให้เห็น Select Box ชัดเจน
-
-                }, {
-                    "targets": 3,
-                    data: 'ContainerTypeId',
-                    render: function (data, type, row) {
-                        return '<input  type="hidden" value=' + row.containerTypeId + '>';
                     }
-                }],
+                ],
                 "bDestroy": true,
                 "bSort": false,
                 "paging": true,
                 "filter": true,
                 "info": false,
-                "dom": 'Zlfrtip',
                 "colResize": {
                     "tableWidthFixed": false
                 },
                 "dom": '<"html5buttons"B>lTfgitp',
                 "buttons": [],
-                "initComplete": function (settings, json) { // <-- เพิ่มส่วนนี้
-                    // **เรียกใช้ TouchSpin หลังจาก DataTable สร้างเสร็จแล้ว**
-                    $("input[name='txtTouchSpin']").TouchSpin();
+
+                // ==========================================================
+                // 🛠️ แก้ไข: เปลี่ยนมาใช้ drawCallback แทน initComplete
+                // ==========================================================
+                "drawCallback": function (settings) {
+                    $("input[name='txtTouchSpin']").TouchSpin({
+                        min: 0,               // ค่าต่ำสุด (ตั้งเป็น 0 เผื่อไว้ครับ)
+                        max: 9999,            // 🎯 ปรับค่า Max ตรงนี้ได้เลยครับ (เช่น 999 หรือ 9999)
+                        step: 1,              // ให้เพิ่ม/ลด ทีละ 1
+                        boostat: 5,           // (Option) เวลากดปุ่มค้างไว้จะให้ตัวเลขวิ่งเร็วขึ้น
+                        maxboostedstep: 10    // (Option) สเต็ปสูงสุดเวลาตัวเลขวิ่งเร็วๆ
+                    });
                 }
             });
         }
