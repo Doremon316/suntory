@@ -1139,6 +1139,7 @@
 
                             const canDelete = row.statusId === 1;
                             const canEdit = row.statusId !== 4;
+                            const canRecall = row.statusId === 4;
 
                             // ปุ่มพิมพ์
                             const btnPrint = `
@@ -1191,7 +1192,20 @@
                                 </a>`
                                 : '';
 
-                            return btnPrint + btnEdit + btnDelete;
+                                // ปุ่มลบ (เฉพาะถ้า statusId == 1)
+                            const btnRecall = canRecall
+                                ? `<a href="javascript:void(0);"
+                                    class="font-18 text-warning recall-btn"
+                                    onclick="recallInvoice(${row.invoiceId});"
+                                    data-id="${row.invoiceId}"
+                                    data-bs-toggle="tooltip"
+                                    data-bs-placement="top"
+                                    title="Recall">
+                                    <i class="uil uil-history"></i>
+                                </a>`
+                                : '';
+
+                            return btnPrint + btnEdit + btnDelete + btnRecall;
                         }
                     }
                 ],
@@ -1220,6 +1234,39 @@
                 type: 'DELETE',
                 success: function () {
                     searcOrderInvoice(); // เรียก refresh list
+                }
+            });
+        }
+
+        function recallInvoice(id) {
+            if (!confirm('คุณต้องการดึงกลับรายการนี้หรือไม่?')) return;
+
+            $.ajax({
+                url: AppConfig.ServiceBaseUrl + `/api/invoices/${id}/recall`,
+                type: 'POST',
+                success: function (res) {
+                    // alert('ดึงเอกสารกลับมาสำเร็จ'); (ถ้ามีแจ้งเตือนใช้ SweetAlert หรือ alert ได้ครับ)
+
+                    if (invoiceTable) {
+                        // ค้นหาแถวในตารางที่มี invoiceId ตรงกับที่ส่งไป
+                        invoiceTable.rows().every(function (rowIdx, tableLoop, rowLoop) {
+                            var rowData = this.data();
+
+                            if (rowData.invoiceId === id) {
+                                // 1. อัปเดตข้อมูลในออบเจกต์ rowData
+                                rowData.statusId = 1;
+                                rowData.statusName = 'กำลังดำเนินการ'; // เปลี่ยนเป็นชื่อสถานะที่ตรงกับ ID 1 ของระบบคุณ
+
+                                // 2. สั่งให้ DataTables อัปเดตข้อมูลและวาดแถวนี้ใหม่
+                                // (parameter 'false' หมายถึง ให้วาดใหม่โดยอยู่ที่หน้า (page) เดิม)
+                                this.data(rowData).draw(false);
+                            }
+                        });
+                    }
+                },
+                error: function (err) {
+                    console.error('Error recalling invoice:', err);
+                    alert('เกิดข้อผิดพลาด ไม่สามารถดึงเอกสารกลับได้');
                 }
             });
         }

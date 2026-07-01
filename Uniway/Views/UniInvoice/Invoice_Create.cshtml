@@ -2454,6 +2454,9 @@
                 });
             }
             $('#docDate').on('changeDate', function (e) {
+
+                return;  //Block ลูกค้าปรับ REQ
+
                 if (isAdjustingDocDate) return; // กัน loop
 
                 const selected = e.date;      // Date ที่เลือกจาก datepicker
